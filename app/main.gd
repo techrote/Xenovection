@@ -950,6 +950,8 @@ func handle_action(action: String) -> void:
 		"isolate": selection.set_isolated(not selection.get_visual_state().isolate)
 		"reveal": selection.reveal()
 		"release":
+			phenomena.end_stroke()
+			_painting_phenomena = false
 			camera.release_pointer()
 			_dragging = false
 			ui.show_selection_box(Rect2(), false)

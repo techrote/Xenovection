@@ -91,6 +91,39 @@ func _run() -> void:
 	await key(KEY_Z,true,true)
 	check(app.phenomena.gestures == gestures_after_drag,
 		"Ctrl+Shift+Z restores every sampled point of the dragged stroke")
+	# Keep the physical button held across Escape and later motion: mouse-up
+	# must not be what actually ends this stroke.
+	var before_cancel: int = app.phenomena.gestures.size()
+	await motion(viewport_point)
+	mouse_event(viewport_point,MOUSE_BUTTON_LEFT,true)
+	await frames(2)
+	await wall_time(110)
+	await motion(viewport_point+Vector2(24,10),Vector2(24,10),MOUSE_BUTTON_MASK_LEFT)
+	check(Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT) and app._painting_phenomena and app.phenomena.is_stroke_active()
+		and app.phenomena.gestures.size() == before_cancel+1 and app.phenomena.gestures[-1].get("points",[]).size() > 1,
+		"Cancellation regression starts with an actual held, sampled spatial stroke")
+	var cancelled_gestures: Array = app.phenomena.gestures.duplicate(true)
+	var cancelled_history: int = app.phenomena.history.size()
+	var cancelled_field: String = app.phenomena.field.state_digest()
+	var cancelled_living: String = app.phenomena.living.state_digest()
+	await key(KEY_ESCAPE)
+	check(Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT) and not app._painting_phenomena and not app.phenomena.is_stroke_active(),
+		"Escape ends authoring capture and the runtime stroke before left-button release")
+	for i in range(2):
+		await wall_time(110)
+		await motion(viewport_point+Vector2(48+i*24,20+i*10),Vector2(24,10),MOUSE_BUTTON_MASK_LEFT)
+	check(app.phenomena.gestures == cancelled_gestures and app.phenomena.history.size() == cancelled_history
+		and app.phenomena.field.state_digest() == cancelled_field and app.phenomena.living.state_digest() == cancelled_living,
+		"Continued held motion after Escape adds no samples, history or numerical interventions")
+	mouse_event(viewport_point+Vector2(72,30),MOUSE_BUTTON_LEFT,false)
+	await frames(2)
+	check(not Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT) and not app._painting_phenomena and not app.phenomena.is_stroke_active()
+		and app.phenomena.gestures == cancelled_gestures,
+		"Delayed mouse release preserves the completed stroke and leaves authoring inactive")
+	interaction_trace.append({"event":"escape_during_held_stroke","gestures_before":before_cancel,
+		"gestures_after":app.phenomena.gestures.size(),"points":app.phenomena.gestures[-1].get("points",[]).size(),
+		"history_before_escape":cancelled_history,"history_after_release":app.phenomena.history.size(),
+		"stroke_active":app.phenomena.is_stroke_active(),"painting_active":app._painting_phenomena})
 	await choose(app.phenomena_panel.tools,3)
 	var population_before: int = app.phenomena.living.world.organisms.size()
 	var gestures_before: int = app.phenomena.gestures.size()

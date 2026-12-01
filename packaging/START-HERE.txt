@@ -64,8 +64,9 @@ clocks. STORM, FLOW, GROWTH, DENSITY, MEMORY and COUPLING are also in F8.
 Further bounded targets include TENSION, REFRACTION, TEMPERATURE, DECAY, CHAOS.
 
 HISTORY
-A brush stroke stores up to 32 points in one undo unit. Longer drags continue in
-another unit, up to 64 authored units. Ctrl+Z undoes; Ctrl+Shift+Z redoes.
+A brush stroke stores up to 32 points in one authored unit. Longer drags continue
+in another unit, up to 64 authored units. Undo history keeps the latest 24 units
+from the current session. Ctrl+Z undoes; Ctrl+Shift+Z redoes.
 Undo reconstructs the seeded world plus the remaining authored interventions.
 Restart evolution keeps all interventions and the current camera, macro and
 clock settings; it restarts the phenomenon's state and clears undo/redo.
@@ -74,8 +75,9 @@ F5/F6 save/recall the complete authored scene, macros and camera. Recall starts
 from saved initial conditions and interventions, with a fresh undo/redo stack.
 It does not restore an elapsed simulation checkpoint. The Scenes page can
 save/open named files.
-V reverses supported analytical clocks; irreversible living and optical history
-freezes when its clock runs backwards. Resume forward clocks to continue.
+V reverses supported analytical clocks. All new phenomenon domains (Field,
+Living and Optical) freeze while their mapped clocks run backwards. Resume
+forward clocks to continue them.
 
 IF A COLONY BECOMES QUIET
 Colonies can bloom, collapse and become empty. Plant can reseed an empty world;

@@ -103,12 +103,13 @@ and independent Wind/Life/Light freezes. F7 retains the existing typed patch
 editor and XY performance surface. Left-drag disturbs, places a vortex, plants,
 feeds or carves on the XY authoring plane; orbit/fly/focus remain available.
 
-Strokes store up to 32 points per undo unit, with 64 authored units maximum;
-long drags split into bounded units. Failed or unavailable operations do not
-consume history. F5/F6 and named scene files preserve authored interventions,
+Strokes store up to 32 points per authored unit, with 64 retained units maximum;
+undo retains the most recent 24 units. Long drags split into bounded units.
+Failed or unavailable live operations do not consume history. F5/F6 and named scene files preserve authored interventions,
 macro bases, routing and camera. Undo/restart/recall reconstruct a seeded
 initial world plus the remaining interventions. They do not promise a rewind
-of every evolved numerical state. Reverse freezes irreversible histories.
+of every evolved numerical state. Negative clocks freeze all three new domain
+simulations; the inherited instrument retains its supported analytical reversal.
 
 The owner tour is in [START-HERE](../../packaging/START-HERE.txt), designed for
 about 20 minutes of exploring the phenomena and disturbing their state. The
@@ -162,3 +163,19 @@ exact specimen, sample population and qualification-source custody.
 A passing final receipt must identify the commit and tree. Any post-run report
 will distinguish the qualified application revision from later documentation.
 No automatic merge or Ready-for-review promotion is authorized.
+
+### Final interaction and recall corrections
+
+Review of the candidate found that Escape could release camera navigation
+without ending a held brush stroke. The release action now ends that stroke
+and clears its painting flag; actual-input regression coverage holds the mouse,
+presses Escape and moves again to check that authoring has stopped. Samples
+already placed remain available to undo.
+
+Imported histories now also check recipe capabilities and the living donor's
+plant/resource authoring capacities, counting each point in a stroke exactly
+once. This supplements finite-coordinate and structural schema checks. A
+Colony Front capacity/replay contract checks the actual seeded initial world,
+then plants and reconstructs all 32 supported additional entries. These
+corrections do not alter scene recipes, shaders or the protected donor solver.
+The corrected source requires its own complete Windows qualification.

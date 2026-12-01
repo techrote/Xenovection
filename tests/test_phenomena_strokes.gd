@@ -16,7 +16,7 @@ func check(value: bool, label: String) -> void:
 		failures.append(label)
 	print("PASS " if value else "FAIL ", label)
 
-func make(id: String):
+func make(id: String, preserve_warmup: bool = false):
 	var runtime = Runtime.new()
 	root.add_child(runtime)
 	for preset in Scenes.all():
@@ -24,7 +24,7 @@ func make(id: String):
 			continue
 		var recipe: Dictionary = preset.phenomena.duplicate(true)
 		recipe.tier = 0
-		if not recipe.living.is_empty():
+		if not recipe.living.is_empty() and not preserve_warmup:
 			recipe.living.warmup_ticks = 0
 		if not recipe.field.is_empty():
 			recipe.field.line_count = 32
@@ -77,6 +77,8 @@ func _run() -> void:
 	runtime.free()
 	_long_stroke()
 	_caps()
+	_semantic_import()
+	_colony_replay()
 	_schema_limits()
 	print("PHENOMENA_STROKES_RESULT ", JSON.stringify({"checks": checks, "passed": checks - failures.size(),
 		"failures": failures, "receipts": receipts,
@@ -174,4 +176,104 @@ func _schema_limits() -> void:
 		check(not Runtime.valid_snapshot(invalid, "vortex_lattice"), "Every stroke sample obeys finite planar coordinate bounds: " + str(malformed))
 	receipts.append({"maximum_points": accepted, "snapshot_bytes": encoded.to_utf8_buffer().size(),
 		"history_entries": runtime.history.size()})
+	runtime.free()
+
+func imported_gesture(operation: String, sample_count: int = 0) -> Dictionary:
+	var gesture := {"tool": operation, "point": [0.0, 0.0, 0.0], "strength": 0.8}
+	if sample_count > 0:
+		var samples: Array = []
+		for index in range(sample_count):
+			samples.append([float(index) * 0.1, 0.0, 0.0])
+		gesture.points = samples
+	return gesture
+
+func _semantic_import() -> void:
+	var runtime = make("dendritic_tide")
+	var original: Dictionary = runtime.authored_snapshot()
+	runtime.free()
+	# These are independent catalogue expectations, including the second recipe
+	# that uses the seeded dendritic mode and all five recipes without life.
+	var plant_budgets := {"pressure_garden": 32, "dendritic_tide": 17,
+		"glass_mycelium": 32, "signal_prairie": 32, "colony_front": 32,
+		"spectral_reef": 17, "luminous_estuary": 32}
+	for id in plant_budgets:
+		var candidate: Dictionary = original.duplicate(true)
+		candidate.recipe_id = id
+		candidate.gestures = [imported_gesture("plant", int(plant_budgets[id]))]
+		check(Runtime.valid_snapshot(candidate, id), "Imported plant points fit the actual seeded budget: " + id)
+		candidate.gestures.append(imported_gesture("plant"))
+		check(not Runtime.valid_snapshot(candidate, id), "One excess legacy plant is rejected before recall: " + id)
+		candidate.gestures = [imported_gesture("resource", 12)]
+		check(Runtime.valid_snapshot(candidate, id), "Twelve imported source points fit the four-source initial recipe: " + id)
+		candidate.gestures.append(imported_gesture("resource"))
+		check(not Runtime.valid_snapshot(candidate, id), "A thirteenth imported source is rejected before recall: " + id)
+	var mixed: Dictionary = original.duplicate(true)
+	mixed.gestures = [imported_gesture("plant", 16), imported_gesture("plant")]
+	check(Runtime.valid_snapshot(mixed, "dendritic_tide"), "Mixed stroke and legacy planting counts seventeen samples exactly once")
+	mixed.gestures.append(imported_gesture("plant"))
+	check(not Runtime.valid_snapshot(mixed, "dendritic_tide"), "Mixed planting cannot exceed the seeded seventeen-slot budget")
+	mixed.gestures = [imported_gesture("resource", 11), imported_gesture("resource")]
+	check(Runtime.valid_snapshot(mixed, "dendritic_tide"), "Mixed stroke and legacy resources count twelve samples exactly once")
+	mixed.gestures.append(imported_gesture("resource"))
+	check(not Runtime.valid_snapshot(mixed, "dendritic_tide"), "Mixed resource records cannot exceed the source budget")
+	var field_only := ["vortex_lattice", "atmospheric_river", "optical_bloom", "fog_skeleton", "defect_loom"]
+	for id in field_only:
+		var candidate: Dictionary = original.duplicate(true)
+		candidate.recipe_id = id
+		candidate.gestures = [imported_gesture("plant")]
+		check(not Runtime.valid_snapshot(candidate, id), "Imported planting requires a living domain: " + id)
+		candidate.gestures = [imported_gesture("resource", 1)]
+		check(not Runtime.valid_snapshot(candidate, id), "Imported resources require a living domain: " + id)
+		candidate.gestures = [imported_gesture("disturb"), imported_gesture("vortex"), imported_gesture("carve")]
+		check(Runtime.valid_snapshot(candidate, id), "Existing field tools remain applicable without a living domain: " + id)
+	var inactive: Dictionary = original.duplicate(true)
+	inactive.active = false
+	inactive.recipe_id = ""
+	inactive.gestures = []
+	check(Runtime.valid_snapshot(inactive), "Inactive empty phenomenon remains compatible")
+	inactive.gestures = [imported_gesture("disturb")]
+	check(not Runtime.valid_snapshot(inactive), "Inactive phenomenon cannot import unapplied authored gestures")
+	receipts.append({"imported_living_recipes": plant_budgets.size(),
+		"imported_field_only_recipes": field_only.size(), "resources_available_after_seed": 12})
+
+func _colony_replay() -> void:
+	# Preserve the shipping recipe's seed and 240-tick warm-up. This closes the
+	# population-cap question that zero-warm-up authoring tests cannot answer.
+	var runtime = make("colony_front", true)
+	var initial_population: int = runtime.living.world.organisms.size()
+	check(int(runtime.recipe.seed) == 21099 and runtime.living._numerical_ticks == 240,
+		"Colony replay test uses the actual seeded and prewarmed shipping recipe")
+	check(runtime.living.world.config.plants.is_empty(),
+		"Colony starting population does not consume authored plant entries")
+	check(initial_population + 32 <= 192,
+		"Colony authored start has population headroom for every allowed plant")
+	var accepted := 0
+	if runtime.begin_stroke("plant", point(0)):
+		accepted += 1
+	for index in range(1, 32):
+		if runtime.extend_stroke(point(index)):
+			accepted += 1
+	runtime.end_stroke()
+	check(accepted == 32 and runtime.living.world.organisms.size() == initial_population + 32,
+		"All thirty-two live plants fit the actual prewarmed Colony population")
+	check(runtime.living.world.config.plants.size() == 32 and runtime.living.authored_operations.is_empty(),
+		"Colony planting fills donor slots without a duplicate standalone log")
+	var before: Array = digest(runtime)
+	var saved: Dictionary = JSON.parse_string(JSON.stringify(runtime.authored_snapshot(), "", false, true))
+	check(Runtime.valid_snapshot(saved, "colony_front"),
+		"Complete live-authored Colony plant history passes semantic validation")
+	runtime.restart()
+	check(digest(runtime) == before and runtime.living.world.organisms.size() == initial_population + 32,
+		"Restart replays every allowed plant against the seeded Colony population")
+	var restored = Runtime.new()
+	root.add_child(restored)
+	restored.restore_authored(saved, {"phenomena": runtime.recipe})
+	check(digest(restored) == before and restored.living.world.config.plants.size() == 32,
+		"JSON recall applies every Colony plant without silently dropping operations")
+	check(restored.living.authored_operations.is_empty() and not restored.is_stroke_active(),
+		"Full Colony recall retains neither nested authoring nor a live pointer")
+	receipts.append({"colony_replay": {"seed": runtime.recipe.seed, "warmup_ticks": 240,
+		"initial_population": initial_population, "accepted_plants": accepted,
+		"population_after_replay": restored.living.world.organisms.size()}})
+	restored.free()
 	runtime.free()

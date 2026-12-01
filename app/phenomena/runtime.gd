@@ -314,6 +314,17 @@ static func valid_snapshot(value: Variant, expected_id: String = "") -> bool:
 		for domain in DOMAINS:
 			if not value[key].get(domain) is bool: return false
 	if not value.get("gestures") is Array or value.gestures.size() > MAX_GESTURES: return false
+	if not value.active: return value.gestures.is_empty()
+	# Resolve the seeded living budget from the actual recipe. Recorded points
+	# are operations, so a stroke consumes the same donor slots as live painting.
+	var living_mode := ""
+	for preset in Scenes.all():
+		var candidate: Dictionary = preset.get("phenomena", {})
+		if str(candidate.get("id", "")) == expected_id:
+			living_mode = str(candidate.get("living", {}).get("mode", ""))
+			break
+	var planted_count := 15 if living_mode == "dendritic_tide" else 0
+	var source_count := 4
 	for gesture in value.gestures:
 		if not gesture is Dictionary or gesture.get("tool", "") not in TOOLS or gesture.get("tool") == "navigate": return false
 		if not _valid_authored_point(gesture.get("point")): return false
@@ -324,6 +335,15 @@ static func valid_snapshot(value: Variant, expected_id: String = "") -> bool:
 			if gesture.points[0] != gesture.point: return false
 		var strength = gesture.get("strength")
 		if not (strength is int or strength is float) or not is_finite(float(strength)) or strength < 0.0 or strength > 2.0: return false
+		if gesture.tool in ["plant", "resource"]:
+			if living_mode.is_empty(): return false
+			var authored_count: int = gesture.points.size() if gesture.has("points") else 1
+			if gesture.tool == "plant":
+				planted_count += authored_count
+				if planted_count > 32: return false
+			else:
+				source_count += authored_count
+				if source_count > 16: return false
 	return true
 
 static func _valid_authored_point(value: Variant) -> bool:
