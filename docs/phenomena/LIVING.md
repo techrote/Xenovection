@@ -104,3 +104,23 @@ Times follow a ten-second application warm-up, with observations every ten simul
 This is a material candidate limitation for long unattended viewing of the tested Estuary composition. It does not establish fixed extinction times for other scenes, parameters or interventions. Cross-platform trajectories differ: the determinism contracts cover same-engine authored replay and equal-tick behaviour, not identical Linux/Windows lifecycles. Plant, Restart evolution and R provide distinct recovery choices; automatic recovery after complete extinction is not promised.
 
 The system remains a planar artificial ecology with artistic height, not a volumetric biological solver. RGB spectral-film approximations are not calibrated physical optics. Transparent surfaces can exhibit sorting and overlap limitations. Cloud software-renderer timings cannot establish physical TITAN RTX cost. Owner aesthetic, navigation, monitor and performance acceptance remain pending.
+
+### Corrected recall-capacity checkpoint
+
+Application `ab7cc9df4a9349252b798e9b726e081acdc32f28` adds semantic checks for
+imported histories: Plant and Resource require a living recipe, and every
+recorded point counts against the seeded plant/source budgets. Structurally
+valid files can no longer silently retain those impossible operations.
+
+The exact-source Linux headless stroke suite passed **112/112** on Godot 4.7.2.
+The shipped Colony Front seed 21099, after its unchanged 240-tick warm-up, had
+69 organisms. All 32 additional authored plants were accepted; restart and JSON
+recall retained all entries and the resulting population of 101. This closes
+the population-headroom question for that source/platform without changing the
+scene or donor solver. The hosted Windows campaign runs the same contract;
+its result must be reported separately.
+
+The source-bound [receipt](../../evidence/phenomena-renaissance-001/living/ab7-stroke-contracts.json)
+and [raw output](../../evidence/phenomena-renaissance-001/living/ab7-stroke-contracts.log)
+record exact commit/tree and file hashes. This headless replay result does not
+qualify native rendering or physical owner performance.
