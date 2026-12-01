@@ -67,6 +67,7 @@ void fragment() {
 		float pore_field = sin(q.x * 19.0 + sin(q.y * 13.0)) * cos(q.y * 16.0 - q.x * 3.0);
 		float pores = smoothstep(0.06, 0.36, abs(pore_field) + tension * 0.15);
 		alpha = boundary * (0.04 + film_amount * 0.30 + rim * 0.18 + veins * 0.05 + ring * 0.12) * mix(0.22, 1.0, pores) * (1.0 - scar * 0.85);
+		if (mode == 3) { alpha *= 0.65; }
 		colour += (veins * 0.13 + ring * 0.22) * vec3(0.36, 0.72, 0.79);
 		colour += living_state.b * vec3(1.3, 0.75, 0.2) * (veins * 0.4 + 0.4);
 	} else {

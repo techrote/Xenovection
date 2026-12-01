@@ -8,7 +8,7 @@ const MAX_IMPULSES := 8
 const LIMIT := Vector3(9.0, 6.0, 5.0)
 const KINDS := ["Vortex Lattice", "Atmospheric River", "Pressure Membrane", "Defect Loom"]
 const DEFAULTS := {"flow": 0.75, "storm": 0.35, "tension": 0.55,
-	"memory": 0.65, "coupling": 0.7, "density": 0.72, "decay": 0.35}
+	"memory": 0.65, "coupling": 0.7, "density": 0.72, "decay": 0.35, "chaos": 0.25}
 var kind := 0
 var seed_value := 1729
 var tier := 1
@@ -243,11 +243,13 @@ func sample_field(point: Vector3) -> Vector3:
 			_base_pressure(p + Vector3(0,0.04,0)) - _base_pressure(p - Vector3(0,0.04,0))) / 0.08
 		result = Vector3(-gradient.y, gradient.x, (sample_pressure(p) - p.z) * 0.3)
 	else:
-		var defect := Vector2(2.0 * sin(elapsed * 0.17 + phase), 1.1 * cos(elapsed * 0.11))
+		var chaos := float(parameters.chaos)
+		var defect := Vector2((1.2+chaos*1.6) * sin(elapsed*(0.1+chaos*0.12)+phase),
+			(0.7+chaos*0.8) * cos(elapsed*(0.08+chaos*0.08)))
 		var a := Vector2(p.x,p.y) - defect
 		var b := Vector2(p.x,p.y) + defect
 		var turn := Vector2(-a.y,a.x) / (0.4+a.length_squared()) - Vector2(-b.y,b.x) / (0.4+b.length_squared())
-		result = Vector3(turn.x, turn.y, 0.35 * sin(p.x * 0.8 + p.y * 0.6 - elapsed * 0.4))
+		result = Vector3(turn.x, turn.y, (0.25+chaos*0.4) * sin(p.x*(0.65+chaos*0.8)+p.y*(0.15+chaos*0.35)-elapsed*0.4))
 	for impulse in impulses:
 		var q: Vector3 = p - Vector3(impulse.position)
 		var falloff := exp(-q.length_squared() * 0.18) * float(impulse.amplitude)

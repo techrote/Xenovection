@@ -499,3 +499,8 @@ func sync_matter(active: bool, selected: int, isolated: bool, values: Dictionary
 	if not is_instance_valid(matter_label): return
 	matter_label.text = "Generated region %d%s" % [selected+1," · isolated" if isolated else ""] if active else "Select a procedural preset"
 	for key in values: sync_value("matter.edit."+key,values[key])
+
+func owns_point(point: Vector2) -> bool:
+	if not visible or clean_view: return false
+	if is_instance_valid(rail) and rail.visible and rail.get_global_rect().has_point(point): return true
+	return point.y < 82.0 or point.y > get_viewport().get_visible_rect().size.y - 65.0

@@ -27,6 +27,8 @@ var transport_steps := 0
 var disturbance_count := 0
 var geometry_builds := 0
 var instance_uploads := 0
+var transform_writes := 0
+var custom_writes := 0
 var texture_uploads := 0
 var upload_bytes := 0
 var last_step_usec := 0
@@ -52,6 +54,8 @@ var _state_image: Image
 var _fiber_cache: Dictionary = {}
 var _film_cache: Dictionary = {}
 var _canopy_cache: Dictionary = {}
+var _instance_transforms: Array = [[], [], []]
+var _instance_colours: Array = [[], [], []]
 
 
 static func default_config(mode: String = "dendritic_tide", seed_value: int = 4291) -> Dictionary:
@@ -226,6 +230,8 @@ func set_tier(tier: int) -> void:
 	if next == _tier:
 		return
 	_tier = next
+	if not config.is_empty():
+		config.tier = next
 	if _strands != null and not config.is_empty():
 		_upload_geometry()
 		_apply_materials()
@@ -387,9 +393,38 @@ func _apply_operation(operation: Dictionary) -> bool:
 				elif organism.kind == 3 and weight > 0.35:
 					organism.excited = maxf(float(organism.excited), weight)
 					organism.refractory = 1.35
+			if operation.kind == "erase":
+				_carve_branches(p, 0.075 * sqrt(absf(amount)))
 			disturbance_count += 1
 			return true
 	return false
+
+
+func _carve_branches(point: Vector2, radius: float) -> void:
+	if radius <= 0.0:
+		return
+	for organism in world.organisms:
+		if int(organism.kind) == 0:
+			var retained := PackedVector2Array()
+			for i in range(0, organism.segments.size() - 1, 2):
+				var a: Vector2 = organism.segments[i]
+				var b: Vector2 = organism.segments[i + 1]
+				var edge := b - a
+				var parameter := clampf((point - a).dot(edge) / maxf(0.0000001, edge.length_squared()), 0.0, 1.0)
+				if (a + parameter * edge).distance_squared_to(point) >= radius * radius:
+					retained.append(a)
+					retained.append(b)
+			organism.segments = retained
+			var tips := PackedVector2Array()
+			for tip in organism.tips:
+				if tip.distance_squared_to(point) >= radius * radius:
+					tips.append(tip)
+			if tips.is_empty():
+				tips.append(retained[retained.size() - 1] if not retained.is_empty() else organism.p)
+			organism.tips = tips
+		elif int(organism.kind) == 2:
+			var weight := exp(-organism.p.distance_squared_to(point) / maxf(0.00001, radius * radius))
+			organism.radius = maxf(0.005, float(organism.radius) * (1.0 - weight * 0.9))
 
 
 func authored_snapshot() -> Dictionary:
@@ -399,6 +434,8 @@ func authored_snapshot() -> Dictionary:
 func restore_authored(value: Dictionary) -> bool:
 	if value.get("schema") != SCHEMA or not value.get("config") is Dictionary or not value.get("operations") is Array or value.operations.size() > MAX_OPERATIONS:
 		return false
+	var planted := 15 if str(value.config.get("mode", "")) == "dendritic_tide" else 0
+	var sources := 4
 	for operation in value.operations:
 		if not operation is Dictionary or operation.get("kind") not in ["plant", "resource", "disturb", "erase"]:
 			return false
@@ -410,8 +447,15 @@ func restore_authored(value: Dictionary) -> bool:
 		if operation.kind == "plant":
 			if not World.valid_integer(operation.amount, 0, 3):
 				return false
+			planted += 1
+		elif operation.kind == "resource":
+			sources += 1
+			if absf(float(operation.amount)) > 1.0:
+				return false
 		elif absf(float(operation.amount)) > 1.0:
 			return false
+	if planted > 32 or sources > 16:
+		return false
 	if not configure(value.config):
 		return false
 	authored_operations = value.operations.duplicate(true)
@@ -435,9 +479,12 @@ func metrics() -> Dictionary:
 		"world": world.metrics() if not config.is_empty() else {}, "segments": segment_count,
 		"stems": stem_count, "canopies": canopy_count, "instance_capacity": MAX_SEGMENTS + World.MAX_POP * 2,
 		"grid_cells": N * N, "geometry_builds": geometry_builds, "instance_uploads": instance_uploads,
+		"instance_transform_writes": transform_writes, "instance_custom_writes": custom_writes,
 		"texture_uploads": texture_uploads, "upload_bytes": upload_bytes, "transport_steps": transport_steps,
 		"last_step_usec": last_step_usec, "peak_step_usec": peak_step_usec, "last_upload_usec": last_upload_usec,
 		"dropped_steps": dropped_steps, "authored_operations": authored_operations.size(),
+		"draw_passes": 3 + (1 if _canopies != null and _canopies.visible else 0),
+		"screen_copy": false, "depth_copy": false, "state_texture_bytes": N * N * 16,
 		"observation": coupling_observation(), "tier": _tier, "procedural": true,
 		"reverse": "stateful living history freezes; authored reset is supported"}
 
@@ -456,6 +503,9 @@ func _ensure_resources() -> void:
 	_strands = _buffer("PersistentLivingFilaments", MAX_SEGMENTS, ribbon, _fiber_material)
 	_stems = _buffer("ExcitableStems", World.MAX_POP, ribbon, _fiber_material)
 	_canopies = _buffer("GrowthDepositedOpticalCanopies", World.MAX_POP, _grid_mesh(16, 16), _canopy_material)
+	for pool in range(3):
+		_instance_transforms[pool].resize(MAX_SEGMENTS if pool == 0 else World.MAX_POP)
+		_instance_colours[pool].resize(MAX_SEGMENTS if pool == 0 else World.MAX_POP)
 	_terrain = MeshInstance3D.new()
 	_terrain.name = "PersistentDepositionMembrane"
 	_terrain.mesh = _grid_mesh(64, 40)
@@ -562,8 +612,7 @@ func _upload_geometry() -> void:
 		var lift := _height * (0.18 + energy * 0.35 + (0.32 if o.kind == 3 else 0.0))
 		var head_point := root_point + Vector3(0.08 * sin(float(o.id)), 0.06 * cos(float(o.id)), lift)
 		if stem_count < World.MAX_POP:
-			_stems.multimesh.set_instance_transform(stem_count, _segment_transform(root_point, head_point, 0.24))
-			_stems.multimesh.set_instance_custom_data(stem_count, custom)
+			_write_instance(1, stem_count, _segment_transform(root_point, head_point, 0.24), custom)
 			stem_count += 1
 		if o.kind == 0:
 			for i in range(0, o.segments.size() - 1, 2 * stride):
@@ -571,8 +620,7 @@ func _upload_geometry() -> void:
 					break
 				var a := _branch_point(o.segments[i], o)
 				var b := _branch_point(o.segments[i + 1], o)
-				_strands.multimesh.set_instance_transform(segment_count, _segment_transform(a, b, 0.3))
-				_strands.multimesh.set_instance_custom_data(segment_count, custom)
+				_write_instance(0, segment_count, _segment_transform(a, b, 0.3), custom)
 				segment_count += 1
 		elif o.kind == 1:
 			for i in range(1, o.trail.size(), stride):
@@ -580,8 +628,7 @@ func _upload_geometry() -> void:
 					break
 				var a := domain_point(o.trail[i - 1], _terrain_height(o.trail[i - 1]) + lift)
 				var b := domain_point(o.trail[i], _terrain_height(o.trail[i]) + lift)
-				_strands.multimesh.set_instance_transform(segment_count, _segment_transform(a, b, 0.17))
-				_strands.multimesh.set_instance_custom_data(segment_count, custom)
+				_write_instance(0, segment_count, _segment_transform(a, b, 0.17), custom)
 				segment_count += 1
 		if canopy_count < World.MAX_POP:
 			var radius := 0.10 + energy * 0.22
@@ -592,15 +639,38 @@ func _upload_geometry() -> void:
 			elif o.kind == 3:
 				radius = 0.10 + excited * 0.13
 			var basis := Basis.from_scale(Vector3(radius * 2.0, radius * 2.0, radius))
-			_canopies.multimesh.set_instance_transform(canopy_count, Transform3D(basis, head_point))
-			_canopies.multimesh.set_instance_custom_data(canopy_count, custom)
+			if config.mode == "colony_front":
+				# Lineage-aligned lamellae keep the frontier's membrane family
+				# visually distinct from glass caps and preserve the fine roots.
+				var angle := float(o.lineage % 7) * 0.39 + float(o.phase) * 0.12
+				basis = Basis(Vector3.BACK, angle) * Basis.from_scale(Vector3(radius * 2.8, radius * 0.68, radius * 0.7))
+			_write_instance(2, canopy_count, Transform3D(basis, head_point), custom)
 			canopy_count += 1
 	_strands.multimesh.visible_instance_count = segment_count
 	_stems.multimesh.visible_instance_count = stem_count
 	_canopies.multimesh.visible_instance_count = canopy_count
 	instance_uploads += 1
-	upload_bytes += (segment_count + stem_count + canopy_count) * 64
 	last_upload_usec = Time.get_ticks_usec() - started
+
+
+func _write_instance(pool_index: int, index: int, transform: Transform3D, colour: Color) -> void:
+	var pool: MultiMesh = _strands.multimesh
+	if pool_index == 1:
+		pool = _stems.multimesh
+	elif pool_index == 2:
+		pool = _canopies.multimesh
+	# Stable branches retain their GPU transforms between actual growth/carving
+	# events. Colour/state updates do not resend the unchanged 3x4 transform.
+	if _instance_transforms[pool_index][index] != transform:
+		pool.set_instance_transform(index, transform)
+		_instance_transforms[pool_index][index] = transform
+		transform_writes += 1
+		upload_bytes += 48
+	if _instance_colours[pool_index][index] != colour:
+		pool.set_instance_custom_data(index, colour)
+		_instance_colours[pool_index][index] = colour
+		custom_writes += 1
+		upload_bytes += 16
 
 
 func _upload_state() -> void:

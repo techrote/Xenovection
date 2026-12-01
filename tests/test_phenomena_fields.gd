@@ -2,8 +2,13 @@ extends SceneTree
 const Fields = preload("res://phenomena/field_dynamics.gd")
 var failures: Array = []
 var checks := 0
+var visual := false
+var output_prefix := "user://phenomena-fields"
 
 func _initialize() -> void:
+	for argument in OS.get_cmdline_user_args():
+		if argument == "--field-visual": visual = true
+		if argument.begins_with("--output-prefix="): output_prefix = argument.trim_prefix("--output-prefix=")
 	_run.call_deferred()
 
 func check(condition: bool, description: String) -> void:
@@ -45,6 +50,11 @@ func _run() -> void:
 		distinct.append(a.sample_field(Vector3(1.7,-0.4,0.2)))
 		check(a.membrane.visible == (family == 2), "Surface cost enabled only by pressure recipe: %s" % Fields.KINDS[family])
 	check(distinct[0] != distinct[1] and distinct[1] != distinct[2] and distinct[2] != distinct[3], "The four recipes supply distinct transport fields")
+	a.advance(0.0,{"chaos":0.0})
+	var calm_defect: Vector3 = a.sample_field(Vector3(1.0,0.5,0.1))
+	a.advance(0.0,{"chaos":1.0})
+	check(a.sample_field(Vector3(1.0,0.5,0.1)) != calm_defect and a.line_material.get_shader_parameter("chaos") == 1.0,
+		"CHAOS changes the paired-defect geometry driver and transported field together")
 	a.configure({"kind":2,"seed":319,"tier":0})
 	var point := Vector3(1.0,0.2,0.0)
 	var original_pressure: float = a.sample_pressure(point)
@@ -103,5 +113,84 @@ func _run() -> void:
 	a.queue_free()
 	b.queue_free()
 	await process_frame
+	if visual:
+		await _visual_checks()
 	print("PHENOMENA_FIELDS_RESULT ",JSON.stringify({"checks":checks,"failures":failures,"metrics":report}))
 	quit(0 if failures.is_empty() else 1)
+
+func _visual_checks() -> void:
+	check(DisplayServer.get_name() != "headless" and RenderingServer.get_current_rendering_method() == "forward_plus",
+		"Field visual response checks execute real Forward+ display rendering")
+	if DisplayServer.get_name() == "headless": return
+	root.size = Vector2i(1120,720)
+	var world := Node3D.new()
+	root.add_child(world)
+	var environment := WorldEnvironment.new()
+	environment.environment = Environment.new()
+	environment.environment.background_mode = Environment.BG_COLOR
+	environment.environment.background_color = Color(0.003,0.007,0.014)
+	world.add_child(environment)
+	var camera := Camera3D.new()
+	camera.fov = 48.0
+	world.add_child(camera)
+	camera.position = Vector3(1.2,1.4,12.5)
+	camera.look_at(Vector3.ZERO)
+	var field = Fields.new()
+	world.add_child(field)
+	var receipts: Array = []
+	for family in range(4):
+		field.configure({"kind":family,"seed":1729,"tier":1})
+		for i in range(150): field.advance(1.0/30.0)
+		await _frames(6)
+		var before: Image = await _capture("-%d-before.png" % family)
+		var old_mesh: Mesh = field.lines.mesh
+		var old_time: float = field.elapsed
+		field.disturb(Vector3(1.0,0.4,0.0),1.75)
+		await _frames(3)
+		var disturbed: Image = await _capture("-%d-disturbed.png" % family)
+		var response: Dictionary = _image_difference(before,disturbed)
+		check(response.lit_a > 60 and response.lit_b > 60,
+			"Before and disturbed native frames contain visible fine structure: %s" % Fields.KINDS[family])
+		check(response.difference > 0.00001 and field.elapsed == old_time,
+			"Spatial disturbance changes actual pixels at frozen weather time: %s" % Fields.KINDS[family])
+		for i in range(60): field.advance(1.0/30.0)
+		await _frames(3)
+		var evolved: Image = await _capture("-%d-evolved.png" % family)
+		var evolution: Dictionary = _image_difference(disturbed,evolved)
+		check(evolution.difference > 0.00001 and field.lines.mesh == old_mesh,
+			"Propagation and evolution change pixels while retaining mesh: %s" % Fields.KINDS[family])
+		receipts.append({"kind":family,"disturbance_response":response,"evolution":evolution,"metrics":field.metrics()})
+	var receipt := {"checks":checks,"failures":failures,"renderer":RenderingServer.get_current_rendering_method(),
+		"device":RenderingServer.get_video_adapter_name(),"platform":OS.get_name(),"scenes":receipts,
+		"scope":"Hosted graphical field-layer response; not owner GPU qualification or actual pointer input"}
+	var file := FileAccess.open(output_prefix+".json",FileAccess.WRITE)
+	if file != null:
+		file.store_string(JSON.stringify(receipt,"\t"))
+		file.close()
+	world.queue_free()
+	await _frames(2)
+
+func _frames(count: int) -> void:
+	for i in range(count): await process_frame
+	await RenderingServer.frame_post_draw
+
+func _capture(suffix: String) -> Image:
+	var frame: Image = root.get_texture().get_image()
+	check(not frame.is_empty() and frame.save_png(output_prefix+suffix) == OK,
+		"Native field capture retained: "+suffix)
+	return frame
+
+func _image_difference(a: Image, b: Image) -> Dictionary:
+	var difference := 0.0
+	var samples := 0
+	var lit_a := 0
+	var lit_b := 0
+	for y in range(0,mini(a.get_height(),b.get_height()),6):
+		for x in range(0,mini(a.get_width(),b.get_width()),6):
+			var ca := a.get_pixel(x,y)
+			var cb := b.get_pixel(x,y)
+			difference += absf(ca.r-cb.r)+absf(ca.g-cb.g)+absf(ca.b-cb.b)
+			lit_a += int(maxf(ca.r,maxf(ca.g,ca.b))>0.08)
+			lit_b += int(maxf(cb.r,maxf(cb.g,cb.b))>0.08)
+			samples += 1
+	return {"difference":difference/maxi(samples*3,1),"lit_a":lit_a,"lit_b":lit_b,"samples":samples}

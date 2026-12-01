@@ -108,8 +108,10 @@ func _run() -> void:
 	check(not subject.disturb(Vector3(INF, 0, 0)), "Nonfinite interaction rejected")
 	var p: Vector3 = subject.domain_point(subject.world.organisms[0].p)
 	var memory_before: float = subject.sample_deposition(p)
+	var structure_before: int = subject.world.metrics().segments
 	check(subject.erase(p), "Carve a persistent scar")
 	check(subject.sample_deposition(p) < memory_before and subject.sample_scar(p) > 0.1, "Erasure reduces built matter and records spatial history")
+	check(subject.world.metrics().segments < structure_before, "Carving removes actual persistent branch segments, not only surface colour")
 	var scar_before: float = subject.sample_scar(p)
 	for step in range(120):
 		subject.advance(1.0 / 30.0, {"growth": 0.9})
@@ -129,6 +131,14 @@ func _run() -> void:
 	before = subject.state_digest()
 	check(not subject.restore_authored(rejected) and subject.state_digest() == before, "Malformed persisted interaction rejects before mutation")
 	check(resource_ids == [subject._strands.get_instance_id(), subject._terrain.mesh.get_instance_id(), subject._state_texture.get_instance_id()], "Reset and interaction retain meshes, buffers and texture identities")
+	before = subject.state_digest()
+	subject.set_tier(0)
+	subject.set_tier(2)
+	check(subject.state_digest() == before and subject.metrics().geometry_builds == 3, "Explicit presentation tier changes preserve living history and geometry")
+	var writes_before: int = subject.metrics().instance_transform_writes
+	var colours_before: int = subject.metrics().instance_custom_writes
+	subject._upload_geometry()
+	check(subject.metrics().instance_transform_writes == writes_before and subject.metrics().instance_custom_writes == colours_before, "Unchanged presentation avoids redundant persistent-buffer uploads")
 	restored.free()
 	for step in range(900):
 		subject.advance(1.0 / 30.0, {"growth": 1.0, "density": 0.9, "memory": 0.95}, wind)
@@ -137,6 +147,18 @@ func _run() -> void:
 	check(subject.metrics().upload_bytes > 0 and subject.metrics().peak_step_usec > 0, "Actual CPU and upload costs measured")
 	receipts.append(subject.metrics())
 	subject.free()
+
+	var seasonal = make("dendritic_tide", 0)
+	var seasons: Array = []
+	for step in range(1800):
+		seasonal._step(null)
+		if step + 1 in [450, 1200, 1650]:
+			seasons.append({"tick": step + 1, "segments": seasonal.world.metrics().segments,
+				"energy": seasonal.world.metrics().energy_mean, "deposition": seasonal.coupling_observation().deposition})
+	check(seasons[0].segments > seasons[1].segments and seasons[2].segments > seasons[1].segments, "Resource seasons cause actual structural retreat and regrowth")
+	check(seasons[1].deposition > 0.05 and seasons[1].energy < seasons[0].energy, "Deposited landscape retains memory through the living population's low-energy season")
+	receipts.append({"seasonal_transitions": seasons})
+	seasonal.free()
 
 	var prairie = make("signal_prairie", 0)
 	var centre: Vector3 = prairie.domain_point(prairie.world.organisms[70].p)

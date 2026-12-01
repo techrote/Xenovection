@@ -43,11 +43,12 @@ vec3 path_at(float u, float row) {
 	} else {
 		float x = (u-0.5)*12.4;
 		float y = (row-0.5)*7.2;
-		vec2 defect = vec2(2.0*sin(field_time*0.17+seed_phase),1.1*cos(field_time*0.11));
+		vec2 defect = vec2((1.2+chaos*1.6)*sin(field_time*(0.1+chaos*0.12)+seed_phase),
+			(0.7+chaos*0.8)*cos(field_time*(0.08+chaos*0.08)));
 		vec2 da = vec2(x,y)-defect;
 		vec2 db = vec2(x,y)+defect;
 		float phase = atan(da.y,da.x)-atan(db.y,db.x);
-		float front = x*0.95+y*0.3-transport_time*0.55+phase;
+		float front = x*(0.65+chaos*0.8)+y*(0.15+chaos*0.35)-transport_time*0.55+phase;
 		float ridge = sin(front);
 		p = vec3(x,y+ridge*storm*0.3,ridge*(0.35+storm*0.7));
 		p.z += cos(y*1.5+x*0.3-field_time*0.2)*0.18;

@@ -13,6 +13,7 @@ uniform float memory = 0.65;
 uniform float coupling = 0.7;
 uniform float density = 0.72;
 uniform float decay = 0.35;
+uniform float chaos = 0.25;
 uniform float line_width = 0.55;
 uniform float opacity = 0.76;
 uniform vec4 field_tint : source_color = vec4(0.28,0.82,0.91,1.0);
