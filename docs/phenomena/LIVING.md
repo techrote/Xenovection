@@ -25,7 +25,7 @@ The donor supplies resource and signalling grids, competition, motion, alignment
 
 The adapter advances at 30 Hz. Every sixth tick, 64 analytical weather samples define a coarse velocity map; 1,024 bilinear backtraces transport the donor's resource and signal fields. Moving organisms also receive bounded weather drift. This coupling changes simulation inputs and organism positions, rather than only swaying rendered geometry. Structural deposition remains attached to the landscape.
 
-A slow synthetic season changes resource supply. This introduces growth, scarcity and regrowth from surviving organisms within the bounded donor model; it does not introduce autonomous recovery after complete extinction. A local 60-second development run observed 1,967 branch segments at 15 seconds, 720 at 40 seconds and 1,845 at 55 seconds; deposition remained approximately 0.149 at the retreat trough. Those are a development witness of mechanism, not a biological calibration or an exact-final-build performance claim.
+A slow synthetic season changes resource supply. This introduces growth, scarcity and regrowth from surviving organisms within the bounded donor model; it does not introduce autonomous recovery after complete extinction. A local 60-second development run observed 1,967 branch segments at 15 seconds, 720 at 40 seconds and 1,845 at 55 seconds; deposition remained approximately 0.149 at the retreat trough. The final `ab7` Windows source and extracted-package living suites each passed 72 checks and repeated those segment counts at ticks 450, 1,200 and 1,650 in their controlled Dendritic Tide fixture. This is also an exact-source numerical witness of regrowth from surviving organisms; it does not imply biological calibration, GPU performance or autonomous recovery in the separate 600-second Estuary soak.
 
 The life-to-optics interface is read-only:
 
@@ -107,20 +107,31 @@ Both native contact sheets and the six original 1,000-by-625 living-composition 
 
 No blank scene, missing geometry, missing pass or gross transparency failure was observed in these originals. Some fine lines show pixel-scale jaggedness at this capture resolution. The images establish neither temporal behaviour by themselves nor owner aesthetic, monitor or interaction acceptance.
 
-The final `ab7cc9df4a9349252b798e9b726e081acdc32f28` hosted Windows campaign, [run 46557504481](https://github.com/techrote/Xenovection/actions/runs/46557504481), is pending. Its source/extracted 112-check stroke receipts, native input results and visual evidence must be reported separately before substituting it for this baseline.
+### Final native Windows qualification
+
+Hosted Windows [run 46557504481](https://github.com/techrote/Xenovection/actions/runs/46557504481) completed successfully for application `ab7cc9df4a9349252b798e9b726e081acdc32f28`, tree `e682a5e7e7ae546b9d0576f8ac1ff5cee5d1cb18`. Its qualification receipt records **132 of 132 steps PASS**. The final evidence was inspected independently of the `b891` baseline above.
+
+- The source stroke suite passed **112/112**, and the extracted-package stroke suite separately passed **112/112**, each with no failures.
+- Both printed the actual Colony Front receipt: seed 21099, 240 warm-up ticks, initial population **69**, **32 accepted plants**, and population **101 after replay**. These Windows values were read from the logs rather than inferred from Linux.
+- The native phenomena GUI probe passed **102/102** across **203 input events**. Its held-stroke Escape trace ended both painting capture and the runtime stroke; the subsequent button release did not add another undo entry.
+- The application soak passed **22/22** boundedness checks. Its population limitation remains material, as detailed below.
+
+All six final living-composition PNG originals were inspected at 1,000 by 625 pixels. Their curation remains the same as the baseline table: Dendritic Tide and Colony Front PROMOTE; Glass Mycelium, Spectral Reef and Luminous Estuary CANDIDATE; Signal Prairie GALLERY / LAB. The final captures show different trail positions, film bands and excitation brightness, including more visible Prairie stems and tips, without a new rendering blocker or a reason to change those dispositions. The shared perforated-film silhouette and Estuary's dominant bright ribbons remain limitations. These stills do not establish continuous temporal behaviour or owner acceptance.
+
+The artifact retains `windows-evidence/phenomena-strokes-contracts.log`, `extracted-test_phenomena_strokes.log`, `gui-phenomena.json`, `phenomena-soak.json` and the six `phenomena-*.png` originals. Source and extracted numerical replay checks establish same-engine reconstruction; equal population counts on Linux and Windows do not establish cross-platform bitwise state identity.
 
 ### Scripted long-run ecology limitation
 
 The ten-simulated-minute Luminous Estuary soak exercised 45 scheduled Plant, Resource, Disturb and Carve operations through the actual application. All were accepted in the compared Linux and hosted Windows runs; both passed all 22 finite-state, capacity, shared-clock and persistent-resource checks. Bounded execution does not establish an indefinitely self-sustaining population.
 
-| Population observation | Local Linux run | Hosted Windows run |
+| Population observation | Historical local Linux run | Hosted Windows baseline and final runs |
 | --- | ---: | ---: |
 | Start of measured interval | 125 | 125 |
 | First sampled zero population | 440 simulated seconds | 140 simulated seconds |
 | Zero-population samples among 61 observations | 11 | 31 |
 | Population at 600 simulated seconds | 0 | 0 |
 
-Times follow a ten-second application warm-up, with observations every ten simulated seconds. Later scheduled plants produced temporary recovery, rather than autonomous recolonisation. Windows living deposition fell from approximately 0.487 to 0.00584 while field and optical processes continued. The Windows trajectory was verified again in the successful `b891` run 46553284106: 251 births, 287 deaths and all 45 scripted gestures accepted. Evidence: that artifact's `windows-evidence/phenomena-soak.json` and the historical Linux `evidence/phenomena-renaissance-001/soak/source-soak.json`. The soak covers ten simulated minutes through the application, not ten minutes of GPU uptime.
+Times follow a ten-second application warm-up, with observations every ten simulated seconds. Later scheduled plants produced temporary recovery, rather than autonomous recolonisation. Windows living deposition fell from approximately 0.487 to 0.00584 while field and optical processes continued. The Windows trajectory was verified in both successful campaigns: baseline `b891` run 46553284106 and final `ab7` run 46557504481. Each recorded 251 births, 287 deaths and all 45 scripted gestures accepted. Evidence: each artifact's `windows-evidence/phenomena-soak.json` and the historical Linux `evidence/phenomena-renaissance-001/soak/source-soak.json`. The soak covers ten simulated minutes through the application, not ten minutes of GPU uptime.
 
 This is a material candidate limitation for long unattended viewing of the tested Estuary composition. It does not establish fixed extinction times for other scenes, parameters or interventions. Cross-platform trajectories differ: the determinism contracts cover same-engine authored replay and equal-tick behaviour, not identical Linux/Windows lifecycles. Plant, Restart evolution and R provide distinct recovery choices; automatic recovery after complete extinction is not promised.
 
@@ -138,8 +149,11 @@ The shipped Colony Front seed 21099, after its unchanged 240-tick warm-up, had
 69 organisms. All 32 additional authored plants were accepted; restart and JSON
 recall retained all entries and the resulting population of 101. This closes
 the population-headroom question for that source/platform without changing the
-scene or donor solver. The hosted Windows campaign runs the same contract;
-its result must be reported separately.
+scene or donor solver. The final Windows source and extracted-package suites
+separately passed all 112 checks and each explicitly printed the same
+69-organism start, 32 accepted plants and 101 organisms after replay. Their
+source-bound results are recorded in run 46557504481, separately from the
+Linux receipt. Neither platform's result claims cross-platform bitwise identity.
 
 The source-bound [receipt](../../evidence/phenomena-renaissance-001/living/ab7-stroke-contracts.json)
 and [raw output](../../evidence/phenomena-renaissance-001/living/ab7-stroke-contracts.log)

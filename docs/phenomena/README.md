@@ -2,6 +2,8 @@
 
 **Draft/HOLD — implemented candidate; owner Windows 11 / TITAN RTX visual and performance acceptance remains pending.**
 
+**Windows evaluator:** [download the qualified `ab7cc9df` artifact](https://github.com/techrote/Xenovection/actions/runs/46557504481/artifacts/15447832891). The exact application passed **132/132 hosted Windows stages** and independent archive inspection. See the [final implementation and qualification report](REPORT.md), [native gallery](../../evidence/phenomena-renaissance-001/windows-attempt-3/gallery/) and [20-minute owner tour](../../packaging/START-HERE.txt).
+
 ## Source decision
 
 The accepted main remains FOUND-002 `a2ef77814e857b1a9e08680e3d1ab43e1eba3de0`.
@@ -77,8 +79,9 @@ within this candidate. Atmospheric River's transport mechanism is useful, but
 its five bright bands merge the fine strands in the default standalone view.
 The shared perforated film dominates Glass Mycelium and Spectral Reef, and the
 bright river bands compete with living detail in Luminous Estuary. These remain
-candidates, not twelve equally successful visual families. The corrected final
-application's gallery must be inspected against its own receipt.
+candidates, not twelve equally successful visual families. The corrected final `ab7` gallery was then inspected against its own receipt,
+with the same curation. Final images and costs are retained separately from
+this baseline in the [final report](REPORT.md).
 
 ### Persistent and bounded work
 
@@ -98,7 +101,7 @@ with evolving geometry and a 24×24 deposited history. The single bounded volume
 uses 16/28/40 steps in PERFORMANCE/FULL/EXCESS, early termination and opaque-depth
 clipping. It requests depth when visible and no screen-colour copy. This is
 artistic optical transport, not calibrated spectroscopy or multiple scattering.
-See [living details](LIVING.md) and [optical details](OPTICS.md).
+See [field details](FIELDS.md), [living details](LIVING.md) and [optical details](OPTICS.md).
 
 ### Direct manipulation and time
 
@@ -128,23 +131,39 @@ RTX throughput, owner aesthetic acceptance, monitor appearance or interaction
 feel. Source data, derived observations and synthetic artistic mappings remain
 distinct. Scientific mode must suppress the new procedural presentation.
 
-## Qualification status at this source checkpoint
+## Final cloud qualification
 
-The latest completed full Windows campaign is
-[run 46553284106](https://github.com/techrote/Xenovection/actions/runs/46553284106):
-**132/132 steps PASS** on application
-`b891be6c46e4fc9376d96b12980b8566c0fa0dc5`, tree
-`a24f3c628d93d60a5880da3be0e18d31724714a1`. This includes the corrected inherited
-input fixtures, source/extracted tests, native field and optical controls,
-all twelve scenes and the bounded volume comparison. Independent archive
-inspection verified all 106 payload hashes, 37 scenes and 24 indexed patches.
+Application `ab7cc9df4a9349252b798e9b726e081acdc32f28`, tree
+`e682a5e7e7ae546b9d0576f8ac1ff5cee5d1cb18`, passed **132/132 stages** in
+[Windows run 46557504481](https://github.com/techrote/Xenovection/actions/runs/46557504481).
+The extracted GUI passed **102/102 checks / 203 input events**. Source and
+extracted stroke contracts each passed **112/112**, including the actual
+69 + 32 → 101 Colony Front replay. Native field and optical controls passed
+58/58 and 47/47 respectively. All 101 capture-health records passed; human
+review separately assessed the twelve new scenes and representative controls.
 
-The final interaction/recall corrections below belong to application
-`ab7cc9df4a9349252b798e9b726e081acdc32f28`, tree
-`e682a5e7e7ae546b9d0576f8ac1ff5cee5d1cb18`. Its full Windows
-[run 46557504481](https://github.com/techrote/Xenovection/actions/runs/46557504481)
-is still pending at this report checkpoint. The baseline pass does not qualify
-that newer source.
+Independent archive inspection verified all 106 payload hashes, exact
+source/tree/specimen, AMD64 executables, 37 scenes and 24 indexed patches.
+The inner evaluator SHA-256 is
+`86d8d59a430fcad0789bdfb0152508e967ef683ee70b02e592dac9092afe3ef0`.
+[Final receipts and original captures](../../evidence/phenomena-renaissance-001/windows-attempt-3/)
+retain the evidence. Later report/evidence commits leave the application,
+tests, tools and packaging identical to the qualified source; the archive
+recovery workflow only reads the completed evidence.
+
+Measurements are Windows llvmpipe software-device results at an actual
+1000×625 render target, with reported VSync Enabled fallback. The final runner
+used an AMD EPYC 7763; the earlier passing baseline used an EPYC 9V45.
+The [final report](REPORT.md) keeps their costs separate. Fixed-state volume
+wall medians were 23.981 / 79.329 / 114.398 / 149.226 ms for disabled /
+16 / 28 / 40 samples. Bounded volume has a substantial measured software cost.
+Physical TITAN RTX performance remains unmeasured.
+
+The previous [run 46553284106](https://github.com/techrote/Xenovection/actions/runs/46553284106)
+also passed 132/132 stages on `b891be6c46e4fc9376d96b12980b8566c0fa0dc5`,
+tree `a24f3c628d93d60a5880da3be0e18d31724714a1`.
+Its [retained baseline evidence](../../evidence/phenomena-renaissance-001/windows-attempt-2/)
+is separate from the final corrected source.
 
 ### Earlier failed campaign and correction
 
@@ -162,7 +181,8 @@ preset menu can overlap the button, and a slow software-rendered frame can turn
 that synthetic click into a held press that selects an item on release. The
 correction uses the same prompt press/release pair already used by the unified
 convergence probe, retaining real input events, popup assertions and keyboard
-navigation. A complete rerun is required; no inherited gate is waived.
+navigation. Both later campaigns reran the complete suite; no inherited gate
+was waived.
 
 The scripted ten-minute Estuary soak also recorded population collapse while
 retained deposition remained finite. Its bounded-state pass does not establish
@@ -182,8 +202,8 @@ comparisons at fixed field topology and simulation time. A separate ZIP reader
 verifies complete hashes, safe unique paths, AMD64 executables, pack identity,
 exact specimen, sample population and qualification-source custody.
 
-A passing final receipt must identify the commit and tree. Any post-run report
-will distinguish the qualified application revision from later documentation.
+The final receipt identifies the commit and tree. This post-run report
+distinguishes the qualified application revision from later documentation.
 No automatic merge or Ready-for-review promotion is authorized.
 
 ### Final interaction and recall corrections
@@ -200,4 +220,5 @@ once. This supplements finite-coordinate and structural schema checks. A
 Colony Front capacity/replay contract checks the actual seeded initial world,
 then plants and reconstructs all 32 supported additional entries. These
 corrections do not alter scene recipes, shaders or the protected donor solver.
-The corrected source requires its own complete Windows qualification.
+The corrected source passed its own complete Windows qualification, including
+the 102-check native input probe and both 112-check stroke/replay suites.
