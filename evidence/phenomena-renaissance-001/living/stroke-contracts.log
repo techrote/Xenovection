@@ -1,0 +1,57 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS Carve stroke starts at a real numerical point
+PASS All eleven moving samples are accepted
+PASS Eleven samples form one authored and undo unit
+PASS Hosted samples reach living state exactly once without nested authoring
+PASS Carve paints real persistent scars along the stroke
+PASS Stationary pointer does not consume a sample
+PASS Stationary duplicate changes neither history nor numerical state
+PASS Nonfinite extension is rejected without recording
+PASS Pointer release closes the active authored unit
+PASS Closed stroke cannot accept a late sample
+PASS One undo removes the complete stroke and reconstructs initial state
+PASS Redo replays each stroke point exactly once
+PASS Full precision JSON round trip preserves the stroke schema
+PASS Scene recall reproduces the authored numerical intervention
+PASS Recall restores no live pointer and no duplicate component log
+PASS Restart replays authored points once rather than accumulating them
+PASS Long disturbance stroke starts
+PASS Continuous painting exceeds the previous 64-sample limit
+PASS A long stroke splits into four bounded undo chunks
+PASS Chunk boundary does not repeat the previous endpoint
+PASS All 101 samples affect living state without exhausting standalone history
+PASS Undo removes only the final five-point chunk
+PASS Redo restores the exact long-stroke intervention
+PASS Legacy atomic perform remains available alongside strokes
+PASS Legacy single-point record retains its existing shape
+PASS Mixed legacy and stroke records remain schema compatible
+PASS Mixed replay avoids duplicating hosted living history
+PASS Resource stroke starts inside the unchanged donor source budget
+PASS Four authored sources leave exactly twelve additional source slots
+PASS Exhausted donor source slots reject an extension without a phantom point
+PASS Exhausted donor source slots reject a new stroke
+PASS Failed stroke start records no history or undo item
+PASS Atomic no-op fix rejects exhausted legacy resource operations
+PASS Planting begins inside the unchanged donor plant budget
+PASS Fifteen seeded plants leave exactly seventeen authored planting slots
+PASS Plant capacity rejects a sample without recording it
+PASS Atomic planting preserves honest donor capacity rejection
+PASS A scene without a living domain rejects planting
+PASS Missing-domain rejection adds no authored history
+PASS Navigation is never recorded as a paint stroke
+PASS Nonfinite strength is rejected before authoring
+PASS Bounded maximum-size field stroke starts
+PASS Sixty-four chunks retain up to 2048 moving samples
+PASS Full authored budget rejects the next sample without mutation
+PASS Maximum-size authored snapshot stays below four MiB
+PASS Maximum-size stroke snapshot passes bounded validation
+PASS Thirty-three points in one chunk are rejected
+PASS Empty point list cannot masquerade as a stroke
+PASS Stroke first point must match the legacy point field
+PASS Every stroke sample obeys finite planar coordinate bounds: [0.0, 0.0, 1.0]
+PASS Every stroke sample obeys finite planar coordinate bounds: [nan, 0.0, 0.0]
+PASS Every stroke sample obeys finite planar coordinate bounds: ["x", 0.0, 0.0]
+PASS Every stroke sample obeys finite planar coordinate bounds: [0.0, 7.0, 0.0]
+PASS Every stroke sample obeys finite planar coordinate bounds: [0.0, 0.0]
+PHENOMENA_STROKES_RESULT {"checks":54,"failures":[],"passed":54,"receipts":[{"chunks":4,"living_standalone_operations":1,"long_stroke_points":101},{"history_entries":24,"maximum_points":2048,"snapshot_bytes":93872}],"scope":"Headless bounded authoring and same-engine numerical replay; native input is separately probed."}

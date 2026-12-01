@@ -6,6 +6,8 @@ var checks := 0
 var failures: Array[String] = []
 var output_prefix := "user://gui-material"
 var input_events := 0
+var interaction_trace: Array[Dictionary] = []
+var last_click_hold_usec := 0
 
 func _initialize() -> void:
 	for argument in OS.get_cmdline_user_args():
@@ -82,7 +84,8 @@ func finish(details: Dictionary) -> void:
 		"checks":checks,"passed":checks-failures.size(),"failures":failures,
 		"display":DisplayServer.get_name(),"renderer":RenderingServer.get_current_rendering_method(),
 		"device":RenderingServer.get_video_adapter_name(),"platform":OS.get_name(),
-		"details":details,"evidence_kind":"Real graphical pointer and keyboard authoring; no physical GPU throughput claim"}
+		"details":details,"interaction_trace":interaction_trace,
+		"evidence_kind":"Real graphical pointer and keyboard authoring; no physical GPU throughput claim"}
 	var file := FileAccess.open(output_prefix+".json",FileAccess.WRITE)
 	if file != null:
 		file.store_string(JSON.stringify(receipt,"\t"))
@@ -101,20 +104,32 @@ func select_preset(id: String) -> void:
 	if index < 0:
 		return
 	var picker: OptionButton = application.ui.preset_picker
+	var selected_before := picker.selected
 	await click(picker.get_global_rect().get_center())
 	await frames(2)
 	var popup: PopupMenu = picker.get_popup()
+	var trace := {"event":"preset","requested_id":id,"requested_index":index,
+		"selected_before":selected_before,"selected_after_pointer":picker.selected,
+		"popup_visible":popup.visible,"popup_window_id":popup.get_window_id(),
+		"popup_position":str(popup.position),"popup_size":str(popup.size),
+		"picker_rect":str(picker.get_global_rect()),"screen_transform":str(root.get_screen_transform()),
+		"click_hold_usec":last_click_hold_usec,"focused_items":[popup.get_focused_item()]}
+	interaction_trace.append(trace)
 	check(popup.visible,"Actual preset picker click opens the composition menu")
 	if not popup.visible:
+		print("MATERIAL_PRESET_MENU_FAILURE ",JSON.stringify(trace))
+		await capture(output_prefix+"-first-menu-failure.png")
 		return
 	for _attempt in range(application.presets.size()+2):
 		var focused := popup.get_focused_item()
 		if focused == index:
 			break
 		await key(KEY_DOWN if focused < index else KEY_UP)
+		trace.focused_items.append(popup.get_focused_item())
 	check(popup.get_focused_item() == index,"Actual menu key navigation locates the stable composition")
 	await key(KEY_ENTER)
 	await frames(5)
+	trace.selected_after_keyboard = picker.selected
 
 func choose_tab(title: String) -> void:
 	var tabs: TabContainer = application.ui.tabs
@@ -233,6 +248,10 @@ func motion(point: Vector2) -> void:
 	await frames(1)
 
 func button(point: Vector2, code: MouseButton, pressed: bool, factor: float = 1.0) -> void:
+	button_event(point,code,pressed,factor)
+	await frames(1)
+
+func button_event(point: Vector2, code: MouseButton, pressed: bool, factor: float = 1.0) -> void:
 	var event := InputEventMouseButton.new()
 	event.position = root.get_screen_transform()*point
 	event.global_position = event.position
@@ -241,13 +260,16 @@ func button(point: Vector2, code: MouseButton, pressed: bool, factor: float = 1.
 	event.factor = factor
 	Input.parse_input_event(event)
 	input_events += 1
-	await frames(1)
 
 func click(point: Vector2) -> void:
+	# Match gui_convergence_probe: a rendered frame while held can turn a click
+	# into a long press and select an overlapping upward-popup item on release.
 	await motion(point)
-	await button(point,MOUSE_BUTTON_LEFT,true)
-	await button(point,MOUSE_BUTTON_LEFT,false)
-	await frames(1)
+	var pressed_at := Time.get_ticks_usec()
+	button_event(point,MOUSE_BUTTON_LEFT,true)
+	button_event(point,MOUSE_BUTTON_LEFT,false)
+	last_click_hold_usec = Time.get_ticks_usec()-pressed_at
+	await frames(2)
 
 func wheel(point: Vector2, direction: MouseButton, factor: float) -> void:
 	await motion(point)

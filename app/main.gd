@@ -28,6 +28,9 @@ const EcologyWorkspace = preload("res://ecology/workspace.gd")
 const EcologyWorld = preload("res://ecology/world.gd")
 const SpatialEcology = preload("res://ecology/spatial_adapter.gd")
 const LifePanel = preload("res://convergence/life_panel.gd")
+const Phenomena = preload("res://phenomena/runtime.gd")
+const PhenomenaScenes = preload("res://phenomena/scenes.gd")
+const PhenomenaPanel = preload("res://phenomena/panel.gd")
 
 var source = SourceModel.new()
 var selection = SelectionState.new()
@@ -48,6 +51,10 @@ var ui
 var dataset: Dictionary = {}
 var presets: Array = _composition_presets()
 var matter = Matter.new()
+var phenomena = Phenomena.new()
+var phenomena_panel
+var _painting_phenomena := false
+var _last_paint_msec := 0
 var preset_index: int = 0
 var scientific: bool = false
 var density: int = 48
@@ -88,7 +95,8 @@ static func _composition_presets() -> Array:
 	var inherited: Array = Presets.all()
 	var populations: Array = inherited.slice(0, 7) + MatterPresets.all() + inherited.slice(7)
 	populations = Catalogue.decorate(populations)
-	return Catalogue.decorate(populations + IntegratedCompositions.all(populations))
+	populations = Catalogue.decorate(populations + IntegratedCompositions.all(populations))
+	return Catalogue.decorate(populations + PhenomenaScenes.all(populations.size()))
 
 func _setup_ecology() -> void:
 	spatial_ecology = SpatialEcology.new()
@@ -123,6 +131,8 @@ func _setup_ecology() -> void:
 	life_panel.setup(self)
 
 func _ecology_boundary(values: Dictionary, force: bool = false) -> void:
+	if is_instance_valid(phenomena):
+		phenomena.step(values, bus, force)
 	if is_instance_valid(ecology):
 		ecology.step_resolved(values, force)
 
@@ -200,6 +210,7 @@ func set_workspace(mode: String, frame_domain: bool = false, enable_ecology: boo
 	ui.set_transport(scientific, bus.paused)
 
 func _refresh_target_availability() -> void:
+	bus.set_namespace_available("phenomena.", phenomena.active and not scientific)
 	bus.set_namespace_available("matter.", matter.active and not scientific)
 	bus.set_namespace_available("eco.", is_instance_valid(ecology) and ecology.simulation_enabled and not scientific)
 	bus.set_namespace_available("optical.", bool(optical_flags.get("enabled", true)) and not scientific)
@@ -221,10 +232,14 @@ func _ready() -> void:
 	add_child(filaments)
 	add_child(optical)
 	add_child(matter)
+	add_child(phenomena)
 	add_child(camera)
 	camera.current = true
 	add_child(ui)
 	_setup_ecology()
+	phenomena_panel = PhenomenaPanel.new()
+	ui._page(ui.tabs, "Phenomena").add_child(phenomena_panel)
+	phenomena_panel.setup(self)
 	camera.navigation_changed.connect(_frame_canvas)
 	get_viewport().size_changed.connect(_frame_canvas)
 	ui.set_presets(presets)
@@ -258,6 +273,12 @@ func _ready() -> void:
 		ui.toggle_clean()
 	if _args.has("hide-panel"):
 		ui.rail.hide()
+	if _args.has("tier"):
+		phenomena.set_tier(clampi(int(_args.tier), 0, 2))
+	if _args.has("no-phenomena"):
+		phenomena.active = false
+	if _args.has("no-volume") and is_instance_valid(phenomena.optics):
+		phenomena.optics.set_volume_enabled(false)
 	if _args.has("fixed-time"):
 		bus.seek(float(_args["fixed-time"]))
 		bus.paused = true
@@ -275,6 +296,14 @@ func _ready() -> void:
 		for key in ["wave_amplitude", "resonance", "turbulence", "braid_radius"]:
 			bus.set_base("filament." + key, 0.0)
 		bus.enabled = false
+	if phenomena.active and _args.has("phenomena-prewarm"):
+		for tick in range(clampi(int(_args["phenomena-prewarm"]), 0, 600)):
+			instrument_clock.advance(bus, synth, 1.0 / 30.0, false, _ecology_boundary)
+	if _args.has("hold-phenomena"):
+		bus.paused = true
+		# Fixed-time diagnostic override; ordinary live scenes use their shared tier.
+		if _args.has("volume-tier") and is_instance_valid(phenomena.optics):
+			phenomena.optics.set_tier(clampi(int(_args["volume-tier"]), 0, 2))
 	_setup_file_dialog()
 	recorder.setup(get_viewport())
 	_ready_done = true
@@ -325,6 +354,8 @@ func _notification(what: int) -> void:
 		_dragging = false
 		ui.show_selection_box(Rect2(), false)
 		camera.release_pointer()
+		phenomena.end_stroke()
+		_painting_phenomena = false
 
 func _register_defaults() -> void:
 	bus.reset_registry()
@@ -341,6 +372,7 @@ func _register_defaults() -> void:
 	bus.register_target("optical.sky_pan", Vector2.ZERO, -100.0, 100.0)
 	bus.register_target("optical.material_tint", optical_flags.material_tint, 0.0, 1.0)
 	matter.register_targets(bus)
+	phenomena.register_targets(bus)
 	for key in EcologyWorld.BOUNDS:
 		var bound: Vector2 = EcologyWorld.BOUNDS[key]
 		bus.register_target("eco." + str(key), float(EcologyWorld.DEFAULTS[key]), bound.x, bound.y)
@@ -452,6 +484,8 @@ func apply_preset(index: int) -> void:
 	camera.set_pose({"distance": preset.distance, "yaw": preset.yaw, "pitch": preset.pitch})
 	bus.reset()
 	matter.set_defaults(bus,preset)
+	phenomena.set_defaults(bus,preset)
+	_painting_phenomena = false
 	if is_instance_valid(ecology):
 		if preset.has("ecology_config"):
 			ecology.apply_configuration(preset.ecology_config)
@@ -474,7 +508,7 @@ func apply_preset(index: int) -> void:
 	scene_prepare_samples.append(scene_prepare_usec)
 	if scene_prepare_samples.size() > 128: scene_prepare_samples.pop_front()
 	ui.preset_picker.select(preset_index)
-	ui.set_tab(ui.tabs.get_node("Matter").get_index() if matter.active else (1 if preset.id in ["optical", "membrane"] or str(preset.id).begins_with("optical_") else 0))
+	ui.set_tab(ui.tabs.get_node("Phenomena").get_index() if phenomena.active else (ui.tabs.get_node("Matter").get_index() if matter.active else (1 if preset.id in ["optical", "membrane"] or str(preset.id).begins_with("optical_") else 0)))
 	ui.subtitle_label.text = str(preset.description).to_upper()
 	if _ready_done:
 		recorder.reset()
@@ -623,11 +657,13 @@ func _process(delta: float) -> void:
 	filaments.visible = workspace_mode != "planar"
 	optical.visible = workspace_mode != "planar"
 	if workspace_mode == "planar": matter.hide()
+	phenomena.visible = phenomena.active and not scientific and workspace_mode != "planar"
 	_hud_elapsed += delta
 	if _hud_elapsed > 0.5:
 		_hud_elapsed = 0.0
 		_update_performance()
 		life_panel.refresh()
+		phenomena_panel.refresh()
 	recorder.sample(Time.get_ticks_usec() - start)
 	var warmup: int = int(_args.get("warmup", 45))
 	if _frame == warmup:
@@ -658,7 +694,7 @@ func evidence_context() -> Dictionary:
 		"clocks": bus.get_clocks(), "camera": _encode(camera.get_pose()),
 		"modulation": _encode(bus.snapshot()), "sample_replay": replay.get_metrics(),
 		"synthesis": synth.metrics(), "synth_patch": synth.snapshot(bus) if not synth.patch.is_empty() else {},
-		"matter": matter.metrics(), "composition_id": presets[preset_index].stable_id,
+		"matter": matter.metrics(), "phenomena": phenomena.metrics(), "composition_id": presets[preset_index].stable_id,
 		"instrument_clock": instrument_clock.metrics(), "modulation_diagnostics": bus.diagnostics.duplicate(true),
 		"ecology": ecology.convergence_metrics(), "ecology_digest": ecology.world.digest(),
 		"spatial_ecology": spatial_ecology.metrics(), "workspace": workspace_mode,
@@ -676,7 +712,12 @@ func _update_performance() -> void:
 	if metric.gpu_timing_available:
 		gpu_text = "%.2f ms" % metric.render_gpu.p50_ms
 	var device_label: String = "Software device" if metric.platform.software_device else "GPU"
-	ui.performance_label.text = "%.1f FPS   ·   frame p50 / p95  %.1f / %.1f ms   ·   CPU render  %.2f ms   ·   %s  %s   ·   %d draws   ·   %s strands" % [metric.fps_from_mean_frame, metric.wall_frame.p50_ms, metric.wall_frame.p95_ms, metric.render_cpu.p50_ms, device_label, gpu_text, metric.draw_calls_3d, str(int(fm.get("visible_strands", 0)))]
+	var structure_text := "%d source strands" % int(fm.get("visible_strands", 0))
+	if phenomena.active and not scientific:
+		structure_text = "%d field lines" % phenomena.field.line_count
+		if is_instance_valid(phenomena.living):
+			structure_text += " / %d living segments" % phenomena.living.segment_count
+	ui.performance_label.text = "%.1f FPS   ·   frame p50 / p95  %.1f / %.1f ms   ·   CPU render  %.2f ms   ·   %s  %s   ·   %d draws   ·   %s" % [metric.fps_from_mean_frame, metric.wall_frame.p50_ms, metric.wall_frame.p95_ms, metric.render_cpu.p50_ms, device_label, gpu_text, metric.draw_calls_3d, structure_text]
 
 func _selection_changed() -> void:
 	if dataset.is_empty():
@@ -738,6 +779,9 @@ func _unhandled_input(event: InputEvent) -> void:
 			KEY_F5: handle_action("save_scene")
 			KEY_F6: handle_action("load_scene")
 			KEY_F7: handle_action("synth")
+			KEY_F8: handle_action("phenomena_workspace")
+			KEY_BRACKETLEFT: handle_action("phenomena_previous")
+			KEY_BRACKETRIGHT: handle_action("phenomena_next")
 			KEY_F2: handle_action("matter_workspace")
 			KEY_F3: handle_action("optical_workspace")
 			KEY_F4: handle_action("life_workspace")
@@ -753,6 +797,10 @@ func _unhandled_input(event: InputEvent) -> void:
 				return
 		get_viewport().set_input_as_handled()
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+		if phenomena.active and not scientific and phenomena.tool != "navigate":
+			_painting_phenomena = _paint_phenomenon(event.position, true)
+			get_viewport().set_input_as_handled()
+			return
 		if not scientific and spatial_ecology.visible and life_panel.owns_spatial_pointer():
 			var hit: Dictionary = spatial_ecology.ray_to_domain(camera, event.position)
 			if hit.valid:
@@ -771,6 +819,14 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 
 func _input(event: InputEvent) -> void:
+	if _painting_phenomena:
+		if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and not event.pressed:
+			phenomena.end_stroke()
+			_painting_phenomena = false
+		elif event is InputEventMouseMotion and Time.get_ticks_msec() - _last_paint_msec >= 100:
+			if not _paint_phenomenon(event.position):
+				phenomena.end_stroke()
+				_painting_phenomena = false
 	if not _ready_done or workspace_mode == "planar" or not _dragging:
 		return
 	if event is InputEventMouseMotion:
@@ -797,7 +853,49 @@ func _input(event: InputEvent) -> void:
 					ui.show_message("Optical group · %d source nodes / %d source edges retained" % [proxy_hit.source_membership.node_ids.size(), proxy_hit.source_membership.edge_ids.size()])
 		get_viewport().set_input_as_handled()
 
+func _paint_phenomenon(screen: Vector2, first_sample: bool = false) -> bool:
+	if not phenomena.active or scientific or workspace_mode == "planar": return false
+	# Crossing the control rail suspends sampling without painting through UI.
+	if ui.owns_point(screen): return not first_sample
+	var hit: Dictionary = phenomena.ray_to_plane(camera, screen)
+	if not hit.valid: return not first_sample
+	_last_paint_msec = Time.get_ticks_msec()
+	if not first_sample and Vector3(hit.point.x, hit.point.y, 0.0) == phenomena.last_point: return true
+	var applied: bool = phenomena.begin_stroke(phenomena.tool, hit.point) if first_sample else phenomena.extend_stroke(hit.point)
+	if not applied:
+		ui.show_message("No room for this intervention; change tool, undo or reset", 4)
+	return applied
+
 func handle_action(action: String) -> void:
+	if action in ["phenomena_next", "phenomena_previous"]:
+		var current: int = PhenomenaScenes.IDS.find(str(phenomena.recipe.get("id", "")))
+		var next: int = posmod(current + (1 if action == "phenomena_next" else -1), PhenomenaScenes.IDS.size()) if current >= 0 else 0
+		apply_preset(Catalogue.index_of(presets, "phenomena." + PhenomenaScenes.IDS[next]))
+		return
+	if action == "phenomena_workspace":
+		if ui.clean_view: ui.toggle_clean()
+		ui.rail.show()
+		ui.set_tab(ui.tabs.get_node("Phenomena").get_index())
+		phenomena_panel.refresh()
+		_frame_canvas()
+		return
+	if phenomena.active and not scientific:
+		if action in ["phenomena_focus", "focus"]:
+			camera.focus_points(PackedVector3Array([Vector3(-7,-4,-2),Vector3(7,4,2)]))
+			return
+		if action in ["phenomena_restart", "phenomena_step", "isolate", "reveal"]:
+			match action:
+				"phenomena_restart": phenomena.restart()
+				"phenomena_step": instrument_clock.step_ecology(bus, synth, _ecology_boundary, false)
+				"isolate": phenomena.set_isolated(not phenomena.isolated)
+				"reveal": phenomena.set_isolated(false)
+			phenomena_panel.refresh()
+			return
+		if action in ["undo", "redo"] and ui.tabs.current_tab == ui.tabs.get_node("Phenomena").get_index():
+			phenomena.undo(action == "redo")
+			ui.show_message("Authored gesture edited; evolution restarted from initial conditions", 5)
+			phenomena_panel.refresh()
+			return
 	if action in ["undo", "redo"] and is_instance_valid(synth_panel) and ui.tabs.current_tab == ui.tabs.get_node("Synth").get_index():
 		synth_panel._redo() if action == "redo" else synth_panel._undo()
 		return
@@ -852,6 +950,8 @@ func handle_action(action: String) -> void:
 		"isolate": selection.set_isolated(not selection.get_visual_state().isolate)
 		"reveal": selection.reveal()
 		"release":
+			phenomena.end_stroke()
+			_painting_phenomena = false
 			camera.release_pointer()
 			_dragging = false
 			ui.show_selection_box(Rect2(), false)
@@ -891,9 +991,11 @@ func _sync_ui() -> void:
 	if not is_instance_valid(ui.mode_button):
 		return
 	ui.set_transport(scientific, bus.paused)
+	ui.inspector.visible = not phenomena.active or scientific
 	ui.sync_clocks(bus.clocks)
 	ui.sync_matter(matter.active,matter.selected,matter.isolated,matter.params(bus,matter.selected))
 	if is_instance_valid(life_panel): life_panel.refresh()
+	if is_instance_valid(phenomena_panel): phenomena_panel.refresh()
 	for key: String in bus.targets:
 		if bus.get_base(key) is float or bus.get_base(key) is int:
 			ui.sync_value(key, bus.get_base(key))
@@ -962,7 +1064,7 @@ func save_scene(path: String) -> void:
 		"camera": _encode(camera.get_pose()), "clocks": _encode(bus.clocks),
 		"scientific": scientific, "paused": bus.paused, "modulation_enabled": bus.enabled,
 		"mod_depth": mod_depth, "mod_frequency": mod_frequency, "mod_waveform": mod_waveform,
-		"replay_enabled": replay_enabled, "synth_patch": synth.snapshot(bus) if not synth.patch.is_empty() else {}, "matter": matter.snapshot()}
+		"replay_enabled": replay_enabled, "synth_patch": synth.snapshot(bus) if not synth.patch.is_empty() else {}, "matter": matter.snapshot(), "phenomena": phenomena.authored_snapshot()}
 	var envelope := CompositionStore.encode_scene(scene, presets, ecology.authoring_snapshot(), workspace_mode)
 	if CompositionStore.write(path, _encode(envelope)):
 		ui.show_message("Saved composition · authored state; simulation histories restart on recall", 6)
@@ -987,6 +1089,13 @@ func load_scene(path: String) -> bool:
 		ui.show_message("Composition refused: " + str(normalized.error), 8)
 		return false
 	data = normalized.scene
+	var phenomena_data: Variant = data.get("phenomena", {"schema": Phenomena.SCHEMA, "active": false, "recipe_id": "", "tier": 1,
+		"selected": "field", "isolated": false, "frozen": {"field":false,"living":false,"optical":false},
+		"enabled": {"field":false,"living":false,"optical":false}, "tool": "disturb", "gestures": []})
+	var expected_phenomenon: String = str(presets[int(data.preset_index)].get("phenomena", {}).get("id", ""))
+	if not Phenomena.valid_snapshot(phenomena_data, expected_phenomenon):
+		ui.show_message("Scene refused: malformed phenomenon authoring state", 8)
+		return false
 	var matter_data: Variant = data.get("matter",{"schema":Matter.SCHEMA,"active":false,"selected":0,"isolated":false,"baked":[]})
 	if not Matter.valid_snapshot(matter_data):
 		ui.show_message("Scene refused: malformed procedural region state",8)
@@ -1061,6 +1170,7 @@ func load_scene(path: String) -> bool:
 	ui.subtitle_label.text = str(presets[preset_index].description).to_upper()
 	_rebuild_modulation()
 	matter.restore(bus,matter_data)
+	phenomena.restore_authored(phenomena_data, presets[preset_index])
 	ecology.restore_authored(data.ecology)
 	_spatial_requested = ecology.simulation_enabled
 	set_workspace(str(data.workspace), false, false)

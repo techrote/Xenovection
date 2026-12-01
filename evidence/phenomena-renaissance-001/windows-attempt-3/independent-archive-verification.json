@@ -1,0 +1,75 @@
+{
+  "archive": "/home/runner/work/_temp/phenomena-inner-evaluator.zip",
+  "archive_bytes": 39223336,
+  "archive_sha256": "86d8d59a430fcad0789bdfb0152508e967ef683ee70b02e592dac9092afe3ef0",
+  "build": {
+    "godot": "4.7.2.stable.official.ed1daf0bf",
+    "mission": "PHENOMENA-RENAISSANCE-001",
+    "primary_renderer": "Vulkan Forward+",
+    "repository": "https://github.com/techrote/Xenovection",
+    "schema": "xenovection.build.v1",
+    "source_sha": "ab7cc9df4a9349252b798e9b726e081acdc32f28",
+    "specimen_sha256": "745d47fa3ebd6a91ce1c9bd11181688ce4237199bbbce11e2e330dc76d78947c",
+    "status": "Draft/HOLD",
+    "tree_sha": "e682a5e7e7ae546b9d0576f8ac1ff5cee5d1cb18"
+  },
+  "examples": {
+    "patches": 24,
+    "phenomena": [
+      "phenomena.atmospheric_river",
+      "phenomena.colony_front",
+      "phenomena.defect_loom",
+      "phenomena.dendritic_tide",
+      "phenomena.fog_skeleton",
+      "phenomena.glass_mycelium",
+      "phenomena.luminous_estuary",
+      "phenomena.optical_bloom",
+      "phenomena.pressure_garden",
+      "phenomena.signal_prairie",
+      "phenomena.spectral_reef",
+      "phenomena.vortex_lattice"
+    ],
+    "scenes": 37
+  },
+  "executables": {
+    "Xenovection.console.exe": {
+      "bytes": 100352,
+      "machine": "AMD64",
+      "optional_header": "PE32+",
+      "sections": 10
+    },
+    "Xenovection.exe": {
+      "bytes": 109177856,
+      "machine": "AMD64",
+      "optional_header": "PE32+",
+      "sections": 12
+    }
+  },
+  "executed_payload": false,
+  "manifest_sha256": "6601b465201be36e3e5cea3725eafeb7dc975afc578f219681b58952c1f28312",
+  "payload_files": 106,
+  "pck": {
+    "engine_version": [
+      4,
+      7,
+      2
+    ],
+    "format": 4
+  },
+  "physical_owner_acceptance": false,
+  "qualification_custody_entries": 27,
+  "required_qualification": [
+    "gui_phenomena_probe.gd",
+    "soak_phenomena.gd",
+    "test_phenomena.gd",
+    "test_phenomena_fields.gd",
+    "test_phenomena_life.gd",
+    "test_phenomena_optics.gd",
+    "test_phenomena_strokes.gd"
+  ],
+  "schema": "xenovection.phenomena.archive-verification.v1",
+  "scope": "Archive integrity and declared identity; packed scripts, rendering and owner performance are separate gates.",
+  "status": "PASS",
+  "uncompressed_bytes": 111276179,
+  "verified_at_utc": "2026-12-01T03:11:03.179300+00:00"
+}

@@ -1,0 +1,15 @@
+{
+	"captures": 9,
+	"changed_pixels": [
+		199376,
+		0
+	],
+	"device": "llvmpipe (LLVM 23.1.6, 256 bits)",
+	"driver": "vulkan",
+	"field_difference": [
+		77113.5271574752,
+		0.0
+	],
+	"opaque_foreground_difference": 0.0,
+	"scope": "Native renderer and software-device comparison; not owner GPU performance or aesthetic acceptance"
+}

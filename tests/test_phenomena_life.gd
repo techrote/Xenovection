@@ -1,0 +1,179 @@
+extends SceneTree
+## Tests the new living bridge independently of the protected 81 World contracts.
+const Living = preload("res://phenomena/living_landscape.gd")
+var passed := 0
+var failed := 0
+var failures: Array = []
+var receipts: Array = []
+
+class Wind:
+	extends RefCounted
+	var value := Vector3(1.7, -0.8, 0.0)
+	func sample_field(_point: Vector3) -> Vector3:
+		return value
+
+
+func check(ok: bool, label: String) -> void:
+	if ok:
+		passed += 1
+	else:
+		failed += 1
+		failures.append(label)
+		print("FAIL: ", label)
+
+
+func make(mode: String, warmup: int = 30):
+	var node = Living.new()
+	root.add_child(node)
+	var config: Dictionary = Living.default_config(mode, 7183)
+	config.warmup_ticks = warmup
+	check(node.configure(config), "Configure %s" % mode)
+	return node
+
+
+func finite_state(node) -> bool:
+	if node.deposit.size() != 1024 or node.scars.size() != 1024 or node.world.organisms.size() > 192:
+		return false
+	for field in [node.deposit, node.scars, node.world.resource, node.world.signal_field]:
+		for value in field:
+			if not is_finite(float(value)) or value < 0.0 or value > 1.000001:
+				return false
+	for organism in node.world.organisms:
+		if not organism.p.is_finite() or not organism.v.is_finite() or organism.segments.size() > 160 or organism.trail.size() > 28:
+			return false
+	return node.segment_count <= Living.MAX_SEGMENTS and node.stem_count <= 192 and node.canopy_count <= 192
+
+
+func _initialize() -> void:
+	_run.call_deferred()
+
+
+func _run() -> void:
+	var wind := Wind.new()
+	var mode_digests: Array = []
+	for mode in Living.MODES:
+		var node = make(mode)
+		var a: String = node.state_digest()
+		node.reset()
+		check(node.state_digest() == a, "Reset preserves same seeded numerical state: %s" % mode)
+		for step in range(120):
+			node.advance(1.0 / 30.0, {"growth": 0.72, "density": 0.62, "coupling": 0.85}, wind)
+		check(node.state_digest() != a, "Temporal state evolves: %s" % mode)
+		check(finite_state(node), "Finite bounded state, topology and pools: %s" % mode)
+		check(node.metrics().geometry_builds == 3 and node.metrics().transport_steps == 20, "Persistent geometry and exact weather transport cadence: %s" % mode)
+		check(node.coupling_observation().deposition > 0.0, "Actual organisms deposit optical history: %s" % mode)
+		check(node.coupling_observation(true).sample_deposition is Callable, "Optics receives a spatial sampler: %s" % mode)
+		mode_digests.append(node.state_digest())
+		receipts.append(node.metrics())
+		node.free()
+	check(mode_digests[0] != mode_digests[1] and mode_digests[1] != mode_digests[2] and mode_digests[2] != mode_digests[3], "Four behaviors have different numerical histories")
+
+	var digests: Array = []
+	var signatures: Array = []
+	for rate in [30, 60, 120]:
+		var node = make("glass_mycelium", 0)
+		for step in range(rate * 3):
+			node.advance(1.0 / rate, {"growth": 0.62, "coupling": 0.8, "tier": rate / 60}, wind)
+		digests.append(node.state_digest())
+		signatures.append(node.metrics())
+		check(node.metrics().numerical_ticks == 90, "Fixed numerical count at %d presentation Hz" % rate)
+		check(node.metrics().instance_uploads == 31 and node.metrics().texture_uploads == 31, "10 Hz bounded uploads independent of %d Hz presentation" % rate)
+		node.free()
+	check(digests[0] == digests[1] and digests[1] == digests[2], "Equal-tick replay invariant across presentation cadence and tier for fixed resolved input")
+	receipts.append({"cadence_profiles": signatures})
+
+	var calm = make("glass_mycelium", 60)
+	var storm = make("glass_mycelium", 60)
+	for step in range(90):
+		calm.advance(1.0 / 30.0, {"coupling": 0.8})
+		storm.advance(1.0 / 30.0, {"coupling": 0.8}, wind)
+	check(calm.state_digest() != storm.state_digest(), "Weather affects living numerical state")
+	check(calm.world.resource != storm.world.resource and calm.world.signal_field != storm.world.signal_field, "Weather transports actual resources and signals")
+	check(calm.world.spatial_digest() != storm.world.spatial_digest(), "Weather entrains moving organisms")
+	calm.free()
+	storm.free()
+
+	var subject = make("dendritic_tide", 120)
+	var before: String = subject.state_digest()
+	var resource_ids := [subject._strands.get_instance_id(), subject._terrain.mesh.get_instance_id(), subject._state_texture.get_instance_id()]
+	subject.advance(0.0, {"growth": 1.0}, wind)
+	subject.advance(-1.0, {"growth": 1.0}, wind)
+	check(subject.state_digest() == before, "Pause and reverse freeze stateful living history")
+	var bad: Dictionary = subject.config.duplicate(true)
+	bad.mode = "unsupported"
+	check(not subject.configure(bad) and subject.state_digest() == before, "Unknown mode rejects before mutation")
+	bad = subject.config.duplicate(true)
+	bad.extent = [NAN, 8.0]
+	check(not subject.configure(bad) and subject.state_digest() == before, "Nonfinite extent rejects before mutation")
+	check(not subject.disturb(Vector3(INF, 0, 0)), "Nonfinite interaction rejected")
+	var p: Vector3 = subject.domain_point(subject.world.organisms[0].p)
+	var memory_before: float = subject.sample_deposition(p)
+	var structure_before: int = subject.world.metrics().segments
+	check(subject.erase(p), "Carve a persistent scar")
+	check(subject.sample_deposition(p) < memory_before and subject.sample_scar(p) > 0.1, "Erasure reduces built matter and records spatial history")
+	check(subject.world.metrics().segments < structure_before, "Carving removes actual persistent branch segments, not only surface colour")
+	var scar_before: float = subject.sample_scar(p)
+	for step in range(120):
+		subject.advance(1.0 / 30.0, {"growth": 0.9})
+	check(subject.sample_scar(p) < scar_before, "Growth heals scars over time")
+	var count: int = subject.world.organisms.size()
+	check(subject.plant(Vector3(-1.3, 0.7, 0.0)) and subject.world.organisms.size() == count + 1, "Planting creates a real numerical organism")
+	check(subject.inject_resource(Vector3(1.6, -0.4, 0.0), 0.8), "Resource intervention adds a real continuing source")
+	check(subject.disturb(Vector3(0, 0, 0), 0.7), "Direct disturbance enters signal/deposition state")
+	var authored: Dictionary = JSON.parse_string(JSON.stringify(subject.authored_snapshot()))
+	var restored = Living.new()
+	root.add_child(restored)
+	check(restored.restore_authored(authored), "Authored scene survives JSON save/recall")
+	subject.reset()
+	check(restored.state_digest() == subject.state_digest(), "Recall restores the same authored start, including interventions")
+	var rejected := authored.duplicate(true)
+	rejected.operations.append({"kind": "plant", "point": [1.2, 0.5], "amount": 0})
+	before = subject.state_digest()
+	check(not subject.restore_authored(rejected) and subject.state_digest() == before, "Malformed persisted interaction rejects before mutation")
+	check(resource_ids == [subject._strands.get_instance_id(), subject._terrain.mesh.get_instance_id(), subject._state_texture.get_instance_id()], "Reset and interaction retain meshes, buffers and texture identities")
+	before = subject.state_digest()
+	subject.set_tier(0)
+	subject.set_tier(2)
+	check(subject.state_digest() == before and subject.metrics().geometry_builds == 3, "Explicit presentation tier changes preserve living history and geometry")
+	var writes_before: int = subject.metrics().instance_transform_writes
+	var colours_before: int = subject.metrics().instance_custom_writes
+	subject._upload_geometry()
+	check(subject.metrics().instance_transform_writes == writes_before and subject.metrics().instance_custom_writes == colours_before, "Unchanged presentation avoids redundant persistent-buffer uploads")
+	restored.free()
+	for step in range(900):
+		subject.advance(1.0 / 30.0, {"growth": 1.0, "density": 0.9, "memory": 0.95}, wind)
+	check(finite_state(subject) and subject.world.history.size() <= 240, "30-second dense growth soak remains bounded")
+	check(subject.metrics().geometry_builds == 3, "Long growth and modulation never reconstruct mesh topology")
+	check(subject.metrics().upload_bytes > 0 and subject.metrics().peak_step_usec > 0, "Actual CPU and upload costs measured")
+	receipts.append(subject.metrics())
+	subject.free()
+
+	var seasonal = make("dendritic_tide", 0)
+	var seasons: Array = []
+	for step in range(1800):
+		seasonal._step(null)
+		if step + 1 in [450, 1200, 1650]:
+			seasons.append({"tick": step + 1, "segments": seasonal.world.metrics().segments,
+				"energy": seasonal.world.metrics().energy_mean, "deposition": seasonal.coupling_observation().deposition})
+	check(seasons[0].segments > seasons[1].segments and seasons[2].segments > seasons[1].segments, "Resource seasons cause actual structural retreat and regrowth")
+	check(seasons[1].deposition > 0.05 and seasons[1].energy < seasons[0].energy, "Deposited landscape retains memory through the living population's low-energy season")
+	receipts.append({"seasonal_transitions": seasons})
+	seasonal.free()
+
+	var prairie = make("signal_prairie", 0)
+	var centre: Vector3 = prairie.domain_point(prairie.world.organisms[70].p)
+	check(prairie.disturb(centre), "LAB excitation can be directly triggered")
+	var excited := 0
+	for organism in prairie.world.organisms:
+		if organism.excited > 0.2:
+			excited += 1
+	check(excited > 0, "LAB trigger excites actual refractory organisms")
+	for step in range(45):
+		prairie.advance(1.0 / 30.0, {"storm": 0.85, "coupling": 0.85})
+	check(prairie.coupling_observation().deposition > 0 and finite_state(prairie), "Excitable medium leaves bounded historical traces")
+	receipts.append(prairie.metrics())
+	prairie.free()
+	var report := {"schema": "xenovection.phenomena.life.contracts.v1", "passed": passed, "failed": failed,
+		"failures": failures, "scope": "Headless numerical/resource contracts; not GPU or owner visual acceptance", "receipts": receipts}
+	print("PHENOMENA_LIFE_RESULT ", JSON.stringify(report))
+	quit(0 if failed == 0 else 1)

@@ -1,5 +1,33 @@
 # Xenovection
 
+## PHENOMENA-RENAISSANCE-001 — Draft/HOLD
+
+This branch adds **twelve coupled phenomena** to the inherited 25-scene
+instrument: coherent vortices and weather, persistent living landscapes,
+evolving spectral matter, bounded atmosphere and two LAB experiments.
+Start with **Launch-Phenomena.cmd** in the Windows evaluator, or run
+Godot 4.7.2 with `--path app -- --preset=phenomena.vortex_lattice`.
+Press **F8** for the gallery and direct spatial tools; **F7** opens its existing
+typed synthesis patch and XY performance controls.
+
+The [20-minute owner tour](packaging/START-HERE.txt) prioritises seeing and
+disturbing the scenes. [Implementation, dispositions and source boundaries](docs/phenomena/README.md)
+describe the coupling, bounded GPU presentation and honest temporal behaviour.
+The evaluator archive is
+`Xenovection-PHENOMENA-RENAISSANCE-001-Windows-<revision>.zip`.
+[Draft PR #19](https://github.com/techrote/Xenovection/pull/19) is stacked on
+the unaccepted unified candidate in PR #18; accepted main remains FOUND-002.
+The exact application [`ab7cc9df4a93`](https://github.com/techrote/Xenovection/commit/ab7cc9df4a9349252b798e9b726e081acdc32f28)
+passed **132/132 hosted Windows qualification stages**; independent inspection
+verified all **106 payload hashes**. [Download the qualified Windows evaluator](https://github.com/techrote/Xenovection/actions/runs/46557504481/artifacts/15447832891),
+then extract its inner `Xenovection-PHENOMENA-RENAISSANCE-001-Windows-ab7cc9df4a93.zip`.
+The [final report](docs/phenomena/REPORT.md) and [native captures and receipts](evidence/phenomena-renaissance-001/windows-attempt-3/)
+record exact source identity, scene curation, measured software costs and limits.
+Owner Windows 11 / TITAN RTX visual, interaction and performance acceptance
+remains **pending**; no mainline merge or promotion is implied.
+
+The sections below retain the predecessor instrument and founding context.
+
 ## SYNTH-002 — modular visual instrument (Draft/HOLD)
 
 Press **F7** to open the Synth rail. Recall an example, choose **Perform** for XY and macros or **Patch** to wire sources and destinations. The seven original presets remain available. See [SYNTH-002 controls and contract](docs/13_SYNTH_002_INSTRUMENT.md). The branch evaluator archive is named `Xenovection-SYNTH-002-Windows-<revision>.zip`; extract the complete folder and run `Launch-Xenovection.cmd`. Qualification and physical TITAN RTX acceptance are separate.

@@ -1,0 +1,1855 @@
+{
+  "schema": "xenovection.phenomena.scene-review.v1",
+  "artifact_id": 15447832891,
+  "outer_bytes": 73086223,
+  "outer_sha256": "289926a553404d3b0507e91e2f209a33e6c4e326f6aa8449d10ca6cf3d928894",
+  "scope": "Derived compact metrics; exact original profile, engine-log and PNG identities preserved. Full originals remain in the source artifact.",
+  "source_run": 46557504481,
+  "source_run_conclusion": "success",
+  "source_sha": "ab7cc9df4a9349252b798e9b726e081acdc32f28",
+  "tree_sha": "e682a5e7e7ae546b9d0576f8ac1ff5cee5d1cb18",
+  "scenes": [
+    {
+      "id": "phenomena.vortex_lattice",
+      "profile": "windows-evidence/phenomena-vortex_lattice.json",
+      "profile_bytes": 56470,
+      "profile_sha256": "8457e13d72ef44239f19d7478c16f7a5049906a3f300479a49b172fb9ce1f1e0",
+      "presentation": {
+        "bytes": 1245,
+        "engine_log": "windows-evidence/phenomena-vortex_lattice-engine.log",
+        "presentation_evidence": "fallback-to-enabled-reported",
+        "profile": "windows-evidence/phenomena-vortex_lattice.json",
+        "sha256": "c145d80fa038031de3abd861e8255cd68a25a20d9c37a4facf82ba9a756914e8",
+        "vsync_fallback_lines": [
+          "WARNING: The requested V-Sync mode Disabled is not available. Falling back to V-Sync mode Enabled."
+        ],
+        "vsync_requested": "disabled"
+      },
+      "image": {
+        "artifact_path": "windows-evidence/phenomena-vortex_lattice.png",
+        "bytes": 220242,
+        "git_blob_sha": "cf0cbf565748f3b94d51f02b9a5dcfcdf1158770",
+        "group": "gallery-field",
+        "height": 625,
+        "kind": "gallery",
+        "path": "gallery/phenomena-vortex_lattice.png",
+        "qualification_capture_sha_verified": true,
+        "sha256": "b9d1cf993d9c29c7f32d2f1a9e9484e1709d28193cd8fe26b04f981f7890b3c0",
+        "width": 1000
+      },
+      "samples": 90,
+      "platform": {
+        "api": "1.4.363",
+        "cpu": "AMD EPYC 7763 64-Core Processor",
+        "device": "llvmpipe (LLVM 23.1.6, 256 bits)",
+        "display": "Windows",
+        "driver": "vulkan",
+        "godot": "4.7.2-stable (official)",
+        "headless": false,
+        "logical_processors": 4,
+        "os": "Windows",
+        "rendering_method": "forward_plus",
+        "software_device": true,
+        "software_threads_environment": "4"
+      },
+      "render_target_pixels": [
+        1000,
+        625
+      ],
+      "viewport": [
+        1440,
+        900
+      ],
+      "wall_frame": {
+        "max_ms": 171.317,
+        "mean_ms": 165.954466666667,
+        "p50_ms": 164.445,
+        "p95_ms": 170.673,
+        "p99_ms": 171.317
+      },
+      "render_gpu": {
+        "max_ms": 151.942001342773,
+        "mean_ms": 150.464400058323,
+        "p50_ms": 150.382995605469,
+        "p95_ms": 151.703994750977,
+        "p99_ms": 151.942001342773
+      },
+      "render_cpu": {
+        "max_ms": 0.312000005960464,
+        "mean_ms": 0.201688888792197,
+        "p50_ms": 0.190000007271767,
+        "p95_ms": 0.239000003099442,
+        "p99_ms": 0.312000005960464
+      },
+      "application_update": {
+        "max_ms": 16.81,
+        "mean_ms": 12.3585555555556,
+        "p50_ms": 10.634,
+        "p95_ms": 16.439,
+        "p99_ms": 16.81
+      },
+      "draw_calls_3d": 2,
+      "engine_static_bytes": 0,
+      "engine_video_bytes": 37677184,
+      "camera": {
+        "distance": 10.5,
+        "fov": 48,
+        "pitch": 0.23,
+        "pivot": {
+          "_type": "v3",
+          "value": [
+            0,
+            0,
+            0
+          ]
+        },
+        "position": {
+          "_type": "v3",
+          "value": [
+            3.02124977111816,
+            2.39376401901245,
+            9.76688003540039
+          ]
+        },
+        "yaw": 0.3
+      },
+      "source_unchanged": true,
+      "instrument_clock": {
+        "accumulator_seconds": 0.00508966666667273,
+        "dropped_seconds": 0,
+        "ecology_boundaries": 599,
+        "ecology_hz": 30,
+        "feedback_boundary": "Ecology observes the completed fourth graph tick; observations may affect only later ticks.",
+        "fixed_ticks": 2399,
+        "graph_hz": 120,
+        "schema": "xenovection.instrument-clock.v1"
+      },
+      "phenomena_ticks": 599,
+      "field": {
+        "kind": 0,
+        "state_digest": "0aa194c460f5bdf297ee1d5347a0c3c91efa3d1eca83e622b389d353f7cb0af2",
+        "elapsed": 19.9666666666668,
+        "line_count": 144,
+        "segments": 96,
+        "vertices": 32161,
+        "triangles": 35840,
+        "geometry_builds": 1
+      },
+      "living": {},
+      "optical": {
+        "film": false,
+        "volume": true,
+        "tier": 1,
+        "raymarch_steps": 28,
+        "layers": 0,
+        "history_mean": 0.0384113174385844,
+        "history_peak": 0.0677156847163952,
+        "fixed_steps": 199,
+        "geometry_builds": 1,
+        "grid_cells": 576
+      }
+    },
+    {
+      "id": "phenomena.atmospheric_river",
+      "profile": "windows-evidence/phenomena-atmospheric_river.json",
+      "profile_bytes": 56464,
+      "profile_sha256": "edf2b730414cf479dd561f45c08a94d2bc440b9b9aefff0c3f7a239da7b35a82",
+      "presentation": {
+        "bytes": 1254,
+        "engine_log": "windows-evidence/phenomena-atmospheric_river-engine.log",
+        "presentation_evidence": "fallback-to-enabled-reported",
+        "profile": "windows-evidence/phenomena-atmospheric_river.json",
+        "sha256": "dea49f134268dc830b0b1412f103b7e691d750e39880ee08b441609c3d54ac13",
+        "vsync_fallback_lines": [
+          "WARNING: The requested V-Sync mode Disabled is not available. Falling back to V-Sync mode Enabled."
+        ],
+        "vsync_requested": "disabled"
+      },
+      "image": {
+        "artifact_path": "windows-evidence/phenomena-atmospheric_river.png",
+        "bytes": 75335,
+        "git_blob_sha": "1716654eab53d376357a2109d4b9b3baba604483",
+        "group": "gallery-field",
+        "height": 625,
+        "kind": "gallery",
+        "path": "gallery/phenomena-atmospheric_river.png",
+        "qualification_capture_sha_verified": true,
+        "sha256": "f6cacc35866716947efcfee5b286f84131d4c94848da83b99a84b7af29f61f35",
+        "width": 1000
+      },
+      "samples": 90,
+      "platform": {
+        "api": "1.4.363",
+        "cpu": "AMD EPYC 7763 64-Core Processor",
+        "device": "llvmpipe (LLVM 23.1.6, 256 bits)",
+        "display": "Windows",
+        "driver": "vulkan",
+        "godot": "4.7.2-stable (official)",
+        "headless": false,
+        "logical_processors": 4,
+        "os": "Windows",
+        "rendering_method": "forward_plus",
+        "software_device": true,
+        "software_threads_environment": "4"
+      },
+      "render_target_pixels": [
+        1000,
+        625
+      ],
+      "viewport": [
+        1440,
+        900
+      ],
+      "wall_frame": {
+        "max_ms": 84.466,
+        "mean_ms": 79.7392,
+        "p50_ms": 80.109,
+        "p95_ms": 81.212,
+        "p99_ms": 84.466
+      },
+      "render_gpu": {
+        "max_ms": 73.9690017700195,
+        "mean_ms": 70.7096777174208,
+        "p50_ms": 70.5869979858398,
+        "p95_ms": 71.411003112793,
+        "p99_ms": 73.9690017700195
+      },
+      "render_cpu": {
+        "max_ms": 0.298000011444092,
+        "mean_ms": 0.202055555937025,
+        "p50_ms": 0.193999998450279,
+        "p95_ms": 0.242000004291534,
+        "p99_ms": 0.298000011444092
+      },
+      "application_update": {
+        "max_ms": 10.116,
+        "mean_ms": 5.92145555555556,
+        "p50_ms": 6.42,
+        "p95_ms": 7.034,
+        "p99_ms": 10.116
+      },
+      "draw_calls_3d": 2,
+      "engine_static_bytes": 0,
+      "engine_video_bytes": 37516160,
+      "camera": {
+        "distance": 20,
+        "fov": 48,
+        "pitch": 0.2,
+        "pivot": {
+          "_type": "v3",
+          "value": [
+            0,
+            0,
+            0
+          ]
+        },
+        "position": {
+          "_type": "v3",
+          "value": [
+            2.92918658256531,
+            3.97338652610779,
+            19.3812294006348
+          ]
+        },
+        "yaw": 0.15
+      },
+      "source_unchanged": true,
+      "instrument_clock": {
+        "accumulator_seconds": 0.00422933333333658,
+        "dropped_seconds": 0,
+        "ecology_boundaries": 362,
+        "ecology_hz": 30,
+        "feedback_boundary": "Ecology observes the completed fourth graph tick; observations may affect only later ticks.",
+        "fixed_ticks": 1448,
+        "graph_hz": 120,
+        "schema": "xenovection.instrument-clock.v1"
+      },
+      "phenomena_ticks": 362,
+      "field": {
+        "kind": 1,
+        "state_digest": "48778fe6edf84977bc8375560687b805ac33a1f66b3bb2a8e4cfdb5b3c03f82b",
+        "elapsed": 12.0666666666666,
+        "line_count": 112,
+        "segments": 96,
+        "vertices": 25953,
+        "triangles": 29696,
+        "geometry_builds": 1
+      },
+      "living": {},
+      "optical": {
+        "film": false,
+        "volume": true,
+        "tier": 1,
+        "raymarch_steps": 28,
+        "layers": 0,
+        "history_mean": 0.0367383704083366,
+        "history_peak": 0.0666226776931361,
+        "fixed_steps": 120,
+        "geometry_builds": 1,
+        "grid_cells": 576
+      }
+    },
+    {
+      "id": "phenomena.pressure_garden",
+      "profile": "windows-evidence/phenomena-pressure_garden.json",
+      "profile_bytes": 57852,
+      "profile_sha256": "bf63835118ee75ad08224c82dd9aa4ace721c50da54cbe7ce62d8ae2d03f3c8c",
+      "presentation": {
+        "bytes": 1248,
+        "engine_log": "windows-evidence/phenomena-pressure_garden-engine.log",
+        "presentation_evidence": "fallback-to-enabled-reported",
+        "profile": "windows-evidence/phenomena-pressure_garden.json",
+        "sha256": "89ed31699ff61d0f73e76090eacfad6f8f33defba2a58487fd96e62dcdc36b4c",
+        "vsync_fallback_lines": [
+          "WARNING: The requested V-Sync mode Disabled is not available. Falling back to V-Sync mode Enabled."
+        ],
+        "vsync_requested": "disabled"
+      },
+      "image": {
+        "artifact_path": "windows-evidence/phenomena-pressure_garden.png",
+        "bytes": 175870,
+        "git_blob_sha": "36a91a2e99ce556b85d8b9743ae611f417d04ecc",
+        "group": "gallery-field",
+        "height": 625,
+        "kind": "gallery",
+        "path": "gallery/phenomena-pressure_garden.png",
+        "qualification_capture_sha_verified": true,
+        "sha256": "1fae65ec4a5138984b67b9516d9fcaee637759612ee027699f26fc90d6524ae5",
+        "width": 1000
+      },
+      "samples": 90,
+      "platform": {
+        "api": "1.4.363",
+        "cpu": "AMD EPYC 7763 64-Core Processor",
+        "device": "llvmpipe (LLVM 23.1.6, 256 bits)",
+        "display": "Windows",
+        "driver": "vulkan",
+        "godot": "4.7.2-stable (official)",
+        "headless": false,
+        "logical_processors": 4,
+        "os": "Windows",
+        "rendering_method": "forward_plus",
+        "software_device": true,
+        "software_threads_environment": "4"
+      },
+      "render_target_pixels": [
+        1000,
+        625
+      ],
+      "viewport": [
+        1440,
+        900
+      ],
+      "wall_frame": {
+        "max_ms": 156.627,
+        "mean_ms": 129.5953,
+        "p50_ms": 122.908,
+        "p95_ms": 153.432,
+        "p99_ms": 156.627
+      },
+      "render_gpu": {
+        "max_ms": 104.291000366211,
+        "mean_ms": 90.5832775539822,
+        "p50_ms": 88.4329986572266,
+        "p95_ms": 101.46199798584,
+        "p99_ms": 104.291000366211
+      },
+      "render_cpu": {
+        "max_ms": 0.356999994874001,
+        "mean_ms": 0.29596666592492,
+        "p50_ms": 0.290999996304512,
+        "p95_ms": 0.333999998092651,
+        "p99_ms": 0.356999994874001
+      },
+      "application_update": {
+        "max_ms": 50.785,
+        "mean_ms": 35.9736222222222,
+        "p50_ms": 31.537,
+        "p95_ms": 50.087,
+        "p99_ms": 50.785
+      },
+      "draw_calls_3d": 7,
+      "engine_static_bytes": 0,
+      "engine_video_bytes": 38074576,
+      "camera": {
+        "distance": 20.5,
+        "fov": 48,
+        "pitch": 0.3,
+        "pivot": {
+          "_type": "v3",
+          "value": [
+            0,
+            0,
+            0
+          ]
+        },
+        "position": {
+          "_type": "v3",
+          "value": [
+            4.84525728225708,
+            6.05816459655762,
+            18.9755668640137
+          ]
+        },
+        "yaw": 0.25
+      },
+      "source_unchanged": true,
+      "instrument_clock": {
+        "accumulator_seconds": 0.00515066666667016,
+        "dropped_seconds": 0,
+        "ecology_boundaries": 582,
+        "ecology_hz": 30,
+        "feedback_boundary": "Ecology observes the completed fourth graph tick; observations may affect only later ticks.",
+        "fixed_ticks": 2328,
+        "graph_hz": 120,
+        "schema": "xenovection.instrument-clock.v1"
+      },
+      "phenomena_ticks": 582,
+      "field": {
+        "kind": 2,
+        "state_digest": "50473862aae28f46712258f75d246331fd71ee4a8567c5a2aec8514aa8991a24",
+        "elapsed": 19.4000000000001,
+        "line_count": 92,
+        "segments": 96,
+        "vertices": 22073,
+        "triangles": 25856,
+        "geometry_builds": 1
+      },
+      "living": {
+        "mode": "glass_mycelium",
+        "geometry_builds": 3,
+        "grid_cells": 1024,
+        "instance_capacity": 4480,
+        "world": {
+          "births": 0,
+          "consumed": 189.252701018353,
+          "deaths": 0,
+          "energy_mean": 0.397740455118805,
+          "events": 190,
+          "excited_count": 0,
+          "family_counts": {
+            "0": 14,
+            "1": 28
+          },
+          "field_us": 1021,
+          "growth_us": 42,
+          "lineages": 42,
+          "population": 42,
+          "queries": 362,
+          "resource_mean": 0.724666905385675,
+          "segments": 792,
+          "signal_mean": 0.0840411561352994,
+          "step_us": 2388,
+          "synchrony": 0.801300230480376,
+          "tick": 702
+        }
+      },
+      "optical": {
+        "film": false,
+        "volume": true,
+        "tier": 1,
+        "raymarch_steps": 28,
+        "layers": 0,
+        "history_mean": 0.430195499749745,
+        "history_peak": 1,
+        "fixed_steps": 194,
+        "geometry_builds": 1,
+        "grid_cells": 576
+      }
+    },
+    {
+      "id": "phenomena.dendritic_tide",
+      "profile": "windows-evidence/phenomena-dendritic_tide.json",
+      "profile_bytes": 56954,
+      "profile_sha256": "383b67d1f9699177c1f9d3533d61d66790783fb0efe148bf2f5f2859bd834ddf",
+      "presentation": {
+        "bytes": 1245,
+        "engine_log": "windows-evidence/phenomena-dendritic_tide-engine.log",
+        "presentation_evidence": "fallback-to-enabled-reported",
+        "profile": "windows-evidence/phenomena-dendritic_tide.json",
+        "sha256": "469b0a890b19c8391368d54d8b6c631ff2b09aebefb841a8227fa749c2f27b9c",
+        "vsync_fallback_lines": [
+          "WARNING: The requested V-Sync mode Disabled is not available. Falling back to V-Sync mode Enabled."
+        ],
+        "vsync_requested": "disabled"
+      },
+      "image": {
+        "artifact_path": "windows-evidence/phenomena-dendritic_tide.png",
+        "bytes": 262392,
+        "git_blob_sha": "b55e2bd09de9865526c78f9e45d9ccc840eed36c",
+        "group": "gallery-life",
+        "height": 625,
+        "kind": "gallery",
+        "path": "gallery/phenomena-dendritic_tide.png",
+        "qualification_capture_sha_verified": true,
+        "sha256": "5d970aa681aa26ca901d49ec9d59086725a889eb04c641e55344d09a2bee58e5",
+        "width": 1000
+      },
+      "samples": 90,
+      "platform": {
+        "api": "1.4.363",
+        "cpu": "AMD EPYC 7763 64-Core Processor",
+        "device": "llvmpipe (LLVM 23.1.6, 256 bits)",
+        "display": "Windows",
+        "driver": "vulkan",
+        "godot": "4.7.2-stable (official)",
+        "headless": false,
+        "logical_processors": 4,
+        "os": "Windows",
+        "rendering_method": "forward_plus",
+        "software_device": true,
+        "software_threads_environment": "4"
+      },
+      "render_target_pixels": [
+        1000,
+        625
+      ],
+      "viewport": [
+        1440,
+        900
+      ],
+      "wall_frame": {
+        "max_ms": 59.404,
+        "mean_ms": 51.2096444444444,
+        "p50_ms": 53.377,
+        "p95_ms": 58.77,
+        "p99_ms": 59.404
+      },
+      "render_gpu": {
+        "max_ms": 40.693000793457,
+        "mean_ms": 38.9652999454074,
+        "p50_ms": 39.0340003967285,
+        "p95_ms": 40.2960014343262,
+        "p99_ms": 40.693000793457
+      },
+      "render_cpu": {
+        "max_ms": 0.315999992847443,
+        "mean_ms": 0.223511110801167,
+        "p50_ms": 0.210000003218651,
+        "p95_ms": 0.280000001192093,
+        "p99_ms": 0.315999992847443
+      },
+      "application_update": {
+        "max_ms": 16.101,
+        "mean_ms": 9.14966666666667,
+        "p50_ms": 12.233,
+        "p95_ms": 15.876,
+        "p99_ms": 16.101
+      },
+      "draw_calls_3d": 4,
+      "engine_static_bytes": 0,
+      "engine_video_bytes": 35202480,
+      "camera": {
+        "distance": 14,
+        "fov": 48,
+        "pitch": 0.25,
+        "pivot": {
+          "_type": "v3",
+          "value": [
+            0,
+            0,
+            0
+          ]
+        },
+        "position": {
+          "_type": "v3",
+          "value": [
+            1.89287090301514,
+            3.46365547180176,
+            13.432056427002
+          ]
+        },
+        "yaw": 0.14
+      },
+      "source_unchanged": true,
+      "instrument_clock": {
+        "accumulator_seconds": 0.00740740740740886,
+        "dropped_seconds": 0,
+        "ecology_boundaries": 229,
+        "ecology_hz": 30,
+        "feedback_boundary": "Ecology observes the completed fourth graph tick; observations may affect only later ticks.",
+        "fixed_ticks": 917,
+        "graph_hz": 120,
+        "schema": "xenovection.instrument-clock.v1"
+      },
+      "phenomena_ticks": 229,
+      "field": {
+        "kind": 1,
+        "state_digest": "77ccfdef4a92729cb35efd527b769c9f397c157ec1f2c85d51945c65a5e2d04c",
+        "elapsed": 7.63333333333332,
+        "line_count": 48,
+        "segments": 96,
+        "vertices": 13537,
+        "triangles": 17408,
+        "geometry_builds": 1
+      },
+      "living": {
+        "mode": "dendritic_tide",
+        "geometry_builds": 3,
+        "grid_cells": 1024,
+        "instance_capacity": 4480,
+        "world": {
+          "births": 0,
+          "consumed": 147.310449370841,
+          "deaths": 0,
+          "energy_mean": 0.802476002531179,
+          "events": 84,
+          "excited_count": 0,
+          "family_counts": {
+            "0": 27
+          },
+          "field_us": 1059,
+          "growth_us": 0,
+          "lineages": 27,
+          "population": 27,
+          "queries": 155,
+          "resource_mean": 0.499784468243888,
+          "segments": 2153,
+          "signal_mean": 0.0559761870114528,
+          "step_us": 709,
+          "synchrony": 0.429108125192148,
+          "tick": 529
+        }
+      },
+      "optical": {}
+    },
+    {
+      "id": "phenomena.glass_mycelium",
+      "profile": "windows-evidence/phenomena-glass_mycelium.json",
+      "profile_bytes": 57825,
+      "profile_sha256": "b670257064cf78ed917022176f60228835620cdb7cd4bd49f09e05e0c4ea0559",
+      "presentation": {
+        "bytes": 1245,
+        "engine_log": "windows-evidence/phenomena-glass_mycelium-engine.log",
+        "presentation_evidence": "fallback-to-enabled-reported",
+        "profile": "windows-evidence/phenomena-glass_mycelium.json",
+        "sha256": "7b3c2ed450f70278bf6c9c2c9d3389d53e566d5afbc66ba1807a8bd551d3e500",
+        "vsync_fallback_lines": [
+          "WARNING: The requested V-Sync mode Disabled is not available. Falling back to V-Sync mode Enabled."
+        ],
+        "vsync_requested": "disabled"
+      },
+      "image": {
+        "artifact_path": "windows-evidence/phenomena-glass_mycelium.png",
+        "bytes": 338661,
+        "git_blob_sha": "43142904013bc26bd05aecec2e12cd3f4ce272d6",
+        "group": "gallery-life",
+        "height": 625,
+        "kind": "gallery",
+        "path": "gallery/phenomena-glass_mycelium.png",
+        "qualification_capture_sha_verified": true,
+        "sha256": "213dde61781a6b59571702fa849dca765707975353043d5c4865bb78df10530a",
+        "width": 1000
+      },
+      "samples": 90,
+      "platform": {
+        "api": "1.4.363",
+        "cpu": "AMD EPYC 7763 64-Core Processor",
+        "device": "llvmpipe (LLVM 23.1.6, 256 bits)",
+        "display": "Windows",
+        "driver": "vulkan",
+        "godot": "4.7.2-stable (official)",
+        "headless": false,
+        "logical_processors": 4,
+        "os": "Windows",
+        "rendering_method": "forward_plus",
+        "software_device": true,
+        "software_threads_environment": "4"
+      },
+      "render_target_pixels": [
+        1000,
+        625
+      ],
+      "viewport": [
+        1440,
+        900
+      ],
+      "wall_frame": {
+        "max_ms": 109.537,
+        "mean_ms": 92.4561222222222,
+        "p50_ms": 90.914,
+        "p95_ms": 101.48,
+        "p99_ms": 109.537
+      },
+      "render_gpu": {
+        "max_ms": 77.0820007324219,
+        "mean_ms": 66.8328667534722,
+        "p50_ms": 63.523998260498,
+        "p95_ms": 74.0640029907227,
+        "p99_ms": 77.0820007324219
+      },
+      "render_cpu": {
+        "max_ms": 0.366999997973442,
+        "mean_ms": 0.285144445089499,
+        "p50_ms": 0.283000006556511,
+        "p95_ms": 0.326999999642372,
+        "p99_ms": 0.366999997973442
+      },
+      "application_update": {
+        "max_ms": 33.63,
+        "mean_ms": 22.3187888888889,
+        "p50_ms": 22.971,
+        "p95_ms": 25.345,
+        "p99_ms": 33.63
+      },
+      "draw_calls_3d": 6,
+      "engine_static_bytes": 0,
+      "engine_video_bytes": 37853168,
+      "camera": {
+        "distance": 14.5,
+        "fov": 48,
+        "pitch": 0.22,
+        "pivot": {
+          "_type": "v3",
+          "value": [
+            0,
+            0,
+            0
+          ]
+        },
+        "position": {
+          "_type": "v3",
+          "value": [
+            4.71901321411133,
+            3.16432952880859,
+            13.340461730957
+          ]
+        },
+        "yaw": 0.34
+      },
+      "source_unchanged": true,
+      "instrument_clock": {
+        "accumulator_seconds": 0.00206600000000462,
+        "dropped_seconds": 0,
+        "ecology_boundaries": 412,
+        "ecology_hz": 30,
+        "feedback_boundary": "Ecology observes the completed fourth graph tick; observations may affect only later ticks.",
+        "fixed_ticks": 1648,
+        "graph_hz": 120,
+        "schema": "xenovection.instrument-clock.v1"
+      },
+      "phenomena_ticks": 412,
+      "field": {
+        "kind": 0,
+        "state_digest": "c19d63b2145720b78827343c6198ef1a9d190b5b0451884f7b611a9b22b90209",
+        "elapsed": 13.7333333333333,
+        "line_count": 48,
+        "segments": 96,
+        "vertices": 13537,
+        "triangles": 17408,
+        "geometry_builds": 1
+      },
+      "living": {
+        "mode": "glass_mycelium",
+        "geometry_builds": 3,
+        "grid_cells": 1024,
+        "instance_capacity": 4480,
+        "world": {
+          "births": 0,
+          "consumed": 216.43710221189,
+          "deaths": 0,
+          "energy_mean": 0.673320328170826,
+          "events": 160,
+          "excited_count": 0,
+          "family_counts": {
+            "0": 14,
+            "1": 28
+          },
+          "field_us": 1041,
+          "growth_us": 0,
+          "lineages": 42,
+          "population": 42,
+          "queries": 270,
+          "resource_mean": 0.677953735343181,
+          "segments": 1060,
+          "signal_mean": 0.0876192604528114,
+          "step_us": 1229,
+          "synchrony": 0.321425823938279,
+          "tick": 652
+        }
+      },
+      "optical": {
+        "film": true,
+        "volume": false,
+        "tier": 1,
+        "raymarch_steps": 28,
+        "layers": 1,
+        "history_mean": 0.404316902356373,
+        "history_peak": 1,
+        "fixed_steps": 137,
+        "geometry_builds": 1,
+        "grid_cells": 576
+      }
+    },
+    {
+      "id": "phenomena.signal_prairie",
+      "profile": "windows-evidence/phenomena-signal_prairie.json",
+      "profile_bytes": 56872,
+      "profile_sha256": "4ff63208e10efd3b4878109154322dbc3d2792dc61d5900b8246be458ddd0769",
+      "presentation": {
+        "bytes": 1245,
+        "engine_log": "windows-evidence/phenomena-signal_prairie-engine.log",
+        "presentation_evidence": "fallback-to-enabled-reported",
+        "profile": "windows-evidence/phenomena-signal_prairie.json",
+        "sha256": "ba56cfff2dac2f2db90a20a28ee6be1ec825b8062ce12780b1a31238b95363e9",
+        "vsync_fallback_lines": [
+          "WARNING: The requested V-Sync mode Disabled is not available. Falling back to V-Sync mode Enabled."
+        ],
+        "vsync_requested": "disabled"
+      },
+      "image": {
+        "artifact_path": "windows-evidence/phenomena-signal_prairie.png",
+        "bytes": 337563,
+        "git_blob_sha": "081a5a6fc77acd8fff2d7ecbd408bb313ce054b6",
+        "group": "gallery-life",
+        "height": 625,
+        "kind": "gallery",
+        "path": "gallery/phenomena-signal_prairie.png",
+        "qualification_capture_sha_verified": true,
+        "sha256": "2e12cfb4b83a7ebd861e1ffda08eebac54b9996674a27361763b17f76e1d5b86",
+        "width": 1000
+      },
+      "samples": 90,
+      "platform": {
+        "api": "1.4.363",
+        "cpu": "AMD EPYC 7763 64-Core Processor",
+        "device": "llvmpipe (LLVM 23.1.6, 256 bits)",
+        "display": "Windows",
+        "driver": "vulkan",
+        "godot": "4.7.2-stable (official)",
+        "headless": false,
+        "logical_processors": 4,
+        "os": "Windows",
+        "rendering_method": "forward_plus",
+        "software_device": true,
+        "software_threads_environment": "4"
+      },
+      "render_target_pixels": [
+        1000,
+        625
+      ],
+      "viewport": [
+        1440,
+        900
+      ],
+      "wall_frame": {
+        "max_ms": 100.84,
+        "mean_ms": 76.9069,
+        "p50_ms": 74.707,
+        "p95_ms": 90.851,
+        "p99_ms": 100.84
+      },
+      "render_gpu": {
+        "max_ms": 77.943000793457,
+        "mean_ms": 58.3339998881022,
+        "p50_ms": 56.0919990539551,
+        "p95_ms": 72.5230026245117,
+        "p99_ms": 77.943000793457
+      },
+      "render_cpu": {
+        "max_ms": 0.356999990224838,
+        "mean_ms": 0.215844443635146,
+        "p50_ms": 0.205999993085861,
+        "p95_ms": 0.261000000357628,
+        "p99_ms": 0.356999990224838
+      },
+      "application_update": {
+        "max_ms": 24.243,
+        "mean_ms": 15.3691888888889,
+        "p50_ms": 14.982,
+        "p95_ms": 19.99,
+        "p99_ms": 24.243
+      },
+      "draw_calls_3d": 5,
+      "engine_static_bytes": 0,
+      "engine_video_bytes": 35000720,
+      "camera": {
+        "distance": 13.5,
+        "fov": 48,
+        "pitch": 0.23,
+        "pivot": {
+          "_type": "v3",
+          "value": [
+            0,
+            0,
+            0
+          ]
+        },
+        "position": {
+          "_type": "v3",
+          "value": [
+            1.57355666160584,
+            3.07769656181335,
+            13.0499696731567
+          ]
+        },
+        "yaw": 0.12
+      },
+      "source_unchanged": true,
+      "instrument_clock": {
+        "accumulator_seconds": 0.00458966666667076,
+        "dropped_seconds": 0,
+        "ecology_boundaries": 344,
+        "ecology_hz": 30,
+        "feedback_boundary": "Ecology observes the completed fourth graph tick; observations may affect only later ticks.",
+        "fixed_ticks": 1377,
+        "graph_hz": 120,
+        "schema": "xenovection.instrument-clock.v1"
+      },
+      "phenomena_ticks": 344,
+      "field": {
+        "kind": 3,
+        "state_digest": "405140378702f441849dda7826c1c6414e2063babd3e0bf685f012d2e7de7d0b",
+        "elapsed": 11.4666666666666,
+        "line_count": 60,
+        "segments": 96,
+        "vertices": 15865,
+        "triangles": 19712,
+        "geometry_builds": 1
+      },
+      "living": {
+        "mode": "signal_prairie",
+        "geometry_builds": 3,
+        "grid_cells": 1024,
+        "instance_capacity": 4480,
+        "world": {
+          "births": 0,
+          "consumed": 499.620633198408,
+          "deaths": 0,
+          "energy_mean": 0.950155908868102,
+          "events": 528,
+          "excited_count": 139,
+          "family_counts": {
+            "3": 144
+          },
+          "field_us": 1009,
+          "growth_us": 0,
+          "lineages": 144,
+          "population": 144,
+          "queries": 1156,
+          "resource_mean": 0.213615389502765,
+          "segments": 0,
+          "signal_mean": 0.249628467048751,
+          "step_us": 3762,
+          "synchrony": 0.998375680711534,
+          "tick": 374
+        }
+      },
+      "optical": {}
+    },
+    {
+      "id": "phenomena.colony_front",
+      "profile": "windows-evidence/phenomena-colony_front.json",
+      "profile_bytes": 57009,
+      "profile_sha256": "868bc62bda7ab4175371ab67ab6a5984ddd36055689d1f442c21d9f6eb4f5483",
+      "presentation": {
+        "bytes": 1239,
+        "engine_log": "windows-evidence/phenomena-colony_front-engine.log",
+        "presentation_evidence": "fallback-to-enabled-reported",
+        "profile": "windows-evidence/phenomena-colony_front.json",
+        "sha256": "40be309d4791dc12f1ae07cd0b6facc2a90f657d6b9bf88b95dffa44112fcff0",
+        "vsync_fallback_lines": [
+          "WARNING: The requested V-Sync mode Disabled is not available. Falling back to V-Sync mode Enabled."
+        ],
+        "vsync_requested": "disabled"
+      },
+      "image": {
+        "artifact_path": "windows-evidence/phenomena-colony_front.png",
+        "bytes": 378860,
+        "git_blob_sha": "e82f8aba433134d8ca45a07127180f61735b9066",
+        "group": "gallery-life",
+        "height": 625,
+        "kind": "gallery",
+        "path": "gallery/phenomena-colony_front.png",
+        "qualification_capture_sha_verified": true,
+        "sha256": "21f85ed367fc60fb256334691e1d27affdd777debec551bc38880e6a8b7e1e83",
+        "width": 1000
+      },
+      "samples": 90,
+      "platform": {
+        "api": "1.4.363",
+        "cpu": "AMD EPYC 7763 64-Core Processor",
+        "device": "llvmpipe (LLVM 23.1.6, 256 bits)",
+        "display": "Windows",
+        "driver": "vulkan",
+        "godot": "4.7.2-stable (official)",
+        "headless": false,
+        "logical_processors": 4,
+        "os": "Windows",
+        "rendering_method": "forward_plus",
+        "software_device": true,
+        "software_threads_environment": "4"
+      },
+      "render_target_pixels": [
+        1000,
+        625
+      ],
+      "viewport": [
+        1440,
+        900
+      ],
+      "wall_frame": {
+        "max_ms": 141.398,
+        "mean_ms": 102.542311111111,
+        "p50_ms": 101.068,
+        "p95_ms": 128.352,
+        "p99_ms": 141.398
+      },
+      "render_gpu": {
+        "max_ms": 91.5960006713867,
+        "mean_ms": 71.0129667070177,
+        "p50_ms": 69.9010009765625,
+        "p95_ms": 89.109001159668,
+        "p99_ms": 91.5960006713867
+      },
+      "render_cpu": {
+        "max_ms": 0.383999992609024,
+        "mean_ms": 0.306733333509498,
+        "p50_ms": 0.304000001788139,
+        "p95_ms": 0.362999995470047,
+        "p99_ms": 0.383999992609024
+      },
+      "application_update": {
+        "max_ms": 57.533,
+        "mean_ms": 28.3275777777778,
+        "p50_ms": 27.498,
+        "p95_ms": 46.625,
+        "p99_ms": 57.533
+      },
+      "draw_calls_3d": 5,
+      "engine_static_bytes": 0,
+      "engine_video_bytes": 35121968,
+      "camera": {
+        "distance": 14,
+        "fov": 48,
+        "pitch": 0.12,
+        "pivot": {
+          "_type": "v3",
+          "value": [
+            0,
+            0,
+            0
+          ]
+        },
+        "position": {
+          "_type": "v3",
+          "value": [
+            1.3876166343689,
+            1.67597079277039,
+            13.8298816680908
+          ]
+        },
+        "yaw": 0.1
+      },
+      "source_unchanged": true,
+      "instrument_clock": {
+        "accumulator_seconds": 0.00300500000000336,
+        "dropped_seconds": 0,
+        "ecology_boundaries": 412,
+        "ecology_hz": 30,
+        "feedback_boundary": "Ecology observes the completed fourth graph tick; observations may affect only later ticks.",
+        "fixed_ticks": 1649,
+        "graph_hz": 120,
+        "schema": "xenovection.instrument-clock.v1"
+      },
+      "phenomena_ticks": 412,
+      "field": {
+        "kind": 1,
+        "state_digest": "7d2495f7673729d1c8923096220877c77d987a02a51420f1cad8cf416a5dbad7",
+        "elapsed": 13.7333333333333,
+        "line_count": 32,
+        "segments": 96,
+        "vertices": 10433,
+        "triangles": 14336,
+        "geometry_builds": 1
+      },
+      "living": {
+        "mode": "colony_front",
+        "geometry_builds": 3,
+        "grid_cells": 1024,
+        "instance_capacity": 4480,
+        "world": {
+          "births": 103,
+          "consumed": 344.598826476227,
+          "deaths": 20,
+          "energy_mean": 0.37520375179977,
+          "events": 740,
+          "excited_count": 0,
+          "family_counts": {
+            "0": 22,
+            "1": 51,
+            "2": 46
+          },
+          "field_us": 1031,
+          "growth_us": 0,
+          "lineages": 31,
+          "population": 119,
+          "queries": 1231,
+          "resource_mean": 0.281379426558487,
+          "segments": 1207,
+          "signal_mean": 0.135980291684973,
+          "step_us": 3668,
+          "synchrony": 0.430213767941259,
+          "tick": 652
+        }
+      },
+      "optical": {}
+    },
+    {
+      "id": "phenomena.spectral_reef",
+      "profile": "windows-evidence/phenomena-spectral_reef.json",
+      "profile_bytes": 57822,
+      "profile_sha256": "b576744896798b9b85b1362905d989589020afba9e6882f02e5ef3bf02a47c1d",
+      "presentation": {
+        "bytes": 1242,
+        "engine_log": "windows-evidence/phenomena-spectral_reef-engine.log",
+        "presentation_evidence": "fallback-to-enabled-reported",
+        "profile": "windows-evidence/phenomena-spectral_reef.json",
+        "sha256": "61f72275d38454b3eb3ac1c62f122c5856740f0960aa0be7fda67a147014cc9f",
+        "vsync_fallback_lines": [
+          "WARNING: The requested V-Sync mode Disabled is not available. Falling back to V-Sync mode Enabled."
+        ],
+        "vsync_requested": "disabled"
+      },
+      "image": {
+        "artifact_path": "windows-evidence/phenomena-spectral_reef.png",
+        "bytes": 323926,
+        "git_blob_sha": "a75a4126458b9ffc360901c4d324e2730167adea",
+        "group": "gallery-optical",
+        "height": 625,
+        "kind": "gallery",
+        "path": "gallery/phenomena-spectral_reef.png",
+        "qualification_capture_sha_verified": true,
+        "sha256": "9e638cc6212c41338fe11578711751baa72963581ea196ada615645d60528cff",
+        "width": 1000
+      },
+      "samples": 90,
+      "platform": {
+        "api": "1.4.363",
+        "cpu": "AMD EPYC 7763 64-Core Processor",
+        "device": "llvmpipe (LLVM 23.1.6, 256 bits)",
+        "display": "Windows",
+        "driver": "vulkan",
+        "godot": "4.7.2-stable (official)",
+        "headless": false,
+        "logical_processors": 4,
+        "os": "Windows",
+        "rendering_method": "forward_plus",
+        "software_device": true,
+        "software_threads_environment": "4"
+      },
+      "render_target_pixels": [
+        1000,
+        625
+      ],
+      "viewport": [
+        1440,
+        900
+      ],
+      "wall_frame": {
+        "max_ms": 184.284,
+        "mean_ms": 166.729288888889,
+        "p50_ms": 161.973,
+        "p95_ms": 182.627,
+        "p99_ms": 184.284
+      },
+      "render_gpu": {
+        "max_ms": 130.725006103516,
+        "mean_ms": 128.655533515082,
+        "p50_ms": 128.813003540039,
+        "p95_ms": 129.932006835938,
+        "p99_ms": 130.725006103516
+      },
+      "render_cpu": {
+        "max_ms": 0.350999998211861,
+        "mean_ms": 0.291300000584126,
+        "p50_ms": 0.296999995350838,
+        "p95_ms": 0.343999993443489,
+        "p99_ms": 0.350999998211861
+      },
+      "application_update": {
+        "max_ms": 50.778,
+        "mean_ms": 34.7839,
+        "p50_ms": 29.757,
+        "p95_ms": 49.949,
+        "p99_ms": 50.778
+      },
+      "draw_calls_3d": 7,
+      "engine_static_bytes": 0,
+      "engine_video_bytes": 37853168,
+      "camera": {
+        "distance": 15.5,
+        "fov": 48,
+        "pitch": 0.27,
+        "pivot": {
+          "_type": "v3",
+          "value": [
+            0,
+            0,
+            0
+          ]
+        },
+        "position": {
+          "_type": "v3",
+          "value": [
+            5.81730604171753,
+            4.13433742523193,
+            13.759222984314
+          ]
+        },
+        "yaw": 0.4
+      },
+      "source_unchanged": true,
+      "instrument_clock": {
+        "accumulator_seconds": 0.00370726984127367,
+        "dropped_seconds": 0,
+        "ecology_boundaries": 599,
+        "ecology_hz": 30,
+        "feedback_boundary": "Ecology observes the completed fourth graph tick; observations may affect only later ticks.",
+        "fixed_ticks": 2398,
+        "graph_hz": 120,
+        "schema": "xenovection.instrument-clock.v1"
+      },
+      "phenomena_ticks": 599,
+      "field": {
+        "kind": 2,
+        "state_digest": "c843418bb1fc5f2c41a83cc31dfb98fbc1879373fd5699fba29658d5ac6026c8",
+        "elapsed": 19.9666666666668,
+        "line_count": 48,
+        "segments": 96,
+        "vertices": 13537,
+        "triangles": 17408,
+        "geometry_builds": 1
+      },
+      "living": {
+        "mode": "dendritic_tide",
+        "geometry_builds": 3,
+        "grid_cells": 1024,
+        "instance_capacity": 4480,
+        "world": {
+          "births": 0,
+          "consumed": 149.652061303383,
+          "deaths": 0,
+          "energy_mean": 0.0339593929018094,
+          "events": 84,
+          "excited_count": 0,
+          "family_counts": {
+            "0": 27
+          },
+          "field_us": 999,
+          "growth_us": 0,
+          "lineages": 27,
+          "population": 27,
+          "queries": 155,
+          "resource_mean": 0.497317556204507,
+          "segments": 1478,
+          "signal_mean": 0.0260195951369724,
+          "step_us": 686,
+          "synchrony": 0.781018645675094,
+          "tick": 899
+        }
+      },
+      "optical": {
+        "film": true,
+        "volume": true,
+        "tier": 1,
+        "raymarch_steps": 28,
+        "layers": 1,
+        "history_mean": 0.532590755945108,
+        "history_peak": 1,
+        "fixed_steps": 199,
+        "geometry_builds": 1,
+        "grid_cells": 576
+      }
+    },
+    {
+      "id": "phenomena.optical_bloom",
+      "profile": "windows-evidence/phenomena-optical_bloom.json",
+      "profile_bytes": 56450,
+      "profile_sha256": "1fafc5ffdf8a24753791c60cafa3d96d9a091d4c2e05469a74ee3fcf5cf0e907",
+      "presentation": {
+        "bytes": 1242,
+        "engine_log": "windows-evidence/phenomena-optical_bloom-engine.log",
+        "presentation_evidence": "fallback-to-enabled-reported",
+        "profile": "windows-evidence/phenomena-optical_bloom.json",
+        "sha256": "918e903c64bce7e4e0b3f32b96331a02bfda677d4198e764d2e82d3a3d3ff178",
+        "vsync_fallback_lines": [
+          "WARNING: The requested V-Sync mode Disabled is not available. Falling back to V-Sync mode Enabled."
+        ],
+        "vsync_requested": "disabled"
+      },
+      "image": {
+        "artifact_path": "windows-evidence/phenomena-optical_bloom.png",
+        "bytes": 177343,
+        "git_blob_sha": "fdebc344fe6e65dc8f4bf4d85b1b3480a8a46820",
+        "group": "gallery-optical",
+        "height": 625,
+        "kind": "gallery",
+        "path": "gallery/phenomena-optical_bloom.png",
+        "qualification_capture_sha_verified": true,
+        "sha256": "c8503a9d7229957817396d8f60d17ec6bc88f41dbd753ebb3fd6fd48d92819d0",
+        "width": 1000
+      },
+      "samples": 90,
+      "platform": {
+        "api": "1.4.363",
+        "cpu": "AMD EPYC 7763 64-Core Processor",
+        "device": "llvmpipe (LLVM 23.1.6, 256 bits)",
+        "display": "Windows",
+        "driver": "vulkan",
+        "godot": "4.7.2-stable (official)",
+        "headless": false,
+        "logical_processors": 4,
+        "os": "Windows",
+        "rendering_method": "forward_plus",
+        "software_device": true,
+        "software_threads_environment": "4"
+      },
+      "render_target_pixels": [
+        1000,
+        625
+      ],
+      "viewport": [
+        1440,
+        900
+      ],
+      "wall_frame": {
+        "max_ms": 156.6,
+        "mean_ms": 149.1573,
+        "p50_ms": 147.623,
+        "p95_ms": 153.595,
+        "p99_ms": 156.6
+      },
+      "render_gpu": {
+        "max_ms": 135.119003295898,
+        "mean_ms": 133.816700575087,
+        "p50_ms": 133.781997680664,
+        "p95_ms": 134.671005249023,
+        "p99_ms": 135.119003295898
+      },
+      "render_cpu": {
+        "max_ms": 0.306000005960465,
+        "mean_ms": 0.200777778486411,
+        "p50_ms": 0.195000000476837,
+        "p95_ms": 0.235000000476837,
+        "p99_ms": 0.306000005960465
+      },
+      "application_update": {
+        "max_ms": 18.84,
+        "mean_ms": 12.2870111111111,
+        "p50_ms": 10.485,
+        "p95_ms": 16.268,
+        "p99_ms": 18.84
+      },
+      "draw_calls_3d": 3,
+      "engine_static_bytes": 0,
+      "engine_video_bytes": 37314880,
+      "camera": {
+        "distance": 13.5,
+        "fov": 48,
+        "pitch": 0.26,
+        "pivot": {
+          "_type": "v3",
+          "value": [
+            0,
+            0,
+            0
+          ]
+        },
+        "position": {
+          "_type": "v3",
+          "value": [
+            6.02449321746826,
+            3.47058749198914,
+            11.5719699859619
+          ]
+        },
+        "yaw": 0.48
+      },
+      "source_unchanged": true,
+      "instrument_clock": {
+        "accumulator_seconds": 0.00813866666667143,
+        "dropped_seconds": 0,
+        "ecology_boundaries": 599,
+        "ecology_hz": 30,
+        "feedback_boundary": "Ecology observes the completed fourth graph tick; observations may affect only later ticks.",
+        "fixed_ticks": 2399,
+        "graph_hz": 120,
+        "schema": "xenovection.instrument-clock.v1"
+      },
+      "phenomena_ticks": 599,
+      "field": {
+        "kind": 0,
+        "state_digest": "943af261fb6640225ed779d864b86aeca4112bc299a97cacd6b29a9a5779bcb1",
+        "elapsed": 19.9666666666668,
+        "line_count": 72,
+        "segments": 96,
+        "vertices": 18193,
+        "triangles": 22016,
+        "geometry_builds": 1
+      },
+      "living": {},
+      "optical": {
+        "film": true,
+        "volume": true,
+        "tier": 1,
+        "raymarch_steps": 28,
+        "layers": 1,
+        "history_mean": 0.0413211574047678,
+        "history_peak": 0.0709167362266817,
+        "fixed_steps": 199,
+        "geometry_builds": 1,
+        "grid_cells": 576
+      }
+    },
+    {
+      "id": "phenomena.fog_skeleton",
+      "profile": "windows-evidence/phenomena-fog_skeleton.json",
+      "profile_bytes": 56462,
+      "profile_sha256": "409884c8eca23744b08a6a303c58e325068abe0c6e6a359251679d19fec25df4",
+      "presentation": {
+        "bytes": 1239,
+        "engine_log": "windows-evidence/phenomena-fog_skeleton-engine.log",
+        "presentation_evidence": "fallback-to-enabled-reported",
+        "profile": "windows-evidence/phenomena-fog_skeleton.json",
+        "sha256": "64029b2555b28be2eb37ac4ac286549bc8f053f931bda6be5e2566ae9b5a53de",
+        "vsync_fallback_lines": [
+          "WARNING: The requested V-Sync mode Disabled is not available. Falling back to V-Sync mode Enabled."
+        ],
+        "vsync_requested": "disabled"
+      },
+      "image": {
+        "artifact_path": "windows-evidence/phenomena-fog_skeleton.png",
+        "bytes": 181707,
+        "git_blob_sha": "fa51b33a1424cd0cef4ed39d06419f348e4be4e4",
+        "group": "gallery-field",
+        "height": 625,
+        "kind": "gallery",
+        "path": "gallery/phenomena-fog_skeleton.png",
+        "qualification_capture_sha_verified": true,
+        "sha256": "79057e7deced28b9c9f1328bd48172a32dfb7258a60fd467574d04ffa18d1056",
+        "width": 1000
+      },
+      "samples": 90,
+      "platform": {
+        "api": "1.4.363",
+        "cpu": "AMD EPYC 7763 64-Core Processor",
+        "device": "llvmpipe (LLVM 23.1.6, 256 bits)",
+        "display": "Windows",
+        "driver": "vulkan",
+        "godot": "4.7.2-stable (official)",
+        "headless": false,
+        "logical_processors": 4,
+        "os": "Windows",
+        "rendering_method": "forward_plus",
+        "software_device": true,
+        "software_threads_environment": "4"
+      },
+      "render_target_pixels": [
+        1000,
+        625
+      ],
+      "viewport": [
+        1440,
+        900
+      ],
+      "wall_frame": {
+        "max_ms": 126.595,
+        "mean_ms": 120.876377777778,
+        "p50_ms": 119.725,
+        "p95_ms": 125.962,
+        "p99_ms": 126.595
+      },
+      "render_gpu": {
+        "max_ms": 107.619003295898,
+        "mean_ms": 106.528133307563,
+        "p50_ms": 106.388000488281,
+        "p95_ms": 107.430000305176,
+        "p99_ms": 107.619003295898
+      },
+      "render_cpu": {
+        "max_ms": 0.256999994039536,
+        "mean_ms": 0.198811111875375,
+        "p50_ms": 0.191999998450279,
+        "p95_ms": 0.235999994158745,
+        "p99_ms": 0.256999994039536
+      },
+      "application_update": {
+        "max_ms": 16.363,
+        "mean_ms": 11.2357666666667,
+        "p50_ms": 10.088,
+        "p95_ms": 15.941,
+        "p99_ms": 16.363
+      },
+      "draw_calls_3d": 2,
+      "engine_static_bytes": 0,
+      "engine_video_bytes": 37314880,
+      "camera": {
+        "distance": 14.5,
+        "fov": 48,
+        "pitch": 0.18,
+        "pivot": {
+          "_type": "v3",
+          "value": [
+            0,
+            0,
+            0
+          ]
+        },
+        "position": {
+          "_type": "v3",
+          "value": [
+            -4.4875226020813,
+            2.59592866897583,
+            13.5415391921997
+          ]
+        },
+        "yaw": -0.32
+      },
+      "source_unchanged": true,
+      "instrument_clock": {
+        "accumulator_seconds": 0.00695227272727615,
+        "dropped_seconds": 0,
+        "ecology_boundaries": 545,
+        "ecology_hz": 30,
+        "feedback_boundary": "Ecology observes the completed fourth graph tick; observations may affect only later ticks.",
+        "fixed_ticks": 2183,
+        "graph_hz": 120,
+        "schema": "xenovection.instrument-clock.v1"
+      },
+      "phenomena_ticks": 545,
+      "field": {
+        "kind": 0,
+        "state_digest": "729b639f4fabf0808f7fb6866e48c70ea94c718a99246ad5dddeeab21e01220d",
+        "elapsed": 18.1666666666667,
+        "line_count": 72,
+        "segments": 96,
+        "vertices": 18193,
+        "triangles": 22016,
+        "geometry_builds": 1
+      },
+      "living": {},
+      "optical": {
+        "film": false,
+        "volume": true,
+        "tier": 1,
+        "raymarch_steps": 28,
+        "layers": 0,
+        "history_mean": 0.0428736698442087,
+        "history_peak": 0.0755134517580654,
+        "fixed_steps": 181,
+        "geometry_builds": 1,
+        "grid_cells": 576
+      }
+    },
+    {
+      "id": "phenomena.defect_loom",
+      "profile": "windows-evidence/phenomena-defect_loom.json",
+      "profile_bytes": 56441,
+      "profile_sha256": "71148953e8b786a135fd76bb901af5cdb886efa17c31ca77742d2d7f007ca458",
+      "presentation": {
+        "bytes": 1236,
+        "engine_log": "windows-evidence/phenomena-defect_loom-engine.log",
+        "presentation_evidence": "fallback-to-enabled-reported",
+        "profile": "windows-evidence/phenomena-defect_loom.json",
+        "sha256": "c0f6f73a4860d1ebb719ec65de5d9d879ca1d2ea07eacf3941ee58ecc65194eb",
+        "vsync_fallback_lines": [
+          "WARNING: The requested V-Sync mode Disabled is not available. Falling back to V-Sync mode Enabled."
+        ],
+        "vsync_requested": "disabled"
+      },
+      "image": {
+        "artifact_path": "windows-evidence/phenomena-defect_loom.png",
+        "bytes": 336183,
+        "git_blob_sha": "30606f5edfb8990b3ab4fc05b932c1b5137b72db",
+        "group": "gallery-optical",
+        "height": 625,
+        "kind": "gallery",
+        "path": "gallery/phenomena-defect_loom.png",
+        "qualification_capture_sha_verified": true,
+        "sha256": "be5297d2b5d9c4bbb9e964b5133af028bf9eda7e5aa853352ee53e3f2c945be9",
+        "width": 1000
+      },
+      "samples": 90,
+      "platform": {
+        "api": "1.4.363",
+        "cpu": "AMD EPYC 7763 64-Core Processor",
+        "device": "llvmpipe (LLVM 23.1.6, 256 bits)",
+        "display": "Windows",
+        "driver": "vulkan",
+        "godot": "4.7.2-stable (official)",
+        "headless": false,
+        "logical_processors": 4,
+        "os": "Windows",
+        "rendering_method": "forward_plus",
+        "software_device": true,
+        "software_threads_environment": "4"
+      },
+      "render_target_pixels": [
+        1000,
+        625
+      ],
+      "viewport": [
+        1440,
+        900
+      ],
+      "wall_frame": {
+        "max_ms": 56.468,
+        "mean_ms": 52.9317777777778,
+        "p50_ms": 53.898,
+        "p95_ms": 55.103,
+        "p99_ms": 56.468
+      },
+      "render_gpu": {
+        "max_ms": 47.1199989318848,
+        "mean_ms": 45.5545111762153,
+        "p50_ms": 45.5750007629395,
+        "p95_ms": 45.9280014038086,
+        "p99_ms": 47.1199989318848
+      },
+      "render_cpu": {
+        "max_ms": 0.249000005602837,
+        "mean_ms": 0.193488889862431,
+        "p50_ms": 0.185000003933907,
+        "p95_ms": 0.228999998927116,
+        "p99_ms": 0.249000005602837
+      },
+      "application_update": {
+        "max_ms": 6.812,
+        "mean_ms": 4.37451111111111,
+        "p50_ms": 5.735,
+        "p95_ms": 6.354,
+        "p99_ms": 6.812
+      },
+      "draw_calls_3d": 2,
+      "engine_static_bytes": 0,
+      "engine_video_bytes": 37677184,
+      "camera": {
+        "distance": 15,
+        "fov": 48,
+        "pitch": 0.17,
+        "pivot": {
+          "_type": "v3",
+          "value": [
+            0,
+            0,
+            0
+          ]
+        },
+        "position": {
+          "_type": "v3",
+          "value": [
+            2.20925903320313,
+            2.53773522377014,
+            14.6177654266357
+          ]
+        },
+        "yaw": 0.15
+      },
+      "source_unchanged": true,
+      "instrument_clock": {
+        "accumulator_seconds": 0.00742338383838534,
+        "dropped_seconds": 0,
+        "ecology_boundaries": 244,
+        "ecology_hz": 30,
+        "feedback_boundary": "Ecology observes the completed fourth graph tick; observations may affect only later ticks.",
+        "fixed_ticks": 976,
+        "graph_hz": 120,
+        "schema": "xenovection.instrument-clock.v1"
+      },
+      "phenomena_ticks": 244,
+      "field": {
+        "kind": 3,
+        "state_digest": "d35f04f6503233f63fb5f9496a6fb5e44189d20c866c767ac7f9777ac1c7fc1e",
+        "elapsed": 8.13333333333332,
+        "line_count": 144,
+        "segments": 96,
+        "vertices": 32161,
+        "triangles": 35840,
+        "geometry_builds": 1
+      },
+      "living": {},
+      "optical": {
+        "film": true,
+        "volume": false,
+        "tier": 1,
+        "raymarch_steps": 28,
+        "layers": 1,
+        "history_mean": 0.0400349039960641,
+        "history_peak": 0.0765991015535415,
+        "fixed_steps": 81,
+        "geometry_builds": 1,
+        "grid_cells": 576
+      }
+    },
+    {
+      "id": "phenomena.luminous_estuary",
+      "profile": "windows-evidence/phenomena-luminous_estuary.json",
+      "profile_bytes": 57893,
+      "profile_sha256": "7390958a99a50d8264b2bce6f1062d51763613350b332554a06c1cbdd29bbd4b",
+      "presentation": {
+        "bytes": 1251,
+        "engine_log": "windows-evidence/phenomena-luminous_estuary-engine.log",
+        "presentation_evidence": "fallback-to-enabled-reported",
+        "profile": "windows-evidence/phenomena-luminous_estuary.json",
+        "sha256": "7519789dfa6840ab09af273176c6944fb9da8fbd47a984c173b897ae92e45b1e",
+        "vsync_fallback_lines": [
+          "WARNING: The requested V-Sync mode Disabled is not available. Falling back to V-Sync mode Enabled."
+        ],
+        "vsync_requested": "disabled"
+      },
+      "image": {
+        "artifact_path": "windows-evidence/phenomena-luminous_estuary.png",
+        "bytes": 310192,
+        "git_blob_sha": "601c6d3d2157694080bdcea029dd128e86851691",
+        "group": "gallery-optical",
+        "height": 625,
+        "kind": "gallery",
+        "path": "gallery/phenomena-luminous_estuary.png",
+        "qualification_capture_sha_verified": true,
+        "sha256": "90d752f6e61f874c290e1acec18754d0347d093fdac2182e98edaea69c350a46",
+        "width": 1000
+      },
+      "samples": 90,
+      "platform": {
+        "api": "1.4.363",
+        "cpu": "AMD EPYC 7763 64-Core Processor",
+        "device": "llvmpipe (LLVM 23.1.6, 256 bits)",
+        "display": "Windows",
+        "driver": "vulkan",
+        "godot": "4.7.2-stable (official)",
+        "headless": false,
+        "logical_processors": 4,
+        "os": "Windows",
+        "rendering_method": "forward_plus",
+        "software_device": true,
+        "software_threads_environment": "4"
+      },
+      "render_target_pixels": [
+        1000,
+        625
+      ],
+      "viewport": [
+        1440,
+        900
+      ],
+      "wall_frame": {
+        "max_ms": 242.689,
+        "mean_ms": 209.758566666667,
+        "p50_ms": 207.389,
+        "p95_ms": 237.759,
+        "p99_ms": 242.689
+      },
+      "render_gpu": {
+        "max_ms": 172.876007080078,
+        "mean_ms": 159.464200676812,
+        "p50_ms": 159.251998901367,
+        "p95_ms": 171.986999511719,
+        "p99_ms": 172.876007080078
+      },
+      "render_cpu": {
+        "max_ms": 0.395999993443489,
+        "mean_ms": 0.342977777693007,
+        "p50_ms": 0.341000003099442,
+        "p95_ms": 0.382999997496605,
+        "p99_ms": 0.395999993443489
+      },
+      "application_update": {
+        "max_ms": 71.639,
+        "mean_ms": 47.2546444444444,
+        "p50_ms": 45.763,
+        "p95_ms": 65.731,
+        "p99_ms": 71.639
+      },
+      "draw_calls_3d": 7,
+      "engine_static_bytes": 0,
+      "engine_video_bytes": 38255728,
+      "camera": {
+        "distance": 16,
+        "fov": 48,
+        "pitch": 0.27,
+        "pivot": {
+          "_type": "v3",
+          "value": [
+            0,
+            0,
+            0
+          ]
+        },
+        "position": {
+          "_type": "v3",
+          "value": [
+            5.28759860992432,
+            4.26770305633545,
+            14.4854412078857
+          ]
+        },
+        "yaw": 0.35
+      },
+      "source_unchanged": true,
+      "instrument_clock": {
+        "accumulator_seconds": 0.00781833333334045,
+        "dropped_seconds": 0,
+        "ecology_boundaries": 599,
+        "ecology_hz": 30,
+        "feedback_boundary": "Ecology observes the completed fourth graph tick; observations may affect only later ticks.",
+        "fixed_ticks": 2398,
+        "graph_hz": 120,
+        "schema": "xenovection.instrument-clock.v1"
+      },
+      "phenomena_ticks": 599,
+      "field": {
+        "kind": 1,
+        "state_digest": "c4d10b8b2795377d294acef6279531577a3a8d627c202f5195baf72df64d39c5",
+        "elapsed": 19.9666666666668,
+        "line_count": 128,
+        "segments": 96,
+        "vertices": 29057,
+        "triangles": 32768,
+        "geometry_builds": 1
+      },
+      "living": {
+        "mode": "colony_front",
+        "geometry_builds": 3,
+        "grid_cells": 1024,
+        "instance_capacity": 4480,
+        "world": {
+          "births": 122,
+          "consumed": 432.153868048921,
+          "deaths": 54,
+          "energy_mean": 0.176818567250543,
+          "events": 1090,
+          "excited_count": 0,
+          "family_counts": {
+            "0": 14,
+            "1": 40,
+            "2": 50
+          },
+          "field_us": 996,
+          "growth_us": 0,
+          "lineages": 31,
+          "population": 104,
+          "queries": 1469,
+          "resource_mean": 0.37191115906171,
+          "segments": 529,
+          "signal_mean": 0.105697163523899,
+          "step_us": 3564,
+          "synchrony": 0.267106954868023,
+          "tick": 779
+        }
+      },
+      "optical": {
+        "film": true,
+        "volume": true,
+        "tier": 1,
+        "raymarch_steps": 28,
+        "layers": 1,
+        "history_mean": 0.362366306881126,
+        "history_peak": 0.86490764100454,
+        "fixed_steps": 199,
+        "geometry_builds": 1,
+        "grid_cells": 576
+      }
+    }
+  ]
+}

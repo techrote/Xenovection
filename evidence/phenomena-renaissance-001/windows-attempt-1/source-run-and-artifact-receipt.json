@@ -1,0 +1,74 @@
+{
+  "archive_integrity": "PASS",
+  "artifact_expires_at": "2026-12-31T01:16:06Z",
+  "artifact_id": 15440498938,
+  "artifact_name": "Xenovection-Windows-dcb89dea4db486947c83a2e6c4e30f909f33c3a9",
+  "attempt": 1,
+  "failed_pipeline_steps": [
+    "extracted-graphical-material"
+  ],
+  "inner_archive": {
+    "bytes": 39213835,
+    "name": "Xenovection-PHENOMENA-RENAISSANCE-001-Windows-dcb89dea4db4.zip",
+    "sha256": "47a4b6b4b6e3cf261d8bcc729e15973d081178a8e236f5eb897fdd458ac225fd"
+  },
+  "material_input": {
+    "checks": 4,
+    "failures": [
+      "Actual preset picker click opens the composition menu",
+      "Inherited Living weather membrane opens through actual preset picker"
+    ],
+    "passed": 2,
+    "status": "FAIL"
+  },
+  "outer_archive": {
+    "bytes": 39673253,
+    "sha256": "452cf9267b78d6205e84626f07ed08aa8e30152b1f7a0a3b4fbe1a20f428b1f9"
+  },
+  "overall_qualification": "FAIL",
+  "passed_pipeline_steps": 50,
+  "phenomena_input": {
+    "checks": 98,
+    "input_events": 195,
+    "passed": 98,
+    "status": "PASS"
+  },
+  "physical_owner_acceptance": false,
+  "recorded_utc": "2026-12-01T01:23:37.319629+00:00",
+  "retained_artifacts": {
+    "graphical-material-engine.log": {
+      "bytes": 1784,
+      "sha256": "af66fe7889543153589ff27b13df6a6c0266bd6607e3fd1fce69ecdb663df701"
+    },
+    "graphical-material-gate.log": {
+      "bytes": 9782,
+      "sha256": "26e9f211545fd817fcccdcaa8d93e07477097810b605517e7879e73b9e2fefb0"
+    },
+    "graphical-phenomena-gate.log": {
+      "bytes": 21767,
+      "sha256": "0502766eb22dd4ac7428c79dd021329f7dc0b5a311fd49bee17ea4a24730dcf5"
+    },
+    "gui-material.json": {
+      "bytes": 491,
+      "sha256": "a69b53cfa7c3b243d903dcb097b205fb3cdbf26559c96c86ded0791265027bc2"
+    },
+    "gui-phenomena.json": {
+      "bytes": 10316,
+      "sha256": "0df7cf68c5049fee8aa879c8ed41c6411e6707b02a868e7d79259bf7fadbdbd4"
+    },
+    "independent-archive-verification.json": {
+      "bytes": 2356,
+      "sha256": "42933fb2b68609aa025bedd563c4f473fcc576eb2311373d493ee021bf0069ef"
+    },
+    "qualification.json": {
+      "bytes": 97802,
+      "sha256": "e252acedfa010b384f263e77464c61a3b42300f09abd9fc50f37dacedf5e86d3"
+    }
+  },
+  "schema": "xenovection.phenomena.windows-attempt-custody.v1",
+  "scope": "Compact evidence of a failed overall Windows qualification attempt. Archive integrity PASS and 98 passing new input checks do not override the failing inherited graphical gate. Binaries are retained in the linked Actions artifact, not duplicated here.",
+  "source_sha": "dcb89dea4db486947c83a2e6c4e30f909f33c3a9",
+  "tree_sha": "02a202daa8e71deb3e12591efede4e67a45096a4",
+  "workflow_run_id": 46550618791,
+  "workflow_url": "https://github.com/techrote/Xenovection/actions/runs/46550618791"
+}

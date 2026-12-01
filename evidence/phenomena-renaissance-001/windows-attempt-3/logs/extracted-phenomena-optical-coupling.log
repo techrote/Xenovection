@@ -1,0 +1,123 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.363 - Forward+ - Using Device #0: Unknown - llvmpipe (LLVM 23.1.6, 256 bits)
+
+XENOVECTION_QUALIFICATION_SCRIPT_STARTED test_phenomena_optics.gd
+PASS Seeded optical history is reproducible
+PASS Optical history is bounded to two 24 by 24 buffers
+PASS Optical layers share immutable mesh and material
+PASS Full volume has one proxy and 28 samples
+PASS Equal fixed boundaries give equal history across 30 and 60 Hz presentations
+PASS Field compression and life observations accumulate measured history
+PASS Evolution retains mesh material and texture identities
+PASS Ordinary evolution causes no topology rebuilds
+PASS Pause retains history and performs no texture upload
+PASS Reverse changes analytic phase but honestly freezes irreversible history
+PASS Direct disturbance leaves a spatially located persistent deposit
+PASS Distant optical history is not globally painted by a local gesture
+PASS Negative disturbance carves deposited optical matter
+PASS Authored disturbance count strength and coordinates are bounded
+PASS Nonfinite gestures cannot contaminate history
+PASS Nonfinite external deposition observations cannot contaminate optical history
+PASS Presentation tier cannot alter numerical deposition history
+PASS Performance and Excess use strict 16 and 40 step ceilings
+PASS Performance bounds transparent stacking to one film
+PASS Explicit tier setter clamps quality without resetting history
+PASS Explicit volume-off control preserves history and immediately removes its draw
+PASS Configuration-only volume control applies without a tier transition
+PASS Actual spatial living deposition changes local optical matter
+PASS Optical setup does not mutate authored scene data
+PASS Optical form 0 reuses the bounded parameter mesh
+PASS Optical form 1 reuses the bounded parameter mesh
+PASS Optical form 2 reuses the bounded parameter mesh
+PASS Volume material declares explicit opaque depth and sample budget
+PASS Diagnostics declare depth sampling without claiming screen refraction
+PASS 60 simulated second soak bounds memory and expires transient sources
+PASS Soak does not rebuild or reallocate render resources
+PASS Optical graphical witness requires a real rendering driver
+PASS Retained native optical capture: coupling-0.png
+PASS Retained native optical capture: coupling-1.png
+PASS Retained native optical capture: coupling-2.png
+PASS Retained native optical capture: coupling-3.png
+PASS Real field disturbance changes rendered atmospheric density and deposited history
+PASS Coupling-zero native negative control removes all field disturbance influence
+PASS Retained native optical capture: opaque-depth-off.png
+PASS Retained native optical capture: opaque-depth-on.png
+PASS Opaque-depth clipping preserves all 1600 foreground-object pixels
+PASS Retained native optical capture: film-0.png
+PASS Optical film form 0 produces a substantial real rendered silhouette
+PASS Retained native optical capture: film-1.png
+PASS Optical film form 1 produces a substantial real rendered silhouette
+PASS Retained native optical capture: film-2.png
+PASS Optical film form 2 produces a substantial real rendered silhouette
+PHENOMENA_OPTICS_GRAPHICAL_RESULT {"captures":9,"changed_pixels":[199376,0],"device":"llvmpipe (LLVM 23.1.6, 256 bits)","driver":"vulkan","field_difference":[77113.5271574752,0.0],"opaque_foreground_difference":0.0,"scope":"Native renderer and software-device comparison; not owner GPU performance or aesthetic acceptance"}
+PHENOMENA_OPTICS_RESULT {"checks":47,"failures":[],"graphical_qualification":true,"metrics":{"depth_copy":true,"disturbances":0,"dropped_steps":0,"enabled":true,"field_samples":380160,"film":true,"fixed_steps":600,"geometry_builds":1,"grid_cells":576,"history_mean":0.758702517820999,"history_peak":0.887529886215052,"layers":1,"mesh_triangles":5120,"mesh_vertices":2665,"optics":"artistic RGB bands; analytic illumination and Snell environment direction","raymarch_steps":28,"reverse_history":"freeze","screen_copy":false,"texture_upload_bytes":8375040,"texture_uploads":1454,"tier":1,"uniform_writes":4394,"update_peak_usec":2701,"update_usec":1217,"visible_in_tree":true,"volume":true,"volume_model":"bounded analytic density; opaque-depth clipping; no multi-hit transparent transport","volume_proxy_count":1}}
+[Vulkan Loader] DEBUG | DRIVER: windows_get_device_registry_entry: Device ID(1) Does not contain a value for "VulkanImplicitLayers"
+[Vulkan Loader] DEBUG | DRIVER: windows_get_device_registry_entry: Device ID(1) Does not contain a value for "VulkanImplicitLayers"
+[Vulkan Loader] DRIVER:         Searching for driver manifest files
+[Vulkan Loader] DRIVER:            In following locations:
+[Vulkan Loader] DRIVER:            Found no files
+[Vulkan Loader] DRIVER:         Checking for Driver Manifest files in Registry at HKEY_LOCAL_MACHINE\SOFTWARE\Khronos\Vulkan\Drivers
+[Vulkan Loader] INFO | DRIVER:  windows_get_device_registry_files: opening device VMBUS\{da0a7802-e377-4aac-8e77-0558eb1073f8}\{5620e0c7-8062-4dce-aeb7-520c7ef76171}
+[Vulkan Loader] DEBUG | DRIVER: windows_get_device_registry_entry: Device ID(1) Does not contain a value for "VulkanDriverName"
+[Vulkan Loader] INFO | DRIVER:  windows_get_device_registry_files: Opening child device 2 - DISPLAY\MSH062E\5&1A097CD8&0&UID5527112
+[Vulkan Loader] DEBUG | DRIVER: windows_get_device_registry_files: GUID for 2 is not SoftwareComponent skipping
+[Vulkan Loader] DRIVER:         windows_get_device_registry_files: found no registry files
+[Vulkan Loader] INFO | DRIVER:  Located json file "D:\a\Xenovection\Xenovection\.runtime\mesa-26.3.1\x64\xenovection-ci-icd.json" from registry "HKEY_LOCAL_MACHINE\SOFTWARE\Khronos\Vulkan\Drivers"
+[Vulkan Loader] INFO | DRIVER:  Driver D:\a\Xenovection\Xenovection\.runtime\mesa-26.3.1\x64\xenovection-ci-icd.json is not recognized as a known driver. It will be assumed to be active
+[Vulkan Loader] DRIVER:         Found ICD manifest file D:\a\Xenovection\Xenovection\.runtime\mesa-26.3.1\x64\xenovection-ci-icd.json, version 1.0.1
+[Vulkan Loader] DEBUG | DRIVER: Searching for ICD drivers named D:\a\Xenovection\Xenovection\.runtime\mesa-26.3.1\x64\vulkan_lvp.dll
+[Vulkan Loader] DRIVER:         Searching for driver manifest files
+[Vulkan Loader] DRIVER:            In following locations:
+[Vulkan Loader] DRIVER:            Found no files
+[Vulkan Loader] DRIVER:         Checking for Driver Manifest files in Registry at HKEY_LOCAL_MACHINE\SOFTWARE\Khronos\Vulkan\Drivers
+[Vulkan Loader] INFO | DRIVER:  windows_get_device_registry_files: opening device VMBUS\{da0a7802-e377-4aac-8e77-0558eb1073f8}\{5620e0c7-8062-4dce-aeb7-520c7ef76171}
+[Vulkan Loader] DEBUG | DRIVER: windows_get_device_registry_entry: Device ID(1) Does not contain a value for "VulkanDriverName"
+[Vulkan Loader] INFO | DRIVER:  windows_get_device_registry_files: Opening child device 2 - DISPLAY\MSH062E\5&1A097CD8&0&UID5527112
+[Vulkan Loader] DEBUG | DRIVER: windows_get_device_registry_files: GUID for 2 is not SoftwareComponent skipping
+[Vulkan Loader] DRIVER:         windows_get_device_registry_files: found no registry files
+[Vulkan Loader] INFO | DRIVER:  Located json file "D:\a\Xenovection\Xenovection\.runtime\mesa-26.3.1\x64\xenovection-ci-icd.json" from registry "HKEY_LOCAL_MACHINE\SOFTWARE\Khronos\Vulkan\Drivers"
+[Vulkan Loader] INFO | DRIVER:  Driver D:\a\Xenovection\Xenovection\.runtime\mesa-26.3.1\x64\xenovection-ci-icd.json is not recognized as a known driver. It will be assumed to be active
+[Vulkan Loader] DRIVER:         Found ICD manifest file D:\a\Xenovection\Xenovection\.runtime\mesa-26.3.1\x64\xenovection-ci-icd.json, version 1.0.1
+[Vulkan Loader] DEBUG | DRIVER: Searching for ICD drivers named D:\a\Xenovection\Xenovection\.runtime\mesa-26.3.1\x64\vulkan_lvp.dll
+[Vulkan Loader] DEBUG | DRIVER: windows_get_device_registry_entry: Device ID(1) Does not contain a value for "VulkanImplicitLayers"
+[Vulkan Loader] DEBUG | DRIVER: windows_get_device_registry_entry: Device ID(1) Does not contain a value for "VulkanImplicitLayers"
+[Vulkan Loader] DRIVER:         Searching for driver manifest files
+[Vulkan Loader] DRIVER:            In following locations:
+[Vulkan Loader] DRIVER:            Found no files
+[Vulkan Loader] DRIVER:         Checking for Driver Manifest files in Registry at HKEY_LOCAL_MACHINE\SOFTWARE\Khronos\Vulkan\Drivers
+[Vulkan Loader] INFO | DRIVER:  windows_get_device_registry_files: opening device VMBUS\{da0a7802-e377-4aac-8e77-0558eb1073f8}\{5620e0c7-8062-4dce-aeb7-520c7ef76171}
+[Vulkan Loader] DEBUG | DRIVER: windows_get_device_registry_entry: Device ID(1) Does not contain a value for "VulkanDriverName"
+[Vulkan Loader] INFO | DRIVER:  windows_get_device_registry_files: Opening child device 2 - DISPLAY\MSH062E\5&1A097CD8&0&UID5527112
+[Vulkan Loader] DEBUG | DRIVER: windows_get_device_registry_files: GUID for 2 is not SoftwareComponent skipping
+[Vulkan Loader] DRIVER:         windows_get_device_registry_files: found no registry files
+[Vulkan Loader] INFO | DRIVER:  Located json file "D:\a\Xenovection\Xenovection\.runtime\mesa-26.3.1\x64\xenovection-ci-icd.json" from registry "HKEY_LOCAL_MACHINE\SOFTWARE\Khronos\Vulkan\Drivers"
+[Vulkan Loader] INFO | DRIVER:  Driver D:\a\Xenovection\Xenovection\.runtime\mesa-26.3.1\x64\xenovection-ci-icd.json is not recognized as a known driver. It will be assumed to be active
+[Vulkan Loader] DRIVER:         Found ICD manifest file D:\a\Xenovection\Xenovection\.runtime\mesa-26.3.1\x64\xenovection-ci-icd.json, version 1.0.1
+[Vulkan Loader] DEBUG | DRIVER: Searching for ICD drivers named D:\a\Xenovection\Xenovection\.runtime\mesa-26.3.1\x64\vulkan_lvp.dll
+[Vulkan Loader] DEBUG | DRIVER: windows_get_device_registry_entry: Device ID(1) Does not contain a value for "VulkanImplicitLayers"
+[Vulkan Loader] DEBUG | DRIVER: windows_get_device_registry_entry: Device ID(1) Does not contain a value for "VulkanImplicitLayers"
+[Vulkan Loader] DEBUG | DRIVER: windows_get_device_registry_entry: Device ID(1) Does not contain a value for "VulkanExplicitLayers"
+[Vulkan Loader] WARNING | LAYER: windows_read_data_files_in_registry: Registry lookup failed to get layer manifest files.
+[Vulkan Loader] DRIVER:         Searching for driver manifest files
+[Vulkan Loader] DRIVER:            In following locations:
+[Vulkan Loader] DRIVER:            Found no files
+[Vulkan Loader] DRIVER:         Checking for Driver Manifest files in Registry at HKEY_LOCAL_MACHINE\SOFTWARE\Khronos\Vulkan\Drivers
+[Vulkan Loader] INFO | DRIVER:  windows_get_device_registry_files: opening device VMBUS\{da0a7802-e377-4aac-8e77-0558eb1073f8}\{5620e0c7-8062-4dce-aeb7-520c7ef76171}
+[Vulkan Loader] DEBUG | DRIVER: windows_get_device_registry_entry: Device ID(1) Does not contain a value for "VulkanDriverName"
+[Vulkan Loader] INFO | DRIVER:  windows_get_device_registry_files: Opening child device 2 - DISPLAY\MSH062E\5&1A097CD8&0&UID5527112
+[Vulkan Loader] DEBUG | DRIVER: windows_get_device_registry_files: GUID for 2 is not SoftwareComponent skipping
+[Vulkan Loader] DRIVER:         windows_get_device_registry_files: found no registry files
+[Vulkan Loader] INFO | DRIVER:  Located json file "D:\a\Xenovection\Xenovection\.runtime\mesa-26.3.1\x64\xenovection-ci-icd.json" from registry "HKEY_LOCAL_MACHINE\SOFTWARE\Khronos\Vulkan\Drivers"
+[Vulkan Loader] INFO | DRIVER:  Driver D:\a\Xenovection\Xenovection\.runtime\mesa-26.3.1\x64\xenovection-ci-icd.json is not recognized as a known driver. It will be assumed to be active
+[Vulkan Loader] DRIVER:         Found ICD manifest file D:\a\Xenovection\Xenovection\.runtime\mesa-26.3.1\x64\xenovection-ci-icd.json, version 1.0.1
+[Vulkan Loader] DEBUG | DRIVER: Searching for ICD drivers named D:\a\Xenovection\Xenovection\.runtime\mesa-26.3.1\x64\vulkan_lvp.dll
+[Vulkan Loader] DRIVER:         vkCreateDevice layer callstack setup to:
+[Vulkan Loader] DRIVER:            <Application>
+[Vulkan Loader] DRIVER:              ||
+[Vulkan Loader] DRIVER:            <Loader>
+[Vulkan Loader] DRIVER:              ||
+[Vulkan Loader] DRIVER:            <Device>
+[Vulkan Loader] DRIVER:                Using "llvmpipe (LLVM 23.1.6, 256 bits)" with driver: "D:\a\Xenovection\Xenovection\.runtime\mesa-26.3.1\x64\vulkan_lvp.dll"
+WARNING: The requested V-Sync mode Disabled is not available. Falling back to V-Sync mode Enabled.
+   at: swap_chain_resize (drivers/vulkan/rendering_device_driver_vulkan.cpp:3767)
+
