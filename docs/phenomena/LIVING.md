@@ -66,6 +66,12 @@ All modes begin with four resource sources, leaving twelve additional source slo
 
 Global pause and subsystem freeze preserve living history. Reverse freezes irreversible living state; it does not fabricate a backward simulation. Restart, recall and undo reconstruct the authored initial conditions and interventions. They do not restore an elapsed simulation checkpoint.
 
+**Restart evolution retains authoring; R clears it.** Restart evolution reconstructs the seeded starting world and replays every retained gesture, keeping the current camera, macro/clock settings, tier and subsystem settings. It clears the undo/redo stack but does not free filled plant or resource authoring budgets. R reapplies the current preset, clears interventions and undo/redo, and restores preset camera, macro and clock defaults. Save with F5 first to retain authored work. F6 recalls saved authored conditions and gestures with a fresh undo/redo stack, not an elapsed-state checkpoint.
+
+This distinction was verified directly in `app/main.gd`: `KEY_R` invokes `handle_action("reset")`, which calls `apply_preset(preset_index)`; that path resets the camera and shared registry and configures the preset again. The separate `phenomena_restart` action calls the runtime's authored replay path. The exploration camera has no competing R binding.
+
+Plant and resource authoring entries remain consumed even after their organisms die. Undo a recent accepted chunk to reclaim its slots, or use R for a clean preset. Plant can reseed a completely empty colony; adding resources alone cannot create organisms. No automatic immigration or spontaneous reseeding process is implemented. Resume forward clocks after reverse to continue evolution.
+
 ## Bounded paint strokes and replay
 
 The shared runtime provides `begin_stroke(tool, point, strength)`, `extend_stroke(point)` and `end_stroke()`. Each stroke chunk contains at most thirty-two accepted points and forms one undo unit. A longer drag starts a new chunk at the next accepted point without replaying the previous endpoint. Sixty-four chunks retain up to 2,048 samples. A stationary pointer does not consume additional points.
@@ -81,5 +87,20 @@ Undo removes the last bounded chunk and restarts from the retained authored hist
 Following executor recovery, Godot 4.7.2 on Linux passed all 72 living contracts and all 54 stroke contracts against the recovered source, both with exit code zero. The maximum 2,048-point authored snapshot measured 93,872 UTF-8 bytes. Raw logs and receipts with SHA-256 hashes of the tested source files are retained under `evidence/phenomena-renaissance-001/living/` as `recovered-life-contracts.*` and `stroke-contracts.*`. These are headless numerical/authoring results. Earlier native cloud Vulkan inspection covered all four living scenes before the input recovery edits; the current source still needs the complete exact-head graphical and Windows qualification campaign.
 
 `tests/test_phenomena_strokes.gd` covers bounded chunking, real persistent scar effects, undo/redo/recall/restart, mixed legacy records, 101-point living interventions beyond the previous 64-sample limit, source/plant no-op rejection, a 2,048-point maximum snapshot below four MiB, and malformed point rejection. It is a headless numerical and authoring test. Native held-drag delivery belongs to the separate graphical input probe.
+
+### Scripted long-run ecology limitation
+
+The ten-simulated-minute Luminous Estuary soak exercised 45 scheduled Plant, Resource, Disturb and Carve operations through the actual application. All were accepted in the compared Linux and hosted Windows runs; both passed all 22 finite-state, capacity, shared-clock and persistent-resource checks. Bounded execution does not establish an indefinitely self-sustaining population.
+
+| Population observation | Local Linux run | Hosted Windows run |
+| --- | ---: | ---: |
+| Start of measured interval | 125 | 125 |
+| First sampled zero population | 440 simulated seconds | 140 simulated seconds |
+| Zero-population samples among 61 observations | 11 | 31 |
+| Population at 600 simulated seconds | 0 | 0 |
+
+Times follow a ten-second application warm-up, with observations every ten simulated seconds. Later scheduled plants produced temporary recovery, rather than autonomous recolonisation. Windows living deposition fell from approximately 0.487 to 0.00584 while field and optical processes continued. Evidence: `windows-evidence/phenomena-soak.json` and `evidence/phenomena-renaissance-001/soak/source-soak.json`.
+
+This is a material candidate limitation for long unattended viewing of the tested Estuary composition. It does not establish fixed extinction times for other scenes, parameters or interventions. Cross-platform trajectories differ: the determinism contracts cover same-engine authored replay and equal-tick behaviour, not identical Linux/Windows lifecycles. Plant, Restart evolution and R provide distinct recovery choices; automatic recovery after complete extinction is not promised.
 
 The system remains a planar artificial ecology with artistic height, not a volumetric biological solver. RGB spectral-film approximations are not calibrated physical optics. Transparent surfaces can exhibit sorting and overlap limitations. Cloud software-renderer timings cannot establish physical TITAN RTX cost. Owner aesthetic, navigation, monitor and performance acceptance remain pending.

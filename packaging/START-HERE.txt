@@ -48,7 +48,9 @@ Finish in Luminous Estuary with FULL, then EXCESS if appropriate for your GPU.
 
 MOVE AND TOUCH
 Middle mouse drag: orbit. Shift + middle mouse: pan. Wheel: zoom.
-Hold right mouse and WASD / Q / E: fly. F: focus. R: reset camera.
+Hold right mouse and WASD / Q / E: fly. F: focus.
+R: reset the current preset, clearing interventions and restoring its camera,
+macros and clocks. Use F5 first if you want to retain your authored scene.
 H: clean view. Tab: show/hide the rail. Space: pause/play.
 Left mouse drag applies the selected phenomenon tool on the XY authoring plane.
 Plant and Feed are available only in scenes containing living matter.
@@ -64,12 +66,24 @@ Further bounded targets include TENSION, REFRACTION, TEMPERATURE, DECAY, CHAOS.
 HISTORY
 A brush stroke stores up to 32 points in one undo unit. Longer drags continue in
 another unit, up to 64 authored units. Ctrl+Z undoes; Ctrl+Shift+Z redoes.
-Undo, Restart evolution and recall reconstruct the seeded initial world plus
-the remaining authored interventions, then restart its evolution. They do not
-rewind an arbitrary numerical instant. F5/F6 save/recall the complete authored
-scene, macros and camera. The Scenes page can save/open named files.
+Undo reconstructs the seeded world plus the remaining authored interventions.
+Restart evolution keeps all interventions and the current camera, macro and
+clock settings; it restarts the phenomenon's state and clears undo/redo.
+It does not free filled planting or resource budgets. Use R for a clean preset.
+F5/F6 save/recall the complete authored scene, macros and camera. Recall starts
+from saved initial conditions and interventions, with a fresh undo/redo stack.
+It does not restore an elapsed simulation checkpoint. The Scenes page can
+save/open named files.
 V reverses supported analytical clocks; irreversible living and optical history
-freezes when its clock runs backwards. Use Restart evolution for a fresh run.
+freezes when its clock runs backwards. Resume forward clocks to continue.
+
+IF A COLONY BECOMES QUIET
+Colonies can bloom, collapse and become empty. Plant can reseed an empty world;
+adding a resource source alone cannot create new organisms. Restart evolution
+returns to your authored starting population; R starts the preset afresh.
+The long-run Estuary test ended with an empty population despite intermittent
+replanting. Autonomous recovery after complete extinction is not implemented.
+The living notes include the measured workload and its limits.
 
 COST AND OWNER EVIDENCE
 Profile-Phenomena.cmd records Luminous Estuary FULL and Fog Skeleton in all

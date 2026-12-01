@@ -54,20 +54,27 @@ history in order. Source data and its registry remain authoritative.
 | Atmospheric River | Long advected fronts, layered fine fibres and directional density | PROMOTE |
 | Pressure Garden | Pressure-deformed membrane above living growth and deposited history | PROMOTE |
 | Dendritic Tide | Persistent resource-fed branching, tidal transport, carving and recovery | PROMOTE |
-| Glass Mycelium | Colony filaments and translucent membranes alter local optical deposition | PROMOTE |
+| Glass Mycelium | Colony filaments and translucent membranes alter local optical deposition | CANDIDATE: film/branch balance |
 | Signal Prairie | Excitable fronts and refractory wakes across a fine-stem landscape | GALLERY / LAB |
 | Colony Front | Distinct populations construct territories and respond to resource placement | PROMOTE |
-| Spectral Reef | Living structure, deposited spectral film and restrained atmosphere | PROMOTE |
+| Spectral Reef | Living structure, deposited spectral film and restrained atmosphere | CANDIDATE: film/branch balance |
 | Optical Bloom | Evolving folded optical surface, state-dependent thickness and fine skeleton | PROMOTE |
 | Fog Skeleton | Bounded density exposes a circulating field around subpixel threads | CANDIDATE: owner cost/appearance |
 | Defect Loom | Phase-defect sheet and analytical luminous skeleton | GALLERY / LAB |
-| Luminous Estuary | Weather transports living state; living deposition changes film and atmosphere | PROMOTE |
+| Luminous Estuary | Weather transports living state; living deposition changes film and atmosphere | CANDIDATE: layer balance and ecological persistence |
 
 These dispositions curate the Draft/HOLD evaluator; they are not owner
 acceptance. The earlier unrelated spiral-fog prototype was **REJECTED**: it
 looked decorative and failed to reveal the shared field. The retained density
 samples actual field circulation. Increasing particle count or palette variants
 was not used to manufacture additional gallery entries.
+
+Development image review found Dendritic Tide's branching and Colony Front's
+territories particularly legible. The shared perforated film can dominate Glass
+Mycelium and Spectral Reef, and the bright river bands can compete with the
+living detail in Luminous Estuary. These are retained candidates for evaluation,
+not twelve equally successful visual families. The final hosted gallery must
+be reviewed separately from earlier component captures.
 
 ### Persistent and bounded work
 
@@ -104,7 +111,7 @@ initial world plus the remaining interventions. They do not promise a rewind
 of every evolved numerical state. Reverse freezes irreversible histories.
 
 The owner tour is in [START-HERE](../../packaging/START-HERE.txt), designed for
-about 20 minutes of looking, touching and listening to visual feedback. The
+about 20 minutes of exploring the phenomena and disturbing their state. The
 standalone Windows package opens Vortex Lattice; an original-instrument
 launcher and all predecessor compositions remain available.
 
@@ -118,10 +125,31 @@ distinct. Scientific mode must suppress the new procedural presentation.
 
 ## Qualification status at this source checkpoint
 
-The new source is awaiting exact-build hosted Windows qualification. Local
-development observed successful structural, integrated and native Vulkan
-checks; two shared executor failures interrupted receipt archival. Those
-observations are not represented as an archived release qualification.
+The first exact-build Windows campaign used application commit
+`dcb89dea4db486947c83a2e6c4e30f909f33c3a9`, tree
+`02a202daa8e71deb3e12591efede4e67a45096a4`, in
+[run 46550618791](https://github.com/techrote/Xenovection/actions/runs/46550618791).
+It **FAILED overall** at an inherited material-menu input fixture. All source
+and extracted structural suites, both structural soaks, package integrity and
+the new actual-input probe (98/98 checks, 195 events) had passed before that
+failure. This is partial evidence, not a qualified evaluator.
+
+The inherited fixture held its mouse press across a rendered frame. The taller
+preset menu can overlap the button, and a slow software-rendered frame can turn
+that synthetic click into a held press that selects an item on release. The
+correction uses the same prompt press/release pair already used by the unified
+convergence probe, retaining real input events, popup assertions and keyboard
+navigation. A complete rerun is required; no inherited gate is waived.
+
+The scripted ten-minute Estuary soak also recorded population collapse while
+retained deposition remained finite. Its bounded-state pass does not establish
+indefinite ecological activity. Planting can reseed an empty landscape; adding
+resources alone cannot create organisms. See [living details](LIVING.md) for
+the workload and recovery semantics.
+
+Local development also observed successful structural, integrated and native
+Vulkan checks. Interrupted local GUI attempts are retained as failures and
+unarchived observations are distinguished from source-bound receipts.
 
 The Windows campaign retains all inherited gates and adds five new structural
 suites in both source and extracted executable, actual phenomenon GUI input,

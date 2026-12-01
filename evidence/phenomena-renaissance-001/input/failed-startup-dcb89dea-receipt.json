@@ -12,5 +12,8 @@
     "failed-startup-dcb89dea-memory.jsonl": "fc2671d59177309d316650b773372cd7e56b30193fa961417d304d7e00b8ed79",
     "failed-startup-dcb89dea-source.json": "d7fc08bb9955ff2e62aaea753453e92792b4c78a597013108c3bc7eb6532bb2c",
     "failed-startup-dcb89dea.log": "f307218a9cc8c21133131f2001e5da53aae67d963edefe3d71891740c62ef77c"
-  }
+  },
+  "startup_preset": "default legacy Hybrid",
+  "command": "python tools/run_graphical.py --engine /tmp/xeno-phenomena-input/instrumented-godot.py --icd /tmp/xenovection-phenomena-runtime/lvp_icd.json --library-path /tmp/xenovection-phenomena-runtime --timeout 240 -- --path app --rendering-method forward_plus --rendering-driver vulkan --audio-driver Dummy --fixed-fps 60 --script ../tests/gui_phenomena_probe.gd -- --output-prefix=/tmp/xeno-phenomena-input/witness",
+  "command_note": "LP_NUM_THREADS=4 is set by the runner. No preset override was supplied. --fixed-fps 60 controls simulation deltas for this input witness and is not used for performance measurement."
 }

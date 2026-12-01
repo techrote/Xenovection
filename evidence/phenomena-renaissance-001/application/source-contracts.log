@@ -1,0 +1,105 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+XENOVECTION_ECOLOGY_READY Mycelial Atlas
+XENOVECTION_READY {"build":{"source_sha":"working-tree","status":"Draft/HOLD"},"edges":11520,"nodes":288,"preset":"hybrid","source":"found-001-synthetic-foundry","source_revision":"sha256:745d47fa3ebd6a91ce1c9bd11181688ce4237199bbbce11e2e330dc76d78947c"}
+PASS All25 predecessors plus12 authored phenomena have unique stable identities
+PASS Shared typed registry remains within inherited256-target bound
+PASS Authored phenomenon opens: vortex_lattice
+PASS Existing graph and bus own phenomenon: vortex_lattice
+PASS Phenomenon samples shared fourth graph boundary: vortex_lattice
+PASS Editable typed performance routes remain valid: vortex_lattice
+PASS Continuous macro performance preserves all topology: vortex_lattice
+PASS Synthetic presentation cannot mutate exact source: vortex_lattice
+PASS Authored phenomenon opens: atmospheric_river
+PASS Existing graph and bus own phenomenon: atmospheric_river
+PASS Phenomenon samples shared fourth graph boundary: atmospheric_river
+PASS Editable typed performance routes remain valid: atmospheric_river
+PASS Continuous macro performance preserves all topology: atmospheric_river
+PASS Synthetic presentation cannot mutate exact source: atmospheric_river
+PASS Authored phenomenon opens: pressure_garden
+PASS Existing graph and bus own phenomenon: pressure_garden
+PASS Phenomenon samples shared fourth graph boundary: pressure_garden
+PASS Editable typed performance routes remain valid: pressure_garden
+PASS Continuous macro performance preserves all topology: pressure_garden
+PASS Synthetic presentation cannot mutate exact source: pressure_garden
+PASS Authored phenomenon opens: dendritic_tide
+PASS Existing graph and bus own phenomenon: dendritic_tide
+PASS Phenomenon samples shared fourth graph boundary: dendritic_tide
+PASS Editable typed performance routes remain valid: dendritic_tide
+PASS Continuous macro performance preserves all topology: dendritic_tide
+PASS Synthetic presentation cannot mutate exact source: dendritic_tide
+PASS Authored phenomenon opens: glass_mycelium
+PASS Existing graph and bus own phenomenon: glass_mycelium
+PASS Phenomenon samples shared fourth graph boundary: glass_mycelium
+PASS Editable typed performance routes remain valid: glass_mycelium
+PASS Continuous macro performance preserves all topology: glass_mycelium
+PASS Synthetic presentation cannot mutate exact source: glass_mycelium
+PASS Authored phenomenon opens: signal_prairie
+PASS Existing graph and bus own phenomenon: signal_prairie
+PASS Phenomenon samples shared fourth graph boundary: signal_prairie
+PASS Editable typed performance routes remain valid: signal_prairie
+PASS Continuous macro performance preserves all topology: signal_prairie
+PASS Synthetic presentation cannot mutate exact source: signal_prairie
+PASS Authored phenomenon opens: colony_front
+PASS Existing graph and bus own phenomenon: colony_front
+PASS Phenomenon samples shared fourth graph boundary: colony_front
+PASS Editable typed performance routes remain valid: colony_front
+PASS Continuous macro performance preserves all topology: colony_front
+PASS Synthetic presentation cannot mutate exact source: colony_front
+PASS Authored phenomenon opens: spectral_reef
+PASS Existing graph and bus own phenomenon: spectral_reef
+PASS Phenomenon samples shared fourth graph boundary: spectral_reef
+PASS Editable typed performance routes remain valid: spectral_reef
+PASS Continuous macro performance preserves all topology: spectral_reef
+PASS Synthetic presentation cannot mutate exact source: spectral_reef
+PASS Authored phenomenon opens: optical_bloom
+PASS Existing graph and bus own phenomenon: optical_bloom
+PASS Phenomenon samples shared fourth graph boundary: optical_bloom
+PASS Editable typed performance routes remain valid: optical_bloom
+PASS Continuous macro performance preserves all topology: optical_bloom
+PASS Synthetic presentation cannot mutate exact source: optical_bloom
+PASS Authored phenomenon opens: fog_skeleton
+PASS Existing graph and bus own phenomenon: fog_skeleton
+PASS Phenomenon samples shared fourth graph boundary: fog_skeleton
+PASS Editable typed performance routes remain valid: fog_skeleton
+PASS Continuous macro performance preserves all topology: fog_skeleton
+PASS Synthetic presentation cannot mutate exact source: fog_skeleton
+PASS Authored phenomenon opens: defect_loom
+PASS Existing graph and bus own phenomenon: defect_loom
+PASS Phenomenon samples shared fourth graph boundary: defect_loom
+PASS Editable typed performance routes remain valid: defect_loom
+PASS Continuous macro performance preserves all topology: defect_loom
+PASS Synthetic presentation cannot mutate exact source: defect_loom
+PASS Authored phenomenon opens: luminous_estuary
+PASS Existing graph and bus own phenomenon: luminous_estuary
+PASS Phenomenon samples shared fourth graph boundary: luminous_estuary
+PASS Editable typed performance routes remain valid: luminous_estuary
+PASS Continuous macro performance preserves all topology: luminous_estuary
+PASS Synthetic presentation cannot mutate exact source: luminous_estuary
+PASS Equal shared graph ticks reproduce field, living and optical histories across30/60/120Hz and tiers
+PASS Live EXCESS tier retains irreversible numerical histories
+PASS Global pause freezes all three phenotype histories
+PASS Reverse explicitly freezes irreversible histories without fabricated rewind
+PASS Independent Life freeze preserves ecology while analytical weather continues
+PASS Isolation changes presentation without pausing hidden living state
+PASS Spatial planting reaches the living donor
+PASS Resource painting reaches actual numerical fields
+PASS Carving changes persistent scars and optical memory
+PASS One spatial wake reaches all three domains
+PASS Authored gestures have one bounded shared history
+PASS Undo edits authored gestures and preserves redo
+PASS Redo reconstructs the authored initial intervention
+PASS Whole-scene save binds exact phenomenon identity, gestures and settings
+PASS Returning to inherited instrument releases procedural resources
+PASS Whole-scene recall restores phenomenon after unrelated source scene
+PASS Recall preserves macros, tier, freeze, isolation and authored gestures
+PASS Restart repeats authored initial state instead of arbitrary runtime history
+PASS Out-of-domain gestures are rejected atomically before mutation
+PASS Malformed phenomenon type is refused without partial state changes
+PASS Scientific mode suppresses and freezes synthetic phenomena while preserving specimen
+PASS Unavailable living tool refuses a no-op without recording history
+PASS Gesture capacity refuses overflow without dropping authored history
+PASS Nonfinite spatial input is refused
+PASS Disabling coupling changes living transport and optical deposition at equal ticks
+PASS All recalls and experiments preserve authoritative modulation registry identity
+PHENOMENA_APPLICATION {"cadence_digests":[["8f59f22faa951be6d3e2f7c2c1ede1439298bea5933b6541fba47b318a52349d","bbad01b3c65a5226e493fa05396645e5493922ec552283b6d975c36d16a3355d","f606517a4af8046ea1277094eb49af3535caa14de08d8d27cb6b83810bafbb30"],["8f59f22faa951be6d3e2f7c2c1ede1439298bea5933b6541fba47b318a52349d","bbad01b3c65a5226e493fa05396645e5493922ec552283b6d975c36d16a3355d","f606517a4af8046ea1277094eb49af3535caa14de08d8d27cb6b83810bafbb30"],["8f59f22faa951be6d3e2f7c2c1ede1439298bea5933b6541fba47b318a52349d","bbad01b3c65a5226e493fa05396645e5493922ec552283b6d975c36d16a3355d","f606517a4af8046ea1277094eb49af3535caa14de08d8d27cb6b83810bafbb30"]],"checks":100,"failures":[],"scenes":[{"builds":[1,0,1],"domains":{"field":true,"living":false,"optical":true},"id":"vortex_lattice","ticks":30},{"builds":[1,0,1],"domains":{"field":true,"living":false,"optical":true},"id":"atmospheric_river","ticks":30},{"builds":[1,3,1],"domains":{"field":true,"living":true,"optical":true},"id":"pressure_garden","ticks":30},{"builds":[1,3,0],"domains":{"field":true,"living":true,"optical":false},"id":"dendritic_tide","ticks":30},{"builds":[1,3,1],"domains":{"field":true,"living":true,"optical":true},"id":"glass_mycelium","ticks":30},{"builds":[1,3,0],"domains":{"field":true,"living":true,"optical":false},"id":"signal_prairie","ticks":30},{"builds":[1,3,0],"domains":{"field":true,"living":true,"optical":false},"id":"colony_front","ticks":30},{"builds":[1,3,1],"domains":{"field":true,"living":true,"optical":true},"id":"spectral_reef","ticks":30},{"builds":[1,0,1],"domains":{"field":true,"living":false,"optical":true},"id":"optical_bloom","ticks":30},{"builds":[1,0,1],"domains":{"field":true,"living":false,"optical":true},"id":"fog_skeleton","ticks":30},{"builds":[1,0,1],"domains":{"field":true,"living":false,"optical":true},"id":"defect_loom","ticks":30},{"builds":[1,3,1],"domains":{"field":true,"living":true,"optical":true},"id":"luminous_estuary","ticks":30}]}

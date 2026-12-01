@@ -9,6 +9,7 @@ var scroll: ScrollContainer
 var material_comparison: Dictionary = {}
 var option_trace: Array[Dictionary] = []
 var seed_authoring: Dictionary = {}
+var last_click_hold_usec := 0
 
 func _initialize() -> void:
 	for arg in OS.get_cmdline_user_args():
@@ -33,6 +34,9 @@ func click(point: Vector2) -> void:
 	move.global_position = mapped
 	Input.parse_input_event(move)
 	await frames(1)
+	# Keep a click distinct from a held press when a tall preset popup overlaps
+	# its header button on a slow graphical frame.
+	var pressed_at := Time.get_ticks_usec()
 	for pressed in [true, false]:
 		var event = InputEventMouseButton.new()
 		event.button_index = MOUSE_BUTTON_LEFT
@@ -41,7 +45,8 @@ func click(point: Vector2) -> void:
 		event.global_position = mapped
 		event.pressed = pressed
 		Input.parse_input_event(event)
-		await frames(2)
+	last_click_hold_usec = Time.get_ticks_usec()-pressed_at
+	await frames(2)
 
 func key(code: Key, window_id: int = 0, control: bool = false) -> void:
 	for pressed in [true, false]:
@@ -131,12 +136,16 @@ func press(label: String) -> bool:
 
 func choose(picker: OptionButton, index: int) -> void:
 	await reveal(picker)
+	var selected_before := picker.selected
 	await click(picker.get_global_rect().get_center())
 	await frames(2)
 	var popup: PopupMenu = picker.get_popup()
 	var trace: Dictionary = {"target": str(picker.get_meta("target", "")),
-		"requested": index, "selected_before": picker.selected,
+		"requested": index, "selected_before": selected_before,
+		"selected_after_pointer": picker.selected,"click_hold_usec":last_click_hold_usec,
+		"picker_rect":str(picker.get_global_rect()),"screen_transform":str(root.get_screen_transform()),
 		"popup_visible": popup.visible, "popup_window_id": popup.get_window_id(),
+		"popup_position":str(popup.position),"popup_size":str(popup.size),
 		"event_window_id": 0, "focused_items": [popup.get_focused_item()]}
 	check(popup.visible, "Actual option pointer opens " + picker.get_item_text(index) + " menu")
 	if not popup.visible:
