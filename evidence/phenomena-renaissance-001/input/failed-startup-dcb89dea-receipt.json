@@ -1,0 +1,16 @@
+{
+  "status": "EXTERNAL_SIGKILL_BEFORE_APP_READY",
+  "source_head": "dcb89dea4db486947c83a2e6c4e30f909f33c3a9",
+  "engine_exit_signal": 9,
+  "runner_exit_code": 247,
+  "elapsed_seconds": 6.372,
+  "rss_peak_kib": 443784,
+  "host_available_minimum_kib": 1215160,
+  "checks_executed": 0,
+  "scope": "Hosted llvmpipe Vulkan startup, no successful GUI qualification. External kill cause not established; host availability does not prove an application leak.",
+  "sha256": {
+    "failed-startup-dcb89dea-memory.jsonl": "fc2671d59177309d316650b773372cd7e56b30193fa961417d304d7e00b8ed79",
+    "failed-startup-dcb89dea-source.json": "d7fc08bb9955ff2e62aaea753453e92792b4c78a597013108c3bc7eb6532bb2c",
+    "failed-startup-dcb89dea.log": "f307218a9cc8c21133131f2001e5da53aae67d963edefe3d71891740c62ef77c"
+  }
+}
