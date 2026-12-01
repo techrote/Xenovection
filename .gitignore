@@ -16,3 +16,8 @@ app/ecology/*.gd.uid
 
 # Disposable exact-source qualification copies are created only while exporting.
 app/qualification/
+
+# Path-referenced phenomena scripts; generated editor UID caches.
+app/phenomena/*.uid
+tests/test_phenomena*.gd.uid
+tests/gui_phenomena*.gd.uid

@@ -1,0 +1,635 @@
+extends Node3D
+## Synthetic landscape built from the protected ECOSYSTEM-001 numerical world.
+## This adapter owns its world, wind transport and deposition history. It never
+## changes the protected solver, source specimen, or another workspace's state.
+## Fixed numerical work: 30 Hz; fields/instances: 10 Hz; wind transport: 5 Hz.
+const World = preload("res://ecology/world.gd")
+const FiberShader = preload("res://phenomena/living_fiber.gdshader")
+const FilmShader = preload("res://phenomena/living_membrane.gdshader")
+const Bridge = preload("res://rendering/optical/material_bridge.gd")
+const MODES := ["dendritic_tide", "glass_mycelium", "signal_prairie", "colony_front"]
+const N := 32
+const DT := 1.0 / 30.0
+const MAX_SEGMENTS := 4096
+const MAX_OPERATIONS := 64
+const SCHEMA := "xenovection.living-landscape.v1"
+
+var world = World.new()
+var config: Dictionary = {}
+var parameters: Dictionary = {}
+var deposit := PackedFloat32Array()
+var scars := PackedFloat32Array()
+var authored_operations: Array = []
+var accumulator := 0.0
+var elapsed := 0.0
+var dropped_steps := 0
+var transport_steps := 0
+var disturbance_count := 0
+var geometry_builds := 0
+var instance_uploads := 0
+var texture_uploads := 0
+var upload_bytes := 0
+var last_step_usec := 0
+var last_upload_usec := 0
+var peak_step_usec := 0
+var segment_count := 0
+var stem_count := 0
+var canopy_count := 0
+var _numerical_ticks := 0
+var _tier := 1
+var _extent := Vector2(14.0, 8.0)
+var _height := 1.4
+var _observation := {"growth": 0.0, "excitation": 0.0, "deposition": 0.0, "resource": 0.0}
+var _strands: MultiMeshInstance3D
+var _stems: MultiMeshInstance3D
+var _canopies: MultiMeshInstance3D
+var _terrain: MeshInstance3D
+var _fiber_material: ShaderMaterial
+var _film_material: ShaderMaterial
+var _canopy_material: ShaderMaterial
+var _state_texture: ImageTexture
+var _state_image: Image
+var _fiber_cache: Dictionary = {}
+var _film_cache: Dictionary = {}
+var _canopy_cache: Dictionary = {}
+
+
+static func default_config(mode: String = "dendritic_tide", seed_value: int = 4291) -> Dictionary:
+	return {"mode": mode, "seed": seed_value, "extent": [14.0, 8.0], "height": 1.4,
+		"film": 0.52 if mode == "glass_mycelium" else 0.18,
+		"warmup_ticks": 180 if mode != "signal_prairie" else 0,
+		"tier": 1, "enabled": true}
+
+
+func configure(candidate: Dictionary) -> bool:
+	var mode := str(candidate.get("mode", "dendritic_tide"))
+	if mode not in MODES:
+		return false
+	var next := default_config(mode, 4291)
+	next.merge(candidate, true)
+	for key in ["seed", "height", "film", "warmup_ticks", "tier"]:
+		if not World.numeric(next.get(key)):
+			return false
+	if not next.extent is Array or next.extent.size() != 2:
+		return false
+	for value in next.extent:
+		if not World.numeric(value):
+			return false
+	next.seed = clampi(int(next.seed), 0, 2147483647)
+	next.height = clampf(float(next.height), 0.2, 2.5)
+	next.film = clampf(float(next.film), 0.0, 0.85)
+	next.warmup_ticks = clampi(int(next.warmup_ticks), 0, 600)
+	next.tier = clampi(int(next.tier), 0, 2)
+	next.extent = [clampf(float(next.extent[0]), 6.0, 20.0), clampf(float(next.extent[1]), 4.0, 14.0)]
+	config = next
+	_extent = Vector2(float(config.extent[0]), float(config.extent[1]))
+	_height = float(config.height)
+	_tier = int(config.tier)
+	authored_operations.clear()
+	_ensure_resources()
+	reset(int(config.seed))
+	visible = bool(config.get("enabled", true))
+	return true
+
+
+func reset(seed_value: int = -1) -> void:
+	if config.is_empty():
+		config = default_config()
+	if seed_value >= 0:
+		config.seed = clampi(seed_value, 0, 2147483647)
+	_ensure_resources()
+	var preset: int = [0, 3, 4, 5][MODES.find(str(config.mode))]
+	var initial: Dictionary = World.initial_config(preset, int(config.seed))
+	initial.params.growth = 1.4
+	initial.params.resource = 1.25
+	initial.params.excitation = 1.65 if preset == 4 else 1.0
+	initial.sources = [[0.18, 0.38, 0.9], [0.79, 0.61, 1.0], [0.49, 0.25, 0.65], [0.53, 0.78, -0.40]]
+	if preset == 0:
+		for y in range(3):
+			for x in range(5):
+				initial.plants.append([0.12 + x * 0.18, 0.18 + y * 0.29, 0])
+	if preset == 5:
+		initial.params.mutation = 0.09
+		initial.params.resource = 1.0
+		initial.sources = [[0.20, 0.48, 0.25], [0.78, 0.24, 1.0], [0.79, 0.76, 1.0], [0.28, 0.54, -0.45]]
+	world.reset(initial)
+	_layout_landscape()
+	deposit.resize(N * N)
+	deposit.fill(0.0)
+	scars.resize(N * N)
+	scars.fill(0.0)
+	accumulator = 0.0
+	elapsed = 0.0
+	_numerical_ticks = 0
+	dropped_steps = 0
+	transport_steps = 0
+	disturbance_count = 0
+	peak_step_usec = 0
+	parameters = {"growth": 0.65, "density": 0.55, "memory": 0.72, "decay": 0.25,
+		"coupling": 0.65, "flow": 0.7, "storm": 0.3, "temperature": 0.45, "tension": 0.45}
+	for i in range(int(config.warmup_ticks)):
+		_step(null)
+	# Recall reconstructs authored initial conditions, not runtime history.
+	for operation in authored_operations:
+		_apply_operation(operation)
+	_update_observation()
+	_upload_state()
+	_upload_geometry()
+	_apply_materials()
+
+
+func advance(delta: float, values: Dictionary = {}, field_component = null) -> void:
+	if config.is_empty() or not visible or not is_finite(delta) or delta <= 0.0:
+		return
+	for key in ["growth", "density", "memory", "decay", "coupling", "storm", "temperature", "tension"]:
+		var value = values.get(key, parameters.get(key, 0.5))
+		if World.numeric(value):
+			parameters[key] = clampf(float(value), 0.0, 1.0)
+	if World.numeric(values.get("flow", parameters.flow)):
+		parameters.flow = clampf(float(values.get("flow", parameters.flow)), 0.0, 2.0)
+	if values.has("tier") and World.numeric(values.tier):
+		_tier = clampi(int(values.tier), 0, 2)
+	var accepted := minf(delta, 0.25)
+	if delta > accepted:
+		dropped_steps += int((delta - accepted) / DT)
+	accumulator += accepted
+	var steps := 0
+	while accumulator + 0.00000001 >= DT and steps < 8:
+		_step(field_component)
+		accumulator -= DT
+		steps += 1
+		if _numerical_ticks % 3 == 0:
+			_upload_state()
+			_upload_geometry()
+	if accumulator >= DT:
+		dropped_steps += int(accumulator / DT)
+		accumulator = fmod(accumulator, DT)
+	if steps > 0:
+		_apply_materials()
+
+
+func _step(field_component) -> void:
+	var start := Time.get_ticks_usec()
+	# A slow resource season gives bounded growth a genuine retreat/recovery
+	# phase. Deposited structure survives the population's shorter energy cycle.
+	var season := 0.5 + 0.5 * sin(elapsed * 0.15 + 0.75)
+	world.apply_effective({"eco.growth": float(parameters.growth) * 2.0,
+		"eco.interaction": 0.6 + float(parameters.coupling) * 1.3,
+		"eco.resource": (0.35 + float(parameters.density) * 1.4) * (0.10 + season * 0.90),
+		"eco.alignment": 0.25 + float(parameters.coupling) * 1.5,
+		"eco.excitation": 0.5 + float(parameters.storm) * 1.5,
+		"eco.mutation": 0.02 + float(parameters.temperature) * 0.13})
+	if field_component != null and float(parameters.coupling) > 0.0:
+		for o in world.organisms:
+			if int(o.kind) != 1:
+				continue
+			var wind: Vector3 = field_component.sample_field(domain_point(o.p))
+			if wind.is_finite():
+				var drift := Vector2(wind.x / _extent.x, -wind.y / _extent.y)
+				o.v = (o.v + drift.limit_length(0.4) * DT * float(parameters.flow) * float(parameters.coupling) * 0.7).limit_length(0.15)
+	world.step()
+	_numerical_ticks += 1
+	elapsed += DT
+	if _numerical_ticks % 6 == 0 and field_component != null and float(parameters.coupling) > 0.0:
+		_transport_fields(field_component)
+	if _numerical_ticks % 3 == 0:
+		_evolve_deposition()
+		_update_observation()
+	last_step_usec = Time.get_ticks_usec() - start
+	peak_step_usec = maxi(peak_step_usec, last_step_usec)
+
+
+func _layout_landscape() -> void:
+	# Authored initial positions on the unchanged donor world, not render-only
+	# displacement. Branch tips/trails start at these exact numerical positions.
+	for i in range(world.organisms.size()):
+		var organism: Dictionary = world.organisms[i]
+		var p: Vector2 = organism.p
+		if config.mode == "dendritic_tide":
+			var along := float(i) / maxf(1.0, float(world.organisms.size() - 1))
+			p = Vector2(0.11 + along * 0.78, 0.5 + sin(along * TAU) * 0.21 + sin(along * TAU * 3.0) * 0.035)
+		elif config.mode == "glass_mycelium":
+			var along := fposmod(float(i) * 0.6180339, 1.0)
+			p = Vector2(0.14 + along * 0.72, 0.5 + sin(along * 5.5 + (i % 3) * 0.48) * 0.27)
+		elif config.mode == "colony_front":
+			p = Vector2(0.12 + float(i % 6) * 0.072, 0.16 + float(i / 6) * 0.127)
+		elif config.mode == "signal_prairie":
+			p.y += sin(p.x * 9.0) * 0.016
+		organism.p = p
+		organism.prev_p = p
+		organism.tips = PackedVector2Array([p])
+		organism.trail = PackedVector2Array([p])
+
+
+func set_tier(tier: int) -> void:
+	var next := clampi(tier, 0, 2)
+	if next == _tier:
+		return
+	_tier = next
+	if _strands != null and not config.is_empty():
+		_upload_geometry()
+		_apply_materials()
+
+
+func _transport_fields(field_component) -> void:
+	# 64 analytical field samples and 1024 bilinear backtraces every six ticks.
+	# Resource/signals move; existing structural deposition remains attached.
+	var winds := PackedVector2Array()
+	winds.resize(64)
+	for y in range(8):
+		for x in range(8):
+			var p := Vector2((x + 0.5) / 8.0, (y + 0.5) / 8.0)
+			var wind: Vector3 = field_component.sample_field(domain_point(p))
+			if not wind.is_finite():
+				wind = Vector3.ZERO
+			winds[y * 8 + x] = Vector2(wind.x / _extent.x, -wind.y / _extent.y).limit_length(0.3)
+	var r: PackedFloat32Array = world.resource.duplicate()
+	var s: PackedFloat32Array = world.signal_field.duplicate()
+	var scale_value := float(parameters.coupling) * float(parameters.flow) * 0.12
+	for y in range(N):
+		for x in range(N):
+			var p := Vector2((x + 0.5) / N, (y + 0.5) / N)
+			var wind := winds[(y / 4) * 8 + x / 4]
+			var back := (p - wind * scale_value).clamp(Vector2.ZERO, Vector2.ONE)
+			var index := y * N + x
+			world.resource[index] = _sample(r, back)
+			world.signal_field[index] = _sample(s, back)
+	transport_steps += 1
+
+
+func _evolve_deposition() -> void:
+	var retention := 1.0 - (0.001 + (1.0 - float(parameters.memory)) * 0.035 + float(parameters.decay) * 0.009)
+	var healing := 1.0 - (0.001 + float(parameters.growth) * 0.012)
+	for i in range(N * N):
+		deposit[i] *= retention
+		scars[i] *= healing
+	for o in world.organisms:
+		var amount := (0.006 + float(o.energy) * 0.025) * (0.3 + float(parameters.growth))
+		if int(o.kind) == 3:
+			amount *= 0.1 + float(o.excited) * 2.0
+		_deposit_at(o.p, amount)
+		if int(o.kind) == 0:
+			for tip in o.tips:
+				_deposit_at(tip, amount * 0.75)
+
+
+func _deposit_at(p: Vector2, amount: float) -> void:
+	var c: Vector2i = world.cell(p)
+	for y in range(maxi(0, c.y - 1), mini(N, c.y + 2)):
+		for x in range(maxi(0, c.x - 1), mini(N, c.x + 2)):
+			var index := y * N + x
+			var weight := 1.0 if x == c.x and y == c.y else 0.28
+			deposit[index] = clampf(deposit[index] + amount * weight * (1.0 - scars[index]), 0.0, 1.0)
+
+
+func _update_observation() -> void:
+	var state: Dictionary = world.metrics()
+	var total := 0.0
+	for value in deposit:
+		total += value
+	_observation = {"growth": clampf(float(state.segments) / 1600.0 + float(state.energy_mean) * 0.2, 0.0, 1.0),
+		"excitation": float(state.excited_count) / maxf(1.0, float(state.population)),
+		"deposition": total / float(N * N), "resource": float(state.resource_mean)}
+
+
+func coupling_observation(include_sampler: bool = false) -> Dictionary:
+	var result := _observation.duplicate()
+	if include_sampler:
+		result.sample_deposition = Callable(self, "sample_deposition")
+	return result
+
+
+func sample_deposition(p: Vector3) -> float:
+	return _sample(deposit, domain_uv(p)) if deposit.size() == N * N else 0.0
+
+
+func sample_scar(p: Vector3) -> float:
+	return _sample(scars, domain_uv(p)) if scars.size() == N * N else 0.0
+
+
+func domain_uv(p: Vector3) -> Vector2:
+	return Vector2(p.x / _extent.x + 0.5, 0.5 - p.y / _extent.y).clamp(Vector2.ZERO, Vector2.ONE)
+
+
+func domain_point(p: Vector2, z: float = 0.0) -> Vector3:
+	return Vector3((p.x - 0.5) * _extent.x, (0.5 - p.y) * _extent.y, z)
+
+
+func _sample(field: PackedFloat32Array, p: Vector2) -> float:
+	var xy := (p * N - Vector2.ONE * 0.5).clamp(Vector2.ZERO, Vector2.ONE * (N - 1))
+	var x := int(xy.x)
+	var y := int(xy.y)
+	var x1 := mini(N - 1, x + 1)
+	var y1 := mini(N - 1, y + 1)
+	return lerpf(lerpf(field[y * N + x], field[y * N + x1], xy.x - x),
+		lerpf(field[y1 * N + x], field[y1 * N + x1], xy.x - x), xy.y - y)
+
+
+func disturb(p: Vector3, strength: float = 1.0) -> bool:
+	return _record_operation("disturb", p, strength)
+
+
+func plant(p: Vector3, family: int = -1) -> bool:
+	var selected := family
+	if selected < 0:
+		selected = 3 if str(config.get("mode", "")) == "signal_prairie" else 0
+	return _record_operation("plant", p, clampi(selected, 0, 3))
+
+
+func inject_resource(p: Vector3, strength: float = 1.0) -> bool:
+	return _record_operation("resource", p, strength)
+
+
+func erase(p: Vector3, strength: float = 1.0) -> bool:
+	return _record_operation("erase", p, strength)
+
+
+func _record_operation(kind: String, p: Vector3, amount: float) -> bool:
+	if config.is_empty() or not p.is_finite() or not is_finite(amount) or authored_operations.size() >= MAX_OPERATIONS:
+		return false
+	var uv := domain_uv(p)
+	var bounded := float(clampi(int(amount), 0, 3)) if kind == "plant" else clampf(amount, -1.0, 1.0)
+	var operation := {"kind": kind, "point": [uv.x, uv.y], "amount": bounded}
+	if not _apply_operation(operation):
+		return false
+	authored_operations.append(operation)
+	_update_observation()
+	_upload_state()
+	_upload_geometry()
+	return true
+
+
+func _apply_operation(operation: Dictionary) -> bool:
+	var p := Vector2(float(operation.point[0]), float(operation.point[1]))
+	var amount := clampf(float(operation.amount), -1.0, 1.0)
+	match str(operation.kind):
+		"plant":
+			return world.plant(clampi(int(operation.amount), 0, 3), p)
+		"resource":
+			return world.source_at(p, amount)
+		"disturb", "erase":
+			world.perturb(p, amount if operation.kind == "disturb" else -absf(amount))
+			for y in range(N):
+				for x in range(N):
+					var q := Vector2((x + 0.5) / N, (y + 0.5) / N)
+					var weight := exp(-q.distance_squared_to(p) * 260.0)
+					var index := y * N + x
+					if operation.kind == "erase":
+						scars[index] = clampf(scars[index] + weight * absf(amount), 0.0, 1.0)
+						deposit[index] *= 1.0 - weight * absf(amount)
+						world.resource[index] *= 1.0 - weight * absf(amount) * 0.8
+					else:
+						deposit[index] = clampf(deposit[index] + weight * absf(amount) * 0.12, 0.0, 1.0)
+			for organism in world.organisms:
+				var weight := exp(-organism.p.distance_squared_to(p) * 150.0)
+				if operation.kind == "erase":
+					organism.energy *= 1.0 - weight * absf(amount) * 0.7
+				elif organism.kind == 3 and weight > 0.35:
+					organism.excited = maxf(float(organism.excited), weight)
+					organism.refractory = 1.35
+			disturbance_count += 1
+			return true
+	return false
+
+
+func authored_snapshot() -> Dictionary:
+	return {"schema": SCHEMA, "config": config.duplicate(true), "operations": authored_operations.duplicate(true)}
+
+
+func restore_authored(value: Dictionary) -> bool:
+	if value.get("schema") != SCHEMA or not value.get("config") is Dictionary or not value.get("operations") is Array or value.operations.size() > MAX_OPERATIONS:
+		return false
+	for operation in value.operations:
+		if not operation is Dictionary or operation.get("kind") not in ["plant", "resource", "disturb", "erase"]:
+			return false
+		if not operation.get("point") is Array or operation.point.size() != 2 or not World.numeric(operation.get("amount")):
+			return false
+		for coordinate in operation.point:
+			if not World.numeric(coordinate) or float(coordinate) < 0.0 or float(coordinate) > 1.0:
+				return false
+		if operation.kind == "plant":
+			if not World.valid_integer(operation.amount, 0, 3):
+				return false
+		elif absf(float(operation.amount)) > 1.0:
+			return false
+	if not configure(value.config):
+		return false
+	authored_operations = value.operations.duplicate(true)
+	reset(int(config.seed))
+	return true
+
+
+func state_digest() -> String:
+	return var_to_bytes([world.digest(), deposit, scars, _numerical_ticks]).hex_encode().sha256_text()
+
+
+func set_optical_context(context: Dictionary, clocks: Dictionary = {}) -> void:
+	if _film_material == null:
+		return
+	Bridge.apply_context(_film_material, context, clocks, 0.4, _film_cache)
+	Bridge.apply_context(_canopy_material, context, clocks, 0.4, _canopy_cache)
+
+
+func metrics() -> Dictionary:
+	return {"mode": config.get("mode", "unconfigured"), "numerical_ticks": _numerical_ticks,
+		"world": world.metrics() if not config.is_empty() else {}, "segments": segment_count,
+		"stems": stem_count, "canopies": canopy_count, "instance_capacity": MAX_SEGMENTS + World.MAX_POP * 2,
+		"grid_cells": N * N, "geometry_builds": geometry_builds, "instance_uploads": instance_uploads,
+		"texture_uploads": texture_uploads, "upload_bytes": upload_bytes, "transport_steps": transport_steps,
+		"last_step_usec": last_step_usec, "peak_step_usec": peak_step_usec, "last_upload_usec": last_upload_usec,
+		"dropped_steps": dropped_steps, "authored_operations": authored_operations.size(),
+		"observation": coupling_observation(), "tier": _tier, "procedural": true,
+		"reverse": "stateful living history freezes; authored reset is supported"}
+
+
+func _ensure_resources() -> void:
+	if _strands != null:
+		return
+	_fiber_material = ShaderMaterial.new()
+	_fiber_material.shader = FiberShader
+	_film_material = ShaderMaterial.new()
+	_film_material.shader = FilmShader
+	_canopy_material = ShaderMaterial.new()
+	_canopy_material.shader = FilmShader
+	_canopy_material.set_shader_parameter("canopy", true)
+	var ribbon := _ribbon_mesh()
+	_strands = _buffer("PersistentLivingFilaments", MAX_SEGMENTS, ribbon, _fiber_material)
+	_stems = _buffer("ExcitableStems", World.MAX_POP, ribbon, _fiber_material)
+	_canopies = _buffer("GrowthDepositedOpticalCanopies", World.MAX_POP, _grid_mesh(16, 16), _canopy_material)
+	_terrain = MeshInstance3D.new()
+	_terrain.name = "PersistentDepositionMembrane"
+	_terrain.mesh = _grid_mesh(64, 40)
+	_terrain.material_override = _film_material
+	_terrain.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_terrain.custom_aabb = AABB(Vector3(-12, -9, -5), Vector3(24, 18, 10))
+	add_child(_terrain)
+	_state_image = Image.create(N, N, false, Image.FORMAT_RGBAF)
+	_state_texture = ImageTexture.create_from_image(_state_image)
+	_film_material.set_shader_parameter("state_texture", _state_texture)
+	_canopy_material.set_shader_parameter("state_texture", _state_texture)
+	geometry_builds += 3
+
+
+func _buffer(label: String, capacity: int, mesh: Mesh, material: Material) -> MultiMeshInstance3D:
+	var instance := MultiMeshInstance3D.new()
+	instance.name = label
+	instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	instance.material_override = material
+	instance.custom_aabb = AABB(Vector3(-12, -9, -5), Vector3(24, 18, 10))
+	var mm := MultiMesh.new()
+	mm.transform_format = MultiMesh.TRANSFORM_3D
+	mm.use_custom_data = true
+	mm.instance_count = capacity
+	mm.visible_instance_count = 0
+	mm.mesh = mesh
+	instance.multimesh = mm
+	add_child(instance)
+	return instance
+
+
+func _ribbon_mesh() -> ArrayMesh:
+	var vertices := PackedVector3Array()
+	var uv := PackedVector2Array()
+	var indices := PackedInt32Array()
+	for j in range(9):
+		for side in range(2):
+			vertices.append(Vector3(0, float(j) / 8.0, 0))
+			uv.append(Vector2(float(j) / 8.0, float(side)))
+		if j < 8:
+			var k := j * 2
+			indices.append_array(PackedInt32Array([k, k + 1, k + 2, k + 1, k + 3, k + 2]))
+	return _mesh(vertices, uv, indices)
+
+
+func _grid_mesh(columns: int, rows: int) -> ArrayMesh:
+	var vertices := PackedVector3Array()
+	var uv := PackedVector2Array()
+	var indices := PackedInt32Array()
+	for y in range(rows + 1):
+		for x in range(columns + 1):
+			var q := Vector2(float(x) / columns, float(y) / rows)
+			vertices.append(Vector3(q.x - 0.5, 0.5 - q.y, 0))
+			uv.append(q)
+			if x < columns and y < rows:
+				var k := y * (columns + 1) + x
+				indices.append_array(PackedInt32Array([k, k + 1, k + columns + 1, k + 1, k + columns + 2, k + columns + 1]))
+	return _mesh(vertices, uv, indices)
+
+
+func _mesh(vertices: PackedVector3Array, uv: PackedVector2Array, indices: PackedInt32Array) -> ArrayMesh:
+	var arrays: Array = []
+	arrays.resize(Mesh.ARRAY_MAX)
+	arrays[Mesh.ARRAY_VERTEX] = vertices
+	arrays[Mesh.ARRAY_TEX_UV] = uv
+	arrays[Mesh.ARRAY_INDEX] = indices
+	var mesh := ArrayMesh.new()
+	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+	return mesh
+
+
+func _terrain_height(p: Vector2) -> float:
+	return _height * (0.18 * sin(p.x * 9.0 + p.y * 6.0) + 0.11 * cos(p.y * 12.0 - p.x * 3.0)) - 0.65
+
+
+func _branch_point(p: Vector2, organism: Dictionary) -> Vector3:
+	var rise := minf(p.distance_to(organism.p) * 3.2, 0.8)
+	return domain_point(p, _terrain_height(p) + _height * (0.12 + rise + 0.07 * sin(p.x * 26.0 + p.y * 22.0 + float(organism.id))))
+
+
+func _segment_transform(a: Vector3, b: Vector3, bend_scale: float = 1.0) -> Transform3D:
+	var delta := b - a
+	var length_value := maxf(0.00001, delta.length())
+	var direction := delta / length_value
+	if direction.length_squared() < 0.1:
+		direction = Vector3.UP
+	var basis := Basis(Quaternion(Vector3.UP, direction)) * Basis.from_scale(Vector3(bend_scale, length_value, bend_scale))
+	return Transform3D(basis, a)
+
+
+func _upload_geometry() -> void:
+	var started := Time.get_ticks_usec()
+	segment_count = 0
+	stem_count = 0
+	canopy_count = 0
+	var stride: int = 2 if _tier == 0 else 1
+	for o in world.organisms:
+		var energy := clampf(float(o.energy), 0.0, 1.0)
+		var excited := clampf(float(o.excited), 0.0, 1.0)
+		var seed_phase := fposmod(float(o.lineage) * 0.6180339, 1.0)
+		var phase := float(o.phase) / TAU
+		var custom := Color(seed_phase, energy, excited, phase)
+		var root_point := domain_point(o.p, _terrain_height(o.p))
+		var lift := _height * (0.18 + energy * 0.35 + (0.32 if o.kind == 3 else 0.0))
+		var head_point := root_point + Vector3(0.08 * sin(float(o.id)), 0.06 * cos(float(o.id)), lift)
+		if stem_count < World.MAX_POP:
+			_stems.multimesh.set_instance_transform(stem_count, _segment_transform(root_point, head_point, 0.24))
+			_stems.multimesh.set_instance_custom_data(stem_count, custom)
+			stem_count += 1
+		if o.kind == 0:
+			for i in range(0, o.segments.size() - 1, 2 * stride):
+				if segment_count >= MAX_SEGMENTS:
+					break
+				var a := _branch_point(o.segments[i], o)
+				var b := _branch_point(o.segments[i + 1], o)
+				_strands.multimesh.set_instance_transform(segment_count, _segment_transform(a, b, 0.3))
+				_strands.multimesh.set_instance_custom_data(segment_count, custom)
+				segment_count += 1
+		elif o.kind == 1:
+			for i in range(1, o.trail.size(), stride):
+				if segment_count >= MAX_SEGMENTS:
+					break
+				var a := domain_point(o.trail[i - 1], _terrain_height(o.trail[i - 1]) + lift)
+				var b := domain_point(o.trail[i], _terrain_height(o.trail[i]) + lift)
+				_strands.multimesh.set_instance_transform(segment_count, _segment_transform(a, b, 0.17))
+				_strands.multimesh.set_instance_custom_data(segment_count, custom)
+				segment_count += 1
+		if canopy_count < World.MAX_POP:
+			var radius := 0.10 + energy * 0.22
+			if o.kind == 0:
+				radius += minf(float(o.segments.size()) * 0.002, 0.25)
+			elif o.kind == 2:
+				radius += float(o.radius) * 5.4
+			elif o.kind == 3:
+				radius = 0.10 + excited * 0.13
+			var basis := Basis.from_scale(Vector3(radius * 2.0, radius * 2.0, radius))
+			_canopies.multimesh.set_instance_transform(canopy_count, Transform3D(basis, head_point))
+			_canopies.multimesh.set_instance_custom_data(canopy_count, custom)
+			canopy_count += 1
+	_strands.multimesh.visible_instance_count = segment_count
+	_stems.multimesh.visible_instance_count = stem_count
+	_canopies.multimesh.visible_instance_count = canopy_count
+	instance_uploads += 1
+	upload_bytes += (segment_count + stem_count + canopy_count) * 64
+	last_upload_usec = Time.get_ticks_usec() - started
+
+
+func _upload_state() -> void:
+	for y in range(N):
+		for x in range(N):
+			var i := y * N + x
+			_state_image.set_pixel(x, y, Color(world.resource[i], world.signal_field[i], deposit[i], scars[i]))
+	_state_texture.update(_state_image)
+	texture_uploads += 1
+	upload_bytes += N * N * 16
+
+
+func _apply_materials() -> void:
+	var mode_index := MODES.find(str(config.mode))
+	Bridge.set_uniform(_fiber_material, "life_time", elapsed, _fiber_cache)
+	Bridge.set_uniform(_fiber_material, "mode", mode_index, _fiber_cache)
+	Bridge.set_uniform(_fiber_material, "storm", float(parameters.storm), _fiber_cache)
+	Bridge.set_uniform(_fiber_material, "flow", float(parameters.flow), _fiber_cache)
+	Bridge.set_uniform(_fiber_material, "temperature", float(parameters.temperature), _fiber_cache)
+	Bridge.set_uniform(_fiber_material, "line_width", 0.58 if _tier == 0 else 0.72, _fiber_cache)
+	for pair in [[_film_material, _film_cache], [_canopy_material, _canopy_cache]]:
+		var material: ShaderMaterial = pair[0]
+		var cache: Dictionary = pair[1]
+		Bridge.set_uniform(material, "life_time", elapsed, cache)
+		Bridge.set_uniform(material, "mode", mode_index, cache)
+		Bridge.set_uniform(material, "domain_extent", _extent, cache)
+		Bridge.set_uniform(material, "terrain_height", _height, cache)
+		Bridge.set_uniform(material, "film_amount", float(config.film), cache)
+		Bridge.set_uniform(material, "storm", float(parameters.storm), cache)
+		Bridge.set_uniform(material, "temperature", float(parameters.temperature), cache)
+		Bridge.set_uniform(material, "tension", float(parameters.tension), cache)
+	_canopies.visible = mode_index != 0 and (_tier > 0 or mode_index == 2)
