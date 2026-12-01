@@ -1,0 +1,95 @@
+{
+  "artifact_id": 15445435373,
+  "artifacts": {
+    "README.md": {
+      "bytes": 3387,
+      "sha256": "82c75d5169de2afc2cf215b748a4f296004b1cf63725b49c7706faf7946ca482"
+    },
+    "field-response.json": {
+      "bytes": 4531,
+      "sha256": "9f2ef4855ff0b8f19b656211d3384179a2219f255e1e42dfb19720970abff415"
+    },
+    "gui-phenomena.json": {
+      "bytes": 10313,
+      "sha256": "8d81ef9478b07044453fa75f6d00694d26bf4c33ba78aa733472ababdcf1aaf3"
+    },
+    "independent-archive-verification.json": {
+      "bytes": 2356,
+      "sha256": "b0bad486dc80f87f47688015ec94ba3bb8aa0c2a1700323d0b134e7d2cfdc9ec"
+    },
+    "optical-graphics.json": {
+      "bytes": 327,
+      "sha256": "355bca5eb64ecc7f97469c340e40210a081206b4dee017cfec9239cd17ce85be"
+    },
+    "optical-witness-engine.log": {
+      "bytes": 4520,
+      "sha256": "95b50ffe584322967e6a70c3aafcb2d1a0fbe17b0372718cb4d24f29a501a572"
+    },
+    "phenomena-soak.json": {
+      "bytes": 50722,
+      "sha256": "e27c46edce4c3e1fe7c32f4f0bbc4a9a2e7a306c387f004854cdeffe0887ca9e"
+    },
+    "qualification.json": {
+      "bytes": 450011,
+      "sha256": "59e7ea6f39c03af29738abc1354c16e472da1fb32384085a9b69bd7517bc8b48"
+    },
+    "scene-performance.md": {
+      "bytes": 1728,
+      "sha256": "abd8bb2cb3de8d8e092806a1fb1ce849b218a15e8ced13cdf66712a972d19026"
+    },
+    "scene-profiles.json": {
+      "bytes": 39403,
+      "sha256": "ca3f247d9cfc60e253412c2893f196e58e18939302f6a803f75ce4da74018d8e"
+    },
+    "volume-comparison.json": {
+      "bytes": 14638,
+      "sha256": "39b32ce1c616e7a5bb2856604f485fdeccc6b866819db291980bbdac95dad9d0"
+    },
+    "volume/phenomena-volume-tier--1-engine.log": {
+      "bytes": 1133,
+      "sha256": "d7691ac77a597992328336859df590d60a3acff19d9ad9e57da8df9dae3e24d5"
+    },
+    "volume/phenomena-volume-tier--1.json": {
+      "bytes": 56431,
+      "sha256": "d9b8ee2fe64d18bd1bac7d67ecb4a450497f780ac9025eb8bba5dc952f63f06a"
+    },
+    "volume/phenomena-volume-tier-0-engine.log": {
+      "bytes": 1132,
+      "sha256": "5d84764282324fcc7dafe8e3ef350fc3ff43a0b849a291137b0c3e86f5417a01"
+    },
+    "volume/phenomena-volume-tier-0.json": {
+      "bytes": 56428,
+      "sha256": "4d64515a7ddff8f23dd4548434895c1e32aac5d7b48c669ab590be21b92e8c04"
+    },
+    "volume/phenomena-volume-tier-1-engine.log": {
+      "bytes": 1132,
+      "sha256": "37a9c548f9c853ad2cff684e46eb919b43542baa7eeac879793a328b66141b56"
+    },
+    "volume/phenomena-volume-tier-1.json": {
+      "bytes": 56429,
+      "sha256": "da4041b802bb849c1be064ccf6a1694f1a57d9c5e46b70f9f24ef0805f41913c"
+    },
+    "volume/phenomena-volume-tier-2-engine.log": {
+      "bytes": 1132,
+      "sha256": "3c70ab9c0093e58a1dce16c63b8e66b692d98277e8ec8ad95113f08d8c1f2ba8"
+    },
+    "volume/phenomena-volume-tier-2.json": {
+      "bytes": 56406,
+      "sha256": "78e2de06a5f27386e1c6b551fe732293c4d34c5644651e5c8627ee51a49b97fb"
+    }
+  },
+  "disposition": "Passing baseline; superseded by ab7cc9df4a9349252b798e9b726e081acdc32f28; Draft/HOLD",
+  "inner_bytes": 39217426,
+  "inner_sha256": "6d14c0d669ac6d30b9da0ff53a5b0b34f67a6eb421c18d9dd8aa82e1757514a1",
+  "outer_bytes": 72721519,
+  "outer_sha256": "b021e24ea1b006488719c26063a44b0dda741ded7ab2605fba33534a9aaad28b",
+  "passed_stages": 132,
+  "physical_owner_acceptance": false,
+  "recorded_at_utc": "2026-12-01T02:23:34.763551+00:00",
+  "schema": "xenovection.phenomena.windows-evidence-custody.v1",
+  "source_qualification_status": "PASS",
+  "source_run": 46553284106,
+  "source_sha": "b891be6c46e4fc9376d96b12980b8566c0fa0dc5",
+  "tree_sha": "a24f3c628d93d60a5880da3be0e18d31724714a1",
+  "verifier_source_blob": "fcf575a5ea928c2c7b07b6a2cf69eabfd428ad6c"
+}

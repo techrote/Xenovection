@@ -1,0 +1,505 @@
+{
+  "controls": {
+    "all_vsync_enabled_fallback": true,
+    "identical_camera": true,
+    "identical_clocks": true,
+    "identical_field": true,
+    "identical_global_tier": true,
+    "identical_optical_field_samples": true,
+    "identical_optical_film": true,
+    "identical_optical_fixed_steps": true,
+    "identical_optical_geometry_builds": true,
+    "identical_optical_grid_cells": true,
+    "identical_optical_history_mean": true,
+    "identical_optical_history_peak": true,
+    "identical_optical_layers": true,
+    "identical_phenomena_ticks": true,
+    "identical_render_target_pixels": true,
+    "identical_samples": true,
+    "identical_viewport": true,
+    "one_extra_volume_draw": true,
+    "strict_16_28_40_steps": true
+  },
+  "limits": [
+    "Actual target is 1000x625; logical canvas is 1440x900.",
+    "All engine logs report VSync Enabled fallback despite a disable request.",
+    "Wall timings include scheduling and presentation; software Vulkan timestamps are not TITAN RTX measurements.",
+    "Full optical grid digests are not in profiles; matching moments/counters and fixed seeded prewarm support this controlled comparison.",
+    "Opaque-depth clipping does not implement transparent multi-hit transport."
+  ],
+  "rows": [
+    {
+      "application_update": {
+        "max_ms": 1.419,
+        "mean_ms": 0.926622222222222,
+        "p50_ms": 0.912,
+        "p95_ms": 1.205,
+        "p99_ms": 1.419
+      },
+      "camera": {
+        "distance": 14.5,
+        "fov": 48.0,
+        "pitch": 0.18,
+        "pivot": {
+          "_type": "v3",
+          "value": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "position": {
+          "_type": "v3",
+          "value": [
+            -4.4875226020813,
+            2.59592866897583,
+            13.5415391921997
+          ]
+        },
+        "yaw": -0.32
+      },
+      "clocks": {
+        "displacement": 3.99999999999999,
+        "filament": 3.99999999999999,
+        "normal": 3.99999999999999,
+        "palette": 3.99999999999999,
+        "sky": 3.99999999999999
+      },
+      "draw_calls_3d": 1,
+      "engine_log": "phenomena-volume-tier--1-engine.log",
+      "engine_log_sha256": "d7691ac77a597992328336859df590d60a3acff19d9ad9e57da8df9dae3e24d5",
+      "field": {
+        "elapsed": 4.0,
+        "geometry_builds": 1,
+        "line_count": 72,
+        "segments": 96,
+        "state_digest": "23f4469c85100b2ed6808ae673a41e456f2d39fa12189cfbaa2236fd3d9faa22",
+        "transport_time": 6.7150260726391,
+        "triangles": 22016,
+        "vertices": 18193
+      },
+      "global_tier": 1,
+      "optical": {
+        "field_samples": 23040,
+        "film": false,
+        "fixed_steps": 40,
+        "geometry_builds": 1,
+        "grid_cells": 576,
+        "history_mean": 0.039367748048713,
+        "history_peak": 0.0603916912863646,
+        "layers": 0,
+        "tier": 0,
+        "volume_proxy_count": 0
+      },
+      "phenomena_ticks": 120,
+      "platform": {
+        "api": "1.4.363",
+        "cpu": "AMD EPYC 9V45 96-Core Processor",
+        "device": "llvmpipe (LLVM 23.1.6, 256 bits)",
+        "display": "Windows",
+        "driver": "vulkan",
+        "godot": "4.7.2-stable (official)",
+        "headless": false,
+        "logical_processors": 4,
+        "os": "Windows",
+        "rendering_method": "forward_plus",
+        "software_device": true,
+        "software_threads_environment": "4"
+      },
+      "profile": "phenomena-volume-tier--1.json",
+      "profile_sha256": "d9b8ee2fe64d18bd1bac7d67ecb4a450497f780ac9025eb8bba5dc952f63f06a",
+      "raymarch_steps": 0,
+      "render_cpu": {
+        "max_ms": 0.224000003576279,
+        "mean_ms": 0.170622222309642,
+        "p50_ms": 0.168999994397163,
+        "p95_ms": 0.190000007152557,
+        "p99_ms": 0.224000003576279
+      },
+      "render_gpu": {
+        "max_ms": 12.4989995956421,
+        "mean_ms": 11.8936777962579,
+        "p50_ms": 11.9309997558594,
+        "p95_ms": 12.414999961853,
+        "p99_ms": 12.4989995956421
+      },
+      "render_target_pixels": [
+        1000,
+        625
+      ],
+      "samples": 90,
+      "tier": -1,
+      "viewport": [
+        1440.0,
+        900.0
+      ],
+      "volume": false,
+      "vsync_fallback_lines": [
+        "WARNING: The requested V-Sync mode Disabled is not available. Falling back to V-Sync mode Enabled."
+      ],
+      "wall_frame": {
+        "max_ms": 15.821,
+        "mean_ms": 15.0350555555556,
+        "p50_ms": 15.007,
+        "p95_ms": 15.666,
+        "p99_ms": 15.821
+      }
+    },
+    {
+      "application_update": {
+        "max_ms": 2.365,
+        "mean_ms": 1.62897777777778,
+        "p50_ms": 1.574,
+        "p95_ms": 2.002,
+        "p99_ms": 2.365
+      },
+      "camera": {
+        "distance": 14.5,
+        "fov": 48.0,
+        "pitch": 0.18,
+        "pivot": {
+          "_type": "v3",
+          "value": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "position": {
+          "_type": "v3",
+          "value": [
+            -4.4875226020813,
+            2.59592866897583,
+            13.5415391921997
+          ]
+        },
+        "yaw": -0.32
+      },
+      "clocks": {
+        "displacement": 3.99999999999999,
+        "filament": 3.99999999999999,
+        "normal": 3.99999999999999,
+        "palette": 3.99999999999999,
+        "sky": 3.99999999999999
+      },
+      "draw_calls_3d": 2,
+      "engine_log": "phenomena-volume-tier-0-engine.log",
+      "engine_log_sha256": "5d84764282324fcc7dafe8e3ef350fc3ff43a0b849a291137b0c3e86f5417a01",
+      "field": {
+        "elapsed": 4.0,
+        "geometry_builds": 1,
+        "line_count": 72,
+        "segments": 96,
+        "state_digest": "23f4469c85100b2ed6808ae673a41e456f2d39fa12189cfbaa2236fd3d9faa22",
+        "transport_time": 6.7150260726391,
+        "triangles": 22016,
+        "vertices": 18193
+      },
+      "global_tier": 1,
+      "optical": {
+        "field_samples": 23040,
+        "film": false,
+        "fixed_steps": 40,
+        "geometry_builds": 1,
+        "grid_cells": 576,
+        "history_mean": 0.039367748048713,
+        "history_peak": 0.0603916912863646,
+        "layers": 0,
+        "tier": 0,
+        "volume_proxy_count": 1
+      },
+      "phenomena_ticks": 120,
+      "platform": {
+        "api": "1.4.363",
+        "cpu": "AMD EPYC 9V45 96-Core Processor",
+        "device": "llvmpipe (LLVM 23.1.6, 256 bits)",
+        "display": "Windows",
+        "driver": "vulkan",
+        "godot": "4.7.2-stable (official)",
+        "headless": false,
+        "logical_processors": 4,
+        "os": "Windows",
+        "rendering_method": "forward_plus",
+        "software_device": true,
+        "software_threads_environment": "4"
+      },
+      "profile": "phenomena-volume-tier-0.json",
+      "profile_sha256": "4d64515a7ddff8f23dd4548434895c1e32aac5d7b48c669ab590be21b92e8c04",
+      "raymarch_steps": 16,
+      "render_cpu": {
+        "max_ms": 0.267000012159348,
+        "mean_ms": 0.184655555776755,
+        "p50_ms": 0.181999995708466,
+        "p95_ms": 0.20400000166893,
+        "p99_ms": 0.267000012159348
+      },
+      "render_gpu": {
+        "max_ms": 58.0999984741211,
+        "mean_ms": 45.7384224785699,
+        "p50_ms": 45.7970008850098,
+        "p95_ms": 47.2680015563965,
+        "p99_ms": 58.0999984741211
+      },
+      "render_target_pixels": [
+        1000,
+        625
+      ],
+      "samples": 90,
+      "tier": 0,
+      "viewport": [
+        1440.0,
+        900.0
+      ],
+      "volume": true,
+      "vsync_fallback_lines": [
+        "WARNING: The requested V-Sync mode Disabled is not available. Falling back to V-Sync mode Enabled."
+      ],
+      "wall_frame": {
+        "max_ms": 62.529,
+        "mean_ms": 49.6402777777778,
+        "p50_ms": 49.699,
+        "p95_ms": 51.151,
+        "p99_ms": 62.529
+      }
+    },
+    {
+      "application_update": {
+        "max_ms": 2.561,
+        "mean_ms": 1.98671111111111,
+        "p50_ms": 1.943,
+        "p95_ms": 2.377,
+        "p99_ms": 2.561
+      },
+      "camera": {
+        "distance": 14.5,
+        "fov": 48.0,
+        "pitch": 0.18,
+        "pivot": {
+          "_type": "v3",
+          "value": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "position": {
+          "_type": "v3",
+          "value": [
+            -4.4875226020813,
+            2.59592866897583,
+            13.5415391921997
+          ]
+        },
+        "yaw": -0.32
+      },
+      "clocks": {
+        "displacement": 3.99999999999999,
+        "filament": 3.99999999999999,
+        "normal": 3.99999999999999,
+        "palette": 3.99999999999999,
+        "sky": 3.99999999999999
+      },
+      "draw_calls_3d": 2,
+      "engine_log": "phenomena-volume-tier-1-engine.log",
+      "engine_log_sha256": "37a9c548f9c853ad2cff684e46eb919b43542baa7eeac879793a328b66141b56",
+      "field": {
+        "elapsed": 4.0,
+        "geometry_builds": 1,
+        "line_count": 72,
+        "segments": 96,
+        "state_digest": "23f4469c85100b2ed6808ae673a41e456f2d39fa12189cfbaa2236fd3d9faa22",
+        "transport_time": 6.7150260726391,
+        "triangles": 22016,
+        "vertices": 18193
+      },
+      "global_tier": 1,
+      "optical": {
+        "field_samples": 23040,
+        "film": false,
+        "fixed_steps": 40,
+        "geometry_builds": 1,
+        "grid_cells": 576,
+        "history_mean": 0.039367748048713,
+        "history_peak": 0.0603916912863646,
+        "layers": 0,
+        "tier": 1,
+        "volume_proxy_count": 1
+      },
+      "phenomena_ticks": 120,
+      "platform": {
+        "api": "1.4.363",
+        "cpu": "AMD EPYC 9V45 96-Core Processor",
+        "device": "llvmpipe (LLVM 23.1.6, 256 bits)",
+        "display": "Windows",
+        "driver": "vulkan",
+        "godot": "4.7.2-stable (official)",
+        "headless": false,
+        "logical_processors": 4,
+        "os": "Windows",
+        "rendering_method": "forward_plus",
+        "software_device": true,
+        "software_threads_environment": "4"
+      },
+      "profile": "phenomena-volume-tier-1.json",
+      "profile_sha256": "da4041b802bb849c1be064ccf6a1694f1a57d9c5e46b70f9f24ef0805f41913c",
+      "raymarch_steps": 28,
+      "render_cpu": {
+        "max_ms": 0.201000006437302,
+        "mean_ms": 0.180544443994098,
+        "p50_ms": 0.178999995708466,
+        "p95_ms": 0.19499999833107,
+        "p99_ms": 0.201000006437302
+      },
+      "render_gpu": {
+        "max_ms": 77.4820022583008,
+        "mean_ms": 68.7092998928494,
+        "p50_ms": 68.4670028686523,
+        "p95_ms": 69.9690017700195,
+        "p99_ms": 77.4820022583008
+      },
+      "render_target_pixels": [
+        1000,
+        625
+      ],
+      "samples": 90,
+      "tier": 1,
+      "viewport": [
+        1440.0,
+        900.0
+      ],
+      "volume": true,
+      "vsync_fallback_lines": [
+        "WARNING: The requested V-Sync mode Disabled is not available. Falling back to V-Sync mode Enabled."
+      ],
+      "wall_frame": {
+        "max_ms": 81.942,
+        "mean_ms": 72.9902333333333,
+        "p50_ms": 72.772,
+        "p95_ms": 74.39,
+        "p99_ms": 81.942
+      }
+    },
+    {
+      "application_update": {
+        "max_ms": 2.866,
+        "mean_ms": 2.34163333333333,
+        "p50_ms": 2.31,
+        "p95_ms": 2.73,
+        "p99_ms": 2.866
+      },
+      "camera": {
+        "distance": 14.5,
+        "fov": 48.0,
+        "pitch": 0.18,
+        "pivot": {
+          "_type": "v3",
+          "value": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "position": {
+          "_type": "v3",
+          "value": [
+            -4.4875226020813,
+            2.59592866897583,
+            13.5415391921997
+          ]
+        },
+        "yaw": -0.32
+      },
+      "clocks": {
+        "displacement": 3.99999999999999,
+        "filament": 3.99999999999999,
+        "normal": 3.99999999999999,
+        "palette": 3.99999999999999,
+        "sky": 3.99999999999999
+      },
+      "draw_calls_3d": 2,
+      "engine_log": "phenomena-volume-tier-2-engine.log",
+      "engine_log_sha256": "3c70ab9c0093e58a1dce16c63b8e66b692d98277e8ec8ad95113f08d8c1f2ba8",
+      "field": {
+        "elapsed": 4.0,
+        "geometry_builds": 1,
+        "line_count": 72,
+        "segments": 96,
+        "state_digest": "23f4469c85100b2ed6808ae673a41e456f2d39fa12189cfbaa2236fd3d9faa22",
+        "transport_time": 6.7150260726391,
+        "triangles": 22016,
+        "vertices": 18193
+      },
+      "global_tier": 1,
+      "optical": {
+        "field_samples": 23040,
+        "film": false,
+        "fixed_steps": 40,
+        "geometry_builds": 1,
+        "grid_cells": 576,
+        "history_mean": 0.039367748048713,
+        "history_peak": 0.0603916912863646,
+        "layers": 0,
+        "tier": 2,
+        "volume_proxy_count": 1
+      },
+      "phenomena_ticks": 120,
+      "platform": {
+        "api": "1.4.363",
+        "cpu": "AMD EPYC 9V45 96-Core Processor",
+        "device": "llvmpipe (LLVM 23.1.6, 256 bits)",
+        "display": "Windows",
+        "driver": "vulkan",
+        "godot": "4.7.2-stable (official)",
+        "headless": false,
+        "logical_processors": 4,
+        "os": "Windows",
+        "rendering_method": "forward_plus",
+        "software_device": true,
+        "software_threads_environment": "4"
+      },
+      "profile": "phenomena-volume-tier-2.json",
+      "profile_sha256": "78e2de06a5f27386e1c6b551fe732293c4d34c5644651e5c8627ee51a49b97fb",
+      "raymarch_steps": 40,
+      "render_cpu": {
+        "max_ms": 0.235999996066093,
+        "mean_ms": 0.187466666332881,
+        "p50_ms": 0.184999992966652,
+        "p95_ms": 0.205000003695488,
+        "p99_ms": 0.235999996066093
+      },
+      "render_gpu": {
+        "max_ms": 91.75,
+        "mean_ms": 89.688744269477,
+        "p50_ms": 89.6539993286133,
+        "p95_ms": 91.0169982910156,
+        "p99_ms": 91.75
+      },
+      "render_target_pixels": [
+        1000,
+        625
+      ],
+      "samples": 90,
+      "tier": 2,
+      "viewport": [
+        1440.0,
+        900.0
+      ],
+      "volume": true,
+      "vsync_fallback_lines": [
+        "WARNING: The requested V-Sync mode Disabled is not available. Falling back to V-Sync mode Enabled."
+      ],
+      "wall_frame": {
+        "max_ms": 98.219,
+        "mean_ms": 94.3546888888889,
+        "p50_ms": 94.344,
+        "p95_ms": 95.632,
+        "p99_ms": 98.219
+      }
+    }
+  ],
+  "schema": "xenovection.phenomena.volume-review.v1",
+  "scope": "Software Vulkan cost comparison; no physical GPU or owner acceptance",
+  "source_sha": "b891be6c46e4fc9376d96b12980b8566c0fa0dc5",
+  "status": "PASS",
+  "tree_sha": "a24f3c628d93d60a5880da3be0e18d31724714a1"
+}

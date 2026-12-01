@@ -1,6 +1,6 @@
 # PHENOMENA-RENAISSANCE-001
 
-**Draft/HOLD — cloud development; owner Windows 11 / TITAN RTX visual and performance acceptance remains pending.**
+**Draft/HOLD — implemented candidate; owner Windows 11 / TITAN RTX visual and performance acceptance remains pending.**
 
 ## Source decision
 
@@ -51,7 +51,7 @@ history in order. Source data and its registry remain authoritative.
 | Scene | Behaviour and composition | Candidate disposition |
 | --- | --- | --- |
 | Vortex Lattice | Orbiting analytical cores, tidal filament skeleton and restrained field-shaped haze | PROMOTE |
-| Atmospheric River | Long advected fronts, layered fine fibres and directional density | PROMOTE |
+| Atmospheric River | Five coherent moving transport bands with depth-separated fibre bundles | CANDIDATE: strands merge into broad bright ribbons |
 | Pressure Garden | Pressure-deformed membrane above living growth and deposited history | PROMOTE |
 | Dendritic Tide | Persistent resource-fed branching, tidal transport, carving and recovery | PROMOTE |
 | Glass Mycelium | Colony filaments and translucent membranes alter local optical deposition | CANDIDATE: film/branch balance |
@@ -69,12 +69,16 @@ looked decorative and failed to reveal the shared field. The retained density
 samples actual field circulation. Increasing particle count or palette variants
 was not used to manufacture additional gallery entries.
 
-Development image review found Dendritic Tide's branching and Colony Front's
-territories particularly legible. The shared perforated film can dominate Glass
-Mycelium and Spectral Reef, and the bright river bands can compete with the
-living detail in Luminous Estuary. These are retained candidates for evaluation,
-not twelve equally successful visual families. The final hosted gallery must
-be reviewed separately from earlier component captures.
+The successful native Windows baseline at `b891be6c46e4fc9376d96b12980b8566c0fa0dc5`
+was inspected as both contact sheets and original 1000-by-625 captures.
+Dendritic Tide's branching and Colony Front's territories are particularly
+legible. Vortex Lattice, Pressure Garden and Optical Bloom also earn promotion
+within this candidate. Atmospheric River's transport mechanism is useful, but
+its five bright bands merge the fine strands in the default standalone view.
+The shared perforated film dominates Glass Mycelium and Spectral Reef, and the
+bright river bands compete with living detail in Luminous Estuary. These remain
+candidates, not twelve equally successful visual families. The corrected final
+application's gallery must be inspected against its own receipt.
 
 ### Persistent and bounded work
 
@@ -125,6 +129,24 @@ feel. Source data, derived observations and synthetic artistic mappings remain
 distinct. Scientific mode must suppress the new procedural presentation.
 
 ## Qualification status at this source checkpoint
+
+The latest completed full Windows campaign is
+[run 46553284106](https://github.com/techrote/Xenovection/actions/runs/46553284106):
+**132/132 steps PASS** on application
+`b891be6c46e4fc9376d96b12980b8566c0fa0dc5`, tree
+`a24f3c628d93d60a5880da3be0e18d31724714a1`. This includes the corrected inherited
+input fixtures, source/extracted tests, native field and optical controls,
+all twelve scenes and the bounded volume comparison. Independent archive
+inspection verified all 106 payload hashes, 37 scenes and 24 indexed patches.
+
+The final interaction/recall corrections below belong to application
+`ab7cc9df4a9349252b798e9b726e081acdc32f28`, tree
+`e682a5e7e7ae546b9d0576f8ac1ff5cee5d1cb18`. Its full Windows
+[run 46557504481](https://github.com/techrote/Xenovection/actions/runs/46557504481)
+is still pending at this report checkpoint. The baseline pass does not qualify
+that newer source.
+
+### Earlier failed campaign and correction
 
 The first exact-build Windows campaign used application commit
 `dcb89dea4db486947c83a2e6c4e30f909f33c3a9`, tree

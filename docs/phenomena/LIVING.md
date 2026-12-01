@@ -4,6 +4,8 @@
 
 ## Four behaviours
 
+These are four behaviour modes and authored compositions built on one unchanged donor ecology solver. Different layouts, parameters, weather transport and optical layers produce different phenomena; they are not four independent numerical solvers.
+
 | Scene | What evolves | Useful intervention |
 | --- | --- | --- |
 | Dendritic Tide | Resource-fed branching spreads across a landscape, retreats during resource scarcity, and grows again. Deposited matter outlives individual branches. | Plant a new tip, carve across the branching front, and watch surviving structures redirect growth. |
@@ -11,7 +13,7 @@
 | Colony Front | Competing populations reproduce, inherit traits, build territories and leave lineage-aligned translucent lamellae. | Place resources beyond the leading edge, then disturb or carve a corridor through the territory. |
 | Signal Prairie · LAB | Excitable organisms propagate local activation followed by a refractory period. Fine stems reveal the excitation and recovery front. | Disturb a small region repeatedly, then allow recovery before striking again. |
 
-Dendritic Tide, Glass Mycelium and Colony Front are promoted into the renaissance candidate. Signal Prairie remains a deliberately strange LAB/gallery scene: its excitable mechanism is implemented, while its final artistic acceptance remains with the owner. Early round colony canopies were replaced by narrower, lineage-aligned lamellae because they obscured the fine structural vocabulary.
+Dendritic Tide and Colony Front are **PROMOTE**. Glass Mycelium is **CANDIDATE**: its mobile trails are distinct, but the perforated film dominates its silhouette and resembles Spectral Reef. Signal Prairie is **GALLERY / LAB**: its excitable mechanism is implemented, while its final artistic acceptance remains with the owner. The related Spectral Reef and Luminous Estuary compositions also remain **CANDIDATE**. These are curation decisions within a Draft/HOLD evaluator, not owner acceptance. Early round colony canopies were replaced by narrower, lineage-aligned lamellae because they obscured the fine structural vocabulary.
 
 ## Protected donor and new adapter
 
@@ -23,7 +25,7 @@ The donor supplies resource and signalling grids, competition, motion, alignment
 
 The adapter advances at 30 Hz. Every sixth tick, 64 analytical weather samples define a coarse velocity map; 1,024 bilinear backtraces transport the donor's resource and signal fields. Moving organisms also receive bounded weather drift. This coupling changes simulation inputs and organism positions, rather than only swaying rendered geometry. Structural deposition remains attached to the landscape.
 
-A slow synthetic season changes resource supply. This introduces genuine growth, scarcity and recovery within the bounded donor model. A local 60-second development run observed 1,967 branch segments at 15 seconds, 720 at 40 seconds and 1,845 at 55 seconds; deposition remained approximately 0.149 at the retreat trough. Those are a development witness of mechanism, not a biological calibration or an exact-final-build performance claim.
+A slow synthetic season changes resource supply. This introduces growth, scarcity and regrowth from surviving organisms within the bounded donor model; it does not introduce autonomous recovery after complete extinction. A local 60-second development run observed 1,967 branch segments at 15 seconds, 720 at 40 seconds and 1,845 at 55 seconds; deposition remained approximately 0.149 at the retreat trough. Those are a development witness of mechanism, not a biological calibration or an exact-final-build performance claim.
 
 The life-to-optics interface is read-only:
 
@@ -62,7 +64,7 @@ GROWTH controls donor growth. DENSITY affects resource supply and presentation. 
 
 Interactions use the shared XY landscape plane, with Z used for visual depth. Camera rays resolve into this common plane before an operation is submitted. Plant creates donor organisms, Resource adds donor sources, Disturb perturbs signalling and excitable organisms, and Carve alters persistent living structure. Direct operations preserve the donor's existing population, source and plant limits.
 
-All modes begin with four resource sources, leaving twelve additional source slots within the donor's limit of sixteen. Dendritic Tide also begins with fifteen explicitly planted organisms, leaving seventeen additional authored plant slots within the donor's limit of thirty-two. Other modes start without authored plant entries. The population limit can reject a plant sooner. Rejected operations return false and are not recorded as successful authored work.
+All modes begin with four resource sources, leaving twelve additional source slots within the donor's limit of sixteen. Recipes using the dendritic mode, including Dendritic Tide and Spectral Reef, also begin with fifteen explicitly planted organisms, leaving seventeen additional authored plant slots within the donor's limit of thirty-two. Other modes start without authored plant entries. The population limit can reject a plant sooner. Rejected operations return false and are not recorded as successful authored work.
 
 Global pause and subsystem freeze preserve living history. Reverse freezes irreversible living state; it does not fabricate a backward simulation. Restart, recall and undo reconstruct the authored initial conditions and interventions. They do not restore an elapsed simulation checkpoint.
 
@@ -74,7 +76,7 @@ Plant and resource authoring entries remain consumed even after their organisms 
 
 ## Bounded paint strokes and replay
 
-The shared runtime provides `begin_stroke(tool, point, strength)`, `extend_stroke(point)` and `end_stroke()`. Each stroke chunk contains at most thirty-two accepted points and forms one undo unit. A longer drag starts a new chunk at the next accepted point without replaying the previous endpoint. Sixty-four chunks retain up to 2,048 samples. A stationary pointer does not consume additional points.
+The shared runtime provides `begin_stroke(tool, point, strength)`, `extend_stroke(point)` and `end_stroke()`. Each stroke chunk contains at most thirty-two accepted points and forms one undo unit. A longer drag starts a new chunk at the next accepted point without replaying the previous endpoint. Sixty-four chunks retain up to 2,048 samples; the undo stack retains the most recent twenty-four chunks. A stationary pointer does not consume additional points.
 
 A stroke record retains the legacy first `point` field and adds a bounded `points` array. Validation requires the first array element to equal `point`; every sample must be finite and within the shared planar bounds. Existing single-point records remain valid. Failed starts, failed extensions and exhausted source/plant slots add no authored sample or undo entry.
 
@@ -84,9 +86,28 @@ Undo removes the last bounded chunk and restarts from the retained authored hist
 
 ## Qualification and limits
 
-Following executor recovery, Godot 4.7.2 on Linux passed all 72 living contracts and all 54 stroke contracts against the recovered source, both with exit code zero. The maximum 2,048-point authored snapshot measured 93,872 UTF-8 bytes. Raw logs and receipts with SHA-256 hashes of the tested source files are retained under `evidence/phenomena-renaissance-001/living/` as `recovered-life-contracts.*` and `stroke-contracts.*`. These are headless numerical/authoring results. Earlier native cloud Vulkan inspection covered all four living scenes before the input recovery edits; the current source still needs the complete exact-head graphical and Windows qualification campaign.
+Historical recovery evidence: Godot 4.7.2 on Linux passed all 72 living contracts and the then-current 54 stroke contracts against the recovered source, both with exit code zero. The maximum 2,048-point authored snapshot measured 93,872 UTF-8 bytes. Raw logs and receipts with SHA-256 hashes of those tested source files are retained under `evidence/phenomena-renaissance-001/living/` as `recovered-life-contracts.*` and `stroke-contracts.*`. They remain source-bound headless numerical/authoring results; the later 112-check `ab7` receipt is described separately below.
 
 `tests/test_phenomena_strokes.gd` covers bounded chunking, real persistent scar effects, undo/redo/recall/restart, mixed legacy records, 101-point living interventions beyond the previous 64-sample limit, source/plant no-op rejection, a 2,048-point maximum snapshot below four MiB, and malformed point rejection. It is a headless numerical and authoring test. Native held-drag delivery belongs to the separate graphical input probe.
+
+### Native Windows baseline and visual curation
+
+Hosted Windows [run 46553284106](https://github.com/techrote/Xenovection/actions/runs/46553284106) completed successfully on application source `b891be6c46e4fc9376d96b12980b8566c0fa0dc5`, with all **132 qualification steps PASS**. The separate phenomena GUI probe passed **98 checks**. These counts describe different scopes. This is the completed baseline campaign, not qualification of the later corrective `ab7` source.
+
+Both native contact sheets and the six original 1,000-by-625 living-composition captures were inspected:
+
+| Composition | Disposition | Full-resolution finding |
+| --- | --- | --- |
+| Dendritic Tide | PROMOTE | Separated fine branching fronts, open negative space and restrained supporting flow give it the clearest living silhouette. |
+| Colony Front | PROMOTE | Asymmetric territory, fine branches, translucent lamellae and trailing arcs provide substantial structure and depth. The dense left cluster remains visually busy. |
+| Glass Mycelium | CANDIDATE | Looping mobile trails are distinct from Reef's branching front, but their repeated perforated rectangular film dominates a shared visual family. |
+| Spectral Reef | CANDIDATE | Fine branching remains substantial and visible; the perforated planar film competes with it and determines much of the silhouette. |
+| Signal Prairie | GALLERY / LAB | A distinct regular excitable instrument bed. Fine stems are visible, although horizontal field lines compete with their tips. Excitation and recovery require temporal evidence. |
+| Luminous Estuary | CANDIDATE | Rich layering and depth, but broad bright river ribbons partly conceal the quieter living structure. |
+
+No blank scene, missing geometry, missing pass or gross transparency failure was observed in these originals. Some fine lines show pixel-scale jaggedness at this capture resolution. The images establish neither temporal behaviour by themselves nor owner aesthetic, monitor or interaction acceptance.
+
+The final `ab7cc9df4a9349252b798e9b726e081acdc32f28` hosted Windows campaign, [run 46557504481](https://github.com/techrote/Xenovection/actions/runs/46557504481), is pending. Its source/extracted 112-check stroke receipts, native input results and visual evidence must be reported separately before substituting it for this baseline.
 
 ### Scripted long-run ecology limitation
 
@@ -99,7 +120,7 @@ The ten-simulated-minute Luminous Estuary soak exercised 45 scheduled Plant, Res
 | Zero-population samples among 61 observations | 11 | 31 |
 | Population at 600 simulated seconds | 0 | 0 |
 
-Times follow a ten-second application warm-up, with observations every ten simulated seconds. Later scheduled plants produced temporary recovery, rather than autonomous recolonisation. Windows living deposition fell from approximately 0.487 to 0.00584 while field and optical processes continued. Evidence: `windows-evidence/phenomena-soak.json` and `evidence/phenomena-renaissance-001/soak/source-soak.json`.
+Times follow a ten-second application warm-up, with observations every ten simulated seconds. Later scheduled plants produced temporary recovery, rather than autonomous recolonisation. Windows living deposition fell from approximately 0.487 to 0.00584 while field and optical processes continued. The Windows trajectory was verified again in the successful `b891` run 46553284106: 251 births, 287 deaths and all 45 scripted gestures accepted. Evidence: that artifact's `windows-evidence/phenomena-soak.json` and the historical Linux `evidence/phenomena-renaissance-001/soak/source-soak.json`. The soak covers ten simulated minutes through the application, not ten minutes of GPU uptime.
 
 This is a material candidate limitation for long unattended viewing of the tested Estuary composition. It does not establish fixed extinction times for other scenes, parameters or interventions. Cross-platform trajectories differ: the determinism contracts cover same-engine authored replay and equal-tick behaviour, not identical Linux/Windows lifecycles. Plant, Restart evolution and R provide distinct recovery choices; automatic recovery after complete extinction is not promised.
 
