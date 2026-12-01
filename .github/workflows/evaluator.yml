@@ -2,7 +2,7 @@ name: Windows evaluator
 
 on:
   push:
-    branches: [docs/xenovection-founding-charter, feature/synth-002-visual-instrument, integration/mainline-convergence-001]
+    branches: [docs/xenovection-founding-charter, feature/synth-002-visual-instrument, integration/mainline-convergence-001, renaissance/phenomena-renaissance-001]
     paths: [app/**, tests/**, tools/**, packaging/**, .gitattributes, .github/workflows/evaluator.yml]
   pull_request:
     branches: [main]
@@ -18,10 +18,10 @@ jobs:
     # exact-source campaign. No inherited test is skipped within that campaign.
     if: >-
       github.event_name == 'workflow_dispatch' ||
-      (github.event_name == 'pull_request' && github.head_ref != 'integration/mainline-convergence-001') ||
-      (github.event_name == 'push' && (github.ref_name != 'integration/mainline-convergence-001' || contains(github.event.head_commit.message, '[qualify]')))
+      (github.event_name == 'pull_request' && github.head_ref != 'integration/mainline-convergence-001' && github.head_ref != 'renaissance/phenomena-renaissance-001') ||
+      (github.event_name == 'push' && ((github.ref_name != 'integration/mainline-convergence-001' && github.ref_name != 'renaissance/phenomena-renaissance-001') || contains(github.event.head_commit.message, '[qualify]')))
     runs-on: windows-latest
-    timeout-minutes: 90
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
         with:
@@ -36,13 +36,17 @@ jobs:
       - name: Build and qualify exact evaluator
         shell: pwsh
         run: ./tools/windows_evaluator.ps1
+      - name: Prepare native capture contact sheets
+        if: always()
+        shell: pwsh
+        run: ./tools/preview_phenomena_captures.ps1
       - name: Upload application and qualification evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: Xenovection-Windows-${{ github.event.pull_request.head.sha || github.sha }}
           path: |
-            build/Xenovection-MAINLINE-CONVERGENCE-001-Windows-*.zip
+            build/Xenovection-PHENOMENA-RENAISSANCE-001-Windows-*.zip
             build/package-receipt.json
             build/windows-evidence/**
           if-no-files-found: error

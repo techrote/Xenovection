@@ -41,7 +41,9 @@ vec3 film_position(vec2 uv) {
 			+ history * coupling * 0.5 + layer_index * 0.24) * span;
 	}
 	if (form == 2) {
-		float defect = sin(length(q) * 2.2 - slow * 2.0 + atan(q.y, q.x) * 2.0);
+		float radius = length(q);
+		float angle = radius > 0.0001 ? atan(q.y, q.x) : 0.0;
+		float defect = sin(radius * 2.2 - slow * 2.0 + angle * 2.0);
 		return vec3(q, defect * (0.22 + tension * 0.75) + pressure * storm
 			+ history * 0.55 + layer_index * 0.27) * span;
 	}
@@ -95,7 +97,7 @@ void fragment() {
 		pores = smoothstep(-0.38 - growth * 0.25, -0.16 - growth * 0.25, cellular + deposited * 0.25);
 	} else if (form == 2) {
 		float radius = length((film_uv - vec2(0.5)) * vec2(12.0, 7.0));
-		float angular = atan(film_uv.y - 0.5, film_uv.x - 0.5);
+		float angular = radius > 0.0001 ? atan(film_uv.y - 0.5, film_uv.x - 0.5) : 0.0;
 		pores = 0.12 + pow(0.5 + 0.5 * sin(radius * 6.0 - phase_time * 0.45 + angular * 2.0), 5.0) * 0.88;
 	}
 	ALBEDO = colour;

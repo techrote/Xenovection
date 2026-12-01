@@ -54,7 +54,7 @@ void vertex() {
 }
 void fragment() {
 	vec3 ray = normalize(local_surface - local_eye);
-	vec3 safe_ray = sign(ray + vec3(0.000001)) * max(abs(ray), vec3(0.00001));
+	vec3 safe_ray = mix(vec3(-1.0), vec3(1.0), step(vec3(0.0), ray)) * max(abs(ray), vec3(0.00001));
 	vec3 t0 = (-extent - local_eye) / safe_ray;
 	vec3 t1 = (extent - local_eye) / safe_ray;
 	vec3 near_t = min(t0, t1);

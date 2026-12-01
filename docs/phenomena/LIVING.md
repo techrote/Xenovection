@@ -1,0 +1,85 @@
+# Living landscapes
+
+**Disposition: Draft/HOLD for owner Windows 11 / TITAN RTX evaluation.** These are synthetic ecological and morphogenetic phenomena. The numerical world is planar; elevation, films, spectral response and lighting are artistic mappings. Hosted rendering and numerical contracts do not establish owner GPU performance, monitor appearance or interaction feel.
+
+## Four behaviours
+
+| Scene | What evolves | Useful intervention |
+| --- | --- | --- |
+| Dendritic Tide | Resource-fed branching spreads across a landscape, retreats during resource scarcity, and grows again. Deposited matter outlives individual branches. | Plant a new tip, carve across the branching front, and watch surviving structures redirect growth. |
+| Glass Mycelium | Branching and mobile organisms share resource and signalling fields. Persistent deposition thickens the surrounding optical material. | Add a resource source near a sparse region; compare low and high COUPLING while weather transports the actual numerical fields. |
+| Colony Front | Competing populations reproduce, inherit traits, build territories and leave lineage-aligned translucent lamellae. | Place resources beyond the leading edge, then disturb or carve a corridor through the territory. |
+| Signal Prairie · LAB | Excitable organisms propagate local activation followed by a refractory period. Fine stems reveal the excitation and recovery front. | Disturb a small region repeatedly, then allow recovery before striking again. |
+
+Dendritic Tide, Glass Mycelium and Colony Front are promoted into the renaissance candidate. Signal Prairie remains a deliberately strange LAB/gallery scene: its excitable mechanism is implemented, while its final artistic acceptance remains with the owner. Early round colony canopies were replaced by narrower, lineage-aligned lamellae because they obscured the fine structural vocabulary.
+
+## Protected donor and new adapter
+
+The living adapter uses the implemented ECOSYSTEM-001 world at `app/ecology/world.gd`. The donor file was compared with the protected PR #16 source and preserved unchanged. Its SHA-256 is:
+
+`d090c6bbf18819d686e937cb252101ccc30f5e4aaa7cb60fdec622b0cb28fda4`
+
+The donor supplies resource and signalling grids, competition, motion, alignment, phase coupling, inherited traits, branching, trails, membrane growth and excitation. `app/phenomena/living_landscape.gd` adds authored landscape layouts, explicit weather transport, persistent deposition/scars, seasonal resource forcing and bounded GPU presentation. It does not rewrite the donor solver or modify exact source specimens.
+
+The adapter advances at 30 Hz. Every sixth tick, 64 analytical weather samples define a coarse velocity map; 1,024 bilinear backtraces transport the donor's resource and signal fields. Moving organisms also receive bounded weather drift. This coupling changes simulation inputs and organism positions, rather than only swaying rendered geometry. Structural deposition remains attached to the landscape.
+
+A slow synthetic season changes resource supply. This introduces genuine growth, scarcity and recovery within the bounded donor model. A local 60-second development run observed 1,967 branch segments at 15 seconds, 720 at 40 seconds and 1,845 at 55 seconds; deposition remained approximately 0.149 at the retreat trough. Those are a development witness of mechanism, not a biological calibration or an exact-final-build performance claim.
+
+The life-to-optics interface is read-only:
+
+- `coupling_observation(true)` includes growth, excitation, deposition and resource observations, plus a bounded spatial `sample_deposition` callable.
+- Optical thickness and response can therefore follow actual persistent living history.
+- The optical component does not mutate the donor world through this interface.
+
+## Persistent structure and rendering budget
+
+Two 32-by-32 fields retain deposition and scars. Growth and excitation deposit material; MEMORY and DECAY govern persistence. Carving reduces local resources and deposited matter, lowers nearby organism energy, removes actual branch segments intersecting the cut radius, and reduces nearby membrane structures. Surviving tips remain available for recovery. This is whole-segment removal with bounded tip repair, not arbitrary mesh surgery.
+
+| Budget | Bound or cadence |
+| --- | --- |
+| Numerical world | 30 Hz, at most 8 catch-up steps per call |
+| Population | 192 organisms |
+| Donor branching | 80 segments and 12 tips per branching organism |
+| Donor trails | 28 samples per organism |
+| Weather transport | 5 Hz; 64 field samples and 1,024 backtraces |
+| State texture and instance refresh | 10 Hz during progression; accepted direct interventions refresh immediately |
+| Rendered branch/trail pool | 4,096 segments |
+| Rendered stems and canopies | 192 instances each |
+| Persistent state texture | RGBA float32, 32 by 32, 16,384 bytes |
+| Shared mesh construction | Three immutable shared meshes per component lifetime |
+| Living presentation | Three passes, plus one when canopies are visible |
+| Screen/depth copies in living component | None |
+
+The renderer uses persistent MultiMesh instances and shader deformation. Unchanged transforms and per-instance custom data are cached to avoid repeated API writes. Metrics count transform writes, custom-data writes, texture uploads and submitted payload bytes. These counters describe application work; they are not driver telemetry or measured PCIe traffic.
+
+The bounded CPU donor solver and deposition update remain on the CPU. Geometry deformation, fine fibres, film response and per-fragment material work execute in shaders. PERFORMANCE reduces visible segment density and canopy presentation; FULL and EXCESS preserve the same numerical caps. Changing a presentation tier does not reset the world, consume random numbers or change equal-tick simulation results.
+
+When simulated branches exceed the 4,096 rendered-segment pool, later segments can be omitted from presentation while numerical state remains intact. This tradeoff is explicit and measurable in the component's metrics.
+
+## Macros and spatial controls
+
+GROWTH controls donor growth. DENSITY affects resource supply and presentation. FLOW and COUPLING regulate actual environmental transport; STORM affects weather excitation and display deformation. MEMORY and DECAY control the duration of deposition and scars. TEMPERATURE changes the bounded mutation/trait context. TENSION changes structural and membrane presentation.
+
+Interactions use the shared XY landscape plane, with Z used for visual depth. Camera rays resolve into this common plane before an operation is submitted. Plant creates donor organisms, Resource adds donor sources, Disturb perturbs signalling and excitable organisms, and Carve alters persistent living structure. Direct operations preserve the donor's existing population, source and plant limits.
+
+All modes begin with four resource sources, leaving twelve additional source slots within the donor's limit of sixteen. Dendritic Tide also begins with fifteen explicitly planted organisms, leaving seventeen additional authored plant slots within the donor's limit of thirty-two. Other modes start without authored plant entries. The population limit can reject a plant sooner. Rejected operations return false and are not recorded as successful authored work.
+
+Global pause and subsystem freeze preserve living history. Reverse freezes irreversible living state; it does not fabricate a backward simulation. Restart, recall and undo reconstruct the authored initial conditions and interventions. They do not restore an elapsed simulation checkpoint.
+
+## Bounded paint strokes and replay
+
+The shared runtime provides `begin_stroke(tool, point, strength)`, `extend_stroke(point)` and `end_stroke()`. Each stroke chunk contains at most thirty-two accepted points and forms one undo unit. A longer drag starts a new chunk at the next accepted point without replaying the previous endpoint. Sixty-four chunks retain up to 2,048 samples. A stationary pointer does not consume additional points.
+
+A stroke record retains the legacy first `point` field and adds a bounded `points` array. Validation requires the first array element to equal `point`; every sample must be finite and within the shared planar bounds. Existing single-point records remain valid. Failed starts, failed extensions and exhausted source/plant slots add no authored sample or undo entry.
+
+The runtime is the sole authoring owner for these multi-point strokes. It replays each sample through the living component's `apply_hosted_operation` path, which updates numerical state without duplicating the sample in the component's separate sixty-four-operation standalone log. Legacy atomic `perform` calls retain their existing single-point record format and standalone component behaviour. A standalone living snapshot is not a substitute for the containing runtime snapshot when hosted strokes are in use.
+
+Undo removes the last bounded chunk and restarts from the retained authored history. Redo and scene recall replay each point exactly once. This is deterministic authored reconstruction on the same engine, not cross-platform bitwise reproducibility or rewind of the elapsed ecology.
+
+## Qualification and limits
+
+Following executor recovery, Godot 4.7.2 on Linux passed all 72 living contracts and all 54 stroke contracts against the recovered source, both with exit code zero. The maximum 2,048-point authored snapshot measured 93,872 UTF-8 bytes. Raw logs and receipts with SHA-256 hashes of the tested source files are retained under `evidence/phenomena-renaissance-001/living/` as `recovered-life-contracts.*` and `stroke-contracts.*`. These are headless numerical/authoring results. Earlier native cloud Vulkan inspection covered all four living scenes before the input recovery edits; the current source still needs the complete exact-head graphical and Windows qualification campaign.
+
+`tests/test_phenomena_strokes.gd` covers bounded chunking, real persistent scar effects, undo/redo/recall/restart, mixed legacy records, 101-point living interventions beyond the previous 64-sample limit, source/plant no-op rejection, a 2,048-point maximum snapshot below four MiB, and malformed point rejection. It is a headless numerical and authoring test. Native held-drag delivery belongs to the separate graphical input probe.
+
+The system remains a planar artificial ecology with artistic height, not a volumetric biological solver. RGB spectral-film approximations are not calibrated physical optics. Transparent surfaces can exhibit sorting and overlap limitations. Cloud software-renderer timings cannot establish physical TITAN RTX cost. Owner aesthetic, navigation, monitor and performance acceptance remain pending.

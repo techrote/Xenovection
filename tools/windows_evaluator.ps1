@@ -179,6 +179,11 @@ try {
         'matter-optics-contracts' = (Join-Path $RepoRoot 'tests/test_matter_optics.gd')
         'spatial-ecology-contracts' = (Join-Path $RepoRoot 'tests/test_convergence_ecology.gd')
         'convergence-contracts' = (Join-Path $RepoRoot 'tests/test_convergence.gd')
+        'phenomena-fields-contracts' = (Join-Path $RepoRoot 'tests/test_phenomena_fields.gd')
+        'phenomena-life-contracts' = (Join-Path $RepoRoot 'tests/test_phenomena_life.gd')
+        'phenomena-optics-contracts' = (Join-Path $RepoRoot 'tests/test_phenomena_optics.gd')
+        'phenomena-application-contracts' = (Join-Path $RepoRoot 'tests/test_phenomena.gd')
+        'phenomena-strokes-contracts' = (Join-Path $RepoRoot 'tests/test_phenomena_strokes.gd')
         'filament-contracts' = 'res://rendering/filaments/verify_filaments.gd'
         'optical-contracts' = 'res://rendering/optical/verify_optical.gd'
     }
@@ -201,13 +206,18 @@ try {
     if ($PackageReceipt.build.source_sha -ne $SourceSha -or $PackageReceipt.build.tree_sha -ne $SourceTree) { throw 'Package source/tree identity mismatch' }
     $Archive = Join-Path $RepoRoot ('build/' + $PackageReceipt.archive)
     Assert-FileHash -Path $Archive -Expected $PackageReceipt.sha256
+    Invoke-Checked -Name 'independent-package-inspection' -Executable 'python' -Arguments @(
+        (Join-Path $RepoRoot 'tools/verify_phenomena_package.py'), $Archive,
+        '--source-sha', $SourceSha, '--tree-sha', $SourceTree,
+        '--output', (Join-Path $Evidence 'independent-package-inspection.json')
+    )
     $TestRoot = Join-Path $RepoRoot 'build/windows-test-copy'
     if (Test-Path $TestRoot) { Remove-Item -Recurse -Force $TestRoot }
     Expand-Archive -LiteralPath $Archive -DestinationPath $TestRoot
     $Payload = Join-Path $TestRoot 'Xenovection'
     $EmbeddedBuild = Get-Content -Raw (Join-Path $Payload 'BUILD.json') | ConvertFrom-Json
     if ($EmbeddedBuild.source_sha -ne $SourceSha -or $EmbeddedBuild.tree_sha -ne $SourceTree -or
-        $EmbeddedBuild.mission -ne 'MAINLINE-CONVERGENCE-001') { throw 'Extracted BUILD identity mismatch' }
+        $EmbeddedBuild.mission -ne 'PHENOMENA-RENAISSANCE-001') { throw 'Extracted BUILD identity mismatch' }
     $Qualification.embedded_build = $EmbeddedBuild
     $Qualification.source_tree = $SourceTree
     $PayloadHashes = Get-Content -Raw (Join-Path $Payload 'SHA256SUMS.json') | ConvertFrom-Json -AsHashtable
@@ -257,13 +267,19 @@ try {
     # These are exact copied scripts from the committed source, not substitutes.
     foreach ($Script in @('test_core.gd', 'test_integration.gd', 'test_matter.gd', 'test_synth.gd',
         'test_ecology.gd', 'test_compositions.gd', 'test_matter_optics.gd', 'test_convergence_ecology.gd',
-        'test_convergence.gd', 'verify_filaments.gd', 'verify_optical.gd')) {
+        'test_convergence.gd', 'test_phenomena_fields.gd', 'test_phenomena_life.gd', 'test_phenomena_optics.gd',
+        'test_phenomena.gd', 'test_phenomena_strokes.gd', 'verify_filaments.gd', 'verify_optical.gd')) {
         $ScriptTimeout = $(if ($Script -eq 'test_core.gd') { 60 } else { 600 })
         Invoke-ExtractedScript -Name ('extracted-' + $Script.Replace('.gd', '')) -ScriptName $Script -TimeoutSeconds $ScriptTimeout
     }
     Invoke-ExtractedScript -Name 'extracted-full-resource-soak' -ScriptName 'test_soak.gd' -UserArguments @(
         "--receipt=$(Join-Path $Evidence 'extracted-soak.json')"
     ) -TimeoutSeconds 900
+    Invoke-ExtractedScript -Name 'extracted-phenomena-ten-minute-soak' -ScriptName 'soak_phenomena.gd' -UserArguments @(
+        "--receipt=$(Join-Path $Evidence 'phenomena-soak.json')"
+    ) -TimeoutSeconds 1200
+    $Qualification.phenomena_soak = Get-Content -Raw (Join-Path $Evidence 'phenomena-soak.json') | ConvertFrom-Json
+    if ($Qualification.phenomena_soak.status -ne 'PASS') { throw 'Renaissance persistence soak failed' }
     $ExtractedBits = Join-Path $Evidence 'extracted-source-f64.bin'
     Invoke-ExtractedScript -Name 'extracted-source-export' -ScriptName 'export_source_bits.gd' -UserArguments @(
         "--output=$ExtractedBits"
@@ -275,7 +291,7 @@ try {
     Assert-FileHash -Path (Join-Path $Payload 'data/synthetic_foundry.json') -Expected $EmbeddedBuild.specimen_sha256
     # New material/interaction gates run first so a meaningful new shader or
     # authoring failure is diagnosed before the expensive scene populations.
-    foreach ($Probe in @('material', 'spatial_ecology', 'convergence')) {
+    foreach ($Probe in @('phenomena', 'material', 'spatial_ecology', 'convergence')) {
         $ProbePrefix = Join-Path $Evidence ('gui-' + $Probe)
         $ProbeLog = $ProbePrefix + '-engine.log'
         Invoke-ExtractedScript -Name ('extracted-graphical-' + $Probe) -ScriptName ('gui_' + $Probe + '_probe.gd') -EngineArguments (
@@ -286,6 +302,28 @@ try {
             throw "Incomplete graphical interoperability receipt: $Probe"
         }
     }
+    $OpticalWitness = Join-Path $Evidence 'phenomena-optical-witness'
+    $OpticalWitnessLog = Join-Path $Evidence 'phenomena-optical-witness-engine.log'
+    Invoke-ExtractedScript -Name 'extracted-phenomena-optical-coupling' -ScriptName 'test_phenomena_optics.gd' -EngineArguments (
+        $Graphics + @('--log-file', $OpticalWitnessLog)
+    ) -UserArguments @('--optical-graphics', "--optical-capture-dir=$OpticalWitness") -TimeoutSeconds 600 -EngineLog $OpticalWitnessLog
+    $OpticalReceipt = Get-Content -Raw (Join-Path $OpticalWitness 'optical-graphics.json') | ConvertFrom-Json
+    if ($OpticalReceipt.driver -ne 'vulkan' -or $OpticalReceipt.captures -ne 9 -or
+        $OpticalReceipt.changed_pixels[0] -lt 1000 -or $OpticalReceipt.changed_pixels[1] -ne 0 -or
+        $OpticalReceipt.opaque_foreground_difference -ge 0.01) {
+        throw 'Extracted optical field-coupling/depth witness failed'
+    }
+    $Qualification.phenomena_optical_witness = $OpticalReceipt
+    $FieldPrefix = Join-Path $Evidence 'phenomena-field-response'
+    $FieldLog = Join-Path $Evidence 'phenomena-field-response-engine.log'
+    Invoke-ExtractedScript -Name 'extracted-phenomena-field-response' -ScriptName 'test_phenomena_fields.gd' -EngineArguments (
+        $Graphics + @('--log-file', $FieldLog)
+    ) -UserArguments @('--field-visual', "--output-prefix=$FieldPrefix") -TimeoutSeconds 600 -EngineLog $FieldLog
+    $FieldReceipt = Get-Content -Raw ($FieldPrefix + '.json') | ConvertFrom-Json
+    if ($FieldReceipt.failures.Count -ne 0 -or $FieldReceipt.scenes.Count -ne 4 -or $FieldReceipt.renderer -ne 'forward_plus') {
+        throw 'Extracted field disturbance/evolution/CHAOS witness failed'
+    }
+    $Qualification.phenomena_field_witness = $FieldReceipt
     Invoke-Checked -Name 'filament-vulkan-buffer-roundtrip' -Executable ([string]$Tools.paths.godot) -Arguments (
         $Graphics + @('--path', (Join-Path $RepoRoot 'app'), '--script', 'res://rendering/filaments/verify_filaments.gd', '--log-file', (Join-Path $Evidence 'filament-vulkan-engine.log'))
     ) -EngineLog (Join-Path $Evidence 'filament-vulkan-engine.log')
@@ -590,6 +628,71 @@ try {
         $NoOptics.build.source_sha -ne $SourceSha -or $NoOptics.samples -lt 90) {
         throw 'Integrated effect-disabled optical comparison failed'
     }
+    # Renaissance scenes run from the extracted release application, with the
+    # existing shared profiler. Captures precede measured frames.
+    $Qualification.phenomena = @()
+    $Phenomena = @('vortex_lattice','atmospheric_river','pressure_garden','dendritic_tide',
+        'glass_mycelium','signal_prairie','colony_front','spectral_reef',
+        'optical_bloom','fog_skeleton','defect_loom','luminous_estuary')
+    foreach ($Phenomenon in $Phenomena) {
+        $Name = 'phenomena-' + $Phenomenon
+        $ProfilePath = Join-Path $Evidence ($Name + '.json')
+        $CapturePath = Join-Path $Evidence ($Name + '.png')
+        $EngineLog = Join-Path $Evidence ($Name + '-engine.log')
+        Invoke-Checked -Name $Name -Executable $Application -Arguments (
+            $Graphics + @('--log-file', $EngineLog, '--', "--preset=phenomena.$Phenomenon", '--clean',
+                '--warmup=60', '--profile-frames=90', "--profile=$ProfilePath", '--capture-frame=45', "--capture=$CapturePath")
+        ) -TimeoutSeconds 480 -EngineLog $EngineLog
+        $Profile = Get-Content -Raw $ProfilePath | ConvertFrom-Json
+        $Dimensions = Read-PngDimensions -Path $CapturePath
+        if ($Profile.build.source_sha -ne $SourceSha -or $Profile.build.tree_sha -ne $SourceTree -or
+            $Profile.composition_id -ne "phenomena.$Phenomenon" -or -not $Profile.source_unchanged -or
+            -not $Profile.phenomena.active -or $Profile.phenomena.ticks -lt 1 -or
+            $Profile.synthesis.missing_targets.Count -ne 0 -or $Profile.samples -lt 90 -or
+            $Profile.platform.headless -or $Profile.platform.driver -ne 'vulkan' -or
+            $Profile.platform.rendering_method -ne 'forward_plus') {
+            throw "Incomplete renaissance execution: $Name"
+        }
+        $Qualification.phenomena += [ordered]@{
+            id = $Profile.composition_id; source_sha = $SourceSha; tree_sha = $SourceTree
+            capture = (Split-Path -Leaf $CapturePath); capture_dimensions = $Dimensions
+            capture_sha256 = (Get-FileHash -Algorithm SHA256 -LiteralPath $CapturePath).Hash.ToLowerInvariant()
+            profile = (Split-Path -Leaf $ProfilePath); state = $Profile.phenomena
+            wall_p50_ms = $Profile.wall_frame.p50_ms; wall_p95_ms = $Profile.wall_frame.p95_ms
+            draw_calls = $Profile.draw_calls_3d; application_update = $Profile.application_update
+        }
+    }
+    # Keep field geometry and seeded simulation time identical. Only the optical
+    # ray budget changes; Fog Skeleton has no film layers to confound this test.
+    $Qualification.volume_tiers = @()
+    foreach ($Tier in @(-1, 0, 1, 2)) {
+        $Name = 'phenomena-volume-tier-' + $Tier
+        $ProfilePath = Join-Path $Evidence ($Name + '.json')
+        $EngineLog = Join-Path $Evidence ($Name + '-engine.log')
+        $Extra = @()
+        if ($Tier -eq -1) { $Extra += '--no-volume' }
+        Invoke-Checked -Name $Name -Executable $Application -Arguments (
+            $Graphics + @('--log-file', $EngineLog, '--', '--preset=phenomena.fog_skeleton', '--clean',
+                '--tier=1', "--volume-tier=$([Math]::Max(0, $Tier))", '--phenomena-prewarm=120', '--hold-phenomena',
+                '--warmup=30', '--profile-frames=90', "--profile=$ProfilePath") + $Extra
+        ) -TimeoutSeconds 480 -EngineLog $EngineLog
+        $Profile = Get-Content -Raw $ProfilePath | ConvertFrom-Json
+        if ($Profile.samples -lt 90 -or $Profile.build.source_sha -ne $SourceSha -or
+            $Profile.build.tree_sha -ne $SourceTree -or -not $Profile.source_unchanged -or
+            $Profile.phenomena.ticks -ne 120 -or $Profile.phenomena.tier -ne 1 -or
+            $Profile.platform.driver -ne 'vulkan' -or $Profile.platform.headless -or
+            $Profile.phenomena.optical.film -or
+            $Profile.phenomena.optical.tier -ne [Math]::Max(0, $Tier) -or
+            ($Tier -eq -1 -and $Profile.phenomena.optical.volume)) {
+            throw "Volume tier comparison failed: $Tier"
+        }
+        $Qualification.volume_tiers += [ordered]@{
+            tier = $Tier; profile = (Split-Path -Leaf $ProfilePath)
+            comparison_scope = 'Fixed full field topology and 120 shared ticks; only volume enabled/sample budget changes'
+            wall_p50_ms = $Profile.wall_frame.p50_ms; wall_p95_ms = $Profile.wall_frame.p95_ms
+            render_gpu = $Profile.render_gpu; state = $Profile.phenomena.optical
+        }
+    }
     Invoke-ExtractedScript -Name 'graphical-capture-health' -ScriptName 'verify_captures.gd' -UserArguments @(
         "--capture-directory=$Evidence",
         "--output=$(Join-Path $Evidence 'capture-health.json')"
@@ -599,7 +702,7 @@ try {
     # The release archive must still be the same bytes after qualification.
     Assert-FileHash -Path $Archive -Expected $PackageReceipt.sha256
     $Qualification.status = 'PASS'
-    $Qualification.visual_evidence = 'All inherited feature scenes, six integrated compositions at overview/close, disabled-effect controls and actual extracted authoring; retain PNGs for human review'
+    $Qualification.visual_evidence = 'All inherited feature scenes, six integrated compositions at overview/close, twelve renaissance scenes, optical negative controls, volume comparisons and actual extracted authoring; retain PNGs for human review'
 }
 catch {
     $Qualification.status = 'FAIL'

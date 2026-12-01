@@ -9,6 +9,8 @@ const ALLOWED_SCRIPTS := [
 	"verify_filaments.gd", "verify_optical.gd", "export_source_bits.gd",
 	"gui_material_probe.gd", "gui_spatial_ecology_probe.gd", "gui_convergence_probe.gd",
 	"gui_synth_probe.gd", "gui_input_probe.gd", "gui_ecology_probe.gd", "verify_captures.gd",
+	"test_phenomena_fields.gd", "test_phenomena_life.gd", "test_phenomena_optics.gd",
+	"test_phenomena.gd", "test_phenomena_strokes.gd", "gui_phenomena_probe.gd", "soak_phenomena.gd",
 ]
 
 func _ready() -> void:

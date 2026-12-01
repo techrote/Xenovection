@@ -1,152 +1,103 @@
-XENOVECTION — MAINLINE-CONVERGENCE-001
-Unified computational matter instrument · Draft/HOLD owner evaluator
+XENOVECTION — PHENOMENA-RENAISSANCE-001
+Draft/HOLD — owner Windows 11 / TITAN RTX evaluation pending
 
-LAUNCH
-Extract the complete ZIP to a writable folder. Double-click Launch-Integrated.cmd
-for Spectral Vortex Nursery, or Launch-Xenovection.cmd for the original source
-instrument. Godot, Python and development tools are not required.
-Target: Windows 11, NVIDIA TITAN RTX, Vulkan Forward+.
-Launch-Compatibility.cmd is an explicit OpenGL diagnostic fallback; it is not
-the qualified optical renderer. Keep every executable and resource together.
+START
+Extract the complete folder. Run Launch-Xenovection.cmd or Launch-Phenomena.cmd.
+No Godot editor or Python installation is required. The intended renderer is
+native Vulkan Forward+. Launch-Original-Instrument.cmd opens the inherited
+instrument. All 25 predecessor scenes remain alongside 12 new phenomena.
 
-FIRST EVALUATION — ABOUT 15 MINUTES
-1. Launch-Integrated.cmd. Orbit with middle mouse, zoom with the wheel. Choose
-   all six integrated compositions (20–25) using the top composition picker.
-2. In Condensation Instrument (23), press F7, open Perform, move the XY pad
-   and trigger the envelope. Watch strands form an actual continuous film.
-   Open Patch to inspect and edit the same routes driving that transformation.
-3. Press F2 for Matter. Select a region, change its transform, field strength,
-   condensation and Shared optical response. These continuous edits reuse the
-   existing topology. Reintegrate explicitly bakes new field curves.
-4. Press F3 for Optics. Enable Optical layer, vary Optical matter mix from 0
-   to 1, then adjust thickness, transmission and the independent light lobes.
-   The generated films and living matter use the shared optical environment.
-5. Choose Evolutionary Light Terrarium (24). Press F4 for Life, pause ecology,
-   then Step ecology. Inspect, plant, place resources and excite/inhibit using
-   the selected tool and left clicks in the visible numerical domain.
-6. Open Ecosystem from Life for the planar diagnostic view. Escape returns
-   without resetting organisms. Show spatial ecology restores its 3D view.
-7. In the source/spatial instrument, F5 saves the whole authored composition.
-   Choose another composition, then F6 recalls it. Open Scenes for named file
-   save/open and backup recovery. samples/scenes includes all 25 compositions;
-   samples/patches includes six integrated and six retained SYNTH patches.
-8. Choose Scientific (5) or press G to inspect the exact original source.
-   Generated matter, spatial ecology and decorative optics are excluded.
-9. Run Profile-This-PC.cmd, Profile-Integrated.cmd and Profile-Ecosystem.cmd.
-   Keep their JSON receipts with your GPU/driver details and visual notes.
+SEE FIRST — A 20-MINUTE OWNER TOUR
+Use the main scene picker for the two references, then F8 for the new gallery.
+The gallery's Previous / Next buttons and [ / ] keys move through new scenes.
 
-COMPOSITIONS AND NAVIGATION
-01–07: seven accepted source presentations.
-08–13: all six qualified procedural matter studies.
-14–19: all six qualified optical studies.
-20–25: six integrated, editable compositions.
-Life also retains all six seeded ecology configurations and four organism
-families. Picker positions are display order; saved files use stable IDs.
-Keys 1–9 and 0 select the first ten compositions. The picker exposes all 25.
-F2 Matter; F3 Optics; F4 Life; F7 Synth. Scenes contains full-file persistence.
-Tab hides the authoring rail; H hides the HUD; F12 captures the viewport.
+0–2 min: Vortex Atlas and Weather Membrane (main picker).
+Look at fine structure, spatial flow and slow surface deformation. These are
+aesthetic references; the new scenes develop their principles in other forms.
 
-POINTER AND KEYBOARD
-MMB: orbit. Shift+MMB: pan. Hold RMB: fly with WASD/QE; Shift faster, Ctrl slower.
-Release RMB or press Escape to release captured pointer.
-Life tab + Edit ecology in viewport: left click belongs to the ecology tool.
-All spatial ecology tools intersect the fixed numerical domain plane, even
-when branches and membranes appear above or below it. Visual depth does not
-change where a seed, resource or signal is placed.
-Elsewhere, left click selects a matter region when generated matter is active.
-In source presentations, click an exact node/edge or drag a through-depth box;
-Shift adds selection. F focuses; I isolates; M creates a knot; U removes it.
-R resets the current composition to its authored starting state.
-F9 exports exact source selection. F10 exports the current performance receipt.
-Exports default to %APPDATA%\Godot\app_userdata\Xenovection.
+2–5 min: Vortex Lattice, then Atmospheric River.
+Let the vortices orbit. Left-drag Disturb across a core, then try Vortex.
+Increase FLOW and STORM; reduce COUPLING to see how atmosphere loses its
+connection to the field. Atmospheric River carries long coherent fronts.
 
-TRANSPORT AND HISTORY
-Space pauses visual/graph transport; V reverses analytical visual clocks.
-Clocks exposes separate filament, sky, palette, normal and displacement clocks.
-Ecology has its own Pause/Step/Reset controls in Life. Pausing visual transport
-freezes its modulation values while ecology can continue sampling those values.
-In the planar diagnostic view, Space controls ecology directly.
-Ctrl+Z / Ctrl+Shift+Z use the active authoring scope: Synth patch, Matter region,
-or source selection. They do not undo numerical simulation history.
-Scene recall restores authored initial conditions and restarts graph delay,
-particle and organism histories. It is not an exact mid-run checkpoint.
+5–9 min: Dendritic Tide, Glass Mycelium and Colony Front.
+Plant a new organism. Feed a resource source. Carve across an existing branch,
+then watch subsequent growth around the scar. MEMORY controls persistence.
+Watch colonies build substantial fine structures and translucent membranes.
 
-COMMON MODULAR SYNTH
-F7 opens Synth. Perform provides XY, macros, envelope triggers, tempo and clocks.
-Patch provides a bounded 48-source/96-route graph with deterministic seeded
-sources, sequencers, explicit one-tick feedback and typed destinations.
-Blank starts a patch. New component -> kind/clock -> Apply component.
-New route -> signal -> searchable/domain-filtered destination -> signed depth
-and offset -> Apply route. Bypass/solo and Undo/Redo remain available.
-Destinations include source presentation, matter.region0..2.*, optical.* and
-eco.*. Inactive domains are identified; topology controls are base-only.
-Save/Load uses the private patch slot; Import/Export selects named JSON files.
-Morph transitions compatible scene/wiring over 0.8 seconds. Patches in samples
-are ordinary editable graphs, not hard-coded showcase playback.
-Load/Import/Recall reapplies a patch's referenced starting composition and
-restarts its histories unless a compatible Morph is used. Save/Open a whole
-scene to retain matter, optical and ecology initial authoring together.
-Patch edits restart graph phase/history. Reversing analytical clocks does not
-reverse delay, slew, particle or organism history.
+9–12 min: Optical Bloom and Spectral Reef.
+Orbit the evolving film instead of judging a single still. Changes in shape,
+deposition, thickness and light alter its spectral response. Spectral Reef
+combines persistent living structures with film and restrained atmosphere.
 
-PROCEDURAL MATTER AND OPTICS
-Matter retains three stable region slots, seeded fields, fixed-step particles,
-persistent strips and genuine geometric strand-to-film condensation.
-At condensation 1, adjacent strips meet. Shell, pores and growth deform them.
-Flow topology is rebuilt for discrete mode/seed/count/field/integration edits
-or explicit Reintegrate. Strength, field origin/blend, transforms and ordinary
-material modulation remain continuous. Selection and camera movement do not
-rebuild generated topology.
-Set a region's Shared optical response and the common Optical matter mix to
-assign its persistent material to the shared optical environment. Mix 0 retains
-the qualified legacy appearance. Optical layer is the shared master enable.
-Thickness is authored in micrometres; it is not measured surface thickness.
-The RGB model uses bounded attenuation, dielectric Fresnel, three-band thin-film
-response and independent analytical illumination. It is not calibrated spectral
-transport or physically exact scattering.
-Generated matter and ecology use analytical environment transmission. They do
-not request screen/depth-copy refraction or refract other transparent layers.
-The original optical source proxies retain their optional second shared-mesh
-film and opt-in Forward+ screen/depth-copy pass. That copy contains opaque
-background content, not other transparent strands or films.
+12–14 min: Fog Skeleton.
+Switch PERFORMANCE / FULL / EXCESS and compare the same view. The volume
+has explicit 16 / 28 / 40-step budgets and opaque-depth clipping. EXCESS is
+a bounded stress mode. Watch fog disclose the field around fine threads.
 
-LIVING MATTER
-One deterministic planar numerical world drives both visual representations.
-Rates: world 30 Hz, fields 10 Hz, growth 5 Hz. Shared modulation is sampled at
-completed fixed-step boundaries. Graphical frame rate, camera and detail do not
-change the state reached after the same completed numerical ticks.
-Spatial branches, flattened membranes and trails are a bounded first-generation
-presentation of that plane. This is not a fully 3D ecology solver.
-Life's configuration picker, seed, interactions, reproduction and parameter
-controls retain the six qualified experiments. The planar view exposes their
-full diagnostic controls, fields, trace export and isolation.
-Disabling Ecology active releases organism presentation resources and retains
-the world; re-enabling resumes it. View changes do not reset its seed or tick.
-Direct configuration reset/reseed and choosing a different starting composition
-do reset history, as labelled. Planar F5/F6 retains its separate ecology initial-
-configuration file; use the instrument's Scenes tab for whole compositions.
-Ecology is an artistic computational model, not a calibrated biological model.
+14–17 min: Signal Prairie and Defect Loom (LAB).
+Disturb the excitable landscape and watch the wake. In Defect Loom, phase
+defects organise a moving sheet and its luminous skeleton. These experiments
+are deliberately stranger; neither is a calibrated scientific simulation.
 
-SCIENTIFIC CUSTODY
-The recovered FOUND-001 specimen contains 288 nodes and 11,520 coefficients.
-Its 11,568 stored binary64 values are preserved exactly; it is not an LLM.
-SHA-256: 745d47fa3ebd6a91ce1c9bd11181688ce4237199bbbce11e2e330dc76d78947c
-The immutable JSON is also supplied under data/ for independent inspection.
-Density stress specimens and Vortex Atlas are explicitly synthetic alternatives.
-Positions are declared visual projections. Optical proxies, generated matter
-and ecology never change scientific source values, IDs or source membership.
+17–20 min: Luminous Estuary, then Pressure Garden.
+Explore the complete field → living transport → optical-deposition chain.
+Pressure Garden bows a substantial surface over living history. Freeze Wind,
+Life or Light independently; restore them and watch the scene respond.
+Finish in Luminous Estuary with FULL, then EXCESS if appropriate for your GPU.
 
-PERFORMANCE AND BUILD IDENTITY
-BUILD.json records the exact source commit, tree, Godot version and specimen.
-SHA256SUMS.json records each payload file's SHA-256. qualification/SOURCE.json
-records the committed executable-test scripts embedded in the application pack.
-Full contracts and controls are in documentation/. samples/INDEX.json maps the
-25 complete scenes and 12 reusable patches.
-The footer/F10 and profiling launchers report frame percentiles and available
-CPU/GPU counters, graph/solver/snapshot/representation costs and resource counts.
-Reported geometry upload bytes are submitted-array estimates, not measured bus
-traffic. Hosted software-renderer measurements are not TITAN RTX throughput.
-Physical GPU performance and owner visual acceptance remain pending until you
-perform them. This evaluator and its integration PR remain Draft/HOLD.
-Godot 4.7.2 and third-party notices are included in licenses/. No hosted software
-Vulkan driver is bundled into this physical-owner evaluator.
+MOVE AND TOUCH
+Middle mouse drag: orbit. Shift + middle mouse: pan. Wheel: zoom.
+Hold right mouse and WASD / Q / E: fly. F: focus. R: reset camera.
+H: clean view. Tab: show/hide the rail. Space: pause/play.
+Left mouse drag applies the selected phenomenon tool on the XY authoring plane.
+Plant and Feed are available only in scenes containing living matter.
+Field / Living / Optical selects a domain; Isolate hides other domains while
+their numerical processes continue. Wind / Life / Light freeze independently.
+
+PERFORM
+F7 opens the existing Synth instrument: XY pad, macros and editable typed routes.
+Each new scene has an authored patch with independent weather, tide and light
+clocks. STORM, FLOW, GROWTH, DENSITY, MEMORY and COUPLING are also in F8.
+Further bounded targets include TENSION, REFRACTION, TEMPERATURE, DECAY, CHAOS.
+
+HISTORY
+A brush stroke stores up to 32 points in one undo unit. Longer drags continue in
+another unit, up to 64 authored units. Ctrl+Z undoes; Ctrl+Shift+Z redoes.
+Undo, Restart evolution and recall reconstruct the seeded initial world plus
+the remaining authored interventions, then restart its evolution. They do not
+rewind an arbitrary numerical instant. F5/F6 save/recall the complete authored
+scene, macros and camera. The Scenes page can save/open named files.
+V reverses supported analytical clocks; irreversible living and optical history
+freezes when its clock runs backwards. Use Restart evolution for a fresh run.
+
+COST AND OWNER EVIDENCE
+Profile-Phenomena.cmd records Luminous Estuary FULL and Fog Skeleton in all
+three tiers (600 measured frames after 120 warm-up frames). Keep the generated
+owner-phenomena folder with notes on stutter, interaction and visual appearance.
+F10 saves a current performance receipt; F12 saves a screenshot. The application
+shows the output location. Frame p50/p95, CPU/render-device timing, draw counts,
+component work, geometry rebuilds, texture uploads and effect flags are recorded.
+
+Cloud Vulkan checks establish rendering and package execution on the reported
+software device. They do not establish physical TITAN RTX performance, monitor
+appearance, aesthetic acceptance or owner interaction feel. No mainline merge
+or promotion is implied by this evaluator.
+
+PROVENANCE AND APPROXIMATIONS
+These phenomena are synthetic artistic rules. Weather is bounded analytical
+flow; living ecology uses persistent planar numerical state with spatial
+presentation. Optical colour uses RGB-band thin-film approximations and an
+analytical environment. The volume is bounded density sampling, not a fluid
+solver or calibrated multiple-scattering renderer.
+Scientific mode [G] suppresses the procedural presentation and preserves exact
+source identities. The immutable historical specimen retains its 11,568
+binary64 values. Artistic deposition is never exported as measured source data.
+
+PACKAGE
+BUILD.json identifies the exact source commit and tree.
+SHA256SUMS.json covers the complete payload. qualification/SOURCE.json identifies
+the source tests embedded for independent extracted-executable qualification.
+samples/ contains 37 editable scenes and 24 indexed patches.
+documentation/ includes source-boundary, living and optics notes.
+The archive includes no hosted software-renderer DLLs for the owner's machine.

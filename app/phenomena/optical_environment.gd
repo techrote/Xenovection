@@ -254,7 +254,8 @@ func _step(parameters: Dictionary, field_component: Variant, life: Dictionary) -
 			var value := _sample_grid(previous) * retained
 			var deposit := life_deposition * 0.06
 			if sampler.is_valid():
-				deposit = clampf(float(sampler.call(p)), 0.0, 1.0) * 0.22
+				var observed := float(sampler.call(p))
+				deposit = clampf(observed, 0.0, 1.0) * 0.22 if is_finite(observed) else 0.0
 			value += FIXED_STEP * coupling * (maxf(pressure, 0.0) * 0.04 + deposit)
 			for source in disturbances:
 				var d: float = p.distance_squared_to(source.position)

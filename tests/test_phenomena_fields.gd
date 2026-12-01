@@ -159,7 +159,17 @@ func _visual_checks() -> void:
 		var evolution: Dictionary = _image_difference(disturbed,evolved)
 		check(evolution.difference > 0.00001 and field.lines.mesh == old_mesh,
 			"Propagation and evolution change pixels while retaining mesh: %s" % Fields.KINDS[family])
-		receipts.append({"kind":family,"disturbance_response":response,"evolution":evolution,"metrics":field.metrics()})
+		var chaos_response: Dictionary = {}
+		if family == 3:
+			var frozen_time: float = field.elapsed
+			field.advance(0.0,{"chaos":1.0})
+			await _frames(3)
+			var unstable: Image = await _capture("-%d-chaos.png" % family)
+			chaos_response = _image_difference(evolved,unstable)
+			check(chaos_response.difference > 0.00001 and field.elapsed == frozen_time and field.lines.mesh == old_mesh,
+				"CHAOS changes actual defect pixels at frozen time without rebuilding geometry")
+		receipts.append({"kind":family,"disturbance_response":response,"evolution":evolution,
+			"chaos_response":chaos_response,"metrics":field.metrics()})
 	var receipt := {"checks":checks,"failures":failures,"renderer":RenderingServer.get_current_rendering_method(),
 		"device":RenderingServer.get_video_adapter_name(),"platform":OS.get_name(),"scenes":receipts,
 		"scope":"Hosted graphical field-layer response; not owner GPU qualification or actual pointer input"}

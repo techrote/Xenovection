@@ -56,7 +56,7 @@ def main() -> int:
     package.mkdir(parents=True, exist_ok=True)
     build = {"schema": "xenovection.build.v1", "source_sha": sha, "tree_sha": tree,
              "repository": "https://github.com/techrote/Xenovection", "godot": actual_engine,
-             "status": "Draft/HOLD", "mission": "MAINLINE-CONVERGENCE-001", "primary_renderer": "Vulkan Forward+",
+             "status": "Draft/HOLD", "mission": "PHENOMENA-RENAISSANCE-001", "primary_renderer": "Vulkan Forward+",
              "specimen_sha256": "745d47fa3ebd6a91ce1c9bd11181688ce4237199bbbce11e2e330dc76d78947c"}
     (app / "build_info.json").write_text(json.dumps(build, indent=2) + "\n", encoding="utf-8", newline="\n")
     # These are exact copies of committed tests, included as runtime resources
@@ -91,7 +91,7 @@ def main() -> int:
         export_file.write_text(configuration, encoding="utf-8", newline="\n")
         run([options.godot, "--headless", "--path", str(app), "--editor", "--import"], cwd=root)
         if not options.skip_tests:
-            for test in ("../tests/test_core.gd", "../tests/test_integration.gd", "../tests/test_matter.gd", "../tests/test_synth.gd", "../tests/test_ecology.gd", "../tests/test_compositions.gd", "../tests/test_matter_optics.gd", "../tests/test_convergence_ecology.gd", "../tests/test_convergence.gd", "res://rendering/filaments/verify_filaments.gd", "res://rendering/optical/verify_optical.gd"):
+            for test in ("../tests/test_core.gd", "../tests/test_integration.gd", "../tests/test_matter.gd", "../tests/test_synth.gd", "../tests/test_ecology.gd", "../tests/test_compositions.gd", "../tests/test_matter_optics.gd", "../tests/test_convergence_ecology.gd", "../tests/test_convergence.gd", "../tests/test_phenomena_fields.gd", "../tests/test_phenomena_life.gd", "../tests/test_phenomena_optics.gd", "../tests/test_phenomena.gd", "../tests/test_phenomena_strokes.gd", "res://rendering/filaments/verify_filaments.gd", "res://rendering/optical/verify_optical.gd"):
                 run([options.godot, "--headless", "--path", str(app), "--script", test], cwd=root)
             import sys
             run([sys.executable, str(root / "tests" / "verify_source_exact.py"), "--godot", options.godot], cwd=root)
@@ -120,6 +120,14 @@ def main() -> int:
     launchers["Profile-Ecosystem.cmd"] = '@echo off\r\ncd /d "%~dp0"\r\n"Xenovection.console.exe" --rendering-method forward_plus --rendering-driver vulkan --disable-vsync -- --ecosystem=1 --eco-frames=600 --eco-profile="%~dp0owner-ecosystem-performance.json"\r\necho Performance receipt: owner-ecosystem-performance.json\r\npause\r\n'
     launchers["Launch-Integrated.cmd"] = '@echo off\r\ncd /d "%~dp0"\r\nstart "" "Xenovection.exe" --rendering-method forward_plus --rendering-driver vulkan -- --preset=composition.spectral_vortex\r\n'
     launchers["Profile-Integrated.cmd"] = '@echo off\r\ncd /d "%~dp0"\r\n"Xenovection.console.exe" --rendering-method forward_plus --rendering-driver vulkan --disable-vsync -- --preset=composition.matter_orchestra --warmup=120 --profile-frames=600 --profile="%~dp0owner-integrated-performance.json"\r\necho Performance receipt: owner-integrated-performance.json\r\npause\r\n'
+    launchers["Launch-Original-Instrument.cmd"] = launchers["Launch-Xenovection.cmd"]
+    launchers["Launch-Phenomena.cmd"] = '@echo off\r\ncd /d "%~dp0"\r\nstart "" "Xenovection.exe" --rendering-method forward_plus --rendering-driver vulkan -- --preset=phenomena.vortex_lattice\r\n'
+    launchers["Launch-Xenovection.cmd"] = launchers["Launch-Phenomena.cmd"]
+    profile_lines = ['@echo off', 'cd /d "%~dp0"', 'if not exist owner-phenomena mkdir owner-phenomena']
+    for scene, tier in (("luminous_estuary", 1), ("fog_skeleton", 0), ("fog_skeleton", 1), ("fog_skeleton", 2)):
+        profile_lines.append(f'"Xenovection.console.exe" --rendering-method forward_plus --rendering-driver vulkan --disable-vsync -- --preset=phenomena.{scene} --tier={tier} --warmup=120 --profile-frames=600 --profile="%~dp0owner-phenomena/{scene}-tier{tier}.json"')
+    profile_lines += ['echo Retain the owner-phenomena folder with your visual notes.', 'pause']
+    launchers["Profile-Phenomena.cmd"] = '\r\n'.join(profile_lines) + '\r\n'
     for filename, content in launchers.items():
         (package / filename).write_bytes(content.encode("utf-8"))
     hashes = {}
@@ -127,7 +135,7 @@ def main() -> int:
         if path.is_file() and path.name != "SHA256SUMS.json":
             hashes[path.relative_to(package).as_posix()] = hashlib.file_digest(path.open("rb"), "sha256").hexdigest()
     (package / "SHA256SUMS.json").write_text(json.dumps(hashes, indent=2) + "\n", encoding="utf-8", newline="\n")
-    archive = output / f"Xenovection-MAINLINE-CONVERGENCE-001-Windows-{sha[:12]}.zip"
+    archive = output / f"Xenovection-PHENOMENA-RENAISSANCE-001-Windows-{sha[:12]}.zip"
     with zipfile.ZipFile(archive, "w", zipfile.ZIP_DEFLATED, compresslevel=6) as target:
         for path in sorted(package.rglob("*")):
             if path.is_file():

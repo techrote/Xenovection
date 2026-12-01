@@ -22,6 +22,9 @@ func check(condition: bool, message: String) -> void:
 func _local_deposition(p: Vector3) -> float:
 	return 1.0 if p.x > 1.0 else 0.0
 
+func _invalid_deposition(_point: Vector3) -> float:
+	return NAN
+
 func _run() -> void:
 	var field := FixtureField.new()
 	var a := Optical.new()
@@ -76,6 +79,11 @@ func _run() -> void:
 	a.disturb(Vector3(NAN, 0.0, 0.0), 1.0)
 	a.disturb(Vector3.ZERO, INF)
 	check(a.disturbances.size() == count, "Nonfinite gestures cannot contaminate history")
+	a.advance(0.1, {"coupling": 1.0}, null, {"sample_deposition": Callable(self, "_invalid_deposition")})
+	var observations_finite := true
+	for value in a.history:
+		observations_finite = observations_finite and is_finite(value)
+	check(observations_finite, "Nonfinite external deposition observations cannot contaminate optical history")
 	a.reset(831)
 	b.reset(831)
 	for i in range(120):

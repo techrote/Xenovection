@@ -1,5 +1,27 @@
 # Xenovection
 
+## PHENOMENA-RENAISSANCE-001 — Draft/HOLD
+
+This branch adds **twelve coupled phenomena** to the inherited 25-scene
+instrument: coherent vortices and weather, persistent living landscapes,
+evolving spectral matter, bounded atmosphere and two LAB experiments.
+Start with **Launch-Phenomena.cmd** in the Windows evaluator, or run
+Godot 4.7.2 with `--path app -- --preset=phenomena.vortex_lattice`.
+Press **F8** for the gallery and direct spatial tools; **F7** opens its existing
+typed synthesis patch and XY performance controls.
+
+The [20-minute owner tour](packaging/START-HERE.txt) prioritises seeing and
+disturbing the scenes. [Implementation, dispositions and source boundaries](docs/phenomena/README.md)
+describe the coupling, bounded GPU presentation and honest temporal behaviour.
+The evaluator archive is
+`Xenovection-PHENOMENA-RENAISSANCE-001-Windows-<revision>.zip`.
+[Draft PR #19](https://github.com/techrote/Xenovection/pull/19) is stacked on
+the unaccepted unified candidate in PR #18; accepted main remains FOUND-002.
+Exact-build qualification is pending at this checkpoint. Cloud software Vulkan
+results never constitute owner Windows 11 / TITAN RTX performance or visual acceptance.
+
+The sections below retain the predecessor instrument and founding context.
+
 ## SYNTH-002 — modular visual instrument (Draft/HOLD)
 
 Press **F7** to open the Synth rail. Recall an example, choose **Perform** for XY and macros or **Patch** to wire sources and destinations. The seven original presets remain available. See [SYNTH-002 controls and contract](docs/13_SYNTH_002_INSTRUMENT.md). The branch evaluator archive is named `Xenovection-SYNTH-002-Windows-<revision>.zip`; extract the complete folder and run `Launch-Xenovection.cmd`. Qualification and physical TITAN RTX acceptance are separate.

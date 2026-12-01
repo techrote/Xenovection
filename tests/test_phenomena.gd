@@ -136,6 +136,7 @@ func _run() -> void:
 	check(not app.phenomena.visible and digest() == before and app.dataset.manifest.revision == source, "Scientific mode suppresses and freezes synthetic phenomena while preserving specimen")
 	app.scientific = false
 	scene("vortex_lattice")
+	check(not app.phenomena.perform("plant",Vector3.ZERO) and app.phenomena.gestures.is_empty(), "Unavailable living tool refuses a no-op without recording history")
 	for i in range(Runtime.MAX_GESTURES): app.phenomena.perform("disturb", Vector3(float(i % 8) - 3.5,0,0))
 	check(app.phenomena.gestures.size() == Runtime.MAX_GESTURES and not app.phenomena.perform("disturb",Vector3.ZERO), "Gesture capacity refuses overflow without dropping authored history")
 	check(not app.phenomena.perform("disturb",Vector3(NAN,0,0)), "Nonfinite spatial input is refused")

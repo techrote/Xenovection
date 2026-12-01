@@ -84,7 +84,7 @@ func setup(application) -> void:
 	status.custom_minimum_size.y = 74
 	status.clip_text = true
 	add_child(status)
-	host.ui._section(self, "Perform and remember", "F7 opens the editable patch and XY pad. F5/F6 save/recall authored gestures and macros. Undo restarts evolution from the edited initial gestures. Reverse freezes irreversible histories.")
+	host.ui._section(self, "Perform and remember", "F7 opens the editable patch and XY pad. F5/F6 save/recall authored gestures and macros. A stroke holds up to 32 samples; long drags continue in another undo unit. Undo restarts evolution from the edited initial gestures. Reverse freezes irreversible histories.")
 	refresh()
 
 func refresh() -> void:
@@ -100,5 +100,5 @@ func refresh() -> void:
 	isolate.set_pressed_no_signal(p.isolated)
 	for key in freezes: freezes[key].set_pressed_no_signal(p.frozen[key])
 	description.text = str(host.presets[host.preset_index].description) if p.active else "Choose a phenomenon above. All original source, matter, optical and ecology scenes remain in the main picker."
-	status.text = "%d / %d authored gestures · %d shared ticks\n%s" % [p.gestures.size(), Runtime.MAX_GESTURES, p.ticks,
+	status.text = "%d / %d authored strokes · %d shared ticks\n%s" % [p.gestures.size(), Runtime.MAX_GESTURES, p.ticks,
 		"Synthetic field + living history + artistic optics" if p.active else "Original instrument remains active"]

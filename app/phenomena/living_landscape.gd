@@ -351,14 +351,29 @@ func erase(p: Vector3, strength: float = 1.0) -> bool:
 
 
 func _record_operation(kind: String, p: Vector3, amount: float) -> bool:
-	if config.is_empty() or not p.is_finite() or not is_finite(amount) or authored_operations.size() >= MAX_OPERATIONS:
+	return _apply_intervention(kind, p, amount, true)
+
+
+func apply_hosted_operation(kind: String, p: Vector3, amount: float = 1.0, family: int = -1) -> bool:
+	# The shared runtime owns complete bounded strokes and replays each sample.
+	# Do not duplicate that history in this component's standalone operation log.
+	if kind == "plant":
+		amount = float(family if family >= 0 else (3 if str(config.get("mode", "")) == "signal_prairie" else 0))
+	return _apply_intervention(kind, p, amount, false)
+
+
+func _apply_intervention(kind: String, p: Vector3, amount: float, record: bool) -> bool:
+	if kind not in ["plant", "resource", "disturb", "erase"] or config.is_empty() or not p.is_finite() or not is_finite(amount):
+		return false
+	if record and authored_operations.size() >= MAX_OPERATIONS:
 		return false
 	var uv := domain_uv(p)
 	var bounded := float(clampi(int(amount), 0, 3)) if kind == "plant" else clampf(amount, -1.0, 1.0)
 	var operation := {"kind": kind, "point": [uv.x, uv.y], "amount": bounded}
 	if not _apply_operation(operation):
 		return false
-	authored_operations.append(operation)
+	if record:
+		authored_operations.append(operation)
 	_update_observation()
 	_upload_state()
 	_upload_geometry()

@@ -301,6 +301,9 @@ func _ready() -> void:
 			instrument_clock.advance(bus, synth, 1.0 / 30.0, false, _ecology_boundary)
 	if _args.has("hold-phenomena"):
 		bus.paused = true
+		# Fixed-time diagnostic override; ordinary live scenes use their shared tier.
+		if _args.has("volume-tier") and is_instance_valid(phenomena.optics):
+			phenomena.optics.set_tier(clampi(int(_args["volume-tier"]), 0, 2))
 	_setup_file_dialog()
 	recorder.setup(get_viewport())
 	_ready_done = true
@@ -351,6 +354,7 @@ func _notification(what: int) -> void:
 		_dragging = false
 		ui.show_selection_box(Rect2(), false)
 		camera.release_pointer()
+		phenomena.end_stroke()
 		_painting_phenomena = false
 
 func _register_defaults() -> void:
@@ -708,7 +712,12 @@ func _update_performance() -> void:
 	if metric.gpu_timing_available:
 		gpu_text = "%.2f ms" % metric.render_gpu.p50_ms
 	var device_label: String = "Software device" if metric.platform.software_device else "GPU"
-	ui.performance_label.text = "%.1f FPS   ·   frame p50 / p95  %.1f / %.1f ms   ·   CPU render  %.2f ms   ·   %s  %s   ·   %d draws   ·   %s strands" % [metric.fps_from_mean_frame, metric.wall_frame.p50_ms, metric.wall_frame.p95_ms, metric.render_cpu.p50_ms, device_label, gpu_text, metric.draw_calls_3d, str(int(fm.get("visible_strands", 0)))]
+	var structure_text := "%d source strands" % int(fm.get("visible_strands", 0))
+	if phenomena.active and not scientific:
+		structure_text = "%d field lines" % phenomena.field.line_count
+		if is_instance_valid(phenomena.living):
+			structure_text += " / %d living segments" % phenomena.living.segment_count
+	ui.performance_label.text = "%.1f FPS   ·   frame p50 / p95  %.1f / %.1f ms   ·   CPU render  %.2f ms   ·   %s  %s   ·   %d draws   ·   %s" % [metric.fps_from_mean_frame, metric.wall_frame.p50_ms, metric.wall_frame.p95_ms, metric.render_cpu.p50_ms, device_label, gpu_text, metric.draw_calls_3d, structure_text]
 
 func _selection_changed() -> void:
 	if dataset.is_empty():
@@ -789,8 +798,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
 		if phenomena.active and not scientific and phenomena.tool != "navigate":
-			_painting_phenomena = true
-			_paint_phenomenon(event.position)
+			_painting_phenomena = _paint_phenomenon(event.position, true)
 			get_viewport().set_input_as_handled()
 			return
 		if not scientific and spatial_ecology.visible and life_panel.owns_spatial_pointer():
@@ -813,9 +821,12 @@ func _unhandled_input(event: InputEvent) -> void:
 func _input(event: InputEvent) -> void:
 	if _painting_phenomena:
 		if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and not event.pressed:
+			phenomena.end_stroke()
 			_painting_phenomena = false
 		elif event is InputEventMouseMotion and Time.get_ticks_msec() - _last_paint_msec >= 100:
-			_paint_phenomenon(event.position)
+			if not _paint_phenomenon(event.position):
+				phenomena.end_stroke()
+				_painting_phenomena = false
 	if not _ready_done or workspace_mode == "planar" or not _dragging:
 		return
 	if event is InputEventMouseMotion:
@@ -842,14 +853,18 @@ func _input(event: InputEvent) -> void:
 					ui.show_message("Optical group · %d source nodes / %d source edges retained" % [proxy_hit.source_membership.node_ids.size(), proxy_hit.source_membership.edge_ids.size()])
 		get_viewport().set_input_as_handled()
 
-func _paint_phenomenon(screen: Vector2) -> void:
-	if not phenomena.active or scientific or workspace_mode == "planar" or ui.owns_point(screen): return
+func _paint_phenomenon(screen: Vector2, first_sample: bool = false) -> bool:
+	if not phenomena.active or scientific or workspace_mode == "planar": return false
+	# Crossing the control rail suspends sampling without painting through UI.
+	if ui.owns_point(screen): return not first_sample
 	var hit: Dictionary = phenomena.ray_to_plane(camera, screen)
-	if hit.valid:
-		if phenomena.perform(phenomena.tool, hit.point):
-			_last_paint_msec = Time.get_ticks_msec()
-		else:
-			ui.show_message("Gesture capacity reached; undo a gesture or reset the phenomenon", 4)
+	if not hit.valid: return not first_sample
+	_last_paint_msec = Time.get_ticks_msec()
+	if not first_sample and Vector3(hit.point.x, hit.point.y, 0.0) == phenomena.last_point: return true
+	var applied: bool = phenomena.begin_stroke(phenomena.tool, hit.point) if first_sample else phenomena.extend_stroke(hit.point)
+	if not applied:
+		ui.show_message("No room for this intervention; change tool, undo or reset", 4)
+	return applied
 
 func handle_action(action: String) -> void:
 	if action in ["phenomena_next", "phenomena_previous"]:
@@ -974,6 +989,7 @@ func _sync_ui() -> void:
 	if not is_instance_valid(ui.mode_button):
 		return
 	ui.set_transport(scientific, bus.paused)
+	ui.inspector.visible = not phenomena.active or scientific
 	ui.sync_clocks(bus.clocks)
 	ui.sync_matter(matter.active,matter.selected,matter.isolated,matter.params(bus,matter.selected))
 	if is_instance_valid(life_panel): life_panel.refresh()

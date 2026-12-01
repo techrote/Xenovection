@@ -6,6 +6,7 @@ const Optical = preload("res://phenomena/optical_environment.gd")
 const Scenes = preload("res://phenomena/scenes.gd")
 const SCHEMA := "xenovection.phenomena.v1"
 const MAX_GESTURES := 64
+const MAX_STROKE_POINTS := 32
 const DOMAINS := ["field", "living", "optical"]
 const TOOLS := ["navigate", "disturb", "vortex", "plant", "resource", "carve"]
 var field
@@ -27,6 +28,7 @@ var _timings := {"field": [], "living": [], "optical": []}
 var _reverse_frozen := false
 var last_point := Vector3.ZERO
 var last_parameters: Dictionary = {}
+var _stroke_index := -1
 
 func register_targets(bus) -> void:
 	for key in Scenes.MACROS:
@@ -59,6 +61,7 @@ func configure(data: Dictionary) -> void:
 	enabled = {"field": true, "living": true, "optical": true}
 	_timings = {"field": [], "living": [], "optical": []}
 	last_parameters.clear()
+	_stroke_index = -1
 	if not active: return
 	for domain in DOMAINS:
 		var config: Dictionary = recipe.get(domain, {}).duplicate(true)
@@ -149,14 +152,108 @@ func perform(operation: String, point: Vector3, strength: float = 0.8) -> bool:
 	if not active or operation not in TOOLS or operation == "navigate" or not point.is_finite() or not is_finite(strength): return false
 	if gestures.size() >= MAX_GESTURES: return false
 	var gesture := {"tool": operation, "point": [clampf(point.x, -9.0, 9.0), clampf(point.y, -6.0, 6.0), 0.0], "strength": clampf(strength, 0.0, 2.0)}
+	if not _apply_gesture(gesture): return false
 	history.append(gestures.duplicate(true))
 	if history.size() > 24: history.pop_front()
 	redo_history.clear()
 	gestures.append(gesture)
-	_apply_gesture(gesture)
 	return true
 
-func _apply_gesture(gesture: Dictionary) -> void:
+func begin_stroke(operation: String, point: Vector3, strength: float = 0.8) -> bool:
+	# A point list is one bounded authored/undo unit. A new mouse-down finalizes
+	# any previous unit; it never reapplies its last sample.
+	end_stroke()
+	if not active or operation not in TOOLS or operation == "navigate" or not point.is_finite() or not is_finite(strength): return false
+	if gestures.size() >= MAX_GESTURES: return false
+	var sample := [clampf(point.x, -9.0, 9.0), clampf(point.y, -6.0, 6.0), 0.0]
+	var gesture := {"tool": operation, "point": sample, "points": [sample.duplicate()], "strength": clampf(strength, 0.0, 2.0)}
+	if not _apply_stroke_sample(operation, sample, float(gesture.strength)): return false
+	history.append(gestures.duplicate(true))
+	if history.size() > 24: history.pop_front()
+	redo_history.clear()
+	gestures.append(gesture)
+	_stroke_index = gestures.size() - 1
+	return true
+
+
+func extend_stroke(point: Vector3) -> bool:
+	if not active or not point.is_finite() or not is_stroke_active(): return false
+	var gesture: Dictionary = gestures[_stroke_index]
+	var sample := [clampf(point.x, -9.0, 9.0), clampf(point.y, -6.0, 6.0), 0.0]
+	# Holding a stationary pointer does not consume the authored point budget.
+	if sample == gesture.points.back(): return false
+	if gesture.points.size() >= MAX_STROKE_POINTS:
+		# Split at the next accepted point. The previous endpoint is already in
+		# the prior chunk and must not be duplicated in either state or replay.
+		return begin_stroke(str(gesture.tool), Vector3(float(sample[0]), float(sample[1]), 0.0), float(gesture.strength))
+	if not _apply_stroke_sample(str(gesture.tool), sample, float(gesture.strength)): return false
+	gesture.points.append(sample)
+	return true
+
+
+func end_stroke() -> bool:
+	var was_active := is_stroke_active()
+	_stroke_index = -1
+	return was_active
+
+
+func is_stroke_active() -> bool:
+	# A legacy perform() call may add another command while a pointer is held.
+	# Never extend an earlier command across that authored boundary.
+	return _stroke_index >= 0 and _stroke_index == gestures.size() - 1 and gestures[_stroke_index].has("points")
+
+
+func authored_point_count() -> int:
+	var count := 0
+	for gesture in gestures:
+		count += gesture.points.size() if gesture.has("points") else 1
+	return count
+
+
+func _apply_stroke_sample(operation: String, coordinates: Array, strength: float) -> bool:
+	var p := Vector3(float(coordinates[0]), float(coordinates[1]), 0.0)
+	var changed := false
+	match operation:
+		"disturb":
+			if is_instance_valid(field):
+				field.disturb(p, strength)
+				changed = true
+			if is_instance_valid(living):
+				changed = living.apply_hosted_operation("disturb", p, strength) or changed
+			if is_instance_valid(optics):
+				optics.disturb(p, strength)
+				changed = true
+		"vortex":
+			if is_instance_valid(field):
+				field.disturb(p, strength * 1.4)
+				changed = true
+			if is_instance_valid(optics):
+				optics.disturb(p, strength * 0.5)
+				changed = true
+		"plant":
+			changed = living.apply_hosted_operation("plant", p, strength) if is_instance_valid(living) else false
+		"resource":
+			changed = living.apply_hosted_operation("resource", p, strength) if is_instance_valid(living) else false
+		"carve":
+			if is_instance_valid(living):
+				changed = living.apply_hosted_operation("erase", p, 1.0) or changed
+			if is_instance_valid(optics):
+				optics.disturb(p, -strength)
+				changed = true
+			if is_instance_valid(field):
+				field.disturb(p, -strength * 0.5)
+				changed = true
+	if changed:
+		last_point = p
+	return changed
+
+
+func _apply_gesture(gesture: Dictionary) -> bool:
+	if gesture.has("points"):
+		var changed := false
+		for point in gesture.points:
+			changed = _apply_stroke_sample(str(gesture.tool), point, float(gesture.strength)) or changed
+		return changed
 	var a: Array = gesture.point
 	var p := Vector3(float(a[0]), float(a[1]), 0.0)
 	var strength: float = float(gesture.strength)
@@ -170,13 +267,14 @@ func _apply_gesture(gesture: Dictionary) -> void:
 			if is_instance_valid(field): field.disturb(p, strength * 1.4)
 			if is_instance_valid(optics): optics.disturb(p, strength * 0.5)
 		"plant":
-			if is_instance_valid(living): living.plant(p)
+			return living.plant(p) if is_instance_valid(living) else false
 		"resource":
-			if is_instance_valid(living): living.inject_resource(p, strength)
+			return living.inject_resource(p, strength) if is_instance_valid(living) else false
 		"carve":
 			if is_instance_valid(living): living.erase(p)
 			if is_instance_valid(optics): optics.disturb(p, -strength)
 			if is_instance_valid(field): field.disturb(p, -strength * 0.5)
+	return true
 
 func restart() -> void:
 	var saved := authored_snapshot()
@@ -218,12 +316,21 @@ static func valid_snapshot(value: Variant, expected_id: String = "") -> bool:
 	if not value.get("gestures") is Array or value.gestures.size() > MAX_GESTURES: return false
 	for gesture in value.gestures:
 		if not gesture is Dictionary or gesture.get("tool", "") not in TOOLS or gesture.get("tool") == "navigate": return false
-		if not gesture.get("point") is Array or gesture.point.size() != 3: return false
-		for i in range(3):
-			var v = gesture.point[i]
-			if not (v is int or v is float) or not is_finite(float(v)) or absf(float(v)) > [9.0, 6.0, 0.0][i]: return false
+		if not _valid_authored_point(gesture.get("point")): return false
+		if gesture.has("points"):
+			if not gesture.points is Array or gesture.points.is_empty() or gesture.points.size() > MAX_STROKE_POINTS: return false
+			for point in gesture.points:
+				if not _valid_authored_point(point): return false
+			if gesture.points[0] != gesture.point: return false
 		var strength = gesture.get("strength")
 		if not (strength is int or strength is float) or not is_finite(float(strength)) or strength < 0.0 or strength > 2.0: return false
+	return true
+
+static func _valid_authored_point(value: Variant) -> bool:
+	if not value is Array or value.size() != 3: return false
+	for i in range(3):
+		var coordinate = value[i]
+		if not (coordinate is int or coordinate is float) or not is_finite(float(coordinate)) or absf(float(coordinate)) > [9.0, 6.0, 0.0][i]: return false
 	return true
 
 func restore_authored(value: Dictionary, preset: Dictionary) -> void:
@@ -249,7 +356,7 @@ static func _timing(values: Array) -> Dictionary:
 
 func metrics() -> Dictionary:
 	return {"schema": SCHEMA, "active": active, "visible": visible, "id": recipe.get("id", ""), "tier": tier,
-		"ticks": ticks, "gestures": gestures.size(), "reverse_freezes_history": _reverse_frozen,
+		"ticks": ticks, "gestures": gestures.size(), "authored_points": authored_point_count(), "stroke_active": is_stroke_active(), "reverse_freezes_history": _reverse_frozen,
 		"field": field.metrics() if is_instance_valid(field) else {}, "living": living.metrics() if is_instance_valid(living) else {},
 		"optical": optics.metrics() if is_instance_valid(optics) else {},
 		"step_cpu": {"field": _timing(_timings.field), "living": _timing(_timings.living), "optical": _timing(_timings.optical)},
