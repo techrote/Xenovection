@@ -1,4 +1,4 @@
-XENOVECTION — PHENOMENA-RENAISSANCE-001
+XENOVECTION — PHENOMENA-RENAISSANCE-002
 Draft/HOLD — owner Windows 11 / TITAN RTX evaluation pending
 
 START
@@ -83,9 +83,22 @@ IF A COLONY BECOMES QUIET
 Colonies can bloom, collapse and become empty. Plant can reseed an empty world;
 adding a resource source alone cannot create new organisms. Restart evolution
 returns to your authored starting population; R starts the preset afresh.
-The long-run Estuary test ended with an empty population despite intermittent
-replanting. Autonomous recovery after complete extinction is not implemented.
-The living notes include the measured workload and its limits.
+The first Renaissance Estuary test ended with an empty population despite
+intermittent planting. This successor's Estuary uses finite, lineage-bearing
+dormant propagules. Healthy organisms invest energy; fertile vacant habitat
+and a favourable season permit germination. Dormant stock can expire or be
+destroyed, so extinction is still possible. Other inherited recipes retain
+their original ecology. Inspect Life / dormant / germinated in F8.
+
+GRAPHICS AND MATERIAL TOUR
+In F8, Volume Off / Fixed reference / Adaptive changes presentation, not
+the ecological state. The existing PERFORMANCE/FULL/EXCESS tiers bound
+the ray budget. 3D render scale and VSync are session-local; the driver may
+reject a requested VSync mode. Volume mode returns to preset defaults on
+scene reconstruction. F10 retains the existing detailed performance receipt.
+Visit Glass Mycelium (narrow glass lamellae) and Spectral Reef (deposition-
+dependent mineral facets), then Atmospheric River and Luminous Estuary.
+Visual quality and TITAN RTX performance are owner gates.
 
 COST AND OWNER EVIDENCE
 Profile-Phenomena.cmd records Luminous Estuary FULL and Fog Skeleton in all
