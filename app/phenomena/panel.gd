@@ -6,6 +6,8 @@ var host
 var gallery: OptionButton
 var quality: OptionButton
 var volume_quality: OptionButton
+var render_scale: OptionButton
+var vsync: CheckButton
 var tools: OptionButton
 var domain: OptionButton
 var isolate: CheckButton
@@ -53,6 +55,23 @@ func setup(application) -> void:
 			host.phenomena.optics.set_adaptive_sampling(i == 2)
 			host.phenomena.optics.set_volume_enabled(i != 0))
 	add_child(volume_quality)
+	var graphics_row := HBoxContainer.new()
+	add_child(graphics_row)
+	render_scale = OptionButton.new()
+	render_scale.set_meta("target", "phenomena.render_scale")
+	render_scale.focus_mode = Control.FOCUS_NONE
+	for label in ["3D · 100%", "3D · 75%", "3D · 50%"]:
+		render_scale.add_item(label)
+	render_scale.item_selected.connect(func(i: int): host.get_viewport().scaling_3d_scale = [1.0, 0.75, 0.5][i])
+	graphics_row.add_child(render_scale)
+	vsync = CheckButton.new()
+	vsync.text = "VSync"
+	vsync.set_meta("target", "phenomena.vsync")
+	vsync.focus_mode = Control.FOCUS_NONE
+	vsync.toggled.connect(func(value: bool):
+		DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_ENABLED if value else DisplayServer.VSYNC_DISABLED)
+		vsync.set_pressed_no_signal(DisplayServer.window_get_vsync_mode() != DisplayServer.VSYNC_DISABLED))
+	graphics_row.add_child(vsync)
 	tools = OptionButton.new()
 	tools.set_meta("target", "phenomena.tool")
 	for label in ["Navigate / select", "Disturb · shared wake", "Vortex · field source", "Plant · new organism", "Feed · resource source", "Carve · persistent scar"]: tools.add_item(label)
@@ -110,6 +129,10 @@ func refresh() -> void:
 	if is_instance_valid(p.optics) and p.optics.volume.visible:
 		volume_mode = 2 if bool(p.optics.configuration.get("adaptive_sampling", false)) else 1
 	volume_quality.select(volume_mode)
+	var scale_value: float = host.get_viewport().scaling_3d_scale
+	render_scale.select(0 if scale_value > 0.875 else (1 if scale_value > 0.625 else 2))
+	vsync.disabled = DisplayServer.get_name() == "headless"
+	vsync.set_pressed_no_signal(DisplayServer.window_get_vsync_mode() != DisplayServer.VSYNC_DISABLED)
 	tools.select(Runtime.TOOLS.find(p.tool))
 	tools.set_item_disabled(3, not is_instance_valid(p.living))
 	tools.set_item_disabled(4, not is_instance_valid(p.living))
@@ -117,7 +140,7 @@ func refresh() -> void:
 	isolate.set_pressed_no_signal(p.isolated)
 	for key in freezes: freezes[key].set_pressed_no_signal(p.frozen[key])
 	description.text = str(host.presets[host.preset_index].description) if p.active else "Choose a phenomenon above. All original source, matter, optical and ecology scenes remain in the main picker."
-	status.text = "%d / %d authored strokes · %d shared ticks\n%s" % [p.gestures.size(), Runtime.MAX_GESTURES, p.ticks,
+	status.text = "%d / %d strokes · %d ticks · %d FPS\n%s" % [p.gestures.size(), Runtime.MAX_GESTURES, p.ticks, Engine.get_frames_per_second(),
 		"Synthetic field + living history + artistic optics" if p.active else "Original instrument remains active"]
 	if is_instance_valid(p.living):
 		status.text += "\nLife %d · dormant %d · germinated %d" % [p.living.world.organisms.size(), p.living.propagules.size(), p.living.propagules_germinated]
