@@ -100,6 +100,11 @@ func _run() -> void:
 	a.configuration.volume = true
 	a.advance(0.0, {})
 	check(a.volume.visible and a.state_digest() == before_tier, "Configuration-only volume control applies without a tier transition")
+	a.set_adaptive_sampling(true)
+	check(a.metrics().adaptive_sampling and a.state_digest() == before_tier and a.metrics().raymarch_steps == 40, "Adaptive budget preserves numerical history and the reference ceiling")
+	check(a.volume_material.get_shader_parameter("adaptive_sampling") == true, "Adaptive mode reaches the actual volume shader")
+	a.set_adaptive_sampling(false)
+	check(not a.metrics().adaptive_sampling and a.state_digest() == before_tier, "Fixed-reference control remains available without state reset")
 	check(a.sample_deposition(Vector3(3.0, 0.0, 0.0)) > a.sample_deposition(Vector3(-3.0, 0.0, 0.0)) + 0.5, "Actual spatial living deposition changes local optical matter")
 	check(var_to_bytes(config) == config_before, "Optical setup does not mutate authored scene data")
 	for mode in range(3):
