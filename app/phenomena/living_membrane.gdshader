@@ -15,6 +15,7 @@ uniform float temperature = 0.45;
 uniform float tension = 0.45;
 uniform bool canopy = false;
 uniform int mode = 0;
+uniform int material_style = 0; // 0 inherited, 1 glass lamellae, 2 mineral accretions
 varying vec4 living_state;
 varying vec2 landscape_uv;
 varying vec3 world_point;
@@ -28,6 +29,11 @@ void vertex() {
 		vec4 state = textureLod(state_texture, UV, 0.0);
 		p.z = terrain_height * (0.18 * sin(UV.x * 9.0 + UV.y * 6.0) + 0.11 * cos(UV.y * 12.0 - UV.x * 3.0)) - 0.67;
 		p.z += state.b * terrain_height * 0.22 - state.a * 0.20;
+		if (material_style == 2) {
+			// Mineral facets rise only where persistent deposition exists.
+			float facet = 1.0 - abs(sin(UV.x * 81.0 + UV.y * 47.0));
+			p.z += terrain_height * 0.34 * state.b * state.b * facet;
+		}
 		p.z += (0.02 + storm * 0.08) * sin(UV.x * 14.0 + UV.y * 6.0 - life_time * 0.45) * state.b;
 		landscape_uv = UV;
 	} else {
@@ -70,12 +76,32 @@ void fragment() {
 		if (mode == 3) { alpha *= 0.65; }
 		colour += (veins * 0.13 + ring * 0.22) * vec3(0.36, 0.72, 0.79);
 		colour += living_state.b * vec3(1.3, 0.75, 0.2) * (veins * 0.4 + 0.4);
+		if (material_style == 1) {
+			// Narrow translucent lamellae with bright refractive edges and a central vein.
+			float vein = 1.0 - smoothstep(0.025, 0.14, abs(q.y));
+			alpha = boundary * (0.025 + film_amount * 0.10 + rim * 0.26 + vein * 0.12 + ring * 0.15) * (1.0 - scar);
+			colour = spectral * (0.32 + rim * 0.8) + vec3(0.36, 0.72, 0.89) * (ring * 0.45 + vein * 0.3);
+		}
 	} else {
 		float formed = smoothstep(0.035, 0.28, deposited);
 		float contours = pow(0.5 + 0.5 * cos(deposited * 38.0 + state.r * 3.0), 15.0);
 		alpha = formed * film_amount * (0.20 + rim * 0.5 + contours * 0.3) * (1.0 - scar);
 		colour += contours * vec3(0.18, 0.48, 0.49) * formed;
 		colour += signal * vec3(0.36, 0.22, 0.06);
+		if (material_style == 1) {
+			float dense = smoothstep(0.22, 0.64, deposited);
+			alpha = film_amount * dense * (0.12 + contours * 0.26 + rim * 0.20) * (1.0 - scar);
+			colour = spectral * (0.25 + rim * 0.6) + contours * vec3(0.18, 0.46, 0.75);
+		} else if (material_style == 2) {
+			// Grain and facet bands are spatially gated by actual accreted matter.
+			vec2 grain_uv = landscape_uv * vec2(91.0, 71.0);
+			float grain = pow(0.5 + 0.5 * sin(grain_uv.x + sin(grain_uv.y)), 5.0);
+			float accretion = smoothstep(0.12, 0.48, deposited);
+			float facet = pow(0.5 + 0.5 * cos(deposited * 49.0 + grain_uv.y * 0.21), 9.0);
+			alpha = accretion * film_amount * (0.55 + 0.35 * grain) * (1.0 - scar);
+			colour = mix(vec3(0.16, 0.28, 0.25), vec3(0.8, 0.56, 0.27), grain * 0.55 + facet * 0.35);
+			colour += spectral * (facet * 0.32 + rim * 0.45) + signal * vec3(0.12, 0.45, 0.20);
+		}
 	}
 	ALBEDO = colour;
 	ALPHA = clamp(alpha, 0.0, 0.78);
