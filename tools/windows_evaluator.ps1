@@ -217,7 +217,7 @@ try {
     $Payload = Join-Path $TestRoot 'Xenovection'
     $EmbeddedBuild = Get-Content -Raw (Join-Path $Payload 'BUILD.json') | ConvertFrom-Json
     if ($EmbeddedBuild.source_sha -ne $SourceSha -or $EmbeddedBuild.tree_sha -ne $SourceTree -or
-        $EmbeddedBuild.mission -ne 'PHENOMENA-RENAISSANCE-001') { throw 'Extracted BUILD identity mismatch' }
+        $EmbeddedBuild.mission -ne 'PHENOMENA-RENAISSANCE-002') { throw 'Extracted BUILD identity mismatch' }
     $Qualification.embedded_build = $EmbeddedBuild
     $Qualification.source_tree = $SourceTree
     $PayloadHashes = Get-Content -Raw (Join-Path $Payload 'SHA256SUMS.json') | ConvertFrom-Json -AsHashtable
@@ -308,9 +308,12 @@ try {
         $Graphics + @('--log-file', $OpticalWitnessLog)
     ) -UserArguments @('--optical-graphics', "--optical-capture-dir=$OpticalWitness") -TimeoutSeconds 600 -EngineLog $OpticalWitnessLog
     $OpticalReceipt = Get-Content -Raw (Join-Path $OpticalWitness 'optical-graphics.json') | ConvertFrom-Json
-    if ($OpticalReceipt.driver -ne 'vulkan' -or $OpticalReceipt.captures -ne 9 -or
+    if ($OpticalReceipt.driver -ne 'vulkan' -or $OpticalReceipt.captures -ne 12 -or
         $OpticalReceipt.changed_pixels[0] -lt 1000 -or $OpticalReceipt.changed_pixels[1] -ne 0 -or
-        $OpticalReceipt.opaque_foreground_difference -ge 0.01) {
+        $OpticalReceipt.opaque_foreground_difference -ge 0.01 -or
+        $OpticalReceipt.adaptive_foreground_difference -ge 0.01 -or
+        $OpticalReceipt.adaptive_mean_channel_difference -ge 0.035 -or
+        $OpticalReceipt.adaptive_return_mean_channel_difference -ge 0.005) {
         throw 'Extracted optical field-coupling/depth witness failed'
     }
     $Qualification.phenomena_optical_witness = $OpticalReceipt
@@ -692,6 +695,40 @@ try {
             wall_p50_ms = $Profile.wall_frame.p50_ms; wall_p95_ms = $Profile.wall_frame.p95_ms
             render_gpu = $Profile.render_gpu; state = $Profile.phenomena.optical
         }
+    }
+    # Compare the new adaptive path to the fixed 28-step reference in the
+    # same workload, runner and exact application. Do not infer physical GPU speed.
+    $AdaptivePath = Join-Path $Evidence 'phenomena-volume-adaptive.json'
+    $AdaptiveLog = Join-Path $Evidence 'phenomena-volume-adaptive-engine.log'
+    Invoke-Checked -Name 'phenomena-volume-adaptive' -Executable $Application -Arguments (
+        $Graphics + @('--log-file', $AdaptiveLog, '--', '--preset=phenomena.fog_skeleton', '--clean',
+            '--tier=1', '--volume-tier=1', '--phenomena-prewarm=120', '--hold-phenomena', '--adaptive-volume',
+            '--warmup=30', '--profile-frames=90', "--profile=$AdaptivePath")
+    ) -TimeoutSeconds 480 -EngineLog $AdaptiveLog
+    $AdaptiveProfile = Get-Content -Raw $AdaptivePath | ConvertFrom-Json
+    $FixedProfile = Get-Content -Raw (Join-Path $Evidence 'phenomena-volume-tier-1.json') | ConvertFrom-Json
+    if ($AdaptiveProfile.samples -lt 90 -or $AdaptiveProfile.build.source_sha -ne $SourceSha -or
+        $AdaptiveProfile.build.tree_sha -ne $SourceTree -or -not $AdaptiveProfile.source_unchanged -or
+        $AdaptiveProfile.platform.driver -ne 'vulkan' -or $AdaptiveProfile.platform.headless -or
+        -not $AdaptiveProfile.phenomena.optical.adaptive_sampling -or $FixedProfile.phenomena.optical.adaptive_sampling -or
+        $AdaptiveProfile.phenomena.ticks -ne $FixedProfile.phenomena.ticks -or
+        $AdaptiveProfile.phenomena.field.state_digest -ne $FixedProfile.phenomena.field.state_digest -or
+        $AdaptiveProfile.phenomena.optical.raymarch_steps -ne $FixedProfile.phenomena.optical.raymarch_steps -or
+        $AdaptiveProfile.phenomena.optical.fixed_steps -ne $FixedProfile.phenomena.optical.fixed_steps -or
+        $AdaptiveProfile.phenomena.optical.history_mean -ne $FixedProfile.phenomena.optical.history_mean -or
+        $AdaptiveProfile.phenomena.optical.history_peak -ne $FixedProfile.phenomena.optical.history_peak) {
+        throw 'Adaptive comparison source, state or reference-budget mismatch'
+    }
+    $Qualification.adaptive_comparison = [ordered]@{
+        fixed_profile = 'phenomena-volume-tier-1.json'
+        adaptive_profile = 'phenomena-volume-adaptive.json'
+        fixed_wall_p50_ms = $FixedProfile.wall_frame.p50_ms
+        adaptive_wall_p50_ms = $AdaptiveProfile.wall_frame.p50_ms
+        fixed_wall_p95_ms = $FixedProfile.wall_frame.p95_ms
+        adaptive_wall_p95_ms = $AdaptiveProfile.wall_frame.p95_ms
+        fixed_render_gpu = $FixedProfile.render_gpu
+        adaptive_render_gpu = $AdaptiveProfile.render_gpu
+        scope = 'Equal frozen state and ceiling on the same hosted software device; quality witness separate'
     }
     Invoke-ExtractedScript -Name 'graphical-capture-health' -ScriptName 'verify_captures.gd' -UserArguments @(
         "--capture-directory=$Evidence",
