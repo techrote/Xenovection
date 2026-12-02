@@ -277,6 +277,11 @@ func _ready() -> void:
 		phenomena.set_tier(clampi(int(_args.tier), 0, 2))
 	if _args.has("no-phenomena"):
 		phenomena.active = false
+	if is_instance_valid(phenomena.optics):
+		if _args.has("adaptive-volume"):
+			phenomena.optics.set_adaptive_sampling(true)
+		elif _args.has("fixed-volume"):
+			phenomena.optics.set_adaptive_sampling(false)
 	if _args.has("no-volume") and is_instance_valid(phenomena.optics):
 		phenomena.optics.set_volume_enabled(false)
 	if _args.has("fixed-time"):
