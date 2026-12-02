@@ -5,6 +5,7 @@ const Runtime = preload("res://phenomena/runtime.gd")
 var host
 var gallery: OptionButton
 var quality: OptionButton
+var volume_quality: OptionButton
 var tools: OptionButton
 var domain: OptionButton
 var isolate: CheckButton
@@ -41,6 +42,17 @@ func setup(application) -> void:
 	quality.focus_mode = Control.FOCUS_NONE
 	quality.item_selected.connect(func(i: int): host.phenomena.set_tier(i))
 	add_child(quality)
+	volume_quality = OptionButton.new()
+	volume_quality.set_meta("target", "phenomena.volume_mode")
+	volume_quality.focus_mode = Control.FOCUS_NONE
+	for label in ["Volume · Off", "Volume · Fixed reference", "Volume · Adaptive"]:
+		volume_quality.add_item(label)
+	volume_quality.tooltip_text = "Presentation only. Adaptive uses a clipped spatial sample budget; tier supplies the maximum. Reset/recall uses the scene default."
+	volume_quality.item_selected.connect(func(i: int):
+		if is_instance_valid(host.phenomena.optics):
+			host.phenomena.optics.set_adaptive_sampling(i == 2)
+			host.phenomena.optics.set_volume_enabled(i != 0))
+	add_child(volume_quality)
 	tools = OptionButton.new()
 	tools.set_meta("target", "phenomena.tool")
 	for label in ["Navigate / select", "Disturb · shared wake", "Vortex · field source", "Plant · new organism", "Feed · resource source", "Carve · persistent scar"]: tools.add_item(label)
@@ -93,6 +105,11 @@ func refresh() -> void:
 	for i in range(gallery.item_count):
 		if gallery.get_item_metadata(i) == host.presets[host.preset_index].stable_id: gallery.select(i)
 	quality.select(p.tier)
+	volume_quality.disabled = not is_instance_valid(p.optics)
+	var volume_mode := 0
+	if is_instance_valid(p.optics) and p.optics.volume.visible:
+		volume_mode = 2 if bool(p.optics.configuration.get("adaptive_sampling", false)) else 1
+	volume_quality.select(volume_mode)
 	tools.select(Runtime.TOOLS.find(p.tool))
 	tools.set_item_disabled(3, not is_instance_valid(p.living))
 	tools.set_item_disabled(4, not is_instance_valid(p.living))
@@ -102,3 +119,6 @@ func refresh() -> void:
 	description.text = str(host.presets[host.preset_index].description) if p.active else "Choose a phenomenon above. All original source, matter, optical and ecology scenes remain in the main picker."
 	status.text = "%d / %d authored strokes · %d shared ticks\n%s" % [p.gestures.size(), Runtime.MAX_GESTURES, p.ticks,
 		"Synthetic field + living history + artistic optics" if p.active else "Original instrument remains active"]
+	if is_instance_valid(p.living):
+		status.text += "\nLife %d · dormant %d · germinated %d" % [p.living.world.organisms.size(), p.living.propagules.size(), p.living.propagules_germinated]
+		status.text += " · recovery" if bool(p.living.config.get("recovery", false)) else " · no recovery"
