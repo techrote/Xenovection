@@ -12,11 +12,20 @@ const N := 32
 const DT := 1.0 / 30.0
 const MAX_SEGMENTS := 4096
 const MAX_OPERATIONS := 64
+const MAX_PROPAGULES := 128
+const PROPAGULE_INTERVAL := 30
+const PROPAGULE_DORMANCY := 180
+const PROPAGULE_LIFETIME := 7200
 const SCHEMA := "xenovection.living-landscape.v1"
 
 var world = World.new()
 var config: Dictionary = {}
 var parameters: Dictionary = {}
+## Dormant lineage records are numerical history, never authored planting slots.
+var propagules: Array[Dictionary] = []
+var propagules_created := 0
+var propagules_germinated := 0
+var propagules_lost := 0
 var deposit := PackedFloat32Array()
 var scars := PackedFloat32Array()
 var authored_operations: Array = []
@@ -62,7 +71,7 @@ static func default_config(mode: String = "dendritic_tide", seed_value: int = 42
 	return {"mode": mode, "seed": seed_value, "extent": [14.0, 8.0], "height": 1.4,
 		"film": 0.52 if mode == "glass_mycelium" else 0.18,
 		"warmup_ticks": 180 if mode != "signal_prairie" else 0,
-		"tier": 1, "enabled": true}
+		"tier": 1, "enabled": true, "recovery": false, "habitat_feedback": false}
 
 
 func configure(candidate: Dictionary) -> bool:
@@ -71,6 +80,9 @@ func configure(candidate: Dictionary) -> bool:
 		return false
 	var next := default_config(mode, 4291)
 	next.merge(candidate, true)
+	for flag in ["recovery", "habitat_feedback"]:
+		if not next.get(flag) is bool:
+			return false
 	for key in ["seed", "height", "film", "warmup_ticks", "tier"]:
 		if not World.numeric(next.get(key)):
 			return false
@@ -117,6 +129,10 @@ func reset(seed_value: int = -1) -> void:
 		initial.params.resource = 1.0
 		initial.sources = [[0.20, 0.48, 0.25], [0.78, 0.24, 1.0], [0.79, 0.76, 1.0], [0.28, 0.54, -0.45]]
 	world.reset(initial)
+	propagules.clear()
+	propagules_created = 0
+	propagules_germinated = 0
+	propagules_lost = 0
 	_layout_landscape()
 	deposit.resize(N * N)
 	deposit.fill(0.0)
@@ -194,6 +210,8 @@ func _step(field_component) -> void:
 	world.step()
 	_numerical_ticks += 1
 	elapsed += DT
+	if bool(config.get("recovery", false)) and _numerical_ticks % PROPAGULE_INTERVAL == 0:
+		_evolve_recovery(season)
 	if _numerical_ticks % 6 == 0 and field_component != null and float(parameters.coupling) > 0.0:
 		_transport_fields(field_component)
 	if _numerical_ticks % 3 == 0:
@@ -201,6 +219,60 @@ func _step(field_component) -> void:
 		_update_observation()
 	last_step_usec = Time.get_ticks_usec() - start
 	peak_step_usec = maxi(peak_step_usec, last_step_usec)
+
+
+## One deterministic sweep per simulated second. Healthy organisms invest
+## energy in a local, finite-lived propagule. Germination consumes local
+## resources and a propagule, requires a favourable season and vacant cell,
+## and inherits lineage through the unchanged donor numerical spawn path.
+## There is deliberately no population-floor trigger or external injection.
+func _evolve_recovery(season: float) -> void:
+	var occupied := {}
+	for organism in world.organisms:
+		var c: Vector2i = world.cell(organism.p)
+		occupied[c.y * N + c.x] = true
+	var retained: Array[Dictionary] = []
+	var germinated := 0
+	for seed_record in propagules:
+		var cell_index: int = int(seed_record.cell)
+		var age: int = _numerical_ticks - int(seed_record.born)
+		if age >= PROPAGULE_LIFETIME or scars[cell_index] > 0.65:
+			propagules_lost += 1
+			continue
+		var suitable: bool = age >= PROPAGULE_DORMANCY and season >= 0.60 and scars[cell_index] < 0.25
+		suitable = suitable and float(parameters.growth) > 0.15 and world.resource[cell_index] >= 0.62
+		if suitable and germinated < 4 and not occupied.has(cell_index):
+			var location: Vector2 = seed_record.p
+			if world._spawn(int(seed_record.kind), location, seed_record.parent):
+				world.resource[cell_index] -= 0.18
+				occupied[cell_index] = true
+				propagules_germinated += 1
+				germinated += 1
+				continue
+		retained.append(seed_record)
+	propagules = retained
+
+	# At most one stored propagule per cell; deterministic donor order.
+	var bank_cells := {}
+	for seed_record in propagules:
+		bank_cells[int(seed_record.cell)] = true
+	var created := 0
+	for organism in world.organisms:
+		if propagules.size() >= MAX_PROPAGULES or created >= 8:
+			break
+		if int(organism.age) < 90 or float(organism.energy) < 0.60:
+			continue
+		var c: Vector2i = world.cell(organism.p)
+		var cell_index: int = c.y * N + c.x
+		if bank_cells.has(cell_index) or scars[cell_index] > 0.25 or world.resource[cell_index] < 0.35:
+			continue
+		organism.energy = float(organism.energy) - 0.08
+		propagules.append({"cell": cell_index, "p": organism.p, "kind": int(organism.kind),
+			"born": _numerical_ticks, "parent": {"id": int(organism.id), "lineage": int(organism.lineage),
+				"generation": int(organism.generation), "allele": float(organism.allele)}})
+		bank_cells[cell_index] = true
+		propagules_created += 1
+		created += 1
 
 
 func _layout_landscape() -> void:
@@ -256,8 +328,13 @@ func _transport_fields(field_component) -> void:
 		for x in range(N):
 			var p := Vector2((x + 0.5) / N, (y + 0.5) / N)
 			var wind := winds[(y / 4) * 8 + x / 4]
-			var back := (p - wind * scale_value).clamp(Vector2.ZERO, Vector2.ONE)
 			var index := y * N + x
+			# Deposited structure reduces local advective mobility, not the prescribed wind itself.
+			# Legacy and zero-coupling controls retain the donor transport path.
+			var mobility := 1.0
+			if bool(config.get("habitat_feedback", false)):
+				mobility -= 0.75 * deposit[index]
+			var back := (p - wind * scale_value * mobility).clamp(Vector2.ZERO, Vector2.ONE)
 			world.resource[index] = _sample(r, back)
 			world.signal_field[index] = _sample(s, back)
 	transport_steps += 1
@@ -479,7 +556,10 @@ func restore_authored(value: Dictionary) -> bool:
 
 
 func state_digest() -> String:
-	return var_to_bytes([world.digest(), deposit, scars, _numerical_ticks]).hex_encode().sha256_text()
+	var state := [world.digest(), deposit, scars, _numerical_ticks]
+	if bool(config.get("recovery", false)):
+		state.append([propagules, propagules_created, propagules_germinated, propagules_lost])
+	return var_to_bytes(state).hex_encode().sha256_text()
 
 
 func set_optical_context(context: Dictionary, clocks: Dictionary = {}) -> void:
@@ -501,6 +581,9 @@ func metrics() -> Dictionary:
 		"draw_passes": 3 + (1 if _canopies != null and _canopies.visible else 0),
 		"screen_copy": false, "depth_copy": false, "state_texture_bytes": N * N * 16,
 		"observation": coupling_observation(), "tier": _tier, "procedural": true,
+		"recovery_enabled": bool(config.get("recovery", false)), "habitat_feedback": bool(config.get("habitat_feedback", false)),
+		"propagules": propagules.size(), "propagules_created": propagules_created,
+		"propagules_germinated": propagules_germinated, "propagules_lost": propagules_lost,
 		"reverse": "stateful living history freezes; authored reset is supported"}
 
 
