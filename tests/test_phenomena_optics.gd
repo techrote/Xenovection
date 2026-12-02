@@ -214,6 +214,39 @@ func _run_graphics() -> void:
 			var right: Color = with_volume.get_pixel(x, y)
 			error += absf(left.r - right.r) + absf(left.g - right.g) + absf(left.b - right.b)
 	check(error < 0.01, "Opaque-depth clipping preserves all 1600 foreground-object pixels")
+	var before_adaptive := optical.state_digest()
+	optical.set_adaptive_sampling(true)
+	var adaptive := await _picture(directory.path_join("adaptive-depth-on.png"))
+	var adaptive_error := 0.0
+	var adaptive_foreground := 0.0
+	for y in range(0, adaptive.get_height(), 4):
+		for x in range(0, adaptive.get_width(), 4):
+			var left: Color = with_volume.get_pixel(x, y)
+			var right: Color = adaptive.get_pixel(x, y)
+			adaptive_error += absf(left.r - right.r) + absf(left.g - right.g) + absf(left.b - right.b)
+	for y in range(centre.y - 20, centre.y + 20):
+		for x in range(centre.x - 20, centre.x + 20):
+			var left: Color = without.get_pixel(x, y)
+			var right: Color = adaptive.get_pixel(x, y)
+			adaptive_foreground += absf(left.r - right.r) + absf(left.g - right.g) + absf(left.b - right.b)
+	var compared_samples := ceili(float(adaptive.get_width()) / 4.0) * ceili(float(adaptive.get_height()) / 4.0)
+	var mean_channel_difference := adaptive_error / float(compared_samples * 3)
+	check(adaptive_foreground < 0.01, "Adaptive ray clipping preserves opaque foreground")
+	check(mean_channel_difference < 0.035, "Matched fixed/adaptive image mean channel error stays within provisional 0.035 budget")
+	var camera_before := camera.global_transform
+	camera.position = Vector3(2.0, 1.0, 13.0)
+	camera.look_at(Vector3.ZERO)
+	await _picture(directory.path_join("adaptive-camera-moved.png"))
+	camera.global_transform = camera_before
+	var returned := await _picture(directory.path_join("adaptive-camera-returned.png"))
+	var return_error := 0.0
+	for y in range(0, returned.get_height(), 4):
+		for x in range(0, returned.get_width(), 4):
+			var left: Color = adaptive.get_pixel(x, y)
+			var right: Color = returned.get_pixel(x, y)
+			return_error += absf(left.r - right.r) + absf(left.g - right.g) + absf(left.b - right.b)
+	return_error /= float(compared_samples * 3)
+	check(return_error < 0.005 and optical.state_digest() == before_adaptive, "Camera motion and adaptive sampling leave state and returned view unchanged")
 	ball.hide()
 	for form in range(3):
 		optical.configure({"film": true, "form": form, "volume": false, "opacity": 0.5, "layers": 2})
@@ -228,7 +261,8 @@ func _run_graphics() -> void:
 					visible_pixels += 1
 		check(visible_pixels > 250, "Optical film form %d produces a substantial real rendered silhouette" % form)
 	var receipt := {"driver": RenderingServer.get_current_rendering_driver_name(), "device": RenderingServer.get_video_adapter_name(),
-		"field_difference": differences, "changed_pixels": changed, "opaque_foreground_difference": error, "captures": 9,
+		"field_difference": differences, "changed_pixels": changed, "opaque_foreground_difference": error, "adaptive_foreground_difference": adaptive_foreground,
+		"adaptive_mean_channel_difference": mean_channel_difference, "adaptive_return_mean_channel_difference": return_error, "captures": 12,
 		"scope": "Native renderer and software-device comparison; not owner GPU performance or aesthetic acceptance"}
 	var file := FileAccess.open(directory.path_join("optical-graphics.json"), FileAccess.WRITE)
 	file.store_string(JSON.stringify(receipt, "\t"))
