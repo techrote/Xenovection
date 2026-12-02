@@ -1,0 +1,35 @@
+{
+  "command": [
+    "godot",
+    "--headless",
+    "--path",
+    "/workspace/scratch/b863050a1417/Xenovection/app",
+    "--script",
+    "/workspace/scratch/b863050a1417/Xenovection/tests/test_phenomena_strokes.gd"
+  ],
+  "exit_code": 0,
+  "source_sha256": {
+    "app/phenomena/runtime.gd": "6879d3d199c11d9aab70f001c8d86005780f8b5328266b2257835a4af3522e12",
+    "app/phenomena/living_landscape.gd": "b85493e744035554359ef5b2579a7132103d18d659229ffc747ab99bb54a5302",
+    "tests/test_phenomena_strokes.gd": "5cc56249c2be38be8677259827955b77fae6db58b7f533af7fda74c5a9327086"
+  },
+  "scope": "Same-engine headless authoring and numerical contracts; no native input or physical GPU claim.",
+  "result": {
+    "checks": 54,
+    "failures": [],
+    "passed": 54,
+    "receipts": [
+      {
+        "chunks": 4,
+        "living_standalone_operations": 1,
+        "long_stroke_points": 101
+      },
+      {
+        "history_entries": 24,
+        "maximum_points": 2048,
+        "snapshot_bytes": 93872
+      }
+    ],
+    "scope": "Headless bounded authoring and same-engine numerical replay; native input is separately probed."
+  }
+}

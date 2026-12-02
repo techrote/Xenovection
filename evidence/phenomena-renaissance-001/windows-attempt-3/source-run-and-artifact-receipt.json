@@ -1,0 +1,406 @@
+{
+  "schema": "xenovection.phenomena.windows-evidence-custody.v2",
+  "recorded_at_utc": "2026-12-01 03:29:20 UTC",
+  "artifact_id": 15447832891,
+  "outer_bytes": 73086223,
+  "outer_sha256": "289926a553404d3b0507e91e2f209a33e6c4e326f6aa8449d10ca6cf3d928894",
+  "scope": "Evidence recovery and archive inspection; no application or tests are executed",
+  "source_run": 46557504481,
+  "source_run_conclusion": "success",
+  "source_sha": "ab7cc9df4a9349252b798e9b726e081acdc32f28",
+  "tree_sha": "e682a5e7e7ae546b9d0576f8ac1ff5cee5d1cb18",
+  "disposition": "Final corrected evaluator — Draft/HOLD",
+  "inner_archive": {
+    "name": "Xenovection-PHENOMENA-RENAISSANCE-001-Windows-ab7cc9df4a93.zip",
+    "bytes": 39223336,
+    "sha256": "86d8d59a430fcad0789bdfb0152508e967ef683ee70b02e592dac9092afe3ef0"
+  },
+  "collector": {
+    "run_id": 46566503778,
+    "workflow_commit": "d181ce1111121b414445bd061757e6e6000dc67a",
+    "workflow_tree": "14df135b325701aac9ad64ba6c6de7ec84113c0b",
+    "primary_job_id": 142366689179,
+    "image_jobs": [
+      {
+        "job_id": 142367220101,
+        "group": "gallery-optical",
+        "images": 4,
+        "bytes": 1147644
+      },
+      {
+        "job_id": 142367220126,
+        "group": "gallery-field",
+        "images": 4,
+        "bytes": 653154
+      },
+      {
+        "job_id": 142367220137,
+        "group": "gallery-life",
+        "images": 4,
+        "bytes": 1317476
+      },
+      {
+        "job_id": 142367220157,
+        "group": "optical-films",
+        "images": 3,
+        "bytes": 700596
+      },
+      {
+        "job_id": 142367220160,
+        "group": "optical-controls",
+        "images": 6,
+        "bytes": 521709
+      },
+      {
+        "job_id": 142367220176,
+        "group": "contact-sheets",
+        "images": 2,
+        "bytes": 1369438
+      },
+      {
+        "job_id": 142367220184,
+        "group": "gui",
+        "images": 2,
+        "bytes": 418561
+      }
+    ],
+    "all_eight_jobs_succeeded": true
+  },
+  "qualification": {
+    "passed_stages": 132,
+    "gui_checks": 102,
+    "input_events": 203,
+    "source_stroke_checks": 112,
+    "extracted_stroke_checks": 112,
+    "optical_native_checks": 47,
+    "soak_checks": 22,
+    "simulated_ticks": 18000,
+    "simulated_seconds": 600,
+    "soak_total_wall_seconds": 80.175971,
+    "shared_graph_ticks": 72000
+  },
+  "independent_archive": {
+    "payload_files": 106,
+    "scenes": 37,
+    "patches": 24,
+    "qualification_custody_entries": 27,
+    "specimen_sha256": "745d47fa3ebd6a91ce1c9bd11181688ce4237199bbbce11e2e330dc76d78947c",
+    "remote_and_local_agree": true
+  },
+  "memory_scope": "Exported Windows static-allocation counters are unavailable; object tail 6049 and fixed resource identities are retained. No process-RSS or physical-VRAM claim.",
+  "volume_control_checks": {
+    "identical_render_target_pixels": true,
+    "identical_viewport": true,
+    "identical_camera": true,
+    "identical_clocks": true,
+    "identical_global_tier": true,
+    "identical_phenomena_ticks": true,
+    "identical_samples": true,
+    "identical_field": true,
+    "identical_optical_film": true,
+    "identical_optical_fixed_steps": true,
+    "identical_optical_grid_cells": true,
+    "identical_optical_history_mean": true,
+    "identical_optical_history_peak": true,
+    "identical_optical_field_samples": true,
+    "identical_optical_geometry_builds": true,
+    "identical_optical_layers": true,
+    "only_one_additional_volume_draw": true,
+    "strict_16_28_40": true,
+    "actual_1000x625": true,
+    "all_vsync_enabled_fallback": true,
+    "fixed_120_ticks_and_90_samples": true,
+    "identical_optical_texture_uploads": true
+  },
+  "physical_owner_acceptance": false,
+  "retained_image_count": 25,
+  "retained_file_count_excluding_this_receipt": 52,
+  "retained_bytes_excluding_this_receipt": 7065963,
+  "artifacts": {
+    "evidence-review-receipt.json": {
+      "bytes": 21198,
+      "sha256": "465600b6385d82261635f05eb3721d61511b818af9973f5dfd3c6c4cdaba5e25",
+      "git_blob_sha": "de37f24092101204922ab34b2206578222314fd8"
+    },
+    "gallery/gui-phenomena-authoring.png": {
+      "bytes": 246578,
+      "sha256": "c9fc6629b913a193f37fe19106dac6fe80f485d6be5e474222f63c24dc01db3a",
+      "git_blob_sha": "e6cbbc72d54f33c8bf158ded0e322e0c6861edf1",
+      "collector_job_id": 142367220184
+    },
+    "gallery/gui-phenomena-world.png": {
+      "bytes": 171983,
+      "sha256": "28331532905732ea9331d92f1552733e886715bb799c9214f3c52fd69fb48182",
+      "git_blob_sha": "92f61463be858a16d65c625f11af7a167a83e46b",
+      "collector_job_id": 142367220184
+    },
+    "gallery/phenomena-atmospheric_river.png": {
+      "bytes": 75335,
+      "sha256": "f6cacc35866716947efcfee5b286f84131d4c94848da83b99a84b7af29f61f35",
+      "git_blob_sha": "1716654eab53d376357a2109d4b9b3baba604483",
+      "collector_job_id": 142367220126
+    },
+    "gallery/phenomena-colony_front.png": {
+      "bytes": 378860,
+      "sha256": "21f85ed367fc60fb256334691e1d27affdd777debec551bc38880e6a8b7e1e83",
+      "git_blob_sha": "e82f8aba433134d8ca45a07127180f61735b9066",
+      "collector_job_id": 142367220137
+    },
+    "gallery/phenomena-defect_loom.png": {
+      "bytes": 336183,
+      "sha256": "be5297d2b5d9c4bbb9e964b5133af028bf9eda7e5aa853352ee53e3f2c945be9",
+      "git_blob_sha": "30606f5edfb8990b3ab4fc05b932c1b5137b72db",
+      "collector_job_id": 142367220101
+    },
+    "gallery/phenomena-dendritic_tide.png": {
+      "bytes": 262392,
+      "sha256": "5d970aa681aa26ca901d49ec9d59086725a889eb04c641e55344d09a2bee58e5",
+      "git_blob_sha": "b55e2bd09de9865526c78f9e45d9ccc840eed36c",
+      "collector_job_id": 142367220137
+    },
+    "gallery/phenomena-fog_skeleton.png": {
+      "bytes": 181707,
+      "sha256": "79057e7deced28b9c9f1328bd48172a32dfb7258a60fd467574d04ffa18d1056",
+      "git_blob_sha": "fa51b33a1424cd0cef4ed39d06419f348e4be4e4",
+      "collector_job_id": 142367220126
+    },
+    "gallery/phenomena-glass_mycelium.png": {
+      "bytes": 338661,
+      "sha256": "213dde61781a6b59571702fa849dca765707975353043d5c4865bb78df10530a",
+      "git_blob_sha": "43142904013bc26bd05aecec2e12cd3f4ce272d6",
+      "collector_job_id": 142367220137
+    },
+    "gallery/phenomena-luminous_estuary.png": {
+      "bytes": 310192,
+      "sha256": "90d752f6e61f874c290e1acec18754d0347d093fdac2182e98edaea69c350a46",
+      "git_blob_sha": "601c6d3d2157694080bdcea029dd128e86851691",
+      "collector_job_id": 142367220101
+    },
+    "gallery/phenomena-optical_bloom.png": {
+      "bytes": 177343,
+      "sha256": "c8503a9d7229957817396d8f60d17ec6bc88f41dbd753ebb3fd6fd48d92819d0",
+      "git_blob_sha": "fdebc344fe6e65dc8f4bf4d85b1b3480a8a46820",
+      "collector_job_id": 142367220101
+    },
+    "gallery/phenomena-pressure_garden.png": {
+      "bytes": 175870,
+      "sha256": "1fae65ec4a5138984b67b9516d9fcaee637759612ee027699f26fc90d6524ae5",
+      "git_blob_sha": "36a91a2e99ce556b85d8b9743ae611f417d04ecc",
+      "collector_job_id": 142367220126
+    },
+    "gallery/phenomena-preview-0.png": {
+      "bytes": 612592,
+      "sha256": "b58dcb4b4fdf8b9120ef8c3867bf31f640d66c03c2616f48185aa57ab536bcc2",
+      "git_blob_sha": "9498cce793c23cd49685b751b83b48d4b3481f40",
+      "collector_job_id": 142367220176
+    },
+    "gallery/phenomena-preview-1.png": {
+      "bytes": 756846,
+      "sha256": "cd46941a54268fc7da162dd1bb8f4f93e96a705b1d2aa393be745f5f68d4edd1",
+      "git_blob_sha": "e46646c5cba01cd09773a5b13351b376ed13fe81",
+      "collector_job_id": 142367220176
+    },
+    "gallery/phenomena-signal_prairie.png": {
+      "bytes": 337563,
+      "sha256": "2e12cfb4b83a7ebd861e1ffda08eebac54b9996674a27361763b17f76e1d5b86",
+      "git_blob_sha": "081a5a6fc77acd8fff2d7ecbd408bb313ce054b6",
+      "collector_job_id": 142367220137
+    },
+    "gallery/phenomena-spectral_reef.png": {
+      "bytes": 323926,
+      "sha256": "9e638cc6212c41338fe11578711751baa72963581ea196ada615645d60528cff",
+      "git_blob_sha": "a75a4126458b9ffc360901c4d324e2730167adea",
+      "collector_job_id": 142367220101
+    },
+    "gallery/phenomena-vortex_lattice.png": {
+      "bytes": 220242,
+      "sha256": "b9d1cf993d9c29c7f32d2f1a9e9484e1709d28193cd8fe26b04f981f7890b3c0",
+      "git_blob_sha": "cf0cbf565748f3b94d51f02b9a5dcfcdf1158770",
+      "collector_job_id": 142367220126
+    },
+    "gui-phenomena.json": {
+      "bytes": 11258,
+      "sha256": "534edda98855975ee0bb88df8128292154c0fff28d4259b8d6bfa3d19a143bbe",
+      "git_blob_sha": "d4b1863ec527d924df8bb3116ea251d488bdaf6d"
+    },
+    "image-index.json": {
+      "bytes": 12289,
+      "sha256": "e2235bf13295dab1b19d0949d2c3134d98ab472f01beea6841fb917d662945d8",
+      "git_blob_sha": "6b8d0a498d9047256832bb7d62df0f8e2e55e6b4"
+    },
+    "independent-archive-verification-local.json": {
+      "bytes": 2356,
+      "sha256": "06a1346a1649b2582226440e6d53f80f9816b5574c564ef33c09799ff1b4814c",
+      "git_blob_sha": "4e819816cd4990f726bb1de1d1163376fc76706d"
+    },
+    "independent-archive-verification.json": {
+      "bytes": 2320,
+      "sha256": "81cc7164cf8d2088ecb45053327c5fb0f9d2314772cf6e626527786aebae1758",
+      "git_blob_sha": "7af4f47fd0132af5baf08a0cc2ece1b97970bb1e"
+    },
+    "logs/extracted-graphical-phenomena.log": {
+      "bytes": 22668,
+      "sha256": "2bca8e8de5997df5a6c11a317e989af644cc7c9fd1c7af0d355be05f87e9cb6e",
+      "git_blob_sha": "74114ddf7790c32e6b293fade63f8cef2bb877c8"
+    },
+    "logs/extracted-phenomena-optical-coupling.log": {
+      "bytes": 12561,
+      "sha256": "69251772a671bfa808663a446a8ada75bbd490c41e5b1b767dd10f7b3b1cae28",
+      "git_blob_sha": "08e6799af2bc970136bdca1413a60130701faf08"
+    },
+    "logs/extracted-test_phenomena_strokes.log": {
+      "bytes": 8366,
+      "sha256": "4df02e54c1c7a9773e8205538bce59008820fd1eb38c72003703dc1c4c817454",
+      "git_blob_sha": "3bc033e39cb19efd6a6ee5568d78a6d31a678d8c"
+    },
+    "logs/gui-phenomena-engine.log": {
+      "bytes": 14572,
+      "sha256": "d1a22a4e8a3179c1ca899fbda9140e97c8fb178f274c5377858dbd2dbcf0f624",
+      "git_blob_sha": "4790730aacbf18d1ce7a0266e4a6769cc3ce18f9"
+    },
+    "logs/phenomena-optical-witness-engine.log": {
+      "bytes": 4521,
+      "sha256": "fd13f9939ff8a4c59e2af714a14e84c0bcb58a04ddd4e14149efe8332ce4f431",
+      "git_blob_sha": "fce4f9813f5ce3e246c3ee85626989d49b89258a"
+    },
+    "logs/phenomena-strokes-contracts.log": {
+      "bytes": 8298,
+      "sha256": "6becceb119203b6c23a9d4044bd7ea4b8534867cdbab73978c0e8291d466ee85",
+      "git_blob_sha": "eed8d3c5dcfc03477694920057e97fe903a68c79"
+    },
+    "optical-witness/coupling-0.png": {
+      "bytes": 128383,
+      "sha256": "6d18cb5eecc1bc11cc77d78abc7fba9ecb5ab93df034b05640b7650d93f78111",
+      "git_blob_sha": "0d0e2da5f3b074af451fb434ae2602e0d4c5ca59",
+      "collector_job_id": 142367220160
+    },
+    "optical-witness/coupling-1.png": {
+      "bytes": 126416,
+      "sha256": "cc70dfcc63e079e573833d62714fb7dfd8776eaec0849bdac4a41fc8105de369",
+      "git_blob_sha": "8ea9d15b013d4e04d9938af17c3949f2fee2b244",
+      "collector_job_id": 142367220160
+    },
+    "optical-witness/coupling-2.png": {
+      "bytes": 76364,
+      "sha256": "a41ebe002e93f5c39aeaf053e12c707fe593123ced1b542c751bbb756ac6a77f",
+      "git_blob_sha": "2d2b11647329a962d5603c66a8a13ca630a6563b",
+      "collector_job_id": 142367220160
+    },
+    "optical-witness/coupling-3.png": {
+      "bytes": 76364,
+      "sha256": "a41ebe002e93f5c39aeaf053e12c707fe593123ced1b542c751bbb756ac6a77f",
+      "git_blob_sha": "2d2b11647329a962d5603c66a8a13ca630a6563b",
+      "collector_job_id": 142367220160
+    },
+    "optical-witness/film-0.png": {
+      "bytes": 141330,
+      "sha256": "0f3f81286cf59ef23edcffa00419ddea23b92832bbe322a6ffff7fcece0caf8d",
+      "git_blob_sha": "3914753eb9ad0046d91f90eb68cff39d3b109a3b",
+      "collector_job_id": 142367220157
+    },
+    "optical-witness/film-1.png": {
+      "bytes": 273816,
+      "sha256": "2a2dfceec261267ed00f24122d0c03ccd9de785ed209a019bfd06452a9e6ea65",
+      "git_blob_sha": "43f82dd5ef4b4b23af169255830d12aba454feea",
+      "collector_job_id": 142367220157
+    },
+    "optical-witness/film-2.png": {
+      "bytes": 285450,
+      "sha256": "71b031c422f979790333f950ca8b709ca4b8e3592943470c556f95c373347e0d",
+      "git_blob_sha": "716e0a3390b35d13372d4e774c31939bb2e2464f",
+      "collector_job_id": 142367220157
+    },
+    "optical-witness/opaque-depth-off.png": {
+      "bytes": 5316,
+      "sha256": "a26caf8df6d5422bb87da1fb0f0d516d248696e0611c0b9f8c8e298df13d6e9f",
+      "git_blob_sha": "ba204e2aa7f211efc732e78a925ee56c8be39b79",
+      "collector_job_id": 142367220160
+    },
+    "optical-witness/opaque-depth-on.png": {
+      "bytes": 108866,
+      "sha256": "e92339e678e8a94128829b271ac96ff4977cfc715a1709965c5ec8c8095b916d",
+      "git_blob_sha": "dc665ba2d7bbc6fcbef6fda1e5f44720e85b220b",
+      "collector_job_id": 142367220160
+    },
+    "optical-witness/optical-graphics.json": {
+      "bytes": 327,
+      "sha256": "355bca5eb64ecc7f97469c340e40210a081206b4dee017cfec9239cd17ce85be",
+      "git_blob_sha": "6ccabd2031fba390b91eb6fbb96ae836174f7874"
+    },
+    "phenomena-field-response.json": {
+      "bytes": 4531,
+      "sha256": "12e2db976ef453a17f2aff33417f1add592af0c83ecc592f918e0d746a9b1e17",
+      "git_blob_sha": "037c22c00db0319bb82fcefe675da37d3b4e2a6a"
+    },
+    "phenomena-soak.json": {
+      "bytes": 50726,
+      "sha256": "ca0b0247602a752abd12c10466eefe5c7768f9437c0f731a52716be914589a38",
+      "git_blob_sha": "449fafac2498295f3913c7bb4b401a1eb591a06e"
+    },
+    "qualification.json": {
+      "bytes": 450364,
+      "sha256": "8bbd86645c9cbe16a7afd58155b77bde5345debe8bc93776d12ff503e14047f3",
+      "git_blob_sha": "ac53197667e9bd00038875c2c40ca65952d42225"
+    },
+    "README.md": {
+      "bytes": 5505,
+      "sha256": "50107daacc6fabadffe6c37bd3afaebb456f516d54f12324d2403f877c18ebb9",
+      "git_blob_sha": "86946a60cc10883e7d9bca70aea3db28aeef203e"
+    },
+    "scene-performance.md": {
+      "bytes": 2119,
+      "sha256": "0a781ef4f454b147448b80df5164a561e4d31ef03079cdbdf75de402925c48a1",
+      "git_blob_sha": "2a1ee3432881e6e9ff3e53a1ec233b0dc1281a35"
+    },
+    "scene-profiles.json": {
+      "bytes": 56641,
+      "sha256": "18a50c0e7b084af0e7540e405f51e6e598e2f3c5c0917be137cf5153b4dca0ab",
+      "git_blob_sha": "c5f98f48347e9bc54eccace34b3c853ca58c04a5"
+    },
+    "volume-comparison.json": {
+      "bytes": 16507,
+      "sha256": "5dfabcdc0fefdb57d4acfe6ba00d5c090b4943b3058d4c8328cbed52dc69a115",
+      "git_blob_sha": "fe7f80afa6b5a6d67297fad23d9a1849e18698c8"
+    },
+    "volume/phenomena-volume-tier--1-engine.log": {
+      "bytes": 1133,
+      "sha256": "d61c0d771b0f8d59a684d82f7b56c9a94e102614ec60dbeda9f7665041dd4a8d",
+      "git_blob_sha": "cb11222c468276f2e9684963442a11d5441a4115"
+    },
+    "volume/phenomena-volume-tier--1.json": {
+      "bytes": 56432,
+      "sha256": "a6b6fb07aed37a90f3a36cae1448db0abf3f1d91864606d70592afa234023518",
+      "git_blob_sha": "efb22b8bebc8db950242052ab9dab76bd8202779"
+    },
+    "volume/phenomena-volume-tier-0-engine.log": {
+      "bytes": 1132,
+      "sha256": "a91d3fb9c4f08fd382f47d93797688409723932a5eef28c4b623caa38769f67f",
+      "git_blob_sha": "bc04faa79ba68e2923343b0be960a0f1f84b91bc"
+    },
+    "volume/phenomena-volume-tier-0.json": {
+      "bytes": 56423,
+      "sha256": "4f8ab396a508d34f7bc5356e61200f5887645e4fd9419b1ef3f7b9edda832f45",
+      "git_blob_sha": "a7d9bd451d22fb3e2ea7b58d050d04e1e0a6e3f9"
+    },
+    "volume/phenomena-volume-tier-1-engine.log": {
+      "bytes": 1132,
+      "sha256": "6745b637fe9ba2c1f1c5d72b7f5ee8d40119289d4ffb0050d1e46deec63ddbda",
+      "git_blob_sha": "c4a5eaa1715a0bd529b39f95d0f5a8e971ed6d8d"
+    },
+    "volume/phenomena-volume-tier-1.json": {
+      "bytes": 56438,
+      "sha256": "ad1d9ced5e1763f496625adb020c830bc2207f6cd212f31cf9d96c8f3d9504e6",
+      "git_blob_sha": "0af0d3878b5c9c4ad1d99b993477dacc91e71fc8"
+    },
+    "volume/phenomena-volume-tier-2-engine.log": {
+      "bytes": 1132,
+      "sha256": "c0b3d49a9cfec45f6e1b7fcf2db652d2a304c4604a95af1652ef38aecf964156",
+      "git_blob_sha": "6d714aee13ce7cb595657cf738db9257d2a32403"
+    },
+    "volume/phenomena-volume-tier-2.json": {
+      "bytes": 56436,
+      "sha256": "98bc8f93f24031dc9d2a8f1946885fd8061031dcedbead736434ff12de36c2fb",
+      "git_blob_sha": "658dbeb36880dbb21b5304e2719192dd0a870b5d"
+    }
+  }
+}

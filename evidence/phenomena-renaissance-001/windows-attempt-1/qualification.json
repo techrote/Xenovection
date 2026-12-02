@@ -1,0 +1,2859 @@
+{
+  "schema": "xenovection.windows-qualification.v1",
+  "status": "FAIL",
+  "platform": "Microsoft Windows 10.0.26100",
+  "physical_gpu_qualified": false,
+  "scope": "Native Windows executable, Vulkan Forward+ with pinned Mesa software rendering",
+  "vsync_requested": "Disabled; any driver fallback is recorded per scene from the engine log",
+  "profile_scope": "Retained per-suite workloads plus 90 measured frames for integrated views after 60 warm-up frames; screenshots precede measurement; full 36000-frame structural soak is separate",
+  "owner_titan_rtx_qualification": "Pending owner hardware execution and visual acceptance",
+  "steps": [
+    {
+      "name": "prepare-runtime",
+      "status": "PASS",
+      "executable": "python",
+      "arguments": [
+        "D:\\a\\Xenovection\\Xenovection\\tools\\prepare_runtime.py",
+        "--runtime",
+        "D:\\a\\Xenovection\\Xenovection\\.runtime",
+        "--evidence",
+        "D:\\a\\Xenovection\\Xenovection\\build\\windows-evidence"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 51.199,
+      "timeout": false,
+      "engine_error_detected": false,
+      "log": "prepare-runtime.log"
+    },
+    {
+      "name": "numerical-dependency",
+      "status": "PASS",
+      "executable": "python",
+      "arguments": [
+        "-m",
+        "pip",
+        "install",
+        "--disable-pip-version-check",
+        "numpy==2.2.6"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 8.479,
+      "timeout": false,
+      "engine_error_detected": false,
+      "log": "numerical-dependency.log"
+    },
+    {
+      "name": "historical-numerical",
+      "status": "PASS",
+      "executable": "python",
+      "arguments": [
+        "D:\\a\\Xenovection\\Xenovection\\experiments\\found-001\\source\\tests\\verify_specimen.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.157,
+      "timeout": false,
+      "engine_error_detected": false,
+      "log": "historical-numerical.log"
+    },
+    {
+      "name": "historical-godot-import",
+      "status": "PASS",
+      "executable": "D:\\a\\Xenovection\\Xenovection\\.runtime\\godot-4.7.2\\Godot_v4.7.2-stable_win64_console.exe",
+      "arguments": [
+        "--headless",
+        "--path",
+        "D:\\a\\Xenovection\\Xenovection\\build\\historical-startup\\frankenfield_fieldstudy_001",
+        "--editor",
+        "--import"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 7.603,
+      "timeout": false,
+      "engine_error_detected": false,
+      "log": "historical-godot-import.log"
+    },
+    {
+      "name": "historical-godot-startup",
+      "status": "PASS",
+      "executable": "D:\\a\\Xenovection\\Xenovection\\.runtime\\godot-4.7.2\\Godot_v4.7.2-stable_win64_console.exe",
+      "arguments": [
+        "--headless",
+        "--path",
+        "D:\\a\\Xenovection\\Xenovection\\build\\historical-startup\\frankenfield_fieldstudy_001",
+        "--quit-after",
+        "10"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.859,
+      "timeout": false,
+      "engine_error_detected": false,
+      "log": "historical-godot-startup.log"
+    },
+    {
+      "name": "editor-import",
+      "status": "PASS",
+      "executable": "D:\\a\\Xenovection\\Xenovection\\.runtime\\godot-4.7.2\\Godot_v4.7.2-stable_win64_console.exe",
+      "arguments": [
+        "--headless",
+        "--path",
+        "D:\\a\\Xenovection\\Xenovection\\app",
+        "--editor",
+        "--import"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 4.627,
+      "timeout": false,
+      "engine_error_detected": false,
+      "log": "editor-import.log"
+    },
+    {
+      "name": "ecology-world-parse",
+      "status": "PASS",
+      "executable": "D:\\a\\Xenovection\\Xenovection\\.runtime\\godot-4.7.2\\Godot_v4.7.2-stable_win64_console.exe",
+      "arguments": [
+        "--headless",
+        "--path",
+        "D:\\a\\Xenovection\\Xenovection\\app",
+        "--check-only",
+        "--script",
+        "res://ecology/world.gd"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.318,
+      "timeout": false,
+      "engine_error_detected": false,
+      "log": "ecology-world-parse.log"
+    },
+    {
+      "name": "ecology-workspace-parse",
+      "status": "PASS",
+      "executable": "D:\\a\\Xenovection\\Xenovection\\.runtime\\godot-4.7.2\\Godot_v4.7.2-stable_win64_console.exe",
+      "arguments": [
+        "--headless",
+        "--path",
+        "D:\\a\\Xenovection\\Xenovection\\app",
+        "--check-only",
+        "--script",
+        "res://ecology/workspace.gd"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.5,
+      "timeout": false,
+      "engine_error_detected": false,
+      "log": "ecology-workspace-parse.log"
+    },
+    {
+      "name": "ecology-gui-probe-parse",
+      "status": "PASS",
+      "executable": "D:\\a\\Xenovection\\Xenovection\\.runtime\\godot-4.7.2\\Godot_v4.7.2-stable_win64_console.exe",
+      "arguments": [
+        "--headless",
+        "--path",
+        "D:\\a\\Xenovection\\Xenovection\\app",
+        "--check-only",
+        "--script",
+        "D:\\a\\Xenovection\\Xenovection\\tests\\gui_ecology_probe.gd"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.324,
+      "timeout": false,
+      "engine_error_detected": false,
+      "log": "ecology-gui-probe-parse.log"
+    },
+    {
+      "name": "matter-contracts",
+      "status": "PASS",
+      "executable": "D:\\a\\Xenovection\\Xenovection\\.runtime\\godot-4.7.2\\Godot_v4.7.2-stable_win64_console.exe",
+      "arguments": [
+        "--headless",
+        "--path",
+        "D:\\a\\Xenovection\\Xenovection\\app",
+        "--script",
+        "D:\\a\\Xenovection\\Xenovection\\tests\\test_matter.gd"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 8.486,
+      "timeout": false,
+      "engine_error_detected": false,
+      "log": "matter-contracts.log"
+    },
+    {
+      "name": "core-contracts",
+      "status": "PASS",
+      "executable": "D:\\a\\Xenovection\\Xenovection\\.runtime\\godot-4.7.2\\Godot_v4.7.2-stable_win64_console.exe",
+      "arguments": [
+        "--headless",
+        "--path",
+        "D:\\a\\Xenovection\\Xenovection\\app",
+        "--script",
+        "D:\\a\\Xenovection\\Xenovection\\tests\\test_core.gd"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 4.583,
+      "timeout": false,
+      "engine_error_detected": false,
+      "log": "core-contracts.log"
+    },
+    {
+      "name": "integrated-contracts",
+      "status": "PASS",
+      "executable": "D:\\a\\Xenovection\\Xenovection\\.runtime\\godot-4.7.2\\Godot_v4.7.2-stable_win64_console.exe",
+      "arguments": [
+        "--headless",
+        "--path",
+        "D:\\a\\Xenovection\\Xenovection\\app",
+        "--script",
+        "D:\\a\\Xenovection\\Xenovection\\tests\\test_integration.gd"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 14.715,
+      "timeout": false,
+      "engine_error_detected": false,
+      "log": "integrated-contracts.log"
+    },
+    {
+      "name": "synth-contracts",
+      "status": "PASS",
+      "executable": "D:\\a\\Xenovection\\Xenovection\\.runtime\\godot-4.7.2\\Godot_v4.7.2-stable_win64_console.exe",
+      "arguments": [
+        "--headless",
+        "--path",
+        "D:\\a\\Xenovection\\Xenovection\\app",
+        "--script",
+        "D:\\a\\Xenovection\\Xenovection\\tests\\test_synth.gd"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 13.6,
+      "timeout": false,
+      "engine_error_detected": false,
+      "log": "synth-contracts.log"
+    },
+    {
+      "name": "ecology-contracts",
+      "status": "PASS",
+      "executable": "D:\\a\\Xenovection\\Xenovection\\.runtime\\godot-4.7.2\\Godot_v4.7.2-stable_win64_console.exe",
+      "arguments": [
+        "--headless",
+        "--path",
+        "D:\\a\\Xenovection\\Xenovection\\app",
+        "--script",
+        "D:\\a\\Xenovection\\Xenovection\\tests\\test_ecology.gd"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 18.127,
+      "timeout": false,
+      "engine_error_detected": false,
+      "log": "ecology-contracts.log"
+    },
+    {
+      "name": "composition-contracts",
+      "status": "PASS",
+      "executable": "D:\\a\\Xenovection\\Xenovection\\.runtime\\godot-4.7.2\\Godot_v4.7.2-stable_win64_console.exe",
+      "arguments": [
+        "--headless",
+        "--path",
+        "D:\\a\\Xenovection\\Xenovection\\app",
+        "--script",
+        "D:\\a\\Xenovection\\Xenovection\\tests\\test_compositions.gd"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.783,
+      "timeout": false,
+      "engine_error_detected": false,
+      "log": "composition-contracts.log"
+    },
+    {
+      "name": "matter-optics-contracts",
+      "status": "PASS",
+      "executable": "D:\\a\\Xenovection\\Xenovection\\.runtime\\godot-4.7.2\\Godot_v4.7.2-stable_win64_console.exe",
+      "arguments": [
+        "--headless",
+        "--path",
+        "D:\\a\\Xenovection\\Xenovection\\app",
+        "--script",
+        "D:\\a\\Xenovection\\Xenovection\\tests\\test_matter_optics.gd"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.679,
+      "timeout": false,
+      "engine_error_detected": false,
+      "log": "matter-optics-contracts.log"
+    },
+    {
+      "name": "spatial-ecology-contracts",
+      "status": "PASS",
+      "executable": "D:\\a\\Xenovection\\Xenovection\\.runtime\\godot-4.7.2\\Godot_v4.7.2-stable_win64_console.exe",
+      "arguments": [
+        "--headless",
+        "--path",
+        "D:\\a\\Xenovection\\Xenovection\\app",
+        "--script",
+        "D:\\a\\Xenovection\\Xenovection\\tests\\test_convergence_ecology.gd"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 2.631,
+      "timeout": false,
+      "engine_error_detected": false,
+      "log": "spatial-ecology-contracts.log"
+    },
+    {
+      "name": "convergence-contracts",
+      "status": "PASS",
+      "executable": "D:\\a\\Xenovection\\Xenovection\\.runtime\\godot-4.7.2\\Godot_v4.7.2-stable_win64_console.exe",
+      "arguments": [
+        "--headless",
+        "--path",
+        "D:\\a\\Xenovection\\Xenovection\\app",
+        "--script",
+        "D:\\a\\Xenovection\\Xenovection\\tests\\test_convergence.gd"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 16.65,
+      "timeout": false,
+      "engine_error_detected": false,
+      "log": "convergence-contracts.log"
+    },
+    {
+      "name": "phenomena-fields-contracts",
+      "status": "PASS",
+      "executable": "D:\\a\\Xenovection\\Xenovection\\.runtime\\godot-4.7.2\\Godot_v4.7.2-stable_win64_console.exe",
+      "arguments": [
+        "--headless",
+        "--path",
+        "D:\\a\\Xenovection\\Xenovection\\app",
+        "--script",
+        "D:\\a\\Xenovection\\Xenovection\\tests\\test_phenomena_fields.gd"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.4,
+      "timeout": false,
+      "engine_error_detected": false,
+      "log": "phenomena-fields-contracts.log"
+    },
+    {
+      "name": "phenomena-life-contracts",
+      "status": "PASS",
+      "executable": "D:\\a\\Xenovection\\Xenovection\\.runtime\\godot-4.7.2\\Godot_v4.7.2-stable_win64_console.exe",
+      "arguments": [
+        "--headless",
+        "--path",
+        "D:\\a\\Xenovection\\Xenovection\\app",
+        "--script",
+        "D:\\a\\Xenovection\\Xenovection\\tests\\test_phenomena_life.gd"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 13.203,
+      "timeout": false,
+      "engine_error_detected": false,
+      "log": "phenomena-life-contracts.log"
+    },
+    {
+      "name": "phenomena-optics-contracts",
+      "status": "PASS",
+      "executable": "D:\\a\\Xenovection\\Xenovection\\.runtime\\godot-4.7.2\\Godot_v4.7.2-stable_win64_console.exe",
+      "arguments": [
+        "--headless",
+        "--path",
+        "D:\\a\\Xenovection\\Xenovection\\app",
+        "--script",
+        "D:\\a\\Xenovection\\Xenovection\\tests\\test_phenomena_optics.gd"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 1.694,
+      "timeout": false,
+      "engine_error_detected": false,
+      "log": "phenomena-optics-contracts.log"
+    },
+    {
+      "name": "phenomena-application-contracts",
+      "status": "PASS",
+      "executable": "D:\\a\\Xenovection\\Xenovection\\.runtime\\godot-4.7.2\\Godot_v4.7.2-stable_win64_console.exe",
+      "arguments": [
+        "--headless",
+        "--path",
+        "D:\\a\\Xenovection\\Xenovection\\app",
+        "--script",
+        "D:\\a\\Xenovection\\Xenovection\\tests\\test_phenomena.gd"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 24.538,
+      "timeout": false,
+      "engine_error_detected": false,
+      "log": "phenomena-application-contracts.log"
+    },
+    {
+      "name": "phenomena-strokes-contracts",
+      "status": "PASS",
+      "executable": "D:\\a\\Xenovection\\Xenovection\\.runtime\\godot-4.7.2\\Godot_v4.7.2-stable_win64_console.exe",
+      "arguments": [
+        "--headless",
+        "--path",
+        "D:\\a\\Xenovection\\Xenovection\\app",
+        "--script",
+        "D:\\a\\Xenovection\\Xenovection\\tests\\test_phenomena_strokes.gd"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 1.136,
+      "timeout": false,
+      "engine_error_detected": false,
+      "log": "phenomena-strokes-contracts.log"
+    },
+    {
+      "name": "filament-contracts",
+      "status": "PASS",
+      "executable": "D:\\a\\Xenovection\\Xenovection\\.runtime\\godot-4.7.2\\Godot_v4.7.2-stable_win64_console.exe",
+      "arguments": [
+        "--headless",
+        "--path",
+        "D:\\a\\Xenovection\\Xenovection\\app",
+        "--script",
+        "res://rendering/filaments/verify_filaments.gd"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.297,
+      "timeout": false,
+      "engine_error_detected": false,
+      "log": "filament-contracts.log"
+    },
+    {
+      "name": "optical-contracts",
+      "status": "PASS",
+      "executable": "D:\\a\\Xenovection\\Xenovection\\.runtime\\godot-4.7.2\\Godot_v4.7.2-stable_win64_console.exe",
+      "arguments": [
+        "--headless",
+        "--path",
+        "D:\\a\\Xenovection\\Xenovection\\app",
+        "--script",
+        "res://rendering/optical/verify_optical.gd"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.855,
+      "timeout": false,
+      "engine_error_detected": false,
+      "log": "optical-contracts.log"
+    },
+    {
+      "name": "source-binary64-exactness",
+      "status": "PASS",
+      "executable": "python",
+      "arguments": [
+        "D:\\a\\Xenovection\\Xenovection\\tests\\verify_source_exact.py",
+        "--godot",
+        "D:\\a\\Xenovection\\Xenovection\\.runtime\\godot-4.7.2\\Godot_v4.7.2-stable_win64_console.exe",
+        "--receipt",
+        "D:\\a\\Xenovection\\Xenovection\\build\\windows-evidence\\source-binary64-exactness.json"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.668,
+      "timeout": false,
+      "engine_error_detected": false,
+      "log": "source-binary64-exactness.log"
+    },
+    {
+      "name": "package",
+      "status": "PASS",
+      "executable": "python",
+      "arguments": [
+        "D:\\a\\Xenovection\\Xenovection\\tools\\package_evaluator.py",
+        "--godot",
+        "D:\\a\\Xenovection\\Xenovection\\.runtime\\godot-4.7.2\\Godot_v4.7.2-stable_win64_console.exe",
+        "--templates",
+        "D:\\a\\Xenovection\\Xenovection\\.runtime\\templates-4.7.2",
+        "--source-sha",
+        "dcb89dea4db486947c83a2e6c4e30f909f33c3a9",
+        "--output",
+        "D:\\a\\Xenovection\\Xenovection\\build",
+        "--skip-tests"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 52.076,
+      "timeout": false,
+      "engine_error_detected": false,
+      "log": "package.log"
+    },
+    {
+      "name": "independent-package-inspection",
+      "status": "PASS",
+      "executable": "python",
+      "arguments": [
+        "D:\\a\\Xenovection\\Xenovection\\tools\\verify_phenomena_package.py",
+        "D:\\a\\Xenovection\\Xenovection\\build\\Xenovection-PHENOMENA-RENAISSANCE-001-Windows-dcb89dea4db4.zip",
+        "--source-sha",
+        "dcb89dea4db486947c83a2e6c4e30f909f33c3a9",
+        "--tree-sha",
+        "02a202daa8e71deb3e12591efede4e67a45096a4",
+        "--output",
+        "D:\\a\\Xenovection\\Xenovection\\build\\windows-evidence\\independent-package-inspection.json"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.733,
+      "timeout": false,
+      "engine_error_detected": false,
+      "log": "independent-package-inspection.log"
+    },
+    {
+      "name": "vulkan-preflight",
+      "status": "PASS",
+      "executable": "python",
+      "arguments": [
+        "D:\\a\\Xenovection\\Xenovection\\tools\\prepare_runtime.py",
+        "--runtime",
+        "D:\\a\\Xenovection\\Xenovection\\.runtime",
+        "--evidence",
+        "D:\\a\\Xenovection\\Xenovection\\build\\windows-evidence",
+        "--probe-vulkan"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.152,
+      "timeout": false,
+      "engine_error_detected": false,
+      "log": "vulkan-preflight.log"
+    },
+    {
+      "name": "extracted-test_core",
+      "status": "PASS",
+      "executable": "D:\\a\\Xenovection\\Xenovection\\build\\windows-test-copy\\Xenovection\\Xenovection.exe",
+      "arguments": [
+        "--headless",
+        "--",
+        "--qualification-script=test_core.gd"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 4.043,
+      "timeout": false,
+      "engine_error_detected": false,
+      "log": "extracted-test_core.log"
+    },
+    {
+      "name": "extracted-test_integration",
+      "status": "PASS",
+      "executable": "D:\\a\\Xenovection\\Xenovection\\build\\windows-test-copy\\Xenovection\\Xenovection.exe",
+      "arguments": [
+        "--headless",
+        "--",
+        "--qualification-script=test_integration.gd"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 13.173,
+      "timeout": false,
+      "engine_error_detected": false,
+      "log": "extracted-test_integration.log"
+    },
+    {
+      "name": "extracted-test_matter",
+      "status": "PASS",
+      "executable": "D:\\a\\Xenovection\\Xenovection\\build\\windows-test-copy\\Xenovection\\Xenovection.exe",
+      "arguments": [
+        "--headless",
+        "--",
+        "--qualification-script=test_matter.gd"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 6.96,
+      "timeout": false,
+      "engine_error_detected": false,
+      "log": "extracted-test_matter.log"
+    },
+    {
+      "name": "extracted-test_synth",
+      "status": "PASS",
+      "executable": "D:\\a\\Xenovection\\Xenovection\\build\\windows-test-copy\\Xenovection\\Xenovection.exe",
+      "arguments": [
+        "--headless",
+        "--",
+        "--qualification-script=test_synth.gd"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 11.227,
+      "timeout": false,
+      "engine_error_detected": false,
+      "log": "extracted-test_synth.log"
+    },
+    {
+      "name": "extracted-test_ecology",
+      "status": "PASS",
+      "executable": "D:\\a\\Xenovection\\Xenovection\\build\\windows-test-copy\\Xenovection\\Xenovection.exe",
+      "arguments": [
+        "--headless",
+        "--",
+        "--qualification-script=test_ecology.gd"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 15.027,
+      "timeout": false,
+      "engine_error_detected": false,
+      "log": "extracted-test_ecology.log"
+    },
+    {
+      "name": "extracted-test_compositions",
+      "status": "PASS",
+      "executable": "D:\\a\\Xenovection\\Xenovection\\build\\windows-test-copy\\Xenovection\\Xenovection.exe",
+      "arguments": [
+        "--headless",
+        "--",
+        "--qualification-script=test_compositions.gd"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.548,
+      "timeout": false,
+      "engine_error_detected": false,
+      "log": "extracted-test_compositions.log"
+    },
+    {
+      "name": "extracted-test_matter_optics",
+      "status": "PASS",
+      "executable": "D:\\a\\Xenovection\\Xenovection\\build\\windows-test-copy\\Xenovection\\Xenovection.exe",
+      "arguments": [
+        "--headless",
+        "--",
+        "--qualification-script=test_matter_optics.gd"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.55,
+      "timeout": false,
+      "engine_error_detected": false,
+      "log": "extracted-test_matter_optics.log"
+    },
+    {
+      "name": "extracted-test_convergence_ecology",
+      "status": "PASS",
+      "executable": "D:\\a\\Xenovection\\Xenovection\\build\\windows-test-copy\\Xenovection\\Xenovection.exe",
+      "arguments": [
+        "--headless",
+        "--",
+        "--qualification-script=test_convergence_ecology.gd"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 2.133,
+      "timeout": false,
+      "engine_error_detected": false,
+      "log": "extracted-test_convergence_ecology.log"
+    },
+    {
+      "name": "extracted-test_convergence",
+      "status": "PASS",
+      "executable": "D:\\a\\Xenovection\\Xenovection\\build\\windows-test-copy\\Xenovection\\Xenovection.exe",
+      "arguments": [
+        "--headless",
+        "--",
+        "--qualification-script=test_convergence.gd"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 14.478,
+      "timeout": false,
+      "engine_error_detected": false,
+      "log": "extracted-test_convergence.log"
+    },
+    {
+      "name": "extracted-test_phenomena_fields",
+      "status": "PASS",
+      "executable": "D:\\a\\Xenovection\\Xenovection\\build\\windows-test-copy\\Xenovection\\Xenovection.exe",
+      "arguments": [
+        "--headless",
+        "--",
+        "--qualification-script=test_phenomena_fields.gd"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.377,
+      "timeout": false,
+      "engine_error_detected": false,
+      "log": "extracted-test_phenomena_fields.log"
+    },
+    {
+      "name": "extracted-test_phenomena_life",
+      "status": "PASS",
+      "executable": "D:\\a\\Xenovection\\Xenovection\\build\\windows-test-copy\\Xenovection\\Xenovection.exe",
+      "arguments": [
+        "--headless",
+        "--",
+        "--qualification-script=test_phenomena_life.gd"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 10.672,
+      "timeout": false,
+      "engine_error_detected": false,
+      "log": "extracted-test_phenomena_life.log"
+    },
+    {
+      "name": "extracted-test_phenomena_optics",
+      "status": "PASS",
+      "executable": "D:\\a\\Xenovection\\Xenovection\\build\\windows-test-copy\\Xenovection\\Xenovection.exe",
+      "arguments": [
+        "--headless",
+        "--",
+        "--qualification-script=test_phenomena_optics.gd"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 1.386,
+      "timeout": false,
+      "engine_error_detected": false,
+      "log": "extracted-test_phenomena_optics.log"
+    },
+    {
+      "name": "extracted-test_phenomena",
+      "status": "PASS",
+      "executable": "D:\\a\\Xenovection\\Xenovection\\build\\windows-test-copy\\Xenovection\\Xenovection.exe",
+      "arguments": [
+        "--headless",
+        "--",
+        "--qualification-script=test_phenomena.gd"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 21.351,
+      "timeout": false,
+      "engine_error_detected": false,
+      "log": "extracted-test_phenomena.log"
+    },
+    {
+      "name": "extracted-test_phenomena_strokes",
+      "status": "PASS",
+      "executable": "D:\\a\\Xenovection\\Xenovection\\build\\windows-test-copy\\Xenovection\\Xenovection.exe",
+      "arguments": [
+        "--headless",
+        "--",
+        "--qualification-script=test_phenomena_strokes.gd"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.923,
+      "timeout": false,
+      "engine_error_detected": false,
+      "log": "extracted-test_phenomena_strokes.log"
+    },
+    {
+      "name": "extracted-verify_filaments",
+      "status": "PASS",
+      "executable": "D:\\a\\Xenovection\\Xenovection\\build\\windows-test-copy\\Xenovection\\Xenovection.exe",
+      "arguments": [
+        "--headless",
+        "--",
+        "--qualification-script=verify_filaments.gd"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.274,
+      "timeout": false,
+      "engine_error_detected": false,
+      "log": "extracted-verify_filaments.log"
+    },
+    {
+      "name": "extracted-verify_optical",
+      "status": "PASS",
+      "executable": "D:\\a\\Xenovection\\Xenovection\\build\\windows-test-copy\\Xenovection\\Xenovection.exe",
+      "arguments": [
+        "--headless",
+        "--",
+        "--qualification-script=verify_optical.gd"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.839,
+      "timeout": false,
+      "engine_error_detected": false,
+      "log": "extracted-verify_optical.log"
+    },
+    {
+      "name": "extracted-full-resource-soak",
+      "status": "PASS",
+      "executable": "D:\\a\\Xenovection\\Xenovection\\build\\windows-test-copy\\Xenovection\\Xenovection.exe",
+      "arguments": [
+        "--headless",
+        "--",
+        "--qualification-script=test_soak.gd",
+        "--receipt=D:\\a\\Xenovection\\Xenovection\\build\\windows-evidence\\extracted-soak.json"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 45.927,
+      "timeout": false,
+      "engine_error_detected": false,
+      "log": "extracted-full-resource-soak.log"
+    },
+    {
+      "name": "extracted-phenomena-ten-minute-soak",
+      "status": "PASS",
+      "executable": "D:\\a\\Xenovection\\Xenovection\\build\\windows-test-copy\\Xenovection\\Xenovection.exe",
+      "arguments": [
+        "--headless",
+        "--",
+        "--qualification-script=soak_phenomena.gd",
+        "--receipt=D:\\a\\Xenovection\\Xenovection\\build\\windows-evidence\\phenomena-soak.json"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 82.986,
+      "timeout": false,
+      "engine_error_detected": false,
+      "log": "extracted-phenomena-ten-minute-soak.log"
+    },
+    {
+      "name": "extracted-source-export",
+      "status": "PASS",
+      "executable": "D:\\a\\Xenovection\\Xenovection\\build\\windows-test-copy\\Xenovection\\Xenovection.exe",
+      "arguments": [
+        "--headless",
+        "--",
+        "--qualification-script=export_source_bits.gd",
+        "--output=D:\\a\\Xenovection\\Xenovection\\build\\windows-evidence\\extracted-source-f64.bin"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.466,
+      "timeout": false,
+      "engine_error_detected": false,
+      "log": "extracted-source-export.log"
+    },
+    {
+      "name": "extracted-source-binary64-exactness",
+      "status": "PASS",
+      "executable": "python",
+      "arguments": [
+        "D:\\a\\Xenovection\\Xenovection\\tests\\verify_source_exact.py",
+        "--bits",
+        "D:\\a\\Xenovection\\Xenovection\\build\\windows-evidence\\extracted-source-f64.bin",
+        "--receipt",
+        "D:\\a\\Xenovection\\Xenovection\\build\\windows-evidence\\extracted-source-binary64-exactness.json"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.081,
+      "timeout": false,
+      "engine_error_detected": false,
+      "log": "extracted-source-binary64-exactness.log"
+    },
+    {
+      "name": "extracted-graphical-phenomena",
+      "status": "PASS",
+      "executable": "D:\\a\\Xenovection\\Xenovection\\build\\windows-test-copy\\Xenovection\\Xenovection.exe",
+      "arguments": [
+        "--rendering-method",
+        "forward_plus",
+        "--rendering-driver",
+        "vulkan",
+        "--audio-driver",
+        "Dummy",
+        "--disable-vsync",
+        "--windowed",
+        "--resolution",
+        "1000x650",
+        "--log-file",
+        "D:\\a\\Xenovection\\Xenovection\\build\\windows-evidence\\gui-phenomena-engine.log",
+        "--",
+        "--qualification-script=gui_phenomena_probe.gd",
+        "--output-prefix=D:\\a\\Xenovection\\Xenovection\\build\\windows-evidence\\gui-phenomena"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 54.118,
+      "timeout": false,
+      "engine_error_detected": false,
+      "log": "extracted-graphical-phenomena.log"
+    },
+    {
+      "name": "extracted-graphical-material",
+      "status": "FAIL",
+      "executable": "D:\\a\\Xenovection\\Xenovection\\build\\windows-test-copy\\Xenovection\\Xenovection.exe",
+      "arguments": [
+        "--rendering-method",
+        "forward_plus",
+        "--rendering-driver",
+        "vulkan",
+        "--audio-driver",
+        "Dummy",
+        "--disable-vsync",
+        "--windowed",
+        "--resolution",
+        "1000x650",
+        "--log-file",
+        "D:\\a\\Xenovection\\Xenovection\\build\\windows-evidence\\gui-material-engine.log",
+        "--",
+        "--qualification-script=gui_material_probe.gd",
+        "--output-prefix=D:\\a\\Xenovection\\Xenovection\\build\\windows-evidence\\gui-material"
+      ],
+      "exit_code": 1,
+      "elapsed_seconds": 21.423,
+      "timeout": false,
+      "engine_error_detected": false,
+      "log": "extracted-graphical-material.log"
+    }
+  ],
+  "scenes": [],
+  "source_sha": "dcb89dea4db486947c83a2e6c4e30f909f33c3a9",
+  "embedded_build": {
+    "schema": "xenovection.build.v1",
+    "source_sha": "dcb89dea4db486947c83a2e6c4e30f909f33c3a9",
+    "tree_sha": "02a202daa8e71deb3e12591efede4e67a45096a4",
+    "repository": "https://github.com/techrote/Xenovection",
+    "godot": "4.7.2.stable.official.ed1daf0bf",
+    "status": "Draft/HOLD",
+    "mission": "PHENOMENA-RENAISSANCE-001",
+    "primary_renderer": "Vulkan Forward+",
+    "specimen_sha256": "745d47fa3ebd6a91ce1c9bd11181688ce4237199bbbce11e2e330dc76d78947c"
+  },
+  "source_tree": "02a202daa8e71deb3e12591efede4e67a45096a4",
+  "package": {
+    "archive": "Xenovection-PHENOMENA-RENAISSANCE-001-Windows-dcb89dea4db4.zip",
+    "bytes": 39213835,
+    "sha256": "47a4b6b4b6e3cf261d8bcc729e15973d081178a8e236f5eb897fdd458ac225fd",
+    "build": {
+      "schema": "xenovection.build.v1",
+      "source_sha": "dcb89dea4db486947c83a2e6c4e30f909f33c3a9",
+      "tree_sha": "02a202daa8e71deb3e12591efede4e67a45096a4",
+      "repository": "https://github.com/techrote/Xenovection",
+      "godot": "4.7.2.stable.official.ed1daf0bf",
+      "status": "Draft/HOLD",
+      "mission": "PHENOMENA-RENAISSANCE-001",
+      "primary_renderer": "Vulkan Forward+",
+      "specimen_sha256": "745d47fa3ebd6a91ce1c9bd11181688ce4237199bbbce11e2e330dc76d78947c"
+    },
+    "payload_files": 106
+  },
+  "verified_payload_files": 106,
+  "runner_elevated": true,
+  "icd_discovery": "Temporary hosted-CI HKLM software-driver registration; restored in finally",
+  "script_custody": {
+    "export_source_bits.gd": {
+      "source_path": "tests/export_source_bits.gd",
+      "sha256": "c5dd965e40c79836ff96a05a8ada8ad2284d86628e21d11e63b9bd8d0925e74d"
+    },
+    "gui_convergence_probe.gd": {
+      "source_path": "tests/gui_convergence_probe.gd",
+      "sha256": "7d89963df2b1e17ec03ae33165a9deb5985f2de1c0b6a841a9fb7f637739f173"
+    },
+    "gui_ecology_probe.gd": {
+      "source_path": "tests/gui_ecology_probe.gd",
+      "sha256": "e9c53cadfb4662bb0071df2fa9d2f78a5359624d03bc59a1992fe27be8cd6493"
+    },
+    "gui_input_probe.gd": {
+      "source_path": "tests/gui_input_probe.gd",
+      "sha256": "e4862c71b4e588ed34fd74e85b37d42a064421dfccdb07b9e5b907e2238d5b75"
+    },
+    "gui_material_probe.gd": {
+      "source_path": "tests/gui_material_probe.gd",
+      "sha256": "b0d23585f6680523c5e008ebb6c01d25f3489cf6ea46074c915e4b842fc2a3b2"
+    },
+    "gui_phenomena_probe.gd": {
+      "source_path": "tests/gui_phenomena_probe.gd",
+      "sha256": "9c4d7030c06104f400e1ce823eea04b8b00d54d8651805e2190f5341a30b3420"
+    },
+    "gui_spatial_ecology_probe.gd": {
+      "source_path": "tests/gui_spatial_ecology_probe.gd",
+      "sha256": "c9b93f744fb1f7bb7c5c95a377df7e6899332f35e1b763482780b94b1a5ae221"
+    },
+    "gui_synth_probe.gd": {
+      "source_path": "tests/gui_synth_probe.gd",
+      "sha256": "02661eda8c5bcb214c2c77c7008f7f45da06817b72bc95b08a37ec3a25cd9289"
+    },
+    "soak_phenomena.gd": {
+      "source_path": "tests/soak_phenomena.gd",
+      "sha256": "48a07b535a10980a0d2bfbe9cfa337fee22a0c240d894d3dcb8d926fb54c1b3a"
+    },
+    "test_compositions.gd": {
+      "source_path": "tests/test_compositions.gd",
+      "sha256": "a93a7050dc10a2095a00774fe4daa8e3bc09353c0ea7fc9622e4abc1113cd218"
+    },
+    "test_convergence.gd": {
+      "source_path": "tests/test_convergence.gd",
+      "sha256": "dddfaaa7d5819a65573fb3a326f3756e9de43385bb21bb2bc22e717a86e58ebf"
+    },
+    "test_convergence_ecology.gd": {
+      "source_path": "tests/test_convergence_ecology.gd",
+      "sha256": "62135efc6444153d599fe499b351b8ddcac2c2337d2cea7c821766c71f8130e8"
+    },
+    "test_core.gd": {
+      "source_path": "tests/test_core.gd",
+      "sha256": "f34a4f2e08957a7d202a0102c27fba988c03165ec01ac497f7ab74fb3b351e60"
+    },
+    "test_ecology.gd": {
+      "source_path": "tests/test_ecology.gd",
+      "sha256": "c72f9ee9d673540179018ea4def5554d5c33fb02d96ed2e1d2995b215fe8980c"
+    },
+    "test_integration.gd": {
+      "source_path": "tests/test_integration.gd",
+      "sha256": "7949a4cf5a6442f65fb8398415b431fbc1ddf7577f100784808d34c63585e66b"
+    },
+    "test_matter.gd": {
+      "source_path": "tests/test_matter.gd",
+      "sha256": "bd12c67a8287124809468e1b1c014f2d0a72054e907fecfdcc0ab60e9ab11567"
+    },
+    "test_matter_optics.gd": {
+      "source_path": "tests/test_matter_optics.gd",
+      "sha256": "e12b240798df099dc5896267a4e9fdabb48449e67862a05b84bb1f7d14a5056b"
+    },
+    "test_phenomena.gd": {
+      "source_path": "tests/test_phenomena.gd",
+      "sha256": "4a39320c703009b3b4b5f1d6a998d8d0ea8b56be72ba7df5f6ab4313153d2418"
+    },
+    "test_phenomena_fields.gd": {
+      "source_path": "tests/test_phenomena_fields.gd",
+      "sha256": "505db43b85f4e9931d3301135989a3c35e5d85449760122a5dc256648a436d09"
+    },
+    "test_phenomena_life.gd": {
+      "source_path": "tests/test_phenomena_life.gd",
+      "sha256": "feabc1d03c62d9ad11dbfb3afa1d78c92641cd632d26ee860c6b48a63e5bca0b"
+    },
+    "test_phenomena_optics.gd": {
+      "source_path": "tests/test_phenomena_optics.gd",
+      "sha256": "60a8a8f8c15202f3ac76494babcf990a1447153f9642a47ec636bb2b0dbbb047"
+    },
+    "test_phenomena_strokes.gd": {
+      "source_path": "tests/test_phenomena_strokes.gd",
+      "sha256": "5cc56249c2be38be8677259827955b77fae6db58b7f533af7fda74c5a9327086"
+    },
+    "test_soak.gd": {
+      "source_path": "tests/test_soak.gd",
+      "sha256": "1511b79bde83f14afa44fd13c68ae350740d66fc97730941fd2bd99f1e3604ce"
+    },
+    "test_synth.gd": {
+      "source_path": "tests/test_synth.gd",
+      "sha256": "d3e0f827a62ded31cf1835f79c8259171c342ba29c1bd64b8db61aa5631db327"
+    },
+    "verify_captures.gd": {
+      "source_path": "tests/verify_captures.gd",
+      "sha256": "cb4532237cdf947c94f8ec5c4a1ad29fbce43f1050c65a47a65cb6214ec78b2a"
+    },
+    "verify_filaments.gd": {
+      "source_path": "app/rendering/filaments/verify_filaments.gd",
+      "sha256": "66a8176414196f2ca6da0371713ab668ce836b3b1863573ed33013ad84f3c7b1"
+    },
+    "verify_optical.gd": {
+      "source_path": "app/rendering/optical/verify_optical.gd",
+      "sha256": "b2720c51c99da1043004f190f67d6937d28e4cf15f739868f55f01d4325b750c"
+    }
+  },
+  "phenomena_soak": {
+    "checks": 22,
+    "clock_after": {
+      "accumulator_seconds": 1.04083408558608E-17,
+      "dropped_seconds": 0.0,
+      "ecology_boundaries": 18300,
+      "ecology_hz": 30,
+      "feedback_boundary": "Ecology observes the completed fourth graph tick; observations may affect only later ticks.",
+      "fixed_ticks": 73200,
+      "graph_hz": 120,
+      "schema": "xenovection.instrument-clock.v1"
+    },
+    "clock_before": {
+      "accumulator_seconds": 1.04083408558608E-17,
+      "dropped_seconds": 0.0,
+      "ecology_boundaries": 300,
+      "ecology_hz": 30,
+      "feedback_boundary": "Ecology observes the completed fourth graph tick; observations may affect only later ticks.",
+      "fixed_ticks": 1200,
+      "graph_hz": 120,
+      "schema": "xenovection.instrument-clock.v1"
+    },
+    "digests_after": {
+      "field": "2eb63ee5853f619f74372d12b9d7318c785b13c62458855f4c65597d1ee371b6",
+      "living": "f3db1475dc965837f4de48e2068a2294c085b723cdb57c9b4127ee2a4fde26a7",
+      "optical": "259aa6d7628f8d09719d2a06a44f51aa34c75df3db02fe9e4eaa7725e313a48b"
+    },
+    "digests_before": {
+      "field": "baac38d8df0f387113bea3c6e82ea6009c721438a6e1a38a3a2419bc63d9f882",
+      "living": "3e9d87748ff925ad664caa2fdd58e753b29608bd06f4cdcd24bcc6fcfc929fb1",
+      "optical": "22e20c78e7b9d2271497243bf96f5279d2f4edf314ad72c21ed1d9a089b1e3c8"
+    },
+    "evidence_kind": "Actual Main._process with shared instrument clock; ten simulated minutes, not ten minutes of GPU uptime.",
+    "exceeded_bound_samples": 0,
+    "failures": [],
+    "gesture_attempts": {
+      "carve": 11,
+      "disturb": 11,
+      "plant": 12,
+      "resource": 11
+    },
+    "gestures": [
+      {
+        "accepted_by_living": true,
+        "accepted_by_runtime": true,
+        "point": [
+          0.0,
+          2.40000009536743,
+          0.0
+        ],
+        "tick": 0,
+        "tool": "plant"
+      },
+      {
+        "accepted_by_living": true,
+        "accepted_by_runtime": true,
+        "point": [
+          4.46249151229858,
+          1.43480157852173,
+          0.0
+        ],
+        "tick": 400,
+        "tool": "resource"
+      },
+      {
+        "accepted_by_living": true,
+        "accepted_by_runtime": true,
+        "point": [
+          -1.14993500709534,
+          -0.684453725814819,
+          0.0
+        ],
+        "tick": 800,
+        "tool": "disturb"
+      },
+      {
+        "accepted_by_living": true,
+        "accepted_by_runtime": true,
+        "point": [
+          -4.16616630554199,
+          -2.25318098068237,
+          0.0
+        ],
+        "tick": 1200,
+        "tool": "carve"
+      },
+      {
+        "accepted_by_living": true,
+        "accepted_by_runtime": true,
+        "point": [
+          2.22351002693176,
+          -2.00960254669189,
+          0.0
+        ],
+        "tick": 1600,
+        "tool": "plant"
+      },
+      {
+        "accepted_by_living": true,
+        "accepted_by_runtime": true,
+        "point": [
+          3.5931921005249,
+          -0.149636432528496,
+          0.0
+        ],
+        "tick": 2000,
+        "tool": "resource"
+      },
+      {
+        "accepted_by_living": true,
+        "accepted_by_runtime": true,
+        "point": [
+          -3.14943599700928,
+          1.83068704605103,
+          0.0
+        ],
+        "tick": 2400,
+        "tool": "disturb"
+      },
+      {
+        "accepted_by_living": true,
+        "accepted_by_runtime": true,
+        "point": [
+          -2.78161692619324,
+          2.33853030204773,
+          0.0
+        ],
+        "tick": 2800,
+        "tool": "carve"
+      },
+      {
+        "accepted_by_living": true,
+        "accepted_by_runtime": true,
+        "point": [
+          3.8662281036377,
+          0.965418696403503,
+          0.0
+        ],
+        "tick": 3200,
+        "tool": "plant"
+      },
+      {
+        "accepted_by_living": true,
+        "accepted_by_runtime": true,
+        "point": [
+          1.78533256053925,
+          -1.18421006202698,
+          0.0
+        ],
+        "tick": 3600,
+        "tool": "resource"
+      },
+      {
+        "accepted_by_living": true,
+        "accepted_by_runtime": true,
+        "point": [
+          -4.32628870010376,
+          -2.38134074211121,
+          0.0
+        ],
+        "tick": 4000,
+        "tool": "disturb"
+      },
+      {
+        "accepted_by_living": true,
+        "accepted_by_runtime": true,
+        "point": [
+          -0.670495629310608,
+          -1.66308283805847,
+          0.0
+        ],
+        "tick": 4400,
+        "tool": "carve"
+      },
+      {
+        "accepted_by_living": true,
+        "accepted_by_runtime": true,
+        "point": [
+          4.49906826019287,
+          0.392845958471298,
+          0.0
+        ],
+        "tick": 4800,
+        "tool": "plant"
+      },
+      {
+        "accepted_by_living": true,
+        "accepted_by_runtime": true,
+        "point": [
+          -0.488864690065384,
+          2.13279604911804,
+          0.0
+        ],
+        "tick": 5200,
+        "tool": "resource"
+      },
+      {
+        "accepted_by_living": true,
+        "accepted_by_runtime": true,
+        "point": [
+          -4.37309312820435,
+          2.1572699546814,
+          0.0
+        ],
+        "tick": 5600,
+        "tool": "disturb"
+      },
+      {
+        "accepted_by_living": true,
+        "accepted_by_runtime": true,
+        "point": [
+          1.615762591362,
+          0.446582555770874,
+          0.0
+        ],
+        "tick": 6000,
+        "tool": "carve"
+      },
+      {
+        "accepted_by_living": true,
+        "accepted_by_runtime": true,
+        "point": [
+          3.95672869682312,
+          -1.62330555915833,
+          0.0
+        ],
+        "tick": 6400,
+        "tool": "plant"
+      },
+      {
+        "accepted_by_living": true,
+        "accepted_by_runtime": true,
+        "point": [
+          -2.63536810874939,
+          -2.38751697540283,
+          0.0
+        ],
+        "tick": 6800,
+        "tool": "resource"
+      },
+      {
+        "accepted_by_living": true,
+        "accepted_by_runtime": true,
+        "point": [
+          -3.27762341499329,
+          -1.23137199878693,
+          0.0
+        ],
+        "tick": 7200,
+        "tool": "disturb"
+      },
+      {
+        "accepted_by_living": true,
+        "accepted_by_runtime": true,
+        "point": [
+          3.47997546195984,
+          0.91520494222641,
+          0.0
+        ],
+        "tick": 7600,
+        "tool": "carve"
+      },
+      {
+        "accepted_by_living": true,
+        "accepted_by_runtime": true,
+        "point": [
+          2.38087201118469,
+          2.32565331459045,
+          0.0
+        ],
+        "tick": 8000,
+        "tool": "plant"
+      },
+      {
+        "accepted_by_living": true,
+        "accepted_by_runtime": true,
+        "point": [
+          -4.0935001373291,
+          1.86550414562225,
+          0.0
+        ],
+        "tick": 8400,
+        "tool": "resource"
+      },
+      {
+        "accepted_by_living": true,
+        "accepted_by_runtime": true,
+        "point": [
+          -1.32602214813232,
+          -0.0951296761631966,
+          0.0
+        ],
+        "tick": 8800,
+        "tool": "disturb"
+      },
+      {
+        "accepted_by_living": true,
+        "accepted_by_runtime": true,
+        "point": [
+          4.4352011680603,
+          -1.97924768924713,
+          0.0
+        ],
+        "tick": 9200,
+        "tool": "carve"
+      },
+      {
+        "accepted_by_living": true,
+        "accepted_by_runtime": true,
+        "point": [
+          0.183119654655457,
+          -2.27139329910278,
+          0.0
+        ],
+        "tick": 9600,
+        "tool": "plant"
+      },
+      {
+        "accepted_by_living": true,
+        "accepted_by_runtime": true,
+        "point": [
+          -4.48238945007324,
+          -0.736584603786469,
+          0.0
+        ],
+        "tick": 10000,
+        "tool": "resource"
+      },
+      {
+        "accepted_by_living": true,
+        "accepted_by_runtime": true,
+        "point": [
+          0.971942722797394,
+          1.39068281650543,
+          0.0
+        ],
+        "tick": 10400,
+        "tool": "disturb"
+      },
+      {
+        "accepted_by_living": true,
+        "accepted_by_runtime": true,
+        "point": [
+          4.23193025588989,
+          2.39937949180603,
+          0.0
+        ],
+        "tick": 10800,
+        "tool": "carve"
+      },
+      {
+        "accepted_by_living": true,
+        "accepted_by_runtime": true,
+        "point": [
+          -2.06246447563171,
+          1.47817838191986,
+          0.0
+        ],
+        "tick": 11200,
+        "tool": "plant"
+      },
+      {
+        "accepted_by_living": true,
+        "accepted_by_runtime": true,
+        "point": [
+          -3.70045590400696,
+          -0.631968915462494,
+          0.0
+        ],
+        "tick": 11600,
+        "tool": "resource"
+      },
+      {
+        "accepted_by_living": true,
+        "accepted_by_runtime": true,
+        "point": [
+          3.01603126525879,
+          -2.23380327224731,
+          0.0
+        ],
+        "tick": 12000,
+        "tool": "disturb"
+      },
+      {
+        "accepted_by_living": true,
+        "accepted_by_runtime": true,
+        "point": [
+          2.92325782775879,
+          -2.03891825675964,
+          0.0
+        ],
+        "tick": 12400,
+        "tool": "carve"
+      },
+      {
+        "accepted_by_living": true,
+        "accepted_by_runtime": true,
+        "point": [
+          -3.76932263374329,
+          -0.204065814614296,
+          0.0
+        ],
+        "tick": 12800,
+        "tool": "plant"
+      },
+      {
+        "accepted_by_living": true,
+        "accepted_by_runtime": true,
+        "point": [
+          -1.95194494724274,
+          1.79492318630219,
+          0.0
+        ],
+        "tick": 13200,
+        "tool": "resource"
+      },
+      {
+        "accepted_by_living": true,
+        "accepted_by_runtime": true,
+        "point": [
+          4.27231740951538,
+          2.3501980304718,
+          0.0
+        ],
+        "tick": 13600,
+        "tool": "disturb"
+      },
+      {
+        "accepted_by_living": true,
+        "accepted_by_runtime": true,
+        "point": [
+          0.85101580619812,
+          1.0151332616806,
+          0.0
+        ],
+        "tick": 14000,
+        "tool": "carve"
+      },
+      {
+        "accepted_by_living": true,
+        "accepted_by_runtime": true,
+        "point": [
+          -4.491614818573,
+          -1.13643574714661,
+          0.0
+        ],
+        "tick": 14400,
+        "tool": "plant"
+      },
+      {
+        "accepted_by_living": true,
+        "accepted_by_runtime": true,
+        "point": [
+          0.306423872709274,
+          -2.37393307685852,
+          0.0
+        ],
+        "tick": 14800,
+        "tool": "resource"
+      },
+      {
+        "accepted_by_living": true,
+        "accepted_by_runtime": true,
+        "point": [
+          4.41265249252319,
+          -1.70199990272522,
+          0.0
+        ],
+        "tick": 15200,
+        "tool": "disturb"
+      },
+      {
+        "accepted_by_living": true,
+        "accepted_by_runtime": true,
+        "point": [
+          -1.44351589679718,
+          0.338906198740005,
+          0.0
+        ],
+        "tick": 15600,
+        "tool": "carve"
+      },
+      {
+        "accepted_by_living": true,
+        "accepted_by_runtime": true,
+        "point": [
+          -4.04067468643188,
+          2.10721921920776,
+          0.0
+        ],
+        "tick": 16000,
+        "tool": "plant"
+      },
+      {
+        "accepted_by_living": true,
+        "accepted_by_runtime": true,
+        "point": [
+          2.48475313186646,
+          2.18062829971313,
+          0.0
+        ],
+        "tick": 16400,
+        "tool": "resource"
+      },
+      {
+        "accepted_by_living": true,
+        "accepted_by_runtime": true,
+        "point": [
+          3.40038108825684,
+          0.500088214874268,
+          0.0
+        ],
+        "tick": 16800,
+        "tool": "disturb"
+      },
+      {
+        "accepted_by_living": true,
+        "accepted_by_runtime": true,
+        "point": [
+          -3.3609938621521,
+          -1.58268892765045,
+          0.0
+        ],
+        "tick": 17200,
+        "tool": "carve"
+      },
+      {
+        "accepted_by_living": true,
+        "accepted_by_runtime": true,
+        "point": [
+          -2.53428983688354,
+          -2.39245867729187,
+          0.0
+        ],
+        "tick": 17600,
+        "tool": "plant"
+      }
+    ],
+    "headless": true,
+    "invalid_state_samples": 0,
+    "living_accepted_gestures": {
+      "carve": 11,
+      "disturb": 11,
+      "plant": 12,
+      "resource": 11
+    },
+    "measured_loop_wall_seconds": 78.000866,
+    "memory_scope": "Fixed-capacity state and persistent render resources are checked. Sampled Godot allocations are not process RSS or GPU VRAM.",
+    "memory_tail": {
+      "engine_static_delta_bytes": 0,
+      "engine_static_max_bytes": 0,
+      "engine_static_min_bytes": 0,
+      "engine_static_span_bytes": 0,
+      "first_tick": 14700,
+      "last_tick": 18000,
+      "object_max": 6049,
+      "object_min": 6049,
+      "samples": 12,
+      "scope": "Godot tracked static allocations and objects; not process RSS or GPU VRAM. Diagnostic tail, not a constant-memory claim."
+    },
+    "metrics_after": {
+      "active": true,
+      "authored_points": 45,
+      "field": {
+        "advance_cpu_usec": 16,
+        "depth_copy": false,
+        "disturbances": 0,
+        "disturbances_total": 22,
+        "draw_calls_estimate": 1,
+        "elapsed": 610.000000000103,
+        "geometry_builds": 1,
+        "geometry_upload_bytes_estimate": 974356,
+        "kind": 1,
+        "line_count": 128,
+        "materials": 2,
+        "model": "bounded artistic analytic weather; not numerical fluid transport",
+        "name": "Atmospheric River",
+        "persistent_meshes": 2,
+        "screen_copy": false,
+        "segments": 96,
+        "state_digest": "2eb63ee5853f619f74372d12b9d7318c785b13c62458855f4c65597d1ee371b6",
+        "tier": 1,
+        "transport_time": 1292.65398317484,
+        "triangles": 32768,
+        "uniform_writes": 194144,
+        "vertices": 29057,
+        "visible": true
+      },
+      "gestures": 45,
+      "history_scope": "Authored gestures restart on recall/undo. Irreversible histories freeze under reverse.",
+      "id": "luminous_estuary",
+      "living": {
+        "authored_operations": 45,
+        "canopies": 0,
+        "depth_copy": false,
+        "draw_passes": 4,
+        "dropped_steps": 0,
+        "geometry_builds": 3,
+        "grid_cells": 1024,
+        "instance_capacity": 4480,
+        "instance_custom_writes": 983068,
+        "instance_transform_writes": 633564,
+        "instance_uploads": 6146,
+        "last_step_usec": 3524,
+        "last_upload_usec": 5,
+        "mode": "colony_front",
+        "numerical_ticks": 18480,
+        "observation": {
+          "deposition": 0.00583849038401747,
+          "excitation": 0.0,
+          "growth": 0.0,
+          "resource": 0.441081175027648
+        },
+        "peak_step_usec": 9758,
+        "procedural": true,
+        "reverse": "stateful living history freezes; authored reset is supported",
+        "screen_copy": false,
+        "segments": 0,
+        "state_texture_bytes": 16384,
+        "stems": 0,
+        "texture_uploads": 6146,
+        "tier": 1,
+        "transport_steps": 3050,
+        "upload_bytes": 146836224,
+        "world": {
+          "births": 251,
+          "consumed": 863.509824775314,
+          "deaths": 287,
+          "energy_mean": 0.0,
+          "events": 0,
+          "excited_count": 0,
+          "family_counts": {},
+          "field_us": 1913,
+          "growth_us": 0,
+          "lineages": 0,
+          "population": 0,
+          "queries": 0,
+          "resource_mean": 0.441081175027648,
+          "segments": 0,
+          "signal_mean": 2.36870989389564E-05,
+          "step_us": 1918,
+          "synchrony": 0.0,
+          "tick": 18480
+        }
+      },
+      "optical": {
+        "depth_copy": true,
+        "disturbances": 0,
+        "dropped_steps": 0,
+        "enabled": true,
+        "field_samples": 3513600,
+        "film": true,
+        "fixed_steps": 6100,
+        "geometry_builds": 1,
+        "grid_cells": 576,
+        "history_mean": 0.0590555559172265,
+        "history_peak": 0.105419577706931,
+        "layers": 1,
+        "mesh_triangles": 5120,
+        "mesh_vertices": 2665,
+        "optics": "artistic RGB bands; analytic illumination and Snell environment direction",
+        "raymarch_steps": 28,
+        "reverse_history": "freeze",
+        "screen_copy": false,
+        "texture_upload_bytes": 70283520,
+        "texture_uploads": 12202,
+        "tier": 1,
+        "uniform_writes": 112735,
+        "update_peak_usec": 10779,
+        "update_usec": 3908,
+        "visible_in_tree": true,
+        "volume": true,
+        "volume_model": "bounded analytic density; opaque-depth clipping; no multi-hit transparent transport",
+        "volume_proxy_count": 1
+      },
+      "provenance": "Synthetic fields; donor ecology with explicit weather/deposition adapter; artistic optical mapping.",
+      "reverse_freezes_history": false,
+      "schema": "xenovection.phenomena.v1",
+      "step_cpu": {
+        "field": {
+          "p50_usec": 22,
+          "p95_usec": 34,
+          "samples": 240
+        },
+        "living": {
+          "p50_usec": 78,
+          "p95_usec": 3876,
+          "samples": 240
+        },
+        "optical": {
+          "p50_usec": 28,
+          "p95_usec": 4816,
+          "samples": 240
+        }
+      },
+      "stroke_active": false,
+      "ticks": 18300,
+      "tier": 1,
+      "visible": true
+    },
+    "metrics_before": {
+      "active": true,
+      "authored_points": 0,
+      "field": {
+        "advance_cpu_usec": 20,
+        "depth_copy": false,
+        "disturbances": 0,
+        "disturbances_total": 0,
+        "draw_calls_estimate": 1,
+        "elapsed": 9.99999999999998,
+        "geometry_builds": 1,
+        "geometry_upload_bytes_estimate": 974356,
+        "kind": 1,
+        "line_count": 128,
+        "materials": 2,
+        "model": "bounded artistic analytic weather; not numerical fluid transport",
+        "name": "Atmospheric River",
+        "persistent_meshes": 2,
+        "screen_copy": false,
+        "segments": 96,
+        "state_digest": "baac38d8df0f387113bea3c6e82ea6009c721438a6e1a38a3a2419bc63d9f882",
+        "tier": 1,
+        "transport_time": 20.6539831748156,
+        "triangles": 32768,
+        "uniform_writes": 2448,
+        "vertices": 29057,
+        "visible": true
+      },
+      "gestures": 0,
+      "history_scope": "Authored gestures restart on recall/undo. Irreversible histories freeze under reverse.",
+      "id": "luminous_estuary",
+      "living": {
+        "authored_operations": 0,
+        "canopies": 125,
+        "depth_copy": false,
+        "draw_passes": 4,
+        "dropped_steps": 0,
+        "geometry_builds": 3,
+        "grid_cells": 1024,
+        "instance_capacity": 4480,
+        "instance_custom_writes": 172878,
+        "instance_transform_writes": 126283,
+        "instance_uploads": 101,
+        "last_step_usec": 7802,
+        "last_upload_usec": 9119,
+        "mode": "colony_front",
+        "numerical_ticks": 480,
+        "observation": {
+          "deposition": 0.486868945083415,
+          "excitation": 0.0,
+          "growth": 1.0,
+          "resource": 0.350388984716119
+        },
+        "peak_step_usec": 7802,
+        "procedural": true,
+        "reverse": "stateful living history freezes; authored reset is supported",
+        "screen_copy": false,
+        "segments": 2568,
+        "state_texture_bytes": 16384,
+        "stems": 125,
+        "texture_uploads": 101,
+        "tier": 1,
+        "transport_steps": 50,
+        "upload_bytes": 10482416,
+        "world": {
+          "births": 89,
+          "consumed": 298.342513449902,
+          "deaths": 0,
+          "energy_mean": 0.700156087778993,
+          "events": 856,
+          "excited_count": 0,
+          "family_counts": {
+            "0": 37,
+            "1": 45,
+            "2": 43
+          },
+          "field_us": 981,
+          "growth_us": 292,
+          "lineages": 36,
+          "population": 125,
+          "queries": 1300,
+          "resource_mean": 0.350388984716119,
+          "segments": 1584,
+          "signal_mean": 0.123568139932217,
+          "step_us": 4906,
+          "synchrony": 0.110969879150391,
+          "tick": 480
+        }
+      },
+      "optical": {
+        "depth_copy": true,
+        "disturbances": 0,
+        "dropped_steps": 0,
+        "enabled": true,
+        "field_samples": 57600,
+        "film": true,
+        "fixed_steps": 100,
+        "geometry_builds": 1,
+        "grid_cells": 576,
+        "history_mean": 0.301385799908208,
+        "history_peak": 0.880765172454343,
+        "layers": 1,
+        "mesh_triangles": 5120,
+        "mesh_vertices": 2665,
+        "optics": "artistic RGB bands; analytic illumination and Snell environment direction",
+        "raymarch_steps": 28,
+        "reverse_history": "freeze",
+        "screen_copy": false,
+        "texture_upload_bytes": 1163520,
+        "texture_uploads": 202,
+        "tier": 1,
+        "uniform_writes": 1917,
+        "update_peak_usec": 5639,
+        "update_usec": 3970,
+        "visible_in_tree": true,
+        "volume": true,
+        "volume_model": "bounded analytic density; opaque-depth clipping; no multi-hit transparent transport",
+        "volume_proxy_count": 1
+      },
+      "provenance": "Synthetic fields; donor ecology with explicit weather/deposition adapter; artistic optical mapping.",
+      "reverse_freezes_history": false,
+      "schema": "xenovection.phenomena.v1",
+      "step_cpu": {
+        "field": {
+          "p50_usec": 24,
+          "p95_usec": 35,
+          "samples": 240
+        },
+        "living": {
+          "p50_usec": 3491,
+          "p95_usec": 14776,
+          "samples": 240
+        },
+        "optical": {
+          "p50_usec": 41,
+          "p95_usec": 4143,
+          "samples": 240
+        }
+      },
+      "stroke_active": false,
+      "ticks": 300,
+      "tier": 1,
+      "visible": true
+    },
+    "numerical_hz": 30,
+    "peak_sampled_population": 125,
+    "peak_sampled_segments": 1584,
+    "physical_owner_acceptance": false,
+    "preset_id": "phenomena.luminous_estuary",
+    "resource_identity_changes": 0,
+    "samples": [
+      {
+        "digests": {
+          "field": "baac38d8df0f387113bea3c6e82ea6009c721438a6e1a38a3a2419bc63d9f882",
+          "living": "3e9d87748ff925ad664caa2fdd58e753b29608bd06f4cdcd24bcc6fcfc929fb1",
+          "optical": "22e20c78e7b9d2271497243bf96f5279d2f4edf314ad72c21ed1d9a089b1e3c8"
+        },
+        "engine_static_bytes": 0,
+        "living_deposition": 0.486868945083415,
+        "objects": 6049,
+        "optical_deposition": 0.301385799908208,
+        "population": 125,
+        "resources": 60,
+        "simulated_seconds": 0.0,
+        "tick": 0,
+        "world_history": 16
+      },
+      {
+        "digests": {
+          "field": "b11a81ec4f6b2bb6bfc7674b3675023826135b862e681c7c862dac8c5e4cba3f",
+          "living": "e3584d935d2128232446785b78bb67c4a594fd8632f4385f927ea6f0724bee0f",
+          "optical": "3aed10de74c8abf0f2dcf4a18f394a2cee715557b0e58fcc2d21461e90d1ab41"
+        },
+        "engine_static_bytes": 0,
+        "living_deposition": 0.505318868489894,
+        "objects": 6049,
+        "optical_deposition": 0.376327553662699,
+        "population": 106,
+        "resources": 60,
+        "simulated_seconds": 10.0,
+        "tick": 300,
+        "world_history": 26
+      },
+      {
+        "digests": {
+          "field": "d92090e7dbbf4eca7856d49fe44970ba4eb1643a399846df9e612ce6e0cdc685",
+          "living": "22d38bab503065edbe8261ffd5a00c59fb6efe2d46c1f503ecb0fdad31e8c174",
+          "optical": "ec4493a32fee0d90b8da95f475a8a6a9d6e127c875dbd778c552970621d86e15"
+        },
+        "engine_static_bytes": 0,
+        "living_deposition": 0.230691907547453,
+        "objects": 6049,
+        "optical_deposition": 0.567341925965644,
+        "population": 4,
+        "resources": 60,
+        "simulated_seconds": 20.0,
+        "tick": 600,
+        "world_history": 36
+      },
+      {
+        "digests": {
+          "field": "e8cedccc89fb84fa94b107df72719764c86324d96e88066dcb8184b8a5d480ae",
+          "living": "dde90b5d87f879cd0b1ac06b2f6bbaefc6d80cdae04d20ea6e71101d2c5f75a4",
+          "optical": "193de2377e1acef6de99ba204439837f20f4ff27537566a2f672082688e0dff9"
+        },
+        "engine_static_bytes": 0,
+        "living_deposition": 0.115288280095029,
+        "objects": 6049,
+        "optical_deposition": 0.461134855685183,
+        "population": 10,
+        "resources": 60,
+        "simulated_seconds": 30.0,
+        "tick": 900,
+        "world_history": 46
+      },
+      {
+        "digests": {
+          "field": "a7d32b6a75060449ebc1c949617d34ced2c4cffae9dd67c703491f0770a7e920",
+          "living": "61b4b12bc4ffd59ad0c6ab7849c782605822c66ca4d435f79c7d85e5966c9c14",
+          "optical": "39268679e82386f6ef26c704f261b1af77e1c38715748cc9cafcef2312a8e15d"
+        },
+        "engine_static_bytes": 0,
+        "living_deposition": 0.112122404942966,
+        "objects": 6049,
+        "optical_deposition": 0.553416596705028,
+        "population": 30,
+        "resources": 60,
+        "simulated_seconds": 40.0,
+        "tick": 1200,
+        "world_history": 56
+      },
+      {
+        "digests": {
+          "field": "1655a4d6aa33e56f5fb26feae2a3a7c647a23f2070f0ccc5f26fb038e7a6a642",
+          "living": "e75599c4df99c9feaa50aacb5aa91178c73489a823e5d7ddc8542247f1620094",
+          "optical": "2a205f0f6c505f370c32c2238f92afa4b9b62d886ad30171f449ff4258f3cea6"
+        },
+        "engine_static_bytes": 0,
+        "living_deposition": 0.12662239234945,
+        "objects": 6049,
+        "optical_deposition": 0.488070276050444,
+        "population": 56,
+        "resources": 60,
+        "simulated_seconds": 50.0,
+        "tick": 1500,
+        "world_history": 66
+      },
+      {
+        "digests": {
+          "field": "582e8d74e24dbe37d5cf995c0cae25702d41e661d8b17154370624b487d4bc89",
+          "living": "a024253476be9557b4a442424d6acc2d8edb711b847ababed72d5ce9901fc728",
+          "optical": "0f316924c5898f6731aa605c259c444637e61725b76088dc0fcd99a754d3d65a"
+        },
+        "engine_static_bytes": 0,
+        "living_deposition": 0.0842803145079269,
+        "objects": 6049,
+        "optical_deposition": 0.525180259100637,
+        "population": 7,
+        "resources": 60,
+        "simulated_seconds": 60.0,
+        "tick": 1800,
+        "world_history": 76
+      },
+      {
+        "digests": {
+          "field": "85e2ec2d2ed00e6b74564148c76ce173a39c70dceb879177b60bcda7129afaa0",
+          "living": "3cec1f1b7d4aa23ca6de83fe14355da92c5b22fbbdb323914ffc26ccef0f7ddf",
+          "optical": "49770cb8e75cb59d0366f3a6cb4ffaf742ed45a39c71580d1ae440a1f7c91ef0"
+        },
+        "engine_static_bytes": 0,
+        "living_deposition": 0.0789439321689489,
+        "objects": 6049,
+        "optical_deposition": 0.629695335374225,
+        "population": 10,
+        "resources": 60,
+        "simulated_seconds": 70.0,
+        "tick": 2100,
+        "world_history": 86
+      },
+      {
+        "digests": {
+          "field": "1aa41d007bbf2c7a5080e946b38fcbea2d524650c5a7644160d2e1bb7e86c737",
+          "living": "9a01d773af43e07eebc7273d86e0d4248abe8da78808a3bc0a450318993596a0",
+          "optical": "0475f0db7ef7e522172ff9136d7b710b0f4bd48387bc5c7843ae6f0c1ca3b49a"
+        },
+        "engine_static_bytes": 0,
+        "living_deposition": 0.116815799411511,
+        "objects": 6049,
+        "optical_deposition": 0.482873730780472,
+        "population": 30,
+        "resources": 60,
+        "simulated_seconds": 80.0,
+        "tick": 2400,
+        "world_history": 96
+      },
+      {
+        "digests": {
+          "field": "aef80bc757bd81dad890c6233ccf59fc4e1b057cf2871719777fc444d7723b3b",
+          "living": "5dea932c2ab826bd63b09d2f600de080277b66a2f806bfba69004e57807b5487",
+          "optical": "641b2bd971f7c9eb3acd0b549bbd3f5b07583f4fdc206dddb66cb9d46ffa5ea2"
+        },
+        "engine_static_bytes": 0,
+        "living_deposition": 0.161744196413882,
+        "objects": 6049,
+        "optical_deposition": 0.576222597874979,
+        "population": 58,
+        "resources": 60,
+        "simulated_seconds": 90.0,
+        "tick": 2700,
+        "world_history": 106
+      },
+      {
+        "digests": {
+          "field": "a21e4ff56e15f424f5433f318fb7fdf50edbd28627b202a8f4470775ea028427",
+          "living": "64bf4308db0cd32524999972eaea0cd858180da06d56a3995c49225e136bbf91",
+          "optical": "0fe0706d62de05bbcf10e63a74fde214ffd2b74920ecff39e9b6bfde2d233c0e"
+        },
+        "engine_static_bytes": 0,
+        "living_deposition": 0.102145545448972,
+        "objects": 6049,
+        "optical_deposition": 0.974760697991961,
+        "population": 1,
+        "resources": 60,
+        "simulated_seconds": 100.0,
+        "tick": 3000,
+        "world_history": 116
+      },
+      {
+        "digests": {
+          "field": "1f30ce8ba80f106ab1a7462344762c949c1a8c4b7e97fe2ff810b2116fe19980",
+          "living": "12d1a4937580c24e651125d5e17d9fa6cd70d0a2eccbf30eb8df122600cdbf25",
+          "optical": "13a3d52fadeb91a866fc2031d56be7d5d0caf6aff0618e5c088fbba958ff3b2e"
+        },
+        "engine_static_bytes": 0,
+        "living_deposition": 0.0610800509366439,
+        "objects": 6049,
+        "optical_deposition": 0.950184380364726,
+        "population": 3,
+        "resources": 60,
+        "simulated_seconds": 110.0,
+        "tick": 3300,
+        "world_history": 126
+      },
+      {
+        "digests": {
+          "field": "e747142978dedd98afbbf6a0654cd4ce0946fe8de35598b42ed12e1d9c77d6d5",
+          "living": "7d10f52157d95c7c098a55c05468cee339f3def56606d6088fad49491ed4727b",
+          "optical": "bd6420ea6657b389161bcdec3ec0886fe157d582aa3c6f6d2beebab95d02f821"
+        },
+        "engine_static_bytes": 0,
+        "living_deposition": 0.0683790198368638,
+        "objects": 6049,
+        "optical_deposition": 0.832290950927616,
+        "population": 3,
+        "resources": 60,
+        "simulated_seconds": 120.0,
+        "tick": 3600,
+        "world_history": 136
+      },
+      {
+        "digests": {
+          "field": "e030ca071c5e4d60d5c8a7f73201d5a94f3019a16ad56f3a88d5404a42c085cb",
+          "living": "3803b8e33f86f2a0e7ea45b29761ff5b7f27ba3c11d6245b28c5ddd2f41fbef5",
+          "optical": "ae84efdd38499284b9ea68a22d448e6a475fcb4a9239f0f011bd298cc4f0057d"
+        },
+        "engine_static_bytes": 0,
+        "living_deposition": 0.0727878329117503,
+        "objects": 6049,
+        "optical_deposition": 0.681980772477104,
+        "population": 6,
+        "resources": 60,
+        "simulated_seconds": 130.0,
+        "tick": 3900,
+        "world_history": 146
+      },
+      {
+        "digests": {
+          "field": "5faf7d6186597f4293c55a968c5e5ad64003fa2aad53139b4d4028857f6f47ba",
+          "living": "adeda158b3367c30c5642cd5ce6096278781cb3ab289a01f5d25f19c52eb4593",
+          "optical": "acfbee7a6909599664b14dd822067d9259ddd9b6c5d8aba36edc8e538654d9dc"
+        },
+        "engine_static_bytes": 0,
+        "living_deposition": 0.0418406068680861,
+        "objects": 6049,
+        "optical_deposition": 0.553783181845787,
+        "population": 0,
+        "resources": 60,
+        "simulated_seconds": 140.0,
+        "tick": 4200,
+        "world_history": 156
+      },
+      {
+        "digests": {
+          "field": "e1239b19f207a3653fc0f37a70599125488f3beb2fa98d39cd517ce116e04fa3",
+          "living": "fc1cc9cb7d4db0b2277f4385842fab66123730f06abe129d1b1c022cdbe4f191",
+          "optical": "c89622b6e884000e2c7ae89a121ca3992f43fcb06646a224d2b21e2de906cab1"
+        },
+        "engine_static_bytes": 0,
+        "living_deposition": 0.0160267124606842,
+        "objects": 6049,
+        "optical_deposition": 0.4212709876116,
+        "population": 0,
+        "resources": 60,
+        "simulated_seconds": 150.0,
+        "tick": 4500,
+        "world_history": 166
+      },
+      {
+        "digests": {
+          "field": "b8f08432437adbb29c763827d5c2545b07c5559363bddd2f686a9368d84a6f63",
+          "living": "ababbc5a73996a03ddef227c77cf4e4f8eee505b18814785b8b4394c69f12df9",
+          "optical": "1dc5823578e7e335b5cf3705a356ae0a62527d4b189fed20658e7b86842151ed"
+        },
+        "engine_static_bytes": 0,
+        "living_deposition": 0.00613903468655212,
+        "objects": 6049,
+        "optical_deposition": 0.326331934385173,
+        "population": 0,
+        "resources": 60,
+        "simulated_seconds": 160.0,
+        "tick": 4800,
+        "world_history": 176
+      },
+      {
+        "digests": {
+          "field": "7cbcf0c3e13a2401e9c36052303c3388fe26469834836a87d90f6e58ceaebc79",
+          "living": "4ef0385be4415795fc58cd4a68e0e6c7cd2d7b649c9a3454854f83d1642850ef",
+          "optical": "b54069800f2bd4de4b79239b5d1068920f1b3931a84f1a357412d3f29b4d19d6"
+        },
+        "engine_static_bytes": 0,
+        "living_deposition": 0.0285904746720845,
+        "objects": 6049,
+        "optical_deposition": 0.271518303691295,
+        "population": 2,
+        "resources": 60,
+        "simulated_seconds": 170.0,
+        "tick": 5100,
+        "world_history": 186
+      },
+      {
+        "digests": {
+          "field": "2b1713205e6cabc329adad1c78f02e0e8dec673f663a73dd2578de3917e95361",
+          "living": "5ab3e431fbcdfec2d3ec1a5b33ef0fb88ca7284e50220559968def7e6ab57594",
+          "optical": "27e4e3917a2da186e0900624b3ce3534876cc2ca9772433be29ad0f0d2c1c3cd"
+        },
+        "engine_static_bytes": 0,
+        "living_deposition": 0.0157112174658458,
+        "objects": 6049,
+        "optical_deposition": 0.219673887390911,
+        "population": 0,
+        "resources": 60,
+        "simulated_seconds": 180.0,
+        "tick": 5400,
+        "world_history": 196
+      },
+      {
+        "digests": {
+          "field": "fcd89e1b964299d7c679c0a83776b1ef3a69947f428b5a855a8adf2dae19380d",
+          "living": "e7a7cb03068e50d85fa8e298f5a1c9ccecb80f6a3b59a8211e036b059c5459c6",
+          "optical": "c1904b5d00d2e494cc14dddf1a93b001ea61c8c75b36ec2bd51ed6827fdf6b33"
+        },
+        "engine_static_bytes": 0,
+        "living_deposition": 0.00669828819691811,
+        "objects": 6049,
+        "optical_deposition": 0.175425940482135,
+        "population": 0,
+        "resources": 60,
+        "simulated_seconds": 190.0,
+        "tick": 5700,
+        "world_history": 206
+      },
+      {
+        "digests": {
+          "field": "b496488849a91edc5d0346d07a7f6e396ed8aa930b09048ab8f03d1f0d60ef6f",
+          "living": "dec0363da5574a4e93651e7892cfcdf5870c01e6f25e7e05177da2469a04927a",
+          "optical": "a9158b7c1dda0f84281a9ce51b872ce6e0da8c6403e50cc80b3af4b28f96a78c"
+        },
+        "engine_static_bytes": 0,
+        "living_deposition": 0.00256578024878406,
+        "objects": 6049,
+        "optical_deposition": 0.137510426814708,
+        "population": 0,
+        "resources": 60,
+        "simulated_seconds": 200.0,
+        "tick": 6000,
+        "world_history": 216
+      },
+      {
+        "digests": {
+          "field": "992f512444ec8a4b4673635c475bff930963c043b7ea0ce988ad1396af239af9",
+          "living": "65772b67b66ee3cfd1cf8b0a0c13b57aa398e1f38c26babdb0804d365c1958ec",
+          "optical": "2b5ef7aae7f1448b610f9a2cce3da23e9c135dbcaffda480040030fb04216b01"
+        },
+        "engine_static_bytes": 0,
+        "living_deposition": 0.000982749734308577,
+        "objects": 6049,
+        "optical_deposition": 0.112345174728107,
+        "population": 0,
+        "resources": 60,
+        "simulated_seconds": 210.0,
+        "tick": 6300,
+        "world_history": 226
+      },
+      {
+        "digests": {
+          "field": "e02f32059252827d910e025d28c85628531861cab7cd1259860b8bff6acb387e",
+          "living": "d348367c107b6302a53d04f6516498beb5a0fa601d7afb89803efcf93d7c0a5b",
+          "optical": "0db108d9ff77d2a815ea565ed198061f6d21a8522c5742e282943e8067a14b31"
+        },
+        "engine_static_bytes": 0,
+        "living_deposition": 0.00438995966374732,
+        "objects": 6049,
+        "optical_deposition": 0.100424101340601,
+        "population": 1,
+        "resources": 60,
+        "simulated_seconds": 220.0,
+        "tick": 6600,
+        "world_history": 236
+      },
+      {
+        "digests": {
+          "field": "212bd2f76c107af991aea59b3c22165a3ba4c346a64063ff54b8536e003a248b",
+          "living": "d839e86a47e94a29adbb4b224327e3daba461b27767c5e5aeb0be9af57fac17d",
+          "optical": "939b02cdd89752613ec3813fa6b3026deef32723ca7223731b44d37c753dce89"
+        },
+        "engine_static_bytes": 0,
+        "living_deposition": 0.00215318873902726,
+        "objects": 6049,
+        "optical_deposition": 0.099456163593401,
+        "population": 0,
+        "resources": 60,
+        "simulated_seconds": 230.0,
+        "tick": 6900,
+        "world_history": 240
+      },
+      {
+        "digests": {
+          "field": "d88841283ee785f88c6c0d552d4becf068d14cbab978948f0790ebd88c7092c3",
+          "living": "5649bc636e4925c33bb744867a04799d08ca97dc3c68a4ec1d4df6e1d3943ae0",
+          "optical": "48d2ddf3dc22f6305fc9440ff02920908d71a5605e040383d2527d99458bda53"
+        },
+        "engine_static_bytes": 0,
+        "living_deposition": 0.000824779182445582,
+        "objects": 6049,
+        "optical_deposition": 0.0857674858755691,
+        "population": 0,
+        "resources": 60,
+        "simulated_seconds": 240.0,
+        "tick": 7200,
+        "world_history": 240
+      },
+      {
+        "digests": {
+          "field": "a42ca093966d2465d6e35b4b23eb938397cf5f10c37bd6a03d23b41d4e344166",
+          "living": "dca5597ec823cd76d49139dd110ce732fd6b69e8ab8fbbf1bd8c0708b2c6d0fe",
+          "optical": "d6684e2b9b46e0c87c2202b626c1c9e76bdad4c9159bd97c16a3d739e622abc6"
+        },
+        "engine_static_bytes": 0,
+        "living_deposition": 0.00067694795327064,
+        "objects": 6049,
+        "optical_deposition": 0.0806180271021938,
+        "population": 0,
+        "resources": 60,
+        "simulated_seconds": 250.0,
+        "tick": 7500,
+        "world_history": 240
+      },
+      {
+        "digests": {
+          "field": "0c2274969c7770b0e611055e08b3014b31fa795e1769ce860769813141b7883b",
+          "living": "6959dcdcccce6ddbd243b2e3696cc2d44bfb68eee062b4714fe2ed907c180cb3",
+          "optical": "672d30349f42d016f4e79ee82f6ed8dc2e5c47d8ad0d4c2e75078b422a4765e7"
+        },
+        "engine_static_bytes": 0,
+        "living_deposition": 0.000259060104944269,
+        "objects": 6049,
+        "optical_deposition": 0.0762627122215923,
+        "population": 0,
+        "resources": 60,
+        "simulated_seconds": 260.0,
+        "tick": 7800,
+        "world_history": 240
+      },
+      {
+        "digests": {
+          "field": "bf7e46624a865f2456d061d90a0dae0dcbaa991e6912a9468a0f10b3f4f52d2c",
+          "living": "3cc6829219167d156e5a09a32e919d04954ba9582d991bccd3375362e738842a",
+          "optical": "f774ea5a2e1b8a865f758d9d9782027550a7215ae34c007f1e833ad0e2c5b227"
+        },
+        "engine_static_bytes": 0,
+        "living_deposition": 0.00274514538657063,
+        "objects": 6049,
+        "optical_deposition": 0.069319612436832,
+        "population": 1,
+        "resources": 60,
+        "simulated_seconds": 270.0,
+        "tick": 8100,
+        "world_history": 240
+      },
+      {
+        "digests": {
+          "field": "8014c503982f4338afe7c421e0244011bb2196cb8b1b98af7332e9929516f305",
+          "living": "ea0e6128a0baa5c48c92e24a498c91b068b4e60ebef3a15fda1b309e386bcc08",
+          "optical": "318f3bdc2a89eb5595ee405d2d26ba8c0d9e67e00a8f0dca0c8b043b02e55f90"
+        },
+        "engine_static_bytes": 0,
+        "living_deposition": 0.0112688440521307,
+        "objects": 6049,
+        "optical_deposition": 0.0735537919608408,
+        "population": 1,
+        "resources": 60,
+        "simulated_seconds": 280.0,
+        "tick": 8400,
+        "world_history": 240
+      },
+      {
+        "digests": {
+          "field": "9d5994e8178824cc8020a752c9fe1211e288f1db3993e8cb4f52f945622460f9",
+          "living": "72ee5156f86276105b8008d4941bc413a7c1dafde00fade356a52ed0dcadee61",
+          "optical": "fafd1c93df75a71ba2f651b99d2a91848e236fec11623d6d422ac8ba639dd6e5"
+        },
+        "engine_static_bytes": 0,
+        "living_deposition": 0.0284238517678061,
+        "objects": 6049,
+        "optical_deposition": 0.0894977671065825,
+        "population": 1,
+        "resources": 60,
+        "simulated_seconds": 290.0,
+        "tick": 8700,
+        "world_history": 240
+      },
+      {
+        "digests": {
+          "field": "ceaf48141fae2186e82962925bf7deee9cededcbfa25b6b10830e68e7aa7f95d",
+          "living": "3bbce25c3943a9d74aabfbe4b4c7193eebfb0a24cf0f0e5c5741e45b4bcee726",
+          "optical": "089bdf6ec94569b73591a6e6d624409e667005a6ab4ee50642cb6f56299e25d2"
+        },
+        "engine_static_bytes": 0,
+        "living_deposition": 0.0319538610479096,
+        "objects": 6049,
+        "optical_deposition": 0.0715837782479878,
+        "population": 2,
+        "resources": 60,
+        "simulated_seconds": 300.0,
+        "tick": 9000,
+        "world_history": 240
+      },
+      {
+        "digests": {
+          "field": "2ae2b47eab0607a0f77927ed512a66d8e3907199f2ee6517463a34b53fd2615c",
+          "living": "c891454926ea968fbb8631717c8ac9cde9cf07fdcb7276f0225bbd0eb16d32aa",
+          "optical": "6c4579924435f10689caefbcecd64ddc5c14789142701db9fae90b59eb3cbacd"
+        },
+        "engine_static_bytes": 0,
+        "living_deposition": 0.0146126104665442,
+        "objects": 6049,
+        "optical_deposition": 0.0696518518312697,
+        "population": 0,
+        "resources": 60,
+        "simulated_seconds": 310.0,
+        "tick": 9300,
+        "world_history": 240
+      },
+      {
+        "digests": {
+          "field": "5db91fc4d4b67368397dcaa68d01ca7706944a57c80704555b349b04ef7a1529",
+          "living": "c842fb7220778aa03293d7ebfa58b6d24064e57de654c070a687adca02389e51",
+          "optical": "bbc3425b130754be7769faeffb7e9bf2c5f90920385cbee53e14a448b3b639e2"
+        },
+        "engine_static_bytes": 0,
+        "living_deposition": 0.00559736274572675,
+        "objects": 6049,
+        "optical_deposition": 0.0681145061694281,
+        "population": 0,
+        "resources": 60,
+        "simulated_seconds": 320.0,
+        "tick": 9600,
+        "world_history": 240
+      },
+      {
+        "digests": {
+          "field": "e537656b1fbdda1fc37fa964a7f2751a42565b5c1bad38df1765e737a0a6b039",
+          "living": "c8fa08aa664a1f0898d528844eb94ab1f8a5de720cbfe74c08a3ae8adc941dc8",
+          "optical": "9d9e3a698cba1e93019ced5c3793075e1e8249c0b3c872c4b78bb4e743155c80"
+        },
+        "engine_static_bytes": 0,
+        "living_deposition": 0.0178911058697281,
+        "objects": 6049,
+        "optical_deposition": 0.0608832164273283,
+        "population": 2,
+        "resources": 60,
+        "simulated_seconds": 330.0,
+        "tick": 9900,
+        "world_history": 240
+      },
+      {
+        "digests": {
+          "field": "04c933f8704bdfa6db4d86acad7462e4b1e775b78808214d9231b709c8763b25",
+          "living": "a96c88db9d4cad1b7fba8d1f2330d020e850ec99dc3ddfbd1bd8526acaa943f2",
+          "optical": "b7f00792a13cc513cafa9ddf4d46e7fc194687e5b21a2fbbf043de3c06effd17"
+        },
+        "engine_static_bytes": 0,
+        "living_deposition": 0.0325652717478924,
+        "objects": 6049,
+        "optical_deposition": 0.074540627435988,
+        "population": 2,
+        "resources": 60,
+        "simulated_seconds": 340.0,
+        "tick": 10200,
+        "world_history": 240
+      },
+      {
+        "digests": {
+          "field": "43d8edf4f397d920b9b5c5cf89455457ee710fdec9a93832d334f7de9bcf3a86",
+          "living": "96dd77f8971ab535f307dbc0a1854c169def5aadb0e644183ba965687160a8ac",
+          "optical": "6c276b0a73471c9302e3deec40db4a3b97055de7174fc46bfe2223c564866263"
+        },
+        "engine_static_bytes": 0,
+        "living_deposition": 0.0161286281410119,
+        "objects": 6049,
+        "optical_deposition": 0.0723842085400672,
+        "population": 0,
+        "resources": 60,
+        "simulated_seconds": 350.0,
+        "tick": 10500,
+        "world_history": 240
+      },
+      {
+        "digests": {
+          "field": "35ea3ab1259f404809f81cb7ad39fe37186dfded4c5ed852845ab67868cde300",
+          "living": "b331b4e290256677b9cafcdbde0b740d8f2055924b4385d38bb43da0a3d65f79",
+          "optical": "7ee2853959f6e7fe4e28d0abaa960e4c0002883698600d842635a36414dd5b1b"
+        },
+        "engine_static_bytes": 0,
+        "living_deposition": 0.00617807316861765,
+        "objects": 6049,
+        "optical_deposition": 0.055984375631721,
+        "population": 0,
+        "resources": 60,
+        "simulated_seconds": 360.0,
+        "tick": 10800,
+        "world_history": 240
+      },
+      {
+        "digests": {
+          "field": "3212b69c57d73897dd7ea6764831761f5a83098cca4b207dbfa0cf1ffb67b1c6",
+          "living": "35ee305d11dacc870be8bdcafaf843fa33096d8e24e69c599be376b08127d52d",
+          "optical": "c5a0bf0c3cfcc9d136cec983a798f7fbcc920c8b81f438833ec13b3a066055be"
+        },
+        "engine_static_bytes": 0,
+        "living_deposition": 0.00236164281358404,
+        "objects": 6049,
+        "optical_deposition": 0.0706047380727887,
+        "population": 0,
+        "resources": 60,
+        "simulated_seconds": 370.0,
+        "tick": 11100,
+        "world_history": 240
+      },
+      {
+        "digests": {
+          "field": "526f530c3159378f484734d9c0df71294e8538331f93ad80a2b7af7b73bf6404",
+          "living": "f767af807c41ab5d3a6ff3aa83dcfad5d50c08650e7663925525266f5058d3f6",
+          "optical": "5eaecd5c9fb8a35a5716b28d2c73243bb16a1cf2944a1bf5d382f0b1e0795e1a"
+        },
+        "engine_static_bytes": 0,
+        "living_deposition": 0.00950857606626157,
+        "objects": 6049,
+        "optical_deposition": 0.0585042900312331,
+        "population": 1,
+        "resources": 60,
+        "simulated_seconds": 380.0,
+        "tick": 11400,
+        "world_history": 240
+      },
+      {
+        "digests": {
+          "field": "21fbc61c978dec6fc5c82b2b15151e42cd5c787d2817c7f4b3368f62210fc36d",
+          "living": "643377e934e9c61ad20d6562e5936b8c3de10cb016b2225fe4a5ce27a75817c1",
+          "optical": "30882074d5a543482882dd976a09b5529df3c8f61e77281986242b8758938db7"
+        },
+        "engine_static_bytes": 0,
+        "living_deposition": 0.00413250305751385,
+        "objects": 6049,
+        "optical_deposition": 0.0541521213889788,
+        "population": 0,
+        "resources": 60,
+        "simulated_seconds": 390.0,
+        "tick": 11700,
+        "world_history": 240
+      },
+      {
+        "digests": {
+          "field": "3a995e842243aa15458ae1fc4f38d67da3aa2eea25e48ec5901f76da840a91b2",
+          "living": "cf71065d363e9a03aa2db2129340ed88c451aea2b3c24e256b63ed888a3c72cf",
+          "optical": "dad25532ae8d6954a7aff85b7323ce00edabdd1c36d97e81a7f4ec0e37f1b1e3"
+        },
+        "engine_static_bytes": 0,
+        "living_deposition": 0.00158295576800382,
+        "objects": 6049,
+        "optical_deposition": 0.0573628073947729,
+        "population": 0,
+        "resources": 60,
+        "simulated_seconds": 400.0,
+        "tick": 12000,
+        "world_history": 240
+      },
+      {
+        "digests": {
+          "field": "45b6aaa9395dd7bba3e5c7a97439891f2eca818f163f23bddce80dd16caa59ec",
+          "living": "588a8614ea9c35bb0c28d149c19d72ac4a32b8b7d9c7cefbf70128cf5c4f8cf5",
+          "optical": "a760a1c6083a8523409ebf1e5b32193c8d2095813aa0d766adb9e565a617f0e2"
+        },
+        "engine_static_bytes": 0,
+        "living_deposition": 0.000967367674487531,
+        "objects": 6049,
+        "optical_deposition": 0.0454612490417059,
+        "population": 0,
+        "resources": 60,
+        "simulated_seconds": 410.0,
+        "tick": 12300,
+        "world_history": 240
+      },
+      {
+        "digests": {
+          "field": "afb7be31a049cca2520ae72c157de0e5f1647537cac7ec60d47e07e210e027b0",
+          "living": "628a5f5dbeeba8c4ad097b8316d72077ee764db5862dfe70aff72f1a42336d3b",
+          "optical": "d0a5ad9937c1d5407db7306e1d82479cf412f273ffdf2ece495f7bdf19861eb0"
+        },
+        "engine_static_bytes": 0,
+        "living_deposition": 0.000306897491112423,
+        "objects": 6049,
+        "optical_deposition": 0.0571443155946959,
+        "population": 0,
+        "resources": 60,
+        "simulated_seconds": 420.0,
+        "tick": 12600,
+        "world_history": 240
+      },
+      {
+        "digests": {
+          "field": "56865a3f1b686c49b2f1b82a0fd55cb26f824a099efa96b6202eb8512737aa64",
+          "living": "f0603e007065ffcd931dcc781f198a7c10b2f07101c57d77e1a318331d403922",
+          "optical": "51c6c145de0823b35084d39f46fb9a3886891a7f77002aceee145d847c5c62a1"
+        },
+        "engine_static_bytes": 0,
+        "living_deposition": 0.00269410058809294,
+        "objects": 6049,
+        "optical_deposition": 0.0556969341359695,
+        "population": 1,
+        "resources": 60,
+        "simulated_seconds": 430.0,
+        "tick": 12900,
+        "world_history": 240
+      },
+      {
+        "digests": {
+          "field": "0e6fbf33a89a632b8e4ea71bfb5efd8cb3df49f0d7f7e02572385bd3e25311d5",
+          "living": "e64251ad33c7d8bf29edec24052a4566c1b968cfd839642516e4f3126ace2e80",
+          "optical": "dc3ef9b816afba2f8936b4a4c042d3c011c585b39ad862ed26dd9a1ecc805ce7"
+        },
+        "engine_static_bytes": 0,
+        "living_deposition": 0.00215089662492421,
+        "objects": 6049,
+        "optical_deposition": 0.0498296307041229,
+        "population": 0,
+        "resources": 60,
+        "simulated_seconds": 440.0,
+        "tick": 13200,
+        "world_history": 240
+      },
+      {
+        "digests": {
+          "field": "cc501b71cdbd7f043d1b3850f8e8557433d29722ec513342f437750c7884b83d",
+          "living": "a8397025155561bc3aa284df3e571128aa3e98dbaa668533f49d18bb99dd8b3a",
+          "optical": "4fa1665bf0960d2f371ebe63cf2232c025eb8303796a136f2fd97bcec7fbdd9c"
+        },
+        "engine_static_bytes": 0,
+        "living_deposition": 0.000823901286080273,
+        "objects": 6049,
+        "optical_deposition": 0.0458413238506609,
+        "population": 0,
+        "resources": 60,
+        "simulated_seconds": 450.0,
+        "tick": 13500,
+        "world_history": 240
+      },
+      {
+        "digests": {
+          "field": "479edaa5821251103bb453e62b4caf61a0bcc402f5df34277cd0c3461008eff7",
+          "living": "c018c75e1e9ce3fe1bfe2882596bcd9c64abd44fe0f81361df5cdb5ca36f1e4c",
+          "optical": "bcc24ccfb03a248a67e6e83812be50b2ec38e64e25cb18a237d06f18f1366bc1"
+        },
+        "engine_static_bytes": 0,
+        "living_deposition": 0.000811103647005152,
+        "objects": 6049,
+        "optical_deposition": 0.0547421052451182,
+        "population": 0,
+        "resources": 60,
+        "simulated_seconds": 460.0,
+        "tick": 13800,
+        "world_history": 240
+      },
+      {
+        "digests": {
+          "field": "390d6a977a1875bd14454f1e2af5bf1d3288c82366a897575f5846ae50f08705",
+          "living": "dc7a241b8e27fcf3e02e81b5959a3fffc60bcaf210903696a3f7b252cbc478bd",
+          "optical": "7b91f9c9898228c2efd51372dd5d0af76028fb4c6fee93823915ba31c62d37e9"
+        },
+        "engine_static_bytes": 0,
+        "living_deposition": 0.000310689556815334,
+        "objects": 6049,
+        "optical_deposition": 0.0579303424843134,
+        "population": 0,
+        "resources": 60,
+        "simulated_seconds": 470.0,
+        "tick": 14100,
+        "world_history": 240
+      },
+      {
+        "digests": {
+          "field": "1f0367bcf80cd6de0874870a54030610ef295bebea399dd72a9ca3b750cd0440",
+          "living": "be20c2e0ec1f6e34e5003b958f00bcb9ee258218681002f5c8a75eef5a8957f2",
+          "optical": "48a50cea2306853a4dcfba509b7dc6d9649e9282bd1c151c6ec925f58878fd42"
+        },
+        "engine_static_bytes": 0,
+        "living_deposition": 0.000119009680762175,
+        "objects": 6049,
+        "optical_deposition": 0.0683891402013856,
+        "population": 0,
+        "resources": 60,
+        "simulated_seconds": 480.0,
+        "tick": 14400,
+        "world_history": 240
+      },
+      {
+        "digests": {
+          "field": "efddc0a0e283b6b95a63eedecd841d3a572ed7b3f4db73ff340263756b5af86b",
+          "living": "b343889d1042be8a0d786b65ce32362e00eeb1242ff7665621f2049512bd4594",
+          "optical": "ea4ad6185d0e01344c7597de311879eb9356f27ae767985d876bfa695208b2b2"
+        },
+        "engine_static_bytes": 0,
+        "living_deposition": 0.0142843536806357,
+        "objects": 6049,
+        "optical_deposition": 0.0696605913113101,
+        "population": 1,
+        "resources": 60,
+        "simulated_seconds": 490.0,
+        "tick": 14700,
+        "world_history": 240
+      },
+      {
+        "digests": {
+          "field": "895b43613c923b0c951b6c7ecfec6bbf2a89fd407e6820da94c3f8659ad6213f",
+          "living": "f51904a6d5e777e62d439590c6d31cd93abfbeba0233d5c18a1d4da068461c12",
+          "optical": "2de10d850588c20f3c5934bd49dd331bcf221c5fb046a73114598899ee0e4b1a"
+        },
+        "engine_static_bytes": 0,
+        "living_deposition": 0.0201631484542441,
+        "objects": 6049,
+        "optical_deposition": 0.062116013359953,
+        "population": 2,
+        "resources": 60,
+        "simulated_seconds": 500.0,
+        "tick": 15000,
+        "world_history": 240
+      },
+      {
+        "digests": {
+          "field": "6c2f24c75a29dc8bfc0b7c50934a89cf0cb1a05eca7d31de3643b4f8c2b75eae",
+          "living": "a102d1aa02b331e051b9ef043f0211abf328205611ddea693dbe2afd0bc06239",
+          "optical": "f598bda7bc93340fe27bf274f1a3274677e9d39e512d824292f36d95740619ef"
+        },
+        "engine_static_bytes": 0,
+        "living_deposition": 0.024436981428633,
+        "objects": 6049,
+        "optical_deposition": 0.0731486640735094,
+        "population": 2,
+        "resources": 60,
+        "simulated_seconds": 510.0,
+        "tick": 15300,
+        "world_history": 240
+      },
+      {
+        "digests": {
+          "field": "090c85d9ed54369039d1612a1c7595220f21257fe676b33c3a8fb6b5a2f99c20",
+          "living": "48de8d044cf7f3f786b61239eb6ede198d62853035df5b62f89027c409c1984a",
+          "optical": "01ca63616b2aab7db8bcb271bca6b936c201b98016128516368f192d92a83f04"
+        },
+        "engine_static_bytes": 0,
+        "living_deposition": 0.0097338026772673,
+        "objects": 6049,
+        "optical_deposition": 0.0640515138244031,
+        "population": 0,
+        "resources": 60,
+        "simulated_seconds": 520.0,
+        "tick": 15600,
+        "world_history": 240
+      },
+      {
+        "digests": {
+          "field": "654ceee31d300c2e5c8a4a8c1c1b2c16bf585ea31d7eb43ff59edf6c0029efed",
+          "living": "6325258f046110af6b9e75993582ee30e7664878ae1c55884e9eb5458fc67bfe",
+          "optical": "234b51c00d53b9835f4584ef65c0d4ac0de12f7342faaaec7f3f2bd03b4c033e"
+        },
+        "engine_static_bytes": 0,
+        "living_deposition": 0.00372738275867983,
+        "objects": 6049,
+        "optical_deposition": 0.0725259537356739,
+        "population": 0,
+        "resources": 60,
+        "simulated_seconds": 530.0,
+        "tick": 15900,
+        "world_history": 240
+      },
+      {
+        "digests": {
+          "field": "805f0f7efb87213c86dc732fc1637f0f5217cf97bf0d5f604b6d53c755e8e23b",
+          "living": "ec61f93b45a7510ef7f3f2be4be7aed3ebf6cd91dc94aee77411f68c50b64208",
+          "optical": "f92de5f6d65ea5cbe3eb96b62a264b6bc8c4121c8e292fa11c114e53c43a4492"
+        },
+        "engine_static_bytes": 0,
+        "living_deposition": 0.0188039951684046,
+        "objects": 6049,
+        "optical_deposition": 0.0687652701180587,
+        "population": 1,
+        "resources": 60,
+        "simulated_seconds": 540.0,
+        "tick": 16200,
+        "world_history": 240
+      },
+      {
+        "digests": {
+          "field": "0c8f60d69401d4ce048e993c65677a06bb5ccaba71bc29fe3f42b3c30cb2c9d4",
+          "living": "8a9b39f96601b997d8f1e1821a590255f662b70aee1cd654ad55e17c72cec801",
+          "optical": "70b1cbae160bc90cfe7af6bbb8c4bab4efc67e933d7ea4473c8594cd2bdd1717"
+        },
+        "engine_static_bytes": 0,
+        "living_deposition": 0.0275066688012734,
+        "objects": 6049,
+        "optical_deposition": 0.0711450201476235,
+        "population": 1,
+        "resources": 60,
+        "simulated_seconds": 550.0,
+        "tick": 16500,
+        "world_history": 240
+      },
+      {
+        "digests": {
+          "field": "6accc0a60c6c93d17aada60d9e4cfd3b9824678173c212cc11dc9d1723a5c905",
+          "living": "645bdcb2651ff6230e587464495f4d714dd67fbf6ad1564d6b3fee19a2fa7e62",
+          "optical": "bfed801e2cee27c1e2d2ec346d20a9df3afb18d30389167473d196728d99c4e1"
+        },
+        "engine_static_bytes": 0,
+        "living_deposition": 0.0155689307581832,
+        "objects": 6049,
+        "optical_deposition": 0.0758420257350936,
+        "population": 0,
+        "resources": 60,
+        "simulated_seconds": 560.0,
+        "tick": 16800,
+        "world_history": 240
+      },
+      {
+        "digests": {
+          "field": "5825b1425a5d98e2d6f482928469fb2b9ab4819ee141927d47f34b3a22b58995",
+          "living": "0f576ef5577fb167df384e0f104044d49ad20aa80fc4e2b2f06f66f18272ee18",
+          "optical": "bb0cda2a983873911496eb181acfb73b8c1cd420b9c91fc42575af945a06e013"
+        },
+        "engine_static_bytes": 0,
+        "living_deposition": 0.00632469713343517,
+        "objects": 6049,
+        "optical_deposition": 0.0640935115978044,
+        "population": 0,
+        "resources": 60,
+        "simulated_seconds": 570.0,
+        "tick": 17100,
+        "world_history": 240
+      },
+      {
+        "digests": {
+          "field": "69dfbef599a0a8a3bd6bbef42a64dd6a70cc138493da5c51783a2d67eecddd38",
+          "living": "4caf304feb2b39450f876bcaa67c0eced7f0f310d7431b11142c5b5379815101",
+          "optical": "e48a9f4d2600982bb0fad0139b496ddb992e44e1faae1f2825300e1005135608"
+        },
+        "engine_static_bytes": 0,
+        "living_deposition": 0.00242023847739418,
+        "objects": 6049,
+        "optical_deposition": 0.049726020183285,
+        "population": 0,
+        "resources": 60,
+        "simulated_seconds": 580.0,
+        "tick": 17400,
+        "world_history": 240
+      },
+      {
+        "digests": {
+          "field": "7954cc4eed094ce53aa36382c64861893f4681cd5d08fae6c95a51d66709237b",
+          "living": "da0a2d8075818735450c4fd64e3d5820d3d8d4d5a74507f22bb9af83cf4beb5f",
+          "optical": "9fae1f85b3ee0336ddf3bfbcfef94f99f4ecef017bbeb131b0605e30658d24a8"
+        },
+        "engine_static_bytes": 0,
+        "living_deposition": 0.00742584866868391,
+        "objects": 6049,
+        "optical_deposition": 0.0576163324870564,
+        "population": 1,
+        "resources": 60,
+        "simulated_seconds": 590.0,
+        "tick": 17700,
+        "world_history": 240
+      },
+      {
+        "digests": {
+          "field": "2eb63ee5853f619f74372d12b9d7318c785b13c62458855f4c65597d1ee371b6",
+          "living": "f3db1475dc965837f4de48e2068a2294c085b723cdb57c9b4127ee2a4fde26a7",
+          "optical": "259aa6d7628f8d09719d2a06a44f51aa34c75df3db02fe9e4eaa7725e313a48b"
+        },
+        "engine_static_bytes": 0,
+        "living_deposition": 0.00583849038401747,
+        "objects": 6049,
+        "optical_deposition": 0.0590555559172265,
+        "population": 0,
+        "resources": 60,
+        "simulated_seconds": 600.0,
+        "tick": 18000,
+        "world_history": 240
+      }
+    ],
+    "schema": "xenovection.phenomena.soak.v1",
+    "simulated_seconds": 600.0,
+    "simulated_ticks": 18000,
+    "source_sha256_after": "745d47fa3ebd6a91ce1c9bd11181688ce4237199bbbce11e2e330dc76d78947c",
+    "source_sha256_before": "745d47fa3ebd6a91ce1c9bd11181688ce4237199bbbce11e2e330dc76d78947c",
+    "status": "PASS",
+    "suite": "actual-application-cross-domain-soak",
+    "tier": 1,
+    "topology_changes": 0,
+    "total_wall_seconds": 82.368863,
+    "warmup_seconds": 10.0,
+    "warmup_ticks": 300
+  },
+  "failure": "extracted-graphical-material failed (exit 1; timeout=False; engine_error=False). See D:\\a\\Xenovection\\Xenovection\\build\\windows-evidence\\extracted-graphical-material.log",
+  "icd_registration_restored": true
+}

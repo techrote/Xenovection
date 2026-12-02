@@ -5,6 +5,8 @@
 # Custody and numerical provenance are byte-exact; never normalize these files.
 experiments/found-001/** -text
 app/data/*.json -text
+# Retained graphical receipts and Windows logs keep their original bytes.
+evidence/phenomena-renaissance-001/** -text
 
 *.zip -text
 *.png -text

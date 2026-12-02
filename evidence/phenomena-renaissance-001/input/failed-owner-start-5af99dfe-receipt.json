@@ -1,0 +1,21 @@
+{
+  "status": "EXTERNAL_SIGKILL_DURING_GALLERY_SWITCH",
+  "source_head": "5af99dfea20927fa0345d5fb43c3f3283533a97d",
+  "head_after": "5af99dfea20927fa0345d5fb43c3f3283533a97d",
+  "source_changes_during_run": [],
+  "engine_exit_signal": 9,
+  "runner_exit_code": 247,
+  "elapsed_last_memory_record_seconds": 11.626,
+  "rss_peak_kib": 801392,
+  "host_available_minimum_kib": 1136172,
+  "checks_passed_before_kill": 5,
+  "checks_failed_before_kill": 0,
+  "command": "XENO_MEMORY_TRACE=/tmp/xeno-phenomena-input/owner-start-memory.jsonl python tools/run_graphical.py --engine /tmp/xeno-phenomena-input/instrumented-godot.py --icd /tmp/xenovection-phenomena-runtime/lvp_icd.json --library-path /tmp/xenovection-phenomena-runtime --timeout 240 -- --path app --rendering-method forward_plus --rendering-driver vulkan --audio-driver Dummy --fixed-fps 60 --script ../tests/gui_phenomena_probe.gd -- --preset=phenomena.vortex_lattice --output-prefix=/tmp/xeno-phenomena-input/owner-start",
+  "command_note": "LP_NUM_THREADS=4 is set by the runner. The explicit preset matches the owner launcher; --fixed-fps 60 controls simulation deltas for this input witness and is not used for performance measurement.",
+  "scope": "The owner start preset reached app ready and opened native Phenomena popup. Complete GUI qualification did not finish. External kill cause not established; host memory readings do not establish a source leak.",
+  "sha256": {
+    "failed-owner-start-5af99dfe-memory.jsonl": "adc64be96c4e77e2fd1f8119f40b417cb5bfe55580a20ce96ab86f885a10a154",
+    "failed-owner-start-5af99dfe-source.json": "ee22a35288d1ed06ba3e3db9156e170bac39ab0747bfbbe95b6bde59dc23fb84",
+    "failed-owner-start-5af99dfe.log": "433dda486d5dd2349a38841eab67aac9bd7214bc0301c1ffa64a741ee9d66b77"
+  }
+}

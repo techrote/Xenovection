@@ -1,0 +1,489 @@
+{
+  "archive_verification_sha256": "81cc7164cf8d2088ecb45053327c5fb0f9d2314772cf6e626527786aebae1758",
+  "artifact_id": 15447832891,
+  "image_count": 25,
+  "image_index_sha256": "e2235bf13295dab1b19d0949d2c3134d98ab472f01beea6841fb917d662945d8",
+  "inner_sha256": "86d8d59a430fcad0789bdfb0152508e967ef683ee70b02e592dac9092afe3ef0",
+  "missing_expected_evidence": [],
+  "outer_bytes": 73086223,
+  "outer_sha256": "289926a553404d3b0507e91e2f209a33e6c4e326f6aa8449d10ca6cf3d928894",
+  "physical_owner_acceptance": false,
+  "qualification_original_sha256": "8bbd86645c9cbe16a7afd58155b77bde5345debe8bc93776d12ff503e14047f3",
+  "retained_original_records": {
+    "windows-evidence/extracted-graphical-phenomena.log": {
+      "bytes": 22668,
+      "sha256": "2bca8e8de5997df5a6c11a317e989af644cc7c9fd1c7af0d355be05f87e9cb6e"
+    },
+    "windows-evidence/extracted-phenomena-optical-coupling.log": {
+      "bytes": 12561,
+      "sha256": "69251772a671bfa808663a446a8ada75bbd490c41e5b1b767dd10f7b3b1cae28"
+    },
+    "windows-evidence/extracted-test_phenomena_strokes.log": {
+      "bytes": 8366,
+      "sha256": "4df02e54c1c7a9773e8205538bce59008820fd1eb38c72003703dc1c4c817454"
+    },
+    "windows-evidence/gui-phenomena-authoring.png": {
+      "artifact_path": "windows-evidence/gui-phenomena-authoring.png",
+      "bytes": 246578,
+      "git_blob_sha": "e6cbbc72d54f33c8bf158ded0e322e0c6861edf1",
+      "group": "gui",
+      "height": 625,
+      "kind": "native-gui-capture",
+      "path": "gallery/gui-phenomena-authoring.png",
+      "qualification_capture_sha_verified": false,
+      "sha256": "c9fc6629b913a193f37fe19106dac6fe80f485d6be5e474222f63c24dc01db3a",
+      "width": 1000
+    },
+    "windows-evidence/gui-phenomena-engine.log": {
+      "bytes": 14572,
+      "sha256": "d1a22a4e8a3179c1ca899fbda9140e97c8fb178f274c5377858dbd2dbcf0f624"
+    },
+    "windows-evidence/gui-phenomena-world.png": {
+      "artifact_path": "windows-evidence/gui-phenomena-world.png",
+      "bytes": 171983,
+      "git_blob_sha": "92f61463be858a16d65c625f11af7a167a83e46b",
+      "group": "gui",
+      "height": 625,
+      "kind": "native-gui-capture",
+      "path": "gallery/gui-phenomena-world.png",
+      "qualification_capture_sha_verified": false,
+      "sha256": "28331532905732ea9331d92f1552733e886715bb799c9214f3c52fd69fb48182",
+      "width": 1000
+    },
+    "windows-evidence/gui-phenomena.json": {
+      "bytes": 11258,
+      "sha256": "534edda98855975ee0bb88df8128292154c0fff28d4259b8d6bfa3d19a143bbe"
+    },
+    "windows-evidence/phenomena-atmospheric_river-engine.log": {
+      "bytes": 1254,
+      "sha256": "dea49f134268dc830b0b1412f103b7e691d750e39880ee08b441609c3d54ac13"
+    },
+    "windows-evidence/phenomena-atmospheric_river.json": {
+      "bytes": 56464,
+      "sha256": "edf2b730414cf479dd561f45c08a94d2bc440b9b9aefff0c3f7a239da7b35a82"
+    },
+    "windows-evidence/phenomena-atmospheric_river.png": {
+      "artifact_path": "windows-evidence/phenomena-atmospheric_river.png",
+      "bytes": 75335,
+      "git_blob_sha": "1716654eab53d376357a2109d4b9b3baba604483",
+      "group": "gallery-field",
+      "height": 625,
+      "kind": "gallery",
+      "path": "gallery/phenomena-atmospheric_river.png",
+      "qualification_capture_sha_verified": true,
+      "sha256": "f6cacc35866716947efcfee5b286f84131d4c94848da83b99a84b7af29f61f35",
+      "width": 1000
+    },
+    "windows-evidence/phenomena-colony_front-engine.log": {
+      "bytes": 1239,
+      "sha256": "40be309d4791dc12f1ae07cd0b6facc2a90f657d6b9bf88b95dffa44112fcff0"
+    },
+    "windows-evidence/phenomena-colony_front.json": {
+      "bytes": 57009,
+      "sha256": "868bc62bda7ab4175371ab67ab6a5984ddd36055689d1f442c21d9f6eb4f5483"
+    },
+    "windows-evidence/phenomena-colony_front.png": {
+      "artifact_path": "windows-evidence/phenomena-colony_front.png",
+      "bytes": 378860,
+      "git_blob_sha": "e82f8aba433134d8ca45a07127180f61735b9066",
+      "group": "gallery-life",
+      "height": 625,
+      "kind": "gallery",
+      "path": "gallery/phenomena-colony_front.png",
+      "qualification_capture_sha_verified": true,
+      "sha256": "21f85ed367fc60fb256334691e1d27affdd777debec551bc38880e6a8b7e1e83",
+      "width": 1000
+    },
+    "windows-evidence/phenomena-defect_loom-engine.log": {
+      "bytes": 1236,
+      "sha256": "c0f6f73a4860d1ebb719ec65de5d9d879ca1d2ea07eacf3941ee58ecc65194eb"
+    },
+    "windows-evidence/phenomena-defect_loom.json": {
+      "bytes": 56441,
+      "sha256": "71148953e8b786a135fd76bb901af5cdb886efa17c31ca77742d2d7f007ca458"
+    },
+    "windows-evidence/phenomena-defect_loom.png": {
+      "artifact_path": "windows-evidence/phenomena-defect_loom.png",
+      "bytes": 336183,
+      "git_blob_sha": "30606f5edfb8990b3ab4fc05b932c1b5137b72db",
+      "group": "gallery-optical",
+      "height": 625,
+      "kind": "gallery",
+      "path": "gallery/phenomena-defect_loom.png",
+      "qualification_capture_sha_verified": true,
+      "sha256": "be5297d2b5d9c4bbb9e964b5133af028bf9eda7e5aa853352ee53e3f2c945be9",
+      "width": 1000
+    },
+    "windows-evidence/phenomena-dendritic_tide-engine.log": {
+      "bytes": 1245,
+      "sha256": "469b0a890b19c8391368d54d8b6c631ff2b09aebefb841a8227fa749c2f27b9c"
+    },
+    "windows-evidence/phenomena-dendritic_tide.json": {
+      "bytes": 56954,
+      "sha256": "383b67d1f9699177c1f9d3533d61d66790783fb0efe148bf2f5f2859bd834ddf"
+    },
+    "windows-evidence/phenomena-dendritic_tide.png": {
+      "artifact_path": "windows-evidence/phenomena-dendritic_tide.png",
+      "bytes": 262392,
+      "git_blob_sha": "b55e2bd09de9865526c78f9e45d9ccc840eed36c",
+      "group": "gallery-life",
+      "height": 625,
+      "kind": "gallery",
+      "path": "gallery/phenomena-dendritic_tide.png",
+      "qualification_capture_sha_verified": true,
+      "sha256": "5d970aa681aa26ca901d49ec9d59086725a889eb04c641e55344d09a2bee58e5",
+      "width": 1000
+    },
+    "windows-evidence/phenomena-field-response.json": {
+      "bytes": 4531,
+      "sha256": "12e2db976ef453a17f2aff33417f1add592af0c83ecc592f918e0d746a9b1e17"
+    },
+    "windows-evidence/phenomena-fog_skeleton-engine.log": {
+      "bytes": 1239,
+      "sha256": "64029b2555b28be2eb37ac4ac286549bc8f053f931bda6be5e2566ae9b5a53de"
+    },
+    "windows-evidence/phenomena-fog_skeleton.json": {
+      "bytes": 56462,
+      "sha256": "409884c8eca23744b08a6a303c58e325068abe0c6e6a359251679d19fec25df4"
+    },
+    "windows-evidence/phenomena-fog_skeleton.png": {
+      "artifact_path": "windows-evidence/phenomena-fog_skeleton.png",
+      "bytes": 181707,
+      "git_blob_sha": "fa51b33a1424cd0cef4ed39d06419f348e4be4e4",
+      "group": "gallery-field",
+      "height": 625,
+      "kind": "gallery",
+      "path": "gallery/phenomena-fog_skeleton.png",
+      "qualification_capture_sha_verified": true,
+      "sha256": "79057e7deced28b9c9f1328bd48172a32dfb7258a60fd467574d04ffa18d1056",
+      "width": 1000
+    },
+    "windows-evidence/phenomena-glass_mycelium-engine.log": {
+      "bytes": 1245,
+      "sha256": "7b3c2ed450f70278bf6c9c2c9d3389d53e566d5afbc66ba1807a8bd551d3e500"
+    },
+    "windows-evidence/phenomena-glass_mycelium.json": {
+      "bytes": 57825,
+      "sha256": "b670257064cf78ed917022176f60228835620cdb7cd4bd49f09e05e0c4ea0559"
+    },
+    "windows-evidence/phenomena-glass_mycelium.png": {
+      "artifact_path": "windows-evidence/phenomena-glass_mycelium.png",
+      "bytes": 338661,
+      "git_blob_sha": "43142904013bc26bd05aecec2e12cd3f4ce272d6",
+      "group": "gallery-life",
+      "height": 625,
+      "kind": "gallery",
+      "path": "gallery/phenomena-glass_mycelium.png",
+      "qualification_capture_sha_verified": true,
+      "sha256": "213dde61781a6b59571702fa849dca765707975353043d5c4865bb78df10530a",
+      "width": 1000
+    },
+    "windows-evidence/phenomena-luminous_estuary-engine.log": {
+      "bytes": 1251,
+      "sha256": "7519789dfa6840ab09af273176c6944fb9da8fbd47a984c173b897ae92e45b1e"
+    },
+    "windows-evidence/phenomena-luminous_estuary.json": {
+      "bytes": 57893,
+      "sha256": "7390958a99a50d8264b2bce6f1062d51763613350b332554a06c1cbdd29bbd4b"
+    },
+    "windows-evidence/phenomena-luminous_estuary.png": {
+      "artifact_path": "windows-evidence/phenomena-luminous_estuary.png",
+      "bytes": 310192,
+      "git_blob_sha": "601c6d3d2157694080bdcea029dd128e86851691",
+      "group": "gallery-optical",
+      "height": 625,
+      "kind": "gallery",
+      "path": "gallery/phenomena-luminous_estuary.png",
+      "qualification_capture_sha_verified": true,
+      "sha256": "90d752f6e61f874c290e1acec18754d0347d093fdac2182e98edaea69c350a46",
+      "width": 1000
+    },
+    "windows-evidence/phenomena-optical-witness-engine.log": {
+      "bytes": 4521,
+      "sha256": "fd13f9939ff8a4c59e2af714a14e84c0bcb58a04ddd4e14149efe8332ce4f431"
+    },
+    "windows-evidence/phenomena-optical-witness/coupling-0.png": {
+      "artifact_path": "windows-evidence/phenomena-optical-witness/coupling-0.png",
+      "bytes": 128383,
+      "git_blob_sha": "0d0e2da5f3b074af451fb434ae2602e0d4c5ca59",
+      "group": "optical-controls",
+      "height": 625,
+      "kind": "native-optical-witness",
+      "path": "optical-witness/coupling-0.png",
+      "qualification_capture_sha_verified": false,
+      "sha256": "6d18cb5eecc1bc11cc77d78abc7fba9ecb5ab93df034b05640b7650d93f78111",
+      "width": 1000
+    },
+    "windows-evidence/phenomena-optical-witness/coupling-1.png": {
+      "artifact_path": "windows-evidence/phenomena-optical-witness/coupling-1.png",
+      "bytes": 126416,
+      "git_blob_sha": "8ea9d15b013d4e04d9938af17c3949f2fee2b244",
+      "group": "optical-controls",
+      "height": 625,
+      "kind": "native-optical-witness",
+      "path": "optical-witness/coupling-1.png",
+      "qualification_capture_sha_verified": false,
+      "sha256": "cc70dfcc63e079e573833d62714fb7dfd8776eaec0849bdac4a41fc8105de369",
+      "width": 1000
+    },
+    "windows-evidence/phenomena-optical-witness/coupling-2.png": {
+      "artifact_path": "windows-evidence/phenomena-optical-witness/coupling-2.png",
+      "bytes": 76364,
+      "git_blob_sha": "2d2b11647329a962d5603c66a8a13ca630a6563b",
+      "group": "optical-controls",
+      "height": 625,
+      "kind": "native-optical-witness",
+      "path": "optical-witness/coupling-2.png",
+      "qualification_capture_sha_verified": false,
+      "sha256": "a41ebe002e93f5c39aeaf053e12c707fe593123ced1b542c751bbb756ac6a77f",
+      "width": 1000
+    },
+    "windows-evidence/phenomena-optical-witness/coupling-3.png": {
+      "artifact_path": "windows-evidence/phenomena-optical-witness/coupling-3.png",
+      "bytes": 76364,
+      "git_blob_sha": "2d2b11647329a962d5603c66a8a13ca630a6563b",
+      "group": "optical-controls",
+      "height": 625,
+      "kind": "native-optical-witness",
+      "path": "optical-witness/coupling-3.png",
+      "qualification_capture_sha_verified": false,
+      "sha256": "a41ebe002e93f5c39aeaf053e12c707fe593123ced1b542c751bbb756ac6a77f",
+      "width": 1000
+    },
+    "windows-evidence/phenomena-optical-witness/film-0.png": {
+      "artifact_path": "windows-evidence/phenomena-optical-witness/film-0.png",
+      "bytes": 141330,
+      "git_blob_sha": "3914753eb9ad0046d91f90eb68cff39d3b109a3b",
+      "group": "optical-films",
+      "height": 625,
+      "kind": "native-optical-witness",
+      "path": "optical-witness/film-0.png",
+      "qualification_capture_sha_verified": false,
+      "sha256": "0f3f81286cf59ef23edcffa00419ddea23b92832bbe322a6ffff7fcece0caf8d",
+      "width": 1000
+    },
+    "windows-evidence/phenomena-optical-witness/film-1.png": {
+      "artifact_path": "windows-evidence/phenomena-optical-witness/film-1.png",
+      "bytes": 273816,
+      "git_blob_sha": "43f82dd5ef4b4b23af169255830d12aba454feea",
+      "group": "optical-films",
+      "height": 625,
+      "kind": "native-optical-witness",
+      "path": "optical-witness/film-1.png",
+      "qualification_capture_sha_verified": false,
+      "sha256": "2a2dfceec261267ed00f24122d0c03ccd9de785ed209a019bfd06452a9e6ea65",
+      "width": 1000
+    },
+    "windows-evidence/phenomena-optical-witness/film-2.png": {
+      "artifact_path": "windows-evidence/phenomena-optical-witness/film-2.png",
+      "bytes": 285450,
+      "git_blob_sha": "716e0a3390b35d13372d4e774c31939bb2e2464f",
+      "group": "optical-films",
+      "height": 625,
+      "kind": "native-optical-witness",
+      "path": "optical-witness/film-2.png",
+      "qualification_capture_sha_verified": false,
+      "sha256": "71b031c422f979790333f950ca8b709ca4b8e3592943470c556f95c373347e0d",
+      "width": 1000
+    },
+    "windows-evidence/phenomena-optical-witness/opaque-depth-off.png": {
+      "artifact_path": "windows-evidence/phenomena-optical-witness/opaque-depth-off.png",
+      "bytes": 5316,
+      "git_blob_sha": "ba204e2aa7f211efc732e78a925ee56c8be39b79",
+      "group": "optical-controls",
+      "height": 625,
+      "kind": "native-optical-witness",
+      "path": "optical-witness/opaque-depth-off.png",
+      "qualification_capture_sha_verified": false,
+      "sha256": "a26caf8df6d5422bb87da1fb0f0d516d248696e0611c0b9f8c8e298df13d6e9f",
+      "width": 1000
+    },
+    "windows-evidence/phenomena-optical-witness/opaque-depth-on.png": {
+      "artifact_path": "windows-evidence/phenomena-optical-witness/opaque-depth-on.png",
+      "bytes": 108866,
+      "git_blob_sha": "dc665ba2d7bbc6fcbef6fda1e5f44720e85b220b",
+      "group": "optical-controls",
+      "height": 625,
+      "kind": "native-optical-witness",
+      "path": "optical-witness/opaque-depth-on.png",
+      "qualification_capture_sha_verified": false,
+      "sha256": "e92339e678e8a94128829b271ac96ff4977cfc715a1709965c5ec8c8095b916d",
+      "width": 1000
+    },
+    "windows-evidence/phenomena-optical-witness/optical-graphics.json": {
+      "bytes": 327,
+      "sha256": "355bca5eb64ecc7f97469c340e40210a081206b4dee017cfec9239cd17ce85be"
+    },
+    "windows-evidence/phenomena-optical_bloom-engine.log": {
+      "bytes": 1242,
+      "sha256": "918e903c64bce7e4e0b3f32b96331a02bfda677d4198e764d2e82d3a3d3ff178"
+    },
+    "windows-evidence/phenomena-optical_bloom.json": {
+      "bytes": 56450,
+      "sha256": "1fafc5ffdf8a24753791c60cafa3d96d9a091d4c2e05469a74ee3fcf5cf0e907"
+    },
+    "windows-evidence/phenomena-optical_bloom.png": {
+      "artifact_path": "windows-evidence/phenomena-optical_bloom.png",
+      "bytes": 177343,
+      "git_blob_sha": "fdebc344fe6e65dc8f4bf4d85b1b3480a8a46820",
+      "group": "gallery-optical",
+      "height": 625,
+      "kind": "gallery",
+      "path": "gallery/phenomena-optical_bloom.png",
+      "qualification_capture_sha_verified": true,
+      "sha256": "c8503a9d7229957817396d8f60d17ec6bc88f41dbd753ebb3fd6fd48d92819d0",
+      "width": 1000
+    },
+    "windows-evidence/phenomena-pressure_garden-engine.log": {
+      "bytes": 1248,
+      "sha256": "89ed31699ff61d0f73e76090eacfad6f8f33defba2a58487fd96e62dcdc36b4c"
+    },
+    "windows-evidence/phenomena-pressure_garden.json": {
+      "bytes": 57852,
+      "sha256": "bf63835118ee75ad08224c82dd9aa4ace721c50da54cbe7ce62d8ae2d03f3c8c"
+    },
+    "windows-evidence/phenomena-pressure_garden.png": {
+      "artifact_path": "windows-evidence/phenomena-pressure_garden.png",
+      "bytes": 175870,
+      "git_blob_sha": "36a91a2e99ce556b85d8b9743ae611f417d04ecc",
+      "group": "gallery-field",
+      "height": 625,
+      "kind": "gallery",
+      "path": "gallery/phenomena-pressure_garden.png",
+      "qualification_capture_sha_verified": true,
+      "sha256": "1fae65ec4a5138984b67b9516d9fcaee637759612ee027699f26fc90d6524ae5",
+      "width": 1000
+    },
+    "windows-evidence/phenomena-preview-0.png": {
+      "artifact_path": "windows-evidence/phenomena-preview-0.png",
+      "bytes": 612592,
+      "git_blob_sha": "9498cce793c23cd49685b751b83b48d4b3481f40",
+      "group": "contact-sheets",
+      "height": 1050,
+      "kind": "contact-sheet-from-native-captures",
+      "path": "gallery/phenomena-preview-0.png",
+      "qualification_capture_sha_verified": false,
+      "sha256": "b58dcb4b4fdf8b9120ef8c3867bf31f640d66c03c2616f48185aa57ab536bcc2",
+      "width": 1000
+    },
+    "windows-evidence/phenomena-preview-1.png": {
+      "artifact_path": "windows-evidence/phenomena-preview-1.png",
+      "bytes": 756846,
+      "git_blob_sha": "e46646c5cba01cd09773a5b13351b376ed13fe81",
+      "group": "contact-sheets",
+      "height": 1050,
+      "kind": "contact-sheet-from-native-captures",
+      "path": "gallery/phenomena-preview-1.png",
+      "qualification_capture_sha_verified": false,
+      "sha256": "cd46941a54268fc7da162dd1bb8f4f93e96a705b1d2aa393be745f5f68d4edd1",
+      "width": 1000
+    },
+    "windows-evidence/phenomena-signal_prairie-engine.log": {
+      "bytes": 1245,
+      "sha256": "ba56cfff2dac2f2db90a20a28ee6be1ec825b8062ce12780b1a31238b95363e9"
+    },
+    "windows-evidence/phenomena-signal_prairie.json": {
+      "bytes": 56872,
+      "sha256": "4ff63208e10efd3b4878109154322dbc3d2792dc61d5900b8246be458ddd0769"
+    },
+    "windows-evidence/phenomena-signal_prairie.png": {
+      "artifact_path": "windows-evidence/phenomena-signal_prairie.png",
+      "bytes": 337563,
+      "git_blob_sha": "081a5a6fc77acd8fff2d7ecbd408bb313ce054b6",
+      "group": "gallery-life",
+      "height": 625,
+      "kind": "gallery",
+      "path": "gallery/phenomena-signal_prairie.png",
+      "qualification_capture_sha_verified": true,
+      "sha256": "2e12cfb4b83a7ebd861e1ffda08eebac54b9996674a27361763b17f76e1d5b86",
+      "width": 1000
+    },
+    "windows-evidence/phenomena-soak.json": {
+      "bytes": 50726,
+      "sha256": "ca0b0247602a752abd12c10466eefe5c7768f9437c0f731a52716be914589a38"
+    },
+    "windows-evidence/phenomena-spectral_reef-engine.log": {
+      "bytes": 1242,
+      "sha256": "61f72275d38454b3eb3ac1c62f122c5856740f0960aa0be7fda67a147014cc9f"
+    },
+    "windows-evidence/phenomena-spectral_reef.json": {
+      "bytes": 57822,
+      "sha256": "b576744896798b9b85b1362905d989589020afba9e6882f02e5ef3bf02a47c1d"
+    },
+    "windows-evidence/phenomena-spectral_reef.png": {
+      "artifact_path": "windows-evidence/phenomena-spectral_reef.png",
+      "bytes": 323926,
+      "git_blob_sha": "a75a4126458b9ffc360901c4d324e2730167adea",
+      "group": "gallery-optical",
+      "height": 625,
+      "kind": "gallery",
+      "path": "gallery/phenomena-spectral_reef.png",
+      "qualification_capture_sha_verified": true,
+      "sha256": "9e638cc6212c41338fe11578711751baa72963581ea196ada615645d60528cff",
+      "width": 1000
+    },
+    "windows-evidence/phenomena-strokes-contracts.log": {
+      "bytes": 8298,
+      "sha256": "6becceb119203b6c23a9d4044bd7ea4b8534867cdbab73978c0e8291d466ee85"
+    },
+    "windows-evidence/phenomena-volume-tier--1-engine.log": {
+      "bytes": 1133,
+      "sha256": "d61c0d771b0f8d59a684d82f7b56c9a94e102614ec60dbeda9f7665041dd4a8d"
+    },
+    "windows-evidence/phenomena-volume-tier--1.json": {
+      "bytes": 56432,
+      "sha256": "a6b6fb07aed37a90f3a36cae1448db0abf3f1d91864606d70592afa234023518"
+    },
+    "windows-evidence/phenomena-volume-tier-0-engine.log": {
+      "bytes": 1132,
+      "sha256": "a91d3fb9c4f08fd382f47d93797688409723932a5eef28c4b623caa38769f67f"
+    },
+    "windows-evidence/phenomena-volume-tier-0.json": {
+      "bytes": 56423,
+      "sha256": "4f8ab396a508d34f7bc5356e61200f5887645e4fd9419b1ef3f7b9edda832f45"
+    },
+    "windows-evidence/phenomena-volume-tier-1-engine.log": {
+      "bytes": 1132,
+      "sha256": "6745b637fe9ba2c1f1c5d72b7f5ee8d40119289d4ffb0050d1e46deec63ddbda"
+    },
+    "windows-evidence/phenomena-volume-tier-1.json": {
+      "bytes": 56438,
+      "sha256": "ad1d9ced5e1763f496625adb020c830bc2207f6cd212f31cf9d96c8f3d9504e6"
+    },
+    "windows-evidence/phenomena-volume-tier-2-engine.log": {
+      "bytes": 1132,
+      "sha256": "c0b3d49a9cfec45f6e1b7fcf2db652d2a304c4604a95af1652ef38aecf964156"
+    },
+    "windows-evidence/phenomena-volume-tier-2.json": {
+      "bytes": 56436,
+      "sha256": "98bc8f93f24031dc9d2a8f1946885fd8061031dcedbead736434ff12de36c2fb"
+    },
+    "windows-evidence/phenomena-vortex_lattice-engine.log": {
+      "bytes": 1245,
+      "sha256": "c145d80fa038031de3abd861e8255cd68a25a20d9c37a4facf82ba9a756914e8"
+    },
+    "windows-evidence/phenomena-vortex_lattice.json": {
+      "bytes": 56470,
+      "sha256": "8457e13d72ef44239f19d7478c16f7a5049906a3f300479a49b172fb9ce1f1e0"
+    },
+    "windows-evidence/phenomena-vortex_lattice.png": {
+      "artifact_path": "windows-evidence/phenomena-vortex_lattice.png",
+      "bytes": 220242,
+      "git_blob_sha": "cf0cbf565748f3b94d51f02b9a5dcfcdf1158770",
+      "group": "gallery-field",
+      "height": 625,
+      "kind": "gallery",
+      "path": "gallery/phenomena-vortex_lattice.png",
+      "qualification_capture_sha_verified": true,
+      "sha256": "b9d1cf993d9c29c7f32d2f1a9e9484e1709d28193cd8fe26b04f981f7890b3c0",
+      "width": 1000
+    }
+  },
+  "review_status": "PASS",
+  "scope": "Evidence recovery and archive inspection; no application or tests are executed",
+  "source_qualification_status": "PASS",
+  "source_run": 46557504481,
+  "source_run_conclusion": "success",
+  "source_sha": "ab7cc9df4a9349252b798e9b726e081acdc32f28",
+  "tree_sha": "e682a5e7e7ae546b9d0576f8ac1ff5cee5d1cb18"
+}

@@ -1,0 +1,111 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.363 - Forward+ - Using Device #0: Unknown - llvmpipe (LLVM 23.1.6, 256 bits)
+
+WARNING: The requested V-Sync mode Disabled is not available. Falling back to V-Sync mode Enabled.
+   at: swap_chain_resize (drivers/vulkan/rendering_device_driver_vulkan.cpp:3767)
+XENOVECTION_QUALIFICATION_SCRIPT_STARTED gui_phenomena_probe.gd
+XENOVECTION_ECOLOGY_READY Mycelial Atlas
+XENOVECTION_READY {"build":{"godot":"4.7.2.stable.official.ed1daf0bf","mission":"PHENOMENA-RENAISSANCE-001","primary_renderer":"Vulkan Forward+","repository":"https://github.com/techrote/Xenovection","schema":"xenovection.build.v1","source_sha":"ab7cc9df4a9349252b798e9b726e081acdc32f28","specimen_sha256":"745d47fa3ebd6a91ce1c9bd11181688ce4237199bbbce11e2e330dc76d78947c","status":"Draft/HOLD","tree_sha":"e682a5e7e7ae546b9d0576f8ac1ff5cee5d1cb18"},"edges":11520,"nodes":288,"preset":"hybrid","source":"found-001-synthetic-foundry","source_revision":"sha256:745d47fa3ebd6a91ce1c9bd11181688ce4237199bbbce11e2e330dc76d78947c"}
+PASS: F8 opens the production Phenomena rail
+PASS: Actual input witness uses native Forward+ rendering
+PASS: Requested menu option exists
+PASS: Actual wheel input exposes option control
+PASS: Actual pointer opens option popup
+PASS: Actual keyboard commits option selection
+PASS: Gallery pointer and native popup keyboard select Pressure Garden
+PASS: The selected composition contains interacting field, living and optical domains
+PASS: Space pauses the shared transport
+PASS: Requested menu option exists
+PASS: Actual wheel input exposes option control
+PASS: Actual pointer opens option popup
+PASS: Actual keyboard commits option selection
+PASS: Actual PERFORMANCE selection changes presentation without resetting weather
+PASS: Typed macro slider exists: phenomena.storm
+PASS: Actual wheel input exposes macro: phenomena.storm
+PASS: Actual STORM slider authors the bounded shared macro
+PASS: Macro authoring neither rebuilds field topology nor paints through the rail
+PASS: Pointer authoring and rail scrolling preserve the camera
+PASS: Requested menu option exists
+PASS: Actual wheel input exposes option control
+PASS: Actual pointer opens option popup
+PASS: Actual keyboard commits option selection
+PASS: Projected interaction point is inside the unobstructed world
+PASS: Actual viewport click records one spatial disturbance
+PASS: The actual disturbance reaches field memory and living numerical state
+PASS: World painting does not orbit or pan the camera
+PASS: Held pointer drag records one sampled spatial stroke and releases capture
+PASS: One continuous pointer stroke creates exactly one undo entry
+PASS: Ctrl+Z removes the entire dragged stroke while retaining the earlier click
+PASS: Ctrl+Shift+Z restores every sampled point of the dragged stroke
+PASS: Cancellation regression starts with an actual held, sampled spatial stroke
+PASS: Escape ends authoring capture and the runtime stroke before left-button release
+PASS: Continued held motion after Escape adds no samples, history or numerical interventions
+PASS: Delayed mouse release preserves the completed stroke and leaves authoring inactive
+PASS: Requested menu option exists
+PASS: Actual wheel input exposes option control
+PASS: Actual pointer opens option popup
+PASS: Actual keyboard commits option selection
+PASS: Plant tool creates an actual organism through viewport input
+PASS: Requested menu option exists
+PASS: Actual wheel input exposes option control
+PASS: Actual pointer opens option popup
+PASS: Actual keyboard commits option selection
+PASS: Feed tool authors a continuing numerical resource source
+PASS: Requested menu option exists
+PASS: Actual wheel input exposes option control
+PASS: Actual pointer opens option popup
+PASS: Actual keyboard commits option selection
+PASS: Carve tool creates persistent living damage at its spatial hit
+PASS: Subsystem toggle exists: phenomena.freeze.field
+PASS: Actual wheel input exposes subsystem toggle
+PASS: Actual toggle state: phenomena.freeze.field
+PASS: Independent Wind freeze holds weather while living history continues
+PASS: Subsystem toggle exists: phenomena.freeze.field
+PASS: Actual wheel input exposes subsystem toggle
+PASS: Actual toggle state: phenomena.freeze.field
+PASS: Action button exists: Step
+PASS: Actual wheel input exposes action: Step
+PASS: Actual Step advances exactly one shared 30 Hz boundary while paused
+PASS: Requested menu option exists
+PASS: Actual wheel input exposes option control
+PASS: Actual pointer opens option popup
+PASS: Actual keyboard commits option selection
+PASS: Subsystem toggle exists: phenomena.isolate
+PASS: Actual wheel input exposes subsystem toggle
+PASS: Actual toggle state: phenomena.isolate
+PASS: Living isolation changes only the selected visible domain
+PASS: Hidden weather continues evolving during presentation isolation
+PASS: Subsystem toggle exists: phenomena.isolate
+PASS: Actual wheel input exposes subsystem toggle
+PASS: Actual toggle state: phenomena.isolate
+PASS: Requested menu option exists
+PASS: Actual wheel input exposes option control
+PASS: Actual pointer opens option popup
+PASS: Actual keyboard commits option selection
+PASS: Actual EXCESS selection preserves all three numerical histories
+PASS: Requested menu option exists
+PASS: Actual wheel input exposes option control
+PASS: Actual pointer opens option popup
+PASS: Actual keyboard commits option selection
+PASS: Action button exists: Restart evolution
+PASS: Actual wheel input exposes action: Restart evolution
+PASS: Restart evolution retains authored interventions and resets running history
+PASS: F5 saves the complete authored phenomenon
+PASS: Whole-scene persistence retains bounded authored gestures
+PASS: Requested menu option exists
+PASS: Actual wheel input exposes option control
+PASS: Actual pointer opens option popup
+PASS: Actual keyboard commits option selection
+PASS: Gallery changes to a different phenomenon before recall
+PASS: F6 recalls recipe, gestures, tools, tier, isolation and subsystem settings
+PASS: F6 recalls the edited macro and transport pause
+PASS: Phenomena edits and whole-scene recall preserve exact source identity
+PASS: Actual middle-drag orbits without authoring a gesture
+PASS: Escape leaves navigation capture released
+PASS: R resets the phenomenon to its authored recipe
+PASS: Graphical evidence saved: gui-phenomena-authoring.png
+PASS: Graphical evidence saved: gui-phenomena-world.png
+PASS: Clean composition capture contains substantial visible phenomenon
+PASS: Scientific mode excludes generated phenomena while retaining the source
+PASS: Returning from Scientific restores the phenomenon
+PHENOMENA_GUI_RESULT {"build":{"godot":"4.7.2.stable.official.ed1daf0bf","mission":"PHENOMENA-RENAISSANCE-001","primary_renderer":"Vulkan Forward+","repository":"https://github.com/techrote/Xenovection","schema":"xenovection.build.v1","source_sha":"ab7cc9df4a9349252b798e9b726e081acdc32f28","specimen_sha256":"745d47fa3ebd6a91ce1c9bd11181688ce4237199bbbce11e2e330dc76d78947c","status":"Draft/HOLD","tree_sha":"e682a5e7e7ae546b9d0576f8ac1ff5cee5d1cb18"},"checks":102,"device":"llvmpipe (LLVM 23.1.6, 256 bits)","failures":[],"input_events":203,"interaction_trace":[{"click_hold_usec":29,"popup_visible":true,"rect":"[P: (1126.0, 232.0), S: (282.0, 36.0)]","requested":2,"target":"phenomena.gallery"},{"click_hold_usec":25,"popup_visible":true,"rect":"[P: (1126.0, 388.0), S: (282.0, 36.0)]","requested":0,"target":"phenomena.tier"},{"click_hold_usec":25,"popup_visible":true,"rect":"[P: (1126.0, 432.0), S: (282.0, 36.0)]","requested":1,"target":"phenomena.tool"},{"event":"escape_during_held_stroke","gestures_after":3,"gestures_before":2,"history_after_release":3,"history_before_escape":3,"painting_active":false,"points":2,"stroke_active":false},{"click_hold_usec":24,"popup_visible":true,"rect":"[P: (1126.0, 432.0), S: (282.0, 36.0)]","requested":3,"target":"phenomena.tool"},{"click_hold_usec":24,"popup_visible":true,"rect":"[P: (1126.0, 432.0), S: (282.0, 36.0)]","requested":4,"target":"phenomena.tool"},{"click_hold_usec":23,"popup_visible":true,"rect":"[P: (1126.0, 432.0), S: (282.0, 36.0)]","requested":5,"target":"phenomena.tool"},{"click_hold_usec":24,"popup_visible":true,"rect":"[P: (1126.0, 166.0), S: (89.0, 36.0)]","requested":1,"target":"phenomena.domain"},{"click_hold_usec":24,"popup_visible":true,"rect":"[P: (1126.0, 388.0), S: (282.0, 36.0)]","requested":2,"target":"phenomena.tier"},{"click_hold_usec":22,"popup_visible":true,"rect":"[P: (1126.0, 388.0), S: (282.0, 36.0)]","requested":0,"target":"phenomena.tier"},{"click_hold_usec":23,"popup_visible":true,"rect":"[P: (1126.0, 232.0), S: (282.0, 36.0)]","requested":0,"target":"phenomena.gallery"},{"after":{"active":true,"enabled":{"field":true,"living":true,"optical":true},"frozen":{"field":false,"living":false,"optical":false},"gestures":[{"point":[0.600001335144043,0.199998378753662,0.0],"points":[[0.600001335144043,0.199998378753662,0.0]],"strength":0.8,"tool":"disturb"},{"point":[0.600001335144043,0.199998378753662,0.0],"points":[[0.600001335144043,0.199998378753662,0.0],[1.10378980636597,-0.0156512260437012,0.0],[1.60596132278442,-0.188535213470459,0.0],[2.10479307174683,-0.360265731811523,0.0]],"strength":0.8,"tool":"disturb"},{"point":[0.600001335144043,0.199998378753662,0.0],"points":[[0.600001335144043,0.199998378753662,0.0],[1.10522890090942,0.0259232521057129,0.0]],"strength":0.8,"tool":"disturb"},{"point":[-1.49999713897705,0.80000114440918,0.0],"points":[[-1.49999713897705,0.80000114440918,0.0]],"strength":0.8,"tool":"plant"},{"point":[1.19999980926514,-0.80000114440918,0.0],"points":[[1.19999980926514,-0.80000114440918,0.0]],"strength":0.8,"tool":"resource"},{"point":[-0.799999237060547,-0.400001049041748,0.0],"points":[[-0.799999237060547,-0.400001049041748,0.0]],"strength":0.8,"tool":"carve"}],"isolated":false,"recipe_id":"pressure_garden","schema":"xenovection.phenomena.v1","selected":"living","tier":0,"tool":"carve"},"before":{"active":true,"enabled":{"field":true,"living":true,"optical":true},"frozen":{"field":false,"living":false,"optical":false},"gestures":[{"point":[0.600001335144043,0.199998378753662,0.0],"points":[[0.600001335144043,0.199998378753662,0.0]],"strength":0.8,"tool":"disturb"},{"point":[0.600001335144043,0.199998378753662,0.0],"points":[[0.600001335144043,0.199998378753662,0.0],[1.10378980636597,-0.0156512260437012,0.0],[1.60596132278442,-0.188535213470459,0.0],[2.10479307174683,-0.360265731811523,0.0]],"strength":0.8,"tool":"disturb"},{"point":[0.600001335144043,0.199998378753662,0.0],"points":[[0.600001335144043,0.199998378753662,0.0],[1.10522890090942,0.0259232521057129,0.0]],"strength":0.8,"tool":"disturb"},{"point":[-1.49999713897705,0.80000114440918,0.0],"points":[[-1.49999713897705,0.80000114440918,0.0]],"strength":0.8,"tool":"plant"},{"point":[1.19999980926514,-0.80000114440918,0.0],"points":[[1.19999980926514,-0.80000114440918,0.0]],"strength":0.8,"tool":"resource"},{"point":[-0.799999237060547,-0.400001049041748,0.0],"points":[[-0.799999237060547,-0.400001049041748,0.0]],"strength":0.8,"tool":"carve"}],"isolated":false,"recipe_id":"pressure_garden","schema":"xenovection.phenomena.v1","selected":"living","tier":0,"tool":"carve"},"event":"authored_recall","recipe":"pressure_garden"}],"passed":102,"phenomena":{"active":true,"authored_points":10,"field":{"advance_cpu_usec":44,"depth_copy":false,"disturbances":8,"disturbances_total":8,"draw_calls_estimate":2,"elapsed":0.0,"geometry_builds":2,"geometry_upload_bytes_estimate":1204264,"kind":2,"line_count":92,"materials":2,"model":"bounded artistic analytic weather; not numerical fluid transport","name":"Pressure Membrane","persistent_meshes":2,"screen_copy":false,"segments":64,"state_digest":"8d9ba37d18b9fc2af03787ac73b90240c6f083f8605dbe9891ca2145e786c15f","tier":0,"transport_time":0.0,"triangles":14976,"uniform_writes":70,"vertices":13641,"visible":true},"gestures":6,"history_scope":"Authored gestures restart on recall/undo. Irreversible histories freeze under reverse.","id":"pressure_garden","living":{"authored_operations":0,"canopies":43,"depth_copy":false,"draw_passes":3,"dropped_steps":0,"geometry_builds":3,"grid_cells":1024,"instance_capacity":4480,"instance_custom_writes":2096,"instance_transform_writes":2057,"instance_uploads":12,"last_step_usec":3172,"last_upload_usec":1855,"mode":"glass_mycelium","numerical_ticks":120,"observation":{"deposition":0.149327677564563,"excitation":0.0,"growth":0.336255634341859,"resource":0.525615542668675},"peak_step_usec":3172,"procedural":true,"reverse":"stateful living history freezes; authored reset is supported","screen_copy":false,"segments":523,"state_texture_bytes":16384,"stems":43,"texture_uploads":11,"tier":0,"transport_steps":0,"upload_bytes":312496,"world":{"births":1,"consumed":50.4438302344103,"deaths":0,"energy_mean":0.865653171709293,"events":134,"excited_count":0,"family_counts":{"0":15,"1":28},"field_us":1111,"growth_us":115,"lineages":43,"population":43,"queries":260,"resource_mean":0.525615542668675,"segments":261,"signal_mean":0.070434406837036,"step_us":2559,"synchrony":0.629682762678279,"tick":120}},"optical":{"depth_copy":true,"disturbances":8,"dropped_steps":0,"enabled":true,"field_samples":0,"film":false,"fixed_steps":0,"geometry_builds":1,"grid_cells":576,"history_mean":0.0350392543809518,"history_peak":0.0599974766053238,"layers":0,"mesh_triangles":5120,"mesh_vertices":2665,"optics":"artistic RGB bands; analytic illumination and Snell environment direction","raymarch_steps":16,"reverse_history":"freeze","screen_copy":false,"texture_upload_bytes":11520,"texture_uploads":2,"tier":0,"uniform_writes":24,"update_peak_usec":0,"update_usec":0,"visible_in_tree":true,"volume":true,"volume_model":"bounded analytic density; opaque-depth clipping; no multi-hit transparent transport","volume_proxy_count":1},"provenance":"Synthetic fields; donor ecology with explicit weather/deposition adapter; artistic optical mapping.","reverse_freezes_history":false,"schema":"xenovection.phenomena.v1","step_cpu":{"field":{"p50_usec":0,"p95_usec":0,"samples":0},"living":{"p50_usec":0,"p95_usec":0,"samples":0},"optical":{"p50_usec":0,"p95_usec":0,"samples":0}},"stroke_active":false,"ticks":0,"tier":0,"visible":true},"platform":"Windows","renderer":"forward_plus","scope":"Actual native graphical input and software rendering; no physical owner acceptance","source_revision":"sha256:745d47fa3ebd6a91ce1c9bd11181688ce4237199bbbce11e2e330dc76d78947c","status":"PASS","suite":"graphical-phenomena-authoring"}

@@ -1,0 +1,55 @@
+{
+  "source_sha": "ab7cc9df4a9349252b798e9b726e081acdc32f28",
+  "tree_sha": "e682a5e7e7ae546b9d0576f8ac1ff5cee5d1cb18",
+  "command": [
+    "godot",
+    "--headless",
+    "--path",
+    "/tmp/xeno-life-replay-ab7/app",
+    "--script",
+    "/tmp/xeno-life-replay-ab7/tests/test_phenomena_strokes.gd"
+  ],
+  "exit_code": 0,
+  "source_sha256": {
+    "app/phenomena/runtime.gd": "01c311e0cf7c8b5d5bdce4c7c17f28948a84d6f843a4f7177c67796b557fcd58",
+    "app/phenomena/living_landscape.gd": "b85493e744035554359ef5b2579a7132103d18d659229ffc747ab99bb54a5302",
+    "app/phenomena/scenes.gd": "2be487216a93ed386182386e299157f7f4563b96bbf110165be90ea62b548f7c",
+    "app/ecology/world.gd": "d090c6bbf18819d686e937cb252101ccc30f5e4aaa7cb60fdec622b0cb28fda4",
+    "tests/test_phenomena_strokes.gd": "90211da792c97973e2da9d4a9918f55184e63e3921caabe2b5d267e16db14b2f"
+  },
+  "scope": "Linux same-engine headless stroke authoring, semantic imports and shipping Colony Front replay; no native rendering or owner GPU claim.",
+  "result": {
+    "checks": 112,
+    "failures": [],
+    "passed": 112,
+    "receipts": [
+      {
+        "chunks": 4,
+        "living_standalone_operations": 1,
+        "long_stroke_points": 101
+      },
+      {
+        "imported_field_only_recipes": 5,
+        "imported_living_recipes": 7,
+        "resources_available_after_seed": 12
+      },
+      {
+        "colony_replay": {
+          "accepted_plants": 32,
+          "initial_population": 69,
+          "population_after_replay": 101,
+          "seed": 21099,
+          "warmup_ticks": 240
+        }
+      },
+      {
+        "history_entries": 24,
+        "maximum_points": 2048,
+        "snapshot_bytes": 93872
+      }
+    ],
+    "scope": "Headless bounded authoring and same-engine numerical replay; native input is separately probed."
+  },
+  "engine": "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org",
+  "errors_in_log": false
+}

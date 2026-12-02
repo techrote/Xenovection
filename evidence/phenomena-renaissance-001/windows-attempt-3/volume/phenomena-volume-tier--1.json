@@ -1,0 +1,2643 @@
+{
+	"application_update": {
+		"max_ms": 1.792,
+		"mean_ms": 1.27221111111111,
+		"p50_ms": 1.27,
+		"p95_ms": 1.706,
+		"p99_ms": 1.792
+	},
+	"build": {
+		"godot": "4.7.2.stable.official.ed1daf0bf",
+		"mission": "PHENOMENA-RENAISSANCE-001",
+		"primary_renderer": "Vulkan Forward+",
+		"repository": "https://github.com/techrote/Xenovection",
+		"schema": "xenovection.build.v1",
+		"source_sha": "ab7cc9df4a9349252b798e9b726e081acdc32f28",
+		"specimen_sha256": "745d47fa3ebd6a91ce1c9bd11181688ce4237199bbbce11e2e330dc76d78947c",
+		"status": "Draft/HOLD",
+		"tree_sha": "e682a5e7e7ae546b9d0576f8ac1ff5cee5d1cb18"
+	},
+	"camera": {
+		"distance": 14.5,
+		"fov": 48.0,
+		"pitch": 0.18,
+		"pivot": {
+			"_type": "v3",
+			"value": [
+				0.0,
+				0.0,
+				0.0
+			]
+		},
+		"position": {
+			"_type": "v3",
+			"value": [
+				-4.4875226020813,
+				2.59592866897583,
+				13.5415391921997
+			]
+		},
+		"yaw": -0.32
+	},
+	"clocks": {
+		"displacement": 3.99999999999999,
+		"filament": 3.99999999999999,
+		"normal": 3.99999999999999,
+		"palette": 3.99999999999999,
+		"sky": 3.99999999999999
+	},
+	"composition_id": "phenomena.fog_skeleton",
+	"control_panel_visible": false,
+	"draw_calls_3d": 1,
+	"draw_calls_total": 1,
+	"duration_seconds": 2.164539,
+	"ecology": {
+		"numerical_domain": "planar",
+		"paused": false,
+		"sampled_graph_boundaries": 0,
+		"shared_bus": true,
+		"simulation_enabled": false,
+		"snapshot_epoch": 1,
+		"snapshot_generation_us_last": 651,
+		"snapshot_generation_us_p50": 651,
+		"snapshot_generation_us_p95": 651,
+		"snapshot_samples": 1,
+		"snapshot_topology_revision": 1,
+		"solver_samples": 0,
+		"solver_us_p50": 0,
+		"solver_us_p95": 0,
+		"world_tick": 0
+	},
+	"ecology_digest": "486b1dbdc8f2c6c20272ea62cd2bad6ee519bef06d38a15b6e8242bb9eaa3f47",
+	"engine_static_bytes": 0,
+	"engine_video_bytes": 37839168,
+	"filaments": {
+		"active_segments": 0,
+		"active_triangles": 0,
+		"geometry_bytes_estimate": 2232600,
+		"instance_buffer_bytes_estimate": 2230272,
+		"instance_rebuild_count": 1,
+		"instance_upload_count": 3,
+		"invalid_or_degenerate_edges": 0,
+		"last_instance_rebuild_ms": 73.855,
+		"memory_kind": "estimate: instance buffers + shared ribbon; excludes engine, textures and driver",
+		"mesh_build_count": 2,
+		"primary_edges": 0,
+		"scientific": false,
+		"secondary_fibres": 0,
+		"segments_per_strand": 24,
+		"source_edges": 11520,
+		"source_nodes": 288,
+		"source_revision": "sha256:745d47fa3ebd6a91ce1c9bd11181688ce4237199bbbce11e2e330dc76d78947c",
+		"submitted_passes": 0,
+		"uniform_update_count": 0,
+		"visible_nodes": 0,
+		"visible_strands": 0
+	},
+	"fps_from_mean_frame": 41.6598005143597,
+	"gpu_timing_available": true,
+	"hud_visible": false,
+	"instrument_clock": {
+		"accumulator_seconds": 0.00740740740740781,
+		"dropped_seconds": 0.0,
+		"ecology_boundaries": 212,
+		"ecology_hz": 30,
+		"feedback_boundary": "Ecology observes the completed fourth graph tick; observations may affect only later ticks.",
+		"fixed_ticks": 848,
+		"graph_hz": 120,
+		"schema": "xenovection.instrument-clock.v1"
+	},
+	"matter": {
+		"active": false,
+		"regions": [],
+		"schema": "xenovection.matter.v1",
+		"selected": 0,
+		"visible": false
+	},
+	"memory_scope": "Engine allocations/proxies, not process RSS or total driver VRAM",
+	"modulation": {
+		"clocks": {
+			"displacement": {
+				"paused": false,
+				"rate": 1.0,
+				"time": 3.99999999999999
+			},
+			"filament": {
+				"paused": false,
+				"rate": 1.0,
+				"time": 3.99999999999999
+			},
+			"normal": {
+				"paused": false,
+				"rate": 1.0,
+				"time": 3.99999999999999
+			},
+			"palette": {
+				"paused": false,
+				"rate": 1.0,
+				"time": 3.99999999999999
+			},
+			"sky": {
+				"paused": false,
+				"rate": 1.0,
+				"time": 3.99999999999999
+			}
+		},
+		"enabled": true,
+		"paused": true,
+		"routes": [
+			{
+				"amplitude": 0.023,
+				"enabled": false,
+				"id": "breath-braid",
+				"mask": 1.0,
+				"operation": "add",
+				"smoothing": 0.18,
+				"source": "breath",
+				"target": "filament.braid_radius"
+			},
+			{
+				"amplitude": 0.15,
+				"enabled": false,
+				"id": "breath-field",
+				"mask": 1.0,
+				"operation": "add",
+				"smoothing": 0.18,
+				"source": "breath",
+				"target": "optical.sky_warp"
+			},
+			{
+				"amplitude": 0.28,
+				"enabled": false,
+				"id": "counter-resonance",
+				"mask": 1.0,
+				"operation": "multiply",
+				"smoothing": 0.0,
+				"source": "counterphase",
+				"target": "filament.resonance"
+			},
+			{
+				"amplitude": {
+					"_type": "v2",
+					"value": [
+						0.140000000596046,
+						-0.100000001490116
+					]
+				},
+				"enabled": false,
+				"id": "spectral-drift",
+				"mask": 1.0,
+				"operation": "add",
+				"smoothing": 0.0,
+				"source": "breath",
+				"target": "optical.sky_frequency"
+			},
+			{
+				"amplitude": {
+					"_type": "color",
+					"value": [
+						0.0350000001490116,
+						0.0179999992251396,
+						-0.0149999996647239,
+						0.0
+					]
+				},
+				"enabled": false,
+				"id": "material-breath",
+				"mask": 1.0,
+				"operation": "add",
+				"smoothing": 0.0,
+				"source": "breath",
+				"target": "optical.material_tint"
+			},
+			{
+				"amplitude": 0.12,
+				"enabled": false,
+				"id": "optical-depth-breath",
+				"mask": 1.0,
+				"operation": "multiply",
+				"smoothing": 0.18,
+				"source": "counterphase",
+				"target": "optical.optical_thickness"
+			},
+			{
+				"amplitude": 0.38,
+				"enabled": false,
+				"id": "optical-phase-breath",
+				"mask": 1.0,
+				"operation": "add",
+				"smoothing": 0.0,
+				"source": "breath",
+				"target": "optical.interference_phase"
+			},
+			{
+				"amplitude": 0.55,
+				"enabled": false,
+				"id": "sample-phase",
+				"mask": 0.0,
+				"operation": "add",
+				"smoothing": 0.0,
+				"source": "sample",
+				"target": "filament.phase_speed"
+			},
+			{
+				"amplitude": 0.2,
+				"enabled": false,
+				"id": "sample-field",
+				"mask": 0.0,
+				"operation": "add",
+				"smoothing": 0.0,
+				"source": "sample",
+				"target": "optical.sky_warp"
+			},
+			{
+				"amplitude": 0.12,
+				"enabled": true,
+				"id": "synth/slow-weather",
+				"mask": 1.0,
+				"offset": 0.0,
+				"operation": "add",
+				"smoothing": 0.0,
+				"source": "synth/weather",
+				"target": "phenomena.storm"
+			},
+			{
+				"amplitude": 0.2,
+				"enabled": true,
+				"id": "synth/tidal-flow",
+				"mask": 1.0,
+				"offset": 0.0,
+				"operation": "add",
+				"smoothing": 0.0,
+				"source": "synth/tide",
+				"target": "phenomena.flow"
+			},
+			{
+				"amplitude": 0.15,
+				"enabled": true,
+				"id": "synth/optical-breath",
+				"mask": 1.0,
+				"offset": 0.0,
+				"operation": "add",
+				"smoothing": 0.0,
+				"source": "synth/light",
+				"target": "phenomena.refraction"
+			},
+			{
+				"amplitude": 0.8,
+				"enabled": true,
+				"id": "synth/perform-flow",
+				"mask": 1.0,
+				"offset": 0.0,
+				"operation": "add",
+				"smoothing": 0.0,
+				"source": "synth/FLOW",
+				"target": "phenomena.flow"
+			},
+			{
+				"amplitude": 0.4,
+				"enabled": true,
+				"id": "synth/perform-storm",
+				"mask": 1.0,
+				"offset": 0.0,
+				"operation": "add",
+				"smoothing": 0.0,
+				"source": "synth/STORM",
+				"target": "phenomena.storm"
+			},
+			{
+				"amplitude": 0.4,
+				"enabled": true,
+				"id": "synth/perform-growth",
+				"mask": 1.0,
+				"offset": 0.0,
+				"operation": "add",
+				"smoothing": 0.0,
+				"source": "synth/GROWTH",
+				"target": "phenomena.growth"
+			},
+			{
+				"amplitude": 0.3,
+				"enabled": true,
+				"id": "synth/perform-memory",
+				"mask": 1.0,
+				"offset": 0.0,
+				"operation": "add",
+				"smoothing": 0.0,
+				"source": "synth/MEMORY",
+				"target": "phenomena.memory"
+			},
+			{
+				"amplitude": 0.45,
+				"enabled": true,
+				"id": "synth/strike-excitation",
+				"mask": 1.0,
+				"offset": 0.0,
+				"operation": "add",
+				"smoothing": 0.0,
+				"source": "synth/strike",
+				"target": "phenomena.storm"
+			},
+			{
+				"amplitude": 0.25,
+				"enabled": true,
+				"id": "synth/strike-coupling",
+				"mask": 1.0,
+				"offset": 0.0,
+				"operation": "add",
+				"smoothing": 0.0,
+				"source": "synth/strike",
+				"target": "phenomena.coupling"
+			}
+		],
+		"schema": "xenovection.modulation.v1",
+		"sources": {
+			"breath": {
+				"clock": "sky",
+				"frequency": 0.08,
+				"phase": 0.0,
+				"type": "lfo",
+				"waveform": "sine"
+			},
+			"counterphase": {
+				"clock": "filament",
+				"frequency": 0.1096,
+				"phase": 0.25,
+				"type": "lfo",
+				"waveform": "sine"
+			},
+			"sample": {
+				"type": "manual",
+				"value": 0.0
+			},
+			"synth/FLOW": {
+				"type": "manual",
+				"value": 0.0
+			},
+			"synth/GROWTH": {
+				"type": "manual",
+				"value": 0.0
+			},
+			"synth/MEMORY": {
+				"type": "manual",
+				"value": 0.0
+			},
+			"synth/STORM": {
+				"type": "manual",
+				"value": 0.0
+			},
+			"synth/light": {
+				"type": "manual",
+				"value": -0.280000000000002
+			},
+			"synth/strike": {
+				"type": "manual",
+				"value": 0.0
+			},
+			"synth/tide": {
+				"type": "manual",
+				"value": -0.125333233564299
+			},
+			"synth/weather": {
+				"type": "manual",
+				"value": 0.770513242775788
+			}
+		},
+		"targets": {
+			"eco.alignment": {
+				"available": false,
+				"base": 0.7,
+				"category": "eco",
+				"default": 0.7,
+				"kind": "scalar",
+				"maximum": 2.0,
+				"minimum": 0.0
+			},
+			"eco.diffusion": {
+				"available": false,
+				"base": 0.16,
+				"category": "eco",
+				"default": 0.16,
+				"kind": "scalar",
+				"maximum": 0.239999994635582,
+				"minimum": 0.0
+			},
+			"eco.excitation": {
+				"available": false,
+				"base": 1.0,
+				"category": "eco",
+				"default": 1.0,
+				"kind": "scalar",
+				"maximum": 2.0,
+				"minimum": 0.0
+			},
+			"eco.growth": {
+				"available": false,
+				"base": 1.0,
+				"category": "eco",
+				"default": 1.0,
+				"kind": "scalar",
+				"maximum": 2.0,
+				"minimum": 0.0
+			},
+			"eco.interaction": {
+				"available": false,
+				"base": 1.0,
+				"category": "eco",
+				"default": 1.0,
+				"kind": "scalar",
+				"maximum": 2.0,
+				"minimum": 0.0
+			},
+			"eco.material": {
+				"available": false,
+				"base": 1.0,
+				"category": "eco",
+				"default": 1.0,
+				"kind": "scalar",
+				"maximum": 2.0,
+				"minimum": 0.0
+			},
+			"eco.mutation": {
+				"available": false,
+				"base": 0.06,
+				"category": "eco",
+				"default": 0.06,
+				"kind": "scalar",
+				"maximum": 0.300000011920929,
+				"minimum": 0.0
+			},
+			"eco.resource": {
+				"available": false,
+				"base": 1.0,
+				"category": "eco",
+				"default": 1.0,
+				"kind": "scalar",
+				"maximum": 2.0,
+				"minimum": 0.0
+			},
+			"filament.adaptive_coverage": {
+				"available": true,
+				"base": 1.0,
+				"category": "filament",
+				"default": 1.0,
+				"kind": "scalar",
+				"maximum": 1.0,
+				"minimum": 0.0
+			},
+			"filament.braid_radius": {
+				"available": true,
+				"base": 0.065,
+				"category": "filament",
+				"default": 0.065,
+				"kind": "scalar",
+				"maximum": 1.0,
+				"minimum": 0.0
+			},
+			"filament.braid_turns": {
+				"available": true,
+				"base": 2.0,
+				"category": "filament",
+				"default": 2.0,
+				"kind": "scalar",
+				"maximum": 8.0,
+				"minimum": 0.0
+			},
+			"filament.coverage": {
+				"available": true,
+				"base": 1.0,
+				"category": "filament",
+				"default": 1.0,
+				"kind": "scalar",
+				"maximum": 1.0,
+				"minimum": 0.0
+			},
+			"filament.intensity": {
+				"available": true,
+				"base": 0.9,
+				"category": "filament",
+				"default": 0.9,
+				"kind": "scalar",
+				"maximum": 4.0,
+				"minimum": 0.0
+			},
+			"filament.line_width_px": {
+				"available": true,
+				"base": 0.52,
+				"category": "filament",
+				"default": 0.52,
+				"kind": "scalar",
+				"maximum": 6.0,
+				"minimum": 0.0500000007450581
+			},
+			"filament.node_radius": {
+				"available": true,
+				"base": 0.012,
+				"category": "filament",
+				"default": 0.012,
+				"kind": "scalar",
+				"maximum": 0.100000001490116,
+				"minimum": 0.0020000000949949
+			},
+			"filament.opacity": {
+				"available": true,
+				"base": 0.16,
+				"category": "filament",
+				"default": 0.16,
+				"kind": "scalar",
+				"maximum": 1.0,
+				"minimum": 0.0
+			},
+			"filament.palette_amount": {
+				"available": true,
+				"base": 0.18,
+				"category": "filament",
+				"default": 0.18,
+				"kind": "scalar",
+				"maximum": 1.0,
+				"minimum": 0.0
+			},
+			"filament.palette_phase": {
+				"available": true,
+				"base": 0.0,
+				"category": "filament",
+				"default": 0.0,
+				"kind": "scalar",
+				"maximum": 10000.0,
+				"minimum": -10000.0
+			},
+			"filament.phase_frequency": {
+				"available": true,
+				"base": 2.4,
+				"category": "filament",
+				"default": 2.4,
+				"kind": "scalar",
+				"maximum": 16.0,
+				"minimum": 0.0
+			},
+			"filament.phase_speed": {
+				"available": true,
+				"base": 0.7,
+				"category": "filament",
+				"default": 0.7,
+				"kind": "scalar",
+				"maximum": 8.0,
+				"minimum": -8.0
+			},
+			"filament.resonance": {
+				"available": true,
+				"base": 0.04,
+				"category": "filament",
+				"default": 0.04,
+				"kind": "scalar",
+				"maximum": 1.0,
+				"minimum": 0.0
+			},
+			"filament.selection_fade": {
+				"available": true,
+				"base": 0.28,
+				"category": "filament",
+				"default": 0.28,
+				"kind": "scalar",
+				"maximum": 1.0,
+				"minimum": 0.0
+			},
+			"filament.turbulence": {
+				"available": true,
+				"base": 0.025,
+				"category": "filament",
+				"default": 0.025,
+				"kind": "scalar",
+				"maximum": 1.0,
+				"minimum": 0.0
+			},
+			"filament.wave_amplitude": {
+				"available": true,
+				"base": 0.11,
+				"category": "filament",
+				"default": 0.11,
+				"kind": "scalar",
+				"maximum": 2.0,
+				"minimum": 0.0
+			},
+			"filament.wave_frequency": {
+				"available": true,
+				"base": 1.5,
+				"category": "filament",
+				"default": 1.5,
+				"kind": "scalar",
+				"maximum": 8.0,
+				"minimum": 0.0
+			},
+			"matter.region0.absorption": {
+				"available": false,
+				"base": 0.2,
+				"category": "matter",
+				"default": 0.2,
+				"kind": "scalar",
+				"maximum": 2.0,
+				"minimum": 0.0,
+				"policy": "continuous"
+			},
+			"matter.region0.condensation": {
+				"available": false,
+				"base": 0.7,
+				"category": "matter",
+				"default": 0.7,
+				"kind": "scalar",
+				"maximum": 1.0,
+				"minimum": 0.0,
+				"policy": "continuous"
+			},
+			"matter.region0.count": {
+				"available": false,
+				"base": 96.0,
+				"category": "matter",
+				"default": 96.0,
+				"kind": "scalar",
+				"maximum": 192.0,
+				"minimum": 24.0,
+				"policy": "base_only"
+			},
+			"matter.region0.deformation": {
+				"available": false,
+				"base": 0.45,
+				"category": "matter",
+				"default": 0.45,
+				"kind": "scalar",
+				"maximum": 1.5,
+				"minimum": 0.0,
+				"policy": "continuous"
+			},
+			"matter.region0.field": {
+				"available": false,
+				"base": 0.0,
+				"category": "matter",
+				"default": 0.0,
+				"kind": "scalar",
+				"maximum": 6.0,
+				"minimum": 0.0,
+				"policy": "base_only"
+			},
+			"matter.region0.growth": {
+				"available": false,
+				"base": 1.0,
+				"category": "matter",
+				"default": 1.0,
+				"kind": "scalar",
+				"maximum": 1.0,
+				"minimum": 0.0,
+				"policy": "continuous"
+			},
+			"matter.region0.hue": {
+				"available": false,
+				"base": 0.0,
+				"category": "matter",
+				"default": 0.0,
+				"kind": "scalar",
+				"maximum": 1.0,
+				"minimum": 0.0,
+				"policy": "continuous"
+			},
+			"matter.region0.integration": {
+				"available": false,
+				"base": 0.055,
+				"category": "matter",
+				"default": 0.055,
+				"kind": "scalar",
+				"maximum": 0.12,
+				"minimum": 0.005,
+				"policy": "base_only"
+			},
+			"matter.region0.line_width": {
+				"available": false,
+				"base": 0.65,
+				"category": "matter",
+				"default": 0.65,
+				"kind": "scalar",
+				"maximum": 3.0,
+				"minimum": 0.2,
+				"policy": "continuous"
+			},
+			"matter.region0.mix": {
+				"available": false,
+				"base": 0.42,
+				"category": "matter",
+				"default": 0.42,
+				"kind": "scalar",
+				"maximum": 1.0,
+				"minimum": 0.0,
+				"policy": "continuous"
+			},
+			"matter.region0.mode": {
+				"available": false,
+				"base": 1.0,
+				"category": "matter",
+				"default": 1.0,
+				"kind": "scalar",
+				"maximum": 1.0,
+				"minimum": 0.0,
+				"policy": "base_only"
+			},
+			"matter.region0.opacity": {
+				"available": false,
+				"base": 0.45,
+				"category": "matter",
+				"default": 0.45,
+				"kind": "scalar",
+				"maximum": 1.0,
+				"minimum": 0.0,
+				"policy": "continuous"
+			},
+			"matter.region0.optical_mix": {
+				"available": false,
+				"base": 0.0,
+				"category": "matter",
+				"default": 0.0,
+				"kind": "scalar",
+				"maximum": 1.0,
+				"minimum": 0.0,
+				"policy": "continuous"
+			},
+			"matter.region0.origin_x": {
+				"available": false,
+				"base": 0.0,
+				"category": "matter",
+				"default": 0.0,
+				"kind": "scalar",
+				"maximum": 4.0,
+				"minimum": -4.0,
+				"policy": "continuous"
+			},
+			"matter.region0.origin_y": {
+				"available": false,
+				"base": 0.0,
+				"category": "matter",
+				"default": 0.0,
+				"kind": "scalar",
+				"maximum": 4.0,
+				"minimum": -4.0,
+				"policy": "continuous"
+			},
+			"matter.region0.origin_z": {
+				"available": false,
+				"base": 0.0,
+				"category": "matter",
+				"default": 0.0,
+				"kind": "scalar",
+				"maximum": 4.0,
+				"minimum": -4.0,
+				"policy": "continuous"
+			},
+			"matter.region0.particles": {
+				"available": false,
+				"base": 0.0,
+				"category": "matter",
+				"default": 0.0,
+				"kind": "scalar",
+				"maximum": 1.0,
+				"minimum": 0.0,
+				"policy": "continuous"
+			},
+			"matter.region0.pathline": {
+				"available": false,
+				"base": 0.0,
+				"category": "matter",
+				"default": 0.0,
+				"kind": "scalar",
+				"maximum": 1.0,
+				"minimum": 0.0,
+				"policy": "base_only"
+			},
+			"matter.region0.pore_size": {
+				"available": false,
+				"base": 0.22,
+				"category": "matter",
+				"default": 0.22,
+				"kind": "scalar",
+				"maximum": 0.47,
+				"minimum": 0.0,
+				"policy": "continuous"
+			},
+			"matter.region0.rotation": {
+				"available": false,
+				"base": 0.0,
+				"category": "matter",
+				"default": 0.0,
+				"kind": "scalar",
+				"maximum": 3.14,
+				"minimum": -3.14,
+				"policy": "continuous"
+			},
+			"matter.region0.roughness": {
+				"available": false,
+				"base": 0.26,
+				"category": "matter",
+				"default": 0.26,
+				"kind": "scalar",
+				"maximum": 1.0,
+				"minimum": 0.0,
+				"policy": "continuous"
+			},
+			"matter.region0.scale": {
+				"available": false,
+				"base": 1.0,
+				"category": "matter",
+				"default": 1.0,
+				"kind": "scalar",
+				"maximum": 2.0,
+				"minimum": 0.2,
+				"policy": "continuous"
+			},
+			"matter.region0.secondary": {
+				"available": false,
+				"base": 2.0,
+				"category": "matter",
+				"default": 2.0,
+				"kind": "scalar",
+				"maximum": 6.0,
+				"minimum": 0.0,
+				"policy": "base_only"
+			},
+			"matter.region0.seed": {
+				"available": false,
+				"base": 73.0,
+				"category": "matter",
+				"default": 73.0,
+				"kind": "scalar",
+				"maximum": 9999.0,
+				"minimum": 0.0,
+				"policy": "base_only"
+			},
+			"matter.region0.shell": {
+				"available": false,
+				"base": 0.0,
+				"category": "matter",
+				"default": 0.0,
+				"kind": "scalar",
+				"maximum": 1.0,
+				"minimum": 0.0,
+				"policy": "continuous"
+			},
+			"matter.region0.strength": {
+				"available": false,
+				"base": 1.0,
+				"category": "matter",
+				"default": 1.0,
+				"kind": "scalar",
+				"maximum": 3.0,
+				"minimum": 0.0,
+				"policy": "continuous"
+			},
+			"matter.region0.thickness": {
+				"available": false,
+				"base": 0.42,
+				"category": "matter",
+				"default": 0.42,
+				"kind": "scalar",
+				"maximum": 1.0,
+				"minimum": 0.0,
+				"policy": "continuous"
+			},
+			"matter.region0.trails": {
+				"available": false,
+				"base": 0.35,
+				"category": "matter",
+				"default": 0.35,
+				"kind": "scalar",
+				"maximum": 1.0,
+				"minimum": 0.0,
+				"policy": "continuous"
+			},
+			"matter.region0.visible": {
+				"available": false,
+				"base": 0.0,
+				"category": "matter",
+				"default": 0.0,
+				"kind": "scalar",
+				"maximum": 1.0,
+				"minimum": 0.0,
+				"policy": "continuous"
+			},
+			"matter.region0.x": {
+				"available": false,
+				"base": 0.0,
+				"category": "matter",
+				"default": 0.0,
+				"kind": "scalar",
+				"maximum": 9.0,
+				"minimum": -9.0,
+				"policy": "continuous"
+			},
+			"matter.region0.y": {
+				"available": false,
+				"base": 0.0,
+				"category": "matter",
+				"default": 0.0,
+				"kind": "scalar",
+				"maximum": 9.0,
+				"minimum": -9.0,
+				"policy": "continuous"
+			},
+			"matter.region0.z": {
+				"available": false,
+				"base": 0.0,
+				"category": "matter",
+				"default": 0.0,
+				"kind": "scalar",
+				"maximum": 9.0,
+				"minimum": -9.0,
+				"policy": "continuous"
+			},
+			"matter.region1.absorption": {
+				"available": false,
+				"base": 0.2,
+				"category": "matter",
+				"default": 0.2,
+				"kind": "scalar",
+				"maximum": 2.0,
+				"minimum": 0.0,
+				"policy": "continuous"
+			},
+			"matter.region1.condensation": {
+				"available": false,
+				"base": 0.7,
+				"category": "matter",
+				"default": 0.7,
+				"kind": "scalar",
+				"maximum": 1.0,
+				"minimum": 0.0,
+				"policy": "continuous"
+			},
+			"matter.region1.count": {
+				"available": false,
+				"base": 96.0,
+				"category": "matter",
+				"default": 96.0,
+				"kind": "scalar",
+				"maximum": 192.0,
+				"minimum": 24.0,
+				"policy": "base_only"
+			},
+			"matter.region1.deformation": {
+				"available": false,
+				"base": 0.45,
+				"category": "matter",
+				"default": 0.45,
+				"kind": "scalar",
+				"maximum": 1.5,
+				"minimum": 0.0,
+				"policy": "continuous"
+			},
+			"matter.region1.field": {
+				"available": false,
+				"base": 0.0,
+				"category": "matter",
+				"default": 0.0,
+				"kind": "scalar",
+				"maximum": 6.0,
+				"minimum": 0.0,
+				"policy": "base_only"
+			},
+			"matter.region1.growth": {
+				"available": false,
+				"base": 1.0,
+				"category": "matter",
+				"default": 1.0,
+				"kind": "scalar",
+				"maximum": 1.0,
+				"minimum": 0.0,
+				"policy": "continuous"
+			},
+			"matter.region1.hue": {
+				"available": false,
+				"base": 0.0,
+				"category": "matter",
+				"default": 0.0,
+				"kind": "scalar",
+				"maximum": 1.0,
+				"minimum": 0.0,
+				"policy": "continuous"
+			},
+			"matter.region1.integration": {
+				"available": false,
+				"base": 0.055,
+				"category": "matter",
+				"default": 0.055,
+				"kind": "scalar",
+				"maximum": 0.12,
+				"minimum": 0.005,
+				"policy": "base_only"
+			},
+			"matter.region1.line_width": {
+				"available": false,
+				"base": 0.65,
+				"category": "matter",
+				"default": 0.65,
+				"kind": "scalar",
+				"maximum": 3.0,
+				"minimum": 0.2,
+				"policy": "continuous"
+			},
+			"matter.region1.mix": {
+				"available": false,
+				"base": 0.42,
+				"category": "matter",
+				"default": 0.42,
+				"kind": "scalar",
+				"maximum": 1.0,
+				"minimum": 0.0,
+				"policy": "continuous"
+			},
+			"matter.region1.mode": {
+				"available": false,
+				"base": 1.0,
+				"category": "matter",
+				"default": 1.0,
+				"kind": "scalar",
+				"maximum": 1.0,
+				"minimum": 0.0,
+				"policy": "base_only"
+			},
+			"matter.region1.opacity": {
+				"available": false,
+				"base": 0.45,
+				"category": "matter",
+				"default": 0.45,
+				"kind": "scalar",
+				"maximum": 1.0,
+				"minimum": 0.0,
+				"policy": "continuous"
+			},
+			"matter.region1.optical_mix": {
+				"available": false,
+				"base": 0.0,
+				"category": "matter",
+				"default": 0.0,
+				"kind": "scalar",
+				"maximum": 1.0,
+				"minimum": 0.0,
+				"policy": "continuous"
+			},
+			"matter.region1.origin_x": {
+				"available": false,
+				"base": 0.0,
+				"category": "matter",
+				"default": 0.0,
+				"kind": "scalar",
+				"maximum": 4.0,
+				"minimum": -4.0,
+				"policy": "continuous"
+			},
+			"matter.region1.origin_y": {
+				"available": false,
+				"base": 0.0,
+				"category": "matter",
+				"default": 0.0,
+				"kind": "scalar",
+				"maximum": 4.0,
+				"minimum": -4.0,
+				"policy": "continuous"
+			},
+			"matter.region1.origin_z": {
+				"available": false,
+				"base": 0.0,
+				"category": "matter",
+				"default": 0.0,
+				"kind": "scalar",
+				"maximum": 4.0,
+				"minimum": -4.0,
+				"policy": "continuous"
+			},
+			"matter.region1.particles": {
+				"available": false,
+				"base": 0.0,
+				"category": "matter",
+				"default": 0.0,
+				"kind": "scalar",
+				"maximum": 1.0,
+				"minimum": 0.0,
+				"policy": "continuous"
+			},
+			"matter.region1.pathline": {
+				"available": false,
+				"base": 0.0,
+				"category": "matter",
+				"default": 0.0,
+				"kind": "scalar",
+				"maximum": 1.0,
+				"minimum": 0.0,
+				"policy": "base_only"
+			},
+			"matter.region1.pore_size": {
+				"available": false,
+				"base": 0.22,
+				"category": "matter",
+				"default": 0.22,
+				"kind": "scalar",
+				"maximum": 0.47,
+				"minimum": 0.0,
+				"policy": "continuous"
+			},
+			"matter.region1.rotation": {
+				"available": false,
+				"base": 0.0,
+				"category": "matter",
+				"default": 0.0,
+				"kind": "scalar",
+				"maximum": 3.14,
+				"minimum": -3.14,
+				"policy": "continuous"
+			},
+			"matter.region1.roughness": {
+				"available": false,
+				"base": 0.26,
+				"category": "matter",
+				"default": 0.26,
+				"kind": "scalar",
+				"maximum": 1.0,
+				"minimum": 0.0,
+				"policy": "continuous"
+			},
+			"matter.region1.scale": {
+				"available": false,
+				"base": 1.0,
+				"category": "matter",
+				"default": 1.0,
+				"kind": "scalar",
+				"maximum": 2.0,
+				"minimum": 0.2,
+				"policy": "continuous"
+			},
+			"matter.region1.secondary": {
+				"available": false,
+				"base": 2.0,
+				"category": "matter",
+				"default": 2.0,
+				"kind": "scalar",
+				"maximum": 6.0,
+				"minimum": 0.0,
+				"policy": "base_only"
+			},
+			"matter.region1.seed": {
+				"available": false,
+				"base": 73.0,
+				"category": "matter",
+				"default": 73.0,
+				"kind": "scalar",
+				"maximum": 9999.0,
+				"minimum": 0.0,
+				"policy": "base_only"
+			},
+			"matter.region1.shell": {
+				"available": false,
+				"base": 0.0,
+				"category": "matter",
+				"default": 0.0,
+				"kind": "scalar",
+				"maximum": 1.0,
+				"minimum": 0.0,
+				"policy": "continuous"
+			},
+			"matter.region1.strength": {
+				"available": false,
+				"base": 1.0,
+				"category": "matter",
+				"default": 1.0,
+				"kind": "scalar",
+				"maximum": 3.0,
+				"minimum": 0.0,
+				"policy": "continuous"
+			},
+			"matter.region1.thickness": {
+				"available": false,
+				"base": 0.42,
+				"category": "matter",
+				"default": 0.42,
+				"kind": "scalar",
+				"maximum": 1.0,
+				"minimum": 0.0,
+				"policy": "continuous"
+			},
+			"matter.region1.trails": {
+				"available": false,
+				"base": 0.35,
+				"category": "matter",
+				"default": 0.35,
+				"kind": "scalar",
+				"maximum": 1.0,
+				"minimum": 0.0,
+				"policy": "continuous"
+			},
+			"matter.region1.visible": {
+				"available": false,
+				"base": 0.0,
+				"category": "matter",
+				"default": 0.0,
+				"kind": "scalar",
+				"maximum": 1.0,
+				"minimum": 0.0,
+				"policy": "continuous"
+			},
+			"matter.region1.x": {
+				"available": false,
+				"base": 0.0,
+				"category": "matter",
+				"default": 0.0,
+				"kind": "scalar",
+				"maximum": 9.0,
+				"minimum": -9.0,
+				"policy": "continuous"
+			},
+			"matter.region1.y": {
+				"available": false,
+				"base": 0.0,
+				"category": "matter",
+				"default": 0.0,
+				"kind": "scalar",
+				"maximum": 9.0,
+				"minimum": -9.0,
+				"policy": "continuous"
+			},
+			"matter.region1.z": {
+				"available": false,
+				"base": 0.0,
+				"category": "matter",
+				"default": 0.0,
+				"kind": "scalar",
+				"maximum": 9.0,
+				"minimum": -9.0,
+				"policy": "continuous"
+			},
+			"matter.region2.absorption": {
+				"available": false,
+				"base": 0.2,
+				"category": "matter",
+				"default": 0.2,
+				"kind": "scalar",
+				"maximum": 2.0,
+				"minimum": 0.0,
+				"policy": "continuous"
+			},
+			"matter.region2.condensation": {
+				"available": false,
+				"base": 0.7,
+				"category": "matter",
+				"default": 0.7,
+				"kind": "scalar",
+				"maximum": 1.0,
+				"minimum": 0.0,
+				"policy": "continuous"
+			},
+			"matter.region2.count": {
+				"available": false,
+				"base": 96.0,
+				"category": "matter",
+				"default": 96.0,
+				"kind": "scalar",
+				"maximum": 192.0,
+				"minimum": 24.0,
+				"policy": "base_only"
+			},
+			"matter.region2.deformation": {
+				"available": false,
+				"base": 0.45,
+				"category": "matter",
+				"default": 0.45,
+				"kind": "scalar",
+				"maximum": 1.5,
+				"minimum": 0.0,
+				"policy": "continuous"
+			},
+			"matter.region2.field": {
+				"available": false,
+				"base": 0.0,
+				"category": "matter",
+				"default": 0.0,
+				"kind": "scalar",
+				"maximum": 6.0,
+				"minimum": 0.0,
+				"policy": "base_only"
+			},
+			"matter.region2.growth": {
+				"available": false,
+				"base": 1.0,
+				"category": "matter",
+				"default": 1.0,
+				"kind": "scalar",
+				"maximum": 1.0,
+				"minimum": 0.0,
+				"policy": "continuous"
+			},
+			"matter.region2.hue": {
+				"available": false,
+				"base": 0.0,
+				"category": "matter",
+				"default": 0.0,
+				"kind": "scalar",
+				"maximum": 1.0,
+				"minimum": 0.0,
+				"policy": "continuous"
+			},
+			"matter.region2.integration": {
+				"available": false,
+				"base": 0.055,
+				"category": "matter",
+				"default": 0.055,
+				"kind": "scalar",
+				"maximum": 0.12,
+				"minimum": 0.005,
+				"policy": "base_only"
+			},
+			"matter.region2.line_width": {
+				"available": false,
+				"base": 0.65,
+				"category": "matter",
+				"default": 0.65,
+				"kind": "scalar",
+				"maximum": 3.0,
+				"minimum": 0.2,
+				"policy": "continuous"
+			},
+			"matter.region2.mix": {
+				"available": false,
+				"base": 0.42,
+				"category": "matter",
+				"default": 0.42,
+				"kind": "scalar",
+				"maximum": 1.0,
+				"minimum": 0.0,
+				"policy": "continuous"
+			},
+			"matter.region2.mode": {
+				"available": false,
+				"base": 1.0,
+				"category": "matter",
+				"default": 1.0,
+				"kind": "scalar",
+				"maximum": 1.0,
+				"minimum": 0.0,
+				"policy": "base_only"
+			},
+			"matter.region2.opacity": {
+				"available": false,
+				"base": 0.45,
+				"category": "matter",
+				"default": 0.45,
+				"kind": "scalar",
+				"maximum": 1.0,
+				"minimum": 0.0,
+				"policy": "continuous"
+			},
+			"matter.region2.optical_mix": {
+				"available": false,
+				"base": 0.0,
+				"category": "matter",
+				"default": 0.0,
+				"kind": "scalar",
+				"maximum": 1.0,
+				"minimum": 0.0,
+				"policy": "continuous"
+			},
+			"matter.region2.origin_x": {
+				"available": false,
+				"base": 0.0,
+				"category": "matter",
+				"default": 0.0,
+				"kind": "scalar",
+				"maximum": 4.0,
+				"minimum": -4.0,
+				"policy": "continuous"
+			},
+			"matter.region2.origin_y": {
+				"available": false,
+				"base": 0.0,
+				"category": "matter",
+				"default": 0.0,
+				"kind": "scalar",
+				"maximum": 4.0,
+				"minimum": -4.0,
+				"policy": "continuous"
+			},
+			"matter.region2.origin_z": {
+				"available": false,
+				"base": 0.0,
+				"category": "matter",
+				"default": 0.0,
+				"kind": "scalar",
+				"maximum": 4.0,
+				"minimum": -4.0,
+				"policy": "continuous"
+			},
+			"matter.region2.particles": {
+				"available": false,
+				"base": 0.0,
+				"category": "matter",
+				"default": 0.0,
+				"kind": "scalar",
+				"maximum": 1.0,
+				"minimum": 0.0,
+				"policy": "continuous"
+			},
+			"matter.region2.pathline": {
+				"available": false,
+				"base": 0.0,
+				"category": "matter",
+				"default": 0.0,
+				"kind": "scalar",
+				"maximum": 1.0,
+				"minimum": 0.0,
+				"policy": "base_only"
+			},
+			"matter.region2.pore_size": {
+				"available": false,
+				"base": 0.22,
+				"category": "matter",
+				"default": 0.22,
+				"kind": "scalar",
+				"maximum": 0.47,
+				"minimum": 0.0,
+				"policy": "continuous"
+			},
+			"matter.region2.rotation": {
+				"available": false,
+				"base": 0.0,
+				"category": "matter",
+				"default": 0.0,
+				"kind": "scalar",
+				"maximum": 3.14,
+				"minimum": -3.14,
+				"policy": "continuous"
+			},
+			"matter.region2.roughness": {
+				"available": false,
+				"base": 0.26,
+				"category": "matter",
+				"default": 0.26,
+				"kind": "scalar",
+				"maximum": 1.0,
+				"minimum": 0.0,
+				"policy": "continuous"
+			},
+			"matter.region2.scale": {
+				"available": false,
+				"base": 1.0,
+				"category": "matter",
+				"default": 1.0,
+				"kind": "scalar",
+				"maximum": 2.0,
+				"minimum": 0.2,
+				"policy": "continuous"
+			},
+			"matter.region2.secondary": {
+				"available": false,
+				"base": 2.0,
+				"category": "matter",
+				"default": 2.0,
+				"kind": "scalar",
+				"maximum": 6.0,
+				"minimum": 0.0,
+				"policy": "base_only"
+			},
+			"matter.region2.seed": {
+				"available": false,
+				"base": 73.0,
+				"category": "matter",
+				"default": 73.0,
+				"kind": "scalar",
+				"maximum": 9999.0,
+				"minimum": 0.0,
+				"policy": "base_only"
+			},
+			"matter.region2.shell": {
+				"available": false,
+				"base": 0.0,
+				"category": "matter",
+				"default": 0.0,
+				"kind": "scalar",
+				"maximum": 1.0,
+				"minimum": 0.0,
+				"policy": "continuous"
+			},
+			"matter.region2.strength": {
+				"available": false,
+				"base": 1.0,
+				"category": "matter",
+				"default": 1.0,
+				"kind": "scalar",
+				"maximum": 3.0,
+				"minimum": 0.0,
+				"policy": "continuous"
+			},
+			"matter.region2.thickness": {
+				"available": false,
+				"base": 0.42,
+				"category": "matter",
+				"default": 0.42,
+				"kind": "scalar",
+				"maximum": 1.0,
+				"minimum": 0.0,
+				"policy": "continuous"
+			},
+			"matter.region2.trails": {
+				"available": false,
+				"base": 0.35,
+				"category": "matter",
+				"default": 0.35,
+				"kind": "scalar",
+				"maximum": 1.0,
+				"minimum": 0.0,
+				"policy": "continuous"
+			},
+			"matter.region2.visible": {
+				"available": false,
+				"base": 0.0,
+				"category": "matter",
+				"default": 0.0,
+				"kind": "scalar",
+				"maximum": 1.0,
+				"minimum": 0.0,
+				"policy": "continuous"
+			},
+			"matter.region2.x": {
+				"available": false,
+				"base": 0.0,
+				"category": "matter",
+				"default": 0.0,
+				"kind": "scalar",
+				"maximum": 9.0,
+				"minimum": -9.0,
+				"policy": "continuous"
+			},
+			"matter.region2.y": {
+				"available": false,
+				"base": 0.0,
+				"category": "matter",
+				"default": 0.0,
+				"kind": "scalar",
+				"maximum": 9.0,
+				"minimum": -9.0,
+				"policy": "continuous"
+			},
+			"matter.region2.z": {
+				"available": false,
+				"base": 0.0,
+				"category": "matter",
+				"default": 0.0,
+				"kind": "scalar",
+				"maximum": 9.0,
+				"minimum": -9.0,
+				"policy": "continuous"
+			},
+			"optical.absorption": {
+				"available": false,
+				"base": 0.7,
+				"category": "optical",
+				"default": 0.7,
+				"kind": "scalar",
+				"maximum": 6.0,
+				"minimum": 0.0
+			},
+			"optical.atmospheric_density": {
+				"available": false,
+				"base": 0.0,
+				"category": "optical",
+				"default": 0.0,
+				"kind": "scalar",
+				"maximum": 1.0,
+				"minimum": 0.0
+			},
+			"optical.background_strength": {
+				"available": false,
+				"base": 0.006,
+				"category": "optical",
+				"default": 0.006,
+				"kind": "scalar",
+				"maximum": 0.300000011920929,
+				"minimum": 0.0
+			},
+			"optical.dispersion_strength": {
+				"available": false,
+				"base": 0.25,
+				"category": "optical",
+				"default": 0.25,
+				"kind": "scalar",
+				"maximum": 1.0,
+				"minimum": 0.0
+			},
+			"optical.displacement": {
+				"available": false,
+				"base": 0.12,
+				"category": "optical",
+				"default": 0.12,
+				"kind": "scalar",
+				"maximum": 1.0,
+				"minimum": 0.0
+			},
+			"optical.domain_warp": {
+				"available": false,
+				"base": 0.12,
+				"category": "optical",
+				"default": 0.12,
+				"kind": "scalar",
+				"maximum": 3.0,
+				"minimum": 0.0
+			},
+			"optical.illumination_balance": {
+				"available": false,
+				"base": 0.5,
+				"category": "optical",
+				"default": 0.5,
+				"kind": "scalar",
+				"maximum": 1.0,
+				"minimum": 0.0
+			},
+			"optical.illumination_direction": {
+				"available": false,
+				"base": 0.0,
+				"category": "optical",
+				"default": 0.0,
+				"kind": "scalar",
+				"maximum": 3.1415901184082,
+				"minimum": -3.1415901184082
+			},
+			"optical.illumination_intensity": {
+				"available": false,
+				"base": 0.65,
+				"category": "optical",
+				"default": 0.65,
+				"kind": "scalar",
+				"maximum": 3.0,
+				"minimum": 0.0
+			},
+			"optical.interference_phase": {
+				"available": false,
+				"base": 0.0,
+				"category": "optical",
+				"default": 0.0,
+				"kind": "scalar",
+				"maximum": 6.28299999237061,
+				"minimum": -6.28299999237061
+			},
+			"optical.interference_strength": {
+				"available": false,
+				"base": 0.7,
+				"category": "optical",
+				"default": 0.7,
+				"kind": "scalar",
+				"maximum": 1.0,
+				"minimum": 0.0
+			},
+			"optical.ior": {
+				"available": false,
+				"base": 1.45,
+				"category": "optical",
+				"default": 1.45,
+				"kind": "scalar",
+				"maximum": 2.40000009536743,
+				"minimum": 1.0
+			},
+			"optical.layer_spacing": {
+				"available": false,
+				"base": 0.0,
+				"category": "optical",
+				"default": 0.0,
+				"kind": "scalar",
+				"maximum": 1.0,
+				"minimum": 0.0
+			},
+			"optical.material_tint": {
+				"available": false,
+				"base": {
+					"_type": "color",
+					"value": [
+						0.319999992847443,
+						0.589999973773956,
+						0.639999985694885,
+						1.0
+					]
+				},
+				"category": "optical",
+				"default": {
+					"_type": "color",
+					"value": [
+						0.319999992847443,
+						0.589999973773956,
+						0.639999985694885,
+						1.0
+					]
+				},
+				"kind": "colour",
+				"maximum": 1.0,
+				"minimum": 0.0
+			},
+			"optical.metallic": {
+				"available": false,
+				"base": 0.92,
+				"category": "optical",
+				"default": 0.92,
+				"kind": "scalar",
+				"maximum": 1.0,
+				"minimum": 0.0
+			},
+			"optical.normal_strength": {
+				"available": false,
+				"base": 0.24,
+				"category": "optical",
+				"default": 0.24,
+				"kind": "scalar",
+				"maximum": 2.0,
+				"minimum": 0.0
+			},
+			"optical.optical_diagnostic": {
+				"available": false,
+				"base": 0.0,
+				"category": "optical",
+				"default": 0.0,
+				"kind": "scalar",
+				"maximum": 3.0,
+				"minimum": 0.0
+			},
+			"optical.optical_field": {
+				"available": false,
+				"base": 0.4,
+				"category": "optical",
+				"default": 0.4,
+				"kind": "scalar",
+				"maximum": 1.0,
+				"minimum": 0.0
+			},
+			"optical.optical_mix": {
+				"available": false,
+				"base": 0.0,
+				"category": "optical",
+				"default": 0.0,
+				"kind": "scalar",
+				"maximum": 1.0,
+				"minimum": 0.0
+			},
+			"optical.optical_thickness": {
+				"available": false,
+				"base": 0.35,
+				"category": "optical",
+				"default": 0.35,
+				"kind": "scalar",
+				"maximum": 2.0,
+				"minimum": 0.0199999995529652
+			},
+			"optical.palette_phase": {
+				"available": false,
+				"base": 0.0,
+				"category": "optical",
+				"default": 0.0,
+				"kind": "scalar",
+				"maximum": 1000.0,
+				"minimum": -1000.0
+			},
+			"optical.reflection_intensity": {
+				"available": false,
+				"base": 0.85,
+				"category": "optical",
+				"default": 0.85,
+				"kind": "scalar",
+				"maximum": 2.0,
+				"minimum": 0.0
+			},
+			"optical.refraction_strength": {
+				"available": false,
+				"base": 0.0,
+				"category": "optical",
+				"default": 0.0,
+				"kind": "scalar",
+				"maximum": 1.0,
+				"minimum": 0.0
+			},
+			"optical.roughness": {
+				"available": false,
+				"base": 0.19,
+				"category": "optical",
+				"default": 0.19,
+				"kind": "scalar",
+				"maximum": 1.0,
+				"minimum": 0.0199999995529652
+			},
+			"optical.sky_contrast": {
+				"available": false,
+				"base": 1.7,
+				"category": "optical",
+				"default": 1.7,
+				"kind": "scalar",
+				"maximum": 5.0,
+				"minimum": 0.100000001490116
+			},
+			"optical.sky_diagonal": {
+				"available": false,
+				"base": 0.65,
+				"category": "optical",
+				"default": 0.65,
+				"kind": "scalar",
+				"maximum": 8.0,
+				"minimum": -8.0
+			},
+			"optical.sky_frequency": {
+				"available": false,
+				"base": {
+					"_type": "v2",
+					"value": [
+						1.60000002384186,
+						2.09999990463257
+					]
+				},
+				"category": "optical",
+				"default": {
+					"_type": "v2",
+					"value": [
+						1.60000002384186,
+						2.09999990463257
+					]
+				},
+				"kind": "vector2",
+				"maximum": 16.0,
+				"minimum": -16.0
+			},
+			"optical.sky_intensity": {
+				"available": false,
+				"base": 2.3,
+				"category": "optical",
+				"default": 2.3,
+				"kind": "scalar",
+				"maximum": 8.0,
+				"minimum": 0.0
+			},
+			"optical.sky_pan": {
+				"available": false,
+				"base": {
+					"_type": "v2",
+					"value": [
+						0.0,
+						0.0
+					]
+				},
+				"category": "optical",
+				"default": {
+					"_type": "v2",
+					"value": [
+						0.0,
+						0.0
+					]
+				},
+				"kind": "vector2",
+				"maximum": 100.0,
+				"minimum": -100.0
+			},
+			"optical.sky_radius": {
+				"available": false,
+				"base": 1.7,
+				"category": "optical",
+				"default": 1.7,
+				"kind": "scalar",
+				"maximum": 12.0,
+				"minimum": 0.0
+			},
+			"optical.sky_rotation": {
+				"available": false,
+				"base": 0.0,
+				"category": "optical",
+				"default": 0.0,
+				"kind": "scalar",
+				"maximum": 1000.0,
+				"minimum": -1000.0
+			},
+			"optical.sky_speed": {
+				"available": false,
+				"base": 0.55,
+				"category": "optical",
+				"default": 0.55,
+				"kind": "scalar",
+				"maximum": 8.0,
+				"minimum": -8.0
+			},
+			"optical.sky_warp": {
+				"available": false,
+				"base": 0.38,
+				"category": "optical",
+				"default": 0.38,
+				"kind": "scalar",
+				"maximum": 3.0,
+				"minimum": 0.0
+			},
+			"optical.spectral_bandwidth": {
+				"available": false,
+				"base": 0.45,
+				"category": "optical",
+				"default": 0.45,
+				"kind": "scalar",
+				"maximum": 1.0,
+				"minimum": 0.0
+			},
+			"optical.surface_opacity": {
+				"available": false,
+				"base": 1.0,
+				"category": "optical",
+				"default": 1.0,
+				"kind": "scalar",
+				"maximum": 1.0,
+				"minimum": 0.100000001490116
+			},
+			"optical.transmission": {
+				"available": false,
+				"base": 0.78,
+				"category": "optical",
+				"default": 0.78,
+				"kind": "scalar",
+				"maximum": 1.0,
+				"minimum": 0.0
+			},
+			"phenomena.chaos": {
+				"available": true,
+				"base": 0.25,
+				"category": "phenomena",
+				"default": 0.25,
+				"kind": "scalar",
+				"maximum": 1.0,
+				"minimum": 0.0,
+				"policy": "continuous"
+			},
+			"phenomena.coupling": {
+				"available": true,
+				"base": 0.9,
+				"category": "phenomena",
+				"default": 0.65,
+				"kind": "scalar",
+				"maximum": 1.0,
+				"minimum": 0.0,
+				"policy": "continuous"
+			},
+			"phenomena.decay": {
+				"available": true,
+				"base": 0.25,
+				"category": "phenomena",
+				"default": 0.25,
+				"kind": "scalar",
+				"maximum": 1.0,
+				"minimum": 0.0,
+				"policy": "continuous"
+			},
+			"phenomena.density": {
+				"available": true,
+				"base": 0.75,
+				"category": "phenomena",
+				"default": 0.5,
+				"kind": "scalar",
+				"maximum": 1.0,
+				"minimum": 0.0,
+				"policy": "continuous"
+			},
+			"phenomena.flow": {
+				"available": true,
+				"base": 0.8,
+				"category": "phenomena",
+				"default": 0.8,
+				"kind": "scalar",
+				"maximum": 2.0,
+				"minimum": 0.0,
+				"policy": "continuous"
+			},
+			"phenomena.growth": {
+				"available": true,
+				"base": 0.65,
+				"category": "phenomena",
+				"default": 0.65,
+				"kind": "scalar",
+				"maximum": 1.0,
+				"minimum": 0.0,
+				"policy": "continuous"
+			},
+			"phenomena.memory": {
+				"available": true,
+				"base": 0.75,
+				"category": "phenomena",
+				"default": 0.72,
+				"kind": "scalar",
+				"maximum": 1.0,
+				"minimum": 0.0,
+				"policy": "continuous"
+			},
+			"phenomena.refraction": {
+				"available": true,
+				"base": 0.45,
+				"category": "phenomena",
+				"default": 0.45,
+				"kind": "scalar",
+				"maximum": 1.0,
+				"minimum": 0.0,
+				"policy": "continuous"
+			},
+			"phenomena.storm": {
+				"available": true,
+				"base": 0.2,
+				"category": "phenomena",
+				"default": 0.35,
+				"kind": "scalar",
+				"maximum": 1.0,
+				"minimum": 0.0,
+				"policy": "continuous"
+			},
+			"phenomena.temperature": {
+				"available": true,
+				"base": 0.45,
+				"category": "phenomena",
+				"default": 0.45,
+				"kind": "scalar",
+				"maximum": 1.0,
+				"minimum": 0.0,
+				"policy": "continuous"
+			},
+			"phenomena.tension": {
+				"available": true,
+				"base": 0.45,
+				"category": "phenomena",
+				"default": 0.45,
+				"kind": "scalar",
+				"maximum": 1.0,
+				"minimum": 0.0,
+				"policy": "continuous"
+			}
+		}
+	},
+	"modulation_diagnostics": {
+		"clamped": [],
+		"missing": [],
+		"unavailable": []
+	},
+	"optical": {
+		"atmospheric_density": 0.0,
+		"authored_optical_thickness_um": 0.35,
+		"environment_method": "analytical reflected direction; no dynamic cubemap",
+		"optical_matter_mix": 0.0,
+		"optical_path_method": "authored thickness / refracted-angle cosine; bounded, not geometry thickness",
+		"optical_visible": false,
+		"proxy_clock_updates": 0,
+		"proxy_geometry_builds": 0,
+		"proxy_kind": "none",
+		"proxy_last_pick_triangle_tests": 0,
+		"proxy_last_pick_usec": 0,
+		"proxy_mesh_bytes_estimate": 0,
+		"proxy_pick_count": 0,
+		"proxy_pick_cpu_bytes_estimate": 0,
+		"proxy_ribbon_budget": 96,
+		"proxy_ribbons_drawn": 0,
+		"proxy_source_edges": 0,
+		"proxy_source_nodes": 0,
+		"proxy_triangles": 0,
+		"proxy_vertices": 0,
+		"proxy_visible_source_edges": 0,
+		"proxy_visible_source_nodes": 0,
+		"refraction_screen_copy_active": false,
+		"secondary_film_draws": 0,
+		"secondary_film_triangles": 0,
+		"sky_visible": false,
+		"surface_translucent": false,
+		"topology_modified": false
+	},
+	"phenomena": {
+		"active": true,
+		"authored_points": 0,
+		"field": {
+			"advance_cpu_usec": 16,
+			"depth_copy": false,
+			"disturbances": 0,
+			"disturbances_total": 0,
+			"draw_calls_estimate": 1,
+			"elapsed": 4.0,
+			"geometry_builds": 1,
+			"geometry_upload_bytes_estimate": 628052,
+			"kind": 0,
+			"line_count": 72,
+			"materials": 2,
+			"model": "bounded artistic analytic weather; not numerical fluid transport",
+			"name": "Vortex Lattice",
+			"persistent_meshes": 2,
+			"screen_copy": false,
+			"segments": 96,
+			"state_digest": "23f4469c85100b2ed6808ae673a41e456f2d39fa12189cfbaa2236fd3d9faa22",
+			"tier": 1,
+			"transport_time": 6.7150260726391,
+			"triangles": 22016,
+			"uniform_writes": 1008,
+			"vertices": 18193,
+			"visible": true
+		},
+		"gestures": 0,
+		"history_scope": "Authored gestures restart on recall/undo. Irreversible histories freeze under reverse.",
+		"id": "fog_skeleton",
+		"living": {},
+		"optical": {
+			"depth_copy": false,
+			"disturbances": 0,
+			"dropped_steps": 0,
+			"enabled": true,
+			"field_samples": 23040,
+			"film": false,
+			"fixed_steps": 40,
+			"geometry_builds": 1,
+			"grid_cells": 576,
+			"history_mean": 0.039367748048713,
+			"history_peak": 0.0603916912863646,
+			"layers": 0,
+			"mesh_triangles": 5120,
+			"mesh_vertices": 2665,
+			"optics": "artistic RGB bands; analytic illumination and Snell environment direction",
+			"raymarch_steps": 16,
+			"reverse_history": "freeze",
+			"screen_copy": false,
+			"texture_upload_bytes": 472320,
+			"texture_uploads": 82,
+			"tier": 0,
+			"uniform_writes": 750,
+			"update_peak_usec": 5582,
+			"update_usec": 5390,
+			"visible_in_tree": true,
+			"volume": false,
+			"volume_model": "bounded analytic density; opaque-depth clipping; no multi-hit transparent transport",
+			"volume_proxy_count": 0
+		},
+		"provenance": "Synthetic fields; donor ecology with explicit weather/deposition adapter; artistic optical mapping.",
+		"reverse_freezes_history": false,
+		"schema": "xenovection.phenomena.v1",
+		"step_cpu": {
+			"field": {
+				"p50_usec": 18,
+				"p95_usec": 26,
+				"samples": 120
+			},
+			"living": {
+				"p50_usec": 0,
+				"p95_usec": 0,
+				"samples": 0
+			},
+			"optical": {
+				"p50_usec": 25,
+				"p95_usec": 5434,
+				"samples": 120
+			}
+		},
+		"stroke_active": false,
+		"ticks": 120,
+		"tier": 1,
+		"visible": true
+	},
+	"platform": {
+		"api": "1.4.363",
+		"cpu": "AMD EPYC 7763 64-Core Processor",
+		"device": "llvmpipe (LLVM 23.1.6, 256 bits)",
+		"display": "Windows",
+		"driver": "vulkan",
+		"godot": "4.7.2-stable (official)",
+		"headless": false,
+		"logical_processors": 4,
+		"os": "Windows",
+		"rendering_method": "forward_plus",
+		"software_device": true,
+		"software_threads_environment": "4"
+	},
+	"preset": "phenomena_fog_skeleton",
+	"primitive_count_scope": "Visible 3D viewport; UI canvas excluded",
+	"render_cpu": {
+		"max_ms": 0.251000000715256,
+		"mean_ms": 0.162488889095518,
+		"p50_ms": 0.158000005960464,
+		"p95_ms": 0.189999996304512,
+		"p99_ms": 0.251000000715256
+	},
+	"render_gpu": {
+		"max_ms": 20.8010005950928,
+		"mean_ms": 19.8794221666124,
+		"p50_ms": 19.8589992523193,
+		"p95_ms": 20.2700004577637,
+		"p99_ms": 20.8010005950928
+	},
+	"render_target_pixels": [
+		1000,
+		625
+	],
+	"rendered_primitives": 13824,
+	"sample_replay": {
+		"coalesced_samples": 0,
+		"cursor": 0,
+		"duration_seconds": 12.0,
+		"enabled": true,
+		"maximum_samples_per_frame": 256,
+		"samples": 1444,
+		"streams": 4
+	},
+	"samples": 90,
+	"scene_prepare_usec": 470148,
+	"scene_transitions": {
+		"p50_usec": 470148,
+		"p95_usec": 470148,
+		"samples": 1
+	},
+	"schema": "xenovection.performance.v1",
+	"scientific": false,
+	"selection": {
+		"coordinate_mapping": "layered-orbits-v1",
+		"edge_ids": [],
+		"node_ids": [],
+		"projection_revision": "sha256:9eb55a6c96c4ce530e46829a2e8ae329187f5e1ac2265a11784d2c84db194df0",
+		"schema": "xenovection.selection.v1",
+		"selection_origin": "exact-listed-elements",
+		"selection_semantics": "exact-listed-elements",
+		"source_id": "found-001-synthetic-foundry",
+		"source_revision": "sha256:745d47fa3ebd6a91ce1c9bd11181688ce4237199bbbce11e2e330dc76d78947c",
+		"upstream_revision": "sha256:745d47fa3ebd6a91ce1c9bd11181688ce4237199bbbce11e2e330dc76d78947c"
+	},
+	"source": {
+		"content_sha256": "9eb55a6c96c4ce530e46829a2e8ae329187f5e1ac2265a11784d2c84db194df0",
+		"coordinate_mapping": "layered-orbits-v1",
+		"description": "Exact recovered FOUND-001 coefficients; analytical tanh values; new artistic coordinate projection",
+		"edge_count": 11520,
+		"historical_custody_verified": true,
+		"node_count": 288,
+		"positions": "derived visual projection; not measured physical positions",
+		"projection_revision": "sha256:9eb55a6c96c4ce530e46829a2e8ae329187f5e1ac2265a11784d2c84db194df0",
+		"read_only": true,
+		"revision": "sha256:745d47fa3ebd6a91ce1c9bd11181688ce4237199bbbce11e2e330dc76d78947c",
+		"revision_basis": "Recovered raw specimen SHA-256; scientific values and topology verified against local custody reference",
+		"schema": "xenovection.source.v1",
+		"source_id": "found-001-synthetic-foundry",
+		"source_kind": "synthetic-historical",
+		"upstream_revision": "sha256:745d47fa3ebd6a91ce1c9bd11181688ce4237199bbbce11e2e330dc76d78947c"
+	},
+	"source_unchanged": true,
+	"spatial_ecology": {
+		"active_instance_buffers": 0,
+		"active_nodes": 0,
+		"allocations": 0,
+		"body_transform_updates": 0,
+		"deallocations": 0,
+		"depth_strength": 0.45,
+		"family_materials": 0,
+		"guide_materials": 0,
+		"instance_uniform_writes": 0,
+		"material_uniform_writes": 0,
+		"numerical_domain": "planar",
+		"organism_resources": 0,
+		"quality": 0,
+		"representation": "bounded spatial snapshot adapter",
+		"shared_materials": 0,
+		"shared_meshes": 0,
+		"topology_builds": 0,
+		"topology_events": 0,
+		"transform_uploads": 0,
+		"update_us_last": 0,
+		"update_us_p50": 0,
+		"update_us_p95": 0,
+		"upload_bytes": 0,
+		"world_tick": 0
+	},
+	"startup_usec": 1408529,
+	"synth_patch": {
+		"bpm": 84.0,
+		"clocks": {
+			"displacement": {
+				"paused": false,
+				"rate": 1.0
+			},
+			"filament": {
+				"paused": false,
+				"rate": 1.0
+			},
+			"normal": {
+				"paused": false,
+				"rate": 1.0
+			},
+			"palette": {
+				"paused": false,
+				"rate": 1.0
+			},
+			"sky": {
+				"paused": false,
+				"rate": 1.0
+			}
+		},
+		"preset": 34,
+		"preset_id": "phenomena.fog_skeleton",
+		"routes": [
+			{
+				"amplitude": 0.12,
+				"enabled": true,
+				"id": "slow-weather",
+				"mask": 1.0,
+				"offset": 0.0,
+				"operation": "add",
+				"source": "weather",
+				"target": "phenomena.storm"
+			},
+			{
+				"amplitude": 0.2,
+				"enabled": true,
+				"id": "tidal-flow",
+				"mask": 1.0,
+				"offset": 0.0,
+				"operation": "add",
+				"source": "tide",
+				"target": "phenomena.flow"
+			},
+			{
+				"amplitude": 0.15,
+				"enabled": true,
+				"id": "optical-breath",
+				"mask": 1.0,
+				"offset": 0.0,
+				"operation": "add",
+				"source": "light",
+				"target": "phenomena.refraction"
+			},
+			{
+				"amplitude": 0.8,
+				"enabled": true,
+				"id": "perform-flow",
+				"mask": 1.0,
+				"offset": 0.0,
+				"operation": "add",
+				"source": "FLOW",
+				"target": "phenomena.flow"
+			},
+			{
+				"amplitude": 0.4,
+				"enabled": true,
+				"id": "perform-storm",
+				"mask": 1.0,
+				"offset": 0.0,
+				"operation": "add",
+				"source": "STORM",
+				"target": "phenomena.storm"
+			},
+			{
+				"amplitude": 0.4,
+				"enabled": true,
+				"id": "perform-growth",
+				"mask": 1.0,
+				"offset": 0.0,
+				"operation": "add",
+				"source": "GROWTH",
+				"target": "phenomena.growth"
+			},
+			{
+				"amplitude": 0.3,
+				"enabled": true,
+				"id": "perform-memory",
+				"mask": 1.0,
+				"offset": 0.0,
+				"operation": "add",
+				"source": "MEMORY",
+				"target": "phenomena.memory"
+			},
+			{
+				"amplitude": 0.45,
+				"enabled": true,
+				"id": "strike-excitation",
+				"mask": 1.0,
+				"offset": 0.0,
+				"operation": "add",
+				"source": "strike",
+				"target": "phenomena.storm"
+			},
+			{
+				"amplitude": 0.25,
+				"enabled": true,
+				"id": "strike-coupling",
+				"mask": 1.0,
+				"offset": 0.0,
+				"operation": "add",
+				"source": "strike",
+				"target": "phenomena.coupling"
+			}
+		],
+		"schema": "xenovection.patch.v1",
+		"sources": [
+			{
+				"a": "",
+				"b": "",
+				"c": "",
+				"clock": "displacement",
+				"id": "weather",
+				"kind": "sine",
+				"param": 0.25,
+				"phase": 0.0,
+				"rate": 0.035,
+				"seed": 1,
+				"steps": [
+					0.0,
+					0.5,
+					1.0,
+					-0.5,
+					0.25,
+					-1.0,
+					0.75,
+					0.0
+				],
+				"value": 0.0
+			},
+			{
+				"a": "",
+				"b": "",
+				"c": "",
+				"clock": "filament",
+				"id": "tide",
+				"kind": "sine",
+				"param": 0.25,
+				"phase": 0.22,
+				"rate": 0.075,
+				"seed": 1,
+				"steps": [
+					0.0,
+					0.5,
+					1.0,
+					-0.5,
+					0.25,
+					-1.0,
+					0.75,
+					0.0
+				],
+				"value": 0.0
+			},
+			{
+				"a": "",
+				"b": "",
+				"c": "",
+				"clock": "normal",
+				"id": "light",
+				"kind": "triangle",
+				"param": 0.25,
+				"phase": 0.0,
+				"rate": 0.045,
+				"seed": 1,
+				"steps": [
+					0.0,
+					0.5,
+					1.0,
+					-0.5,
+					0.25,
+					-1.0,
+					0.75,
+					0.0
+				],
+				"value": 0.0
+			},
+			{
+				"a": "",
+				"b": "",
+				"c": "",
+				"clock": "filament",
+				"id": "FLOW",
+				"kind": "manual",
+				"param": 0.25,
+				"phase": 0.0,
+				"rate": 0.2,
+				"seed": 1,
+				"steps": [
+					0.0,
+					0.5,
+					1.0,
+					-0.5,
+					0.25,
+					-1.0,
+					0.75,
+					0.0
+				],
+				"value": 0.0
+			},
+			{
+				"a": "",
+				"b": "",
+				"c": "",
+				"clock": "filament",
+				"id": "STORM",
+				"kind": "manual",
+				"param": 0.25,
+				"phase": 0.0,
+				"rate": 0.2,
+				"seed": 1,
+				"steps": [
+					0.0,
+					0.5,
+					1.0,
+					-0.5,
+					0.25,
+					-1.0,
+					0.75,
+					0.0
+				],
+				"value": 0.0
+			},
+			{
+				"a": "",
+				"b": "",
+				"c": "",
+				"clock": "filament",
+				"id": "GROWTH",
+				"kind": "manual",
+				"param": 0.25,
+				"phase": 0.0,
+				"rate": 0.2,
+				"seed": 1,
+				"steps": [
+					0.0,
+					0.5,
+					1.0,
+					-0.5,
+					0.25,
+					-1.0,
+					0.75,
+					0.0
+				],
+				"value": 0.0
+			},
+			{
+				"a": "",
+				"b": "",
+				"c": "",
+				"clock": "filament",
+				"id": "MEMORY",
+				"kind": "manual",
+				"param": 0.25,
+				"phase": 0.0,
+				"rate": 0.2,
+				"seed": 1,
+				"steps": [
+					0.0,
+					0.5,
+					1.0,
+					-0.5,
+					0.25,
+					-1.0,
+					0.75,
+					0.0
+				],
+				"value": 0.0
+			},
+			{
+				"a": "",
+				"b": "",
+				"c": "",
+				"clock": "filament",
+				"id": "strike",
+				"kind": "envelope",
+				"param": 0.16,
+				"phase": 0.0,
+				"rate": 1.0,
+				"seed": 1,
+				"steps": [
+					0.0,
+					0.5,
+					1.0,
+					-0.5,
+					0.25,
+					-1.0,
+					0.75,
+					0.0
+				],
+				"value": 0.0
+			}
+		],
+		"xy": [
+			"FLOW",
+			"STORM"
+		]
+	},
+	"synthesis": {
+		"active": true,
+		"dropped_seconds": 0.0,
+		"fixed_ticks": 480,
+		"graph_p50_usec": 58.0,
+		"graph_p95_usec": 111.0,
+		"missing_targets": [],
+		"preset": 34,
+		"route_count": 9,
+		"samples": 848,
+		"schema": "xenovection.patch.v1",
+		"source_count": 8
+	},
+	"timestamp": "2026-12-01T03:07:15",
+	"total_frames": 90,
+	"viewport": [
+		1440.0,
+		900.0
+	],
+	"viewport_scope": "Logical canvas coordinates; render_target_pixels is an actual image readback outside the frame samples",
+	"wall_frame": {
+		"max_ms": 25.129,
+		"mean_ms": 24.0039555555556,
+		"p50_ms": 23.981,
+		"p95_ms": 24.505,
+		"p99_ms": 25.129
+	},
+	"workspace": "instrument",
+	"workspace_transitions": {
+		"p50_usec": 219,
+		"p95_usec": 219,
+		"samples": 1
+	}
+}

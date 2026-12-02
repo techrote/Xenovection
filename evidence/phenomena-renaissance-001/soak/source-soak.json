@@ -1,0 +1,1841 @@
+{
+	"checks": 22,
+	"clock_after": {
+		"accumulator_seconds": 0.0000000000000000104083408558608,
+		"dropped_seconds": 0.0,
+		"ecology_boundaries": 18300,
+		"ecology_hz": 30,
+		"feedback_boundary": "Ecology observes the completed fourth graph tick; observations may affect only later ticks.",
+		"fixed_ticks": 73200,
+		"graph_hz": 120,
+		"schema": "xenovection.instrument-clock.v1"
+	},
+	"clock_before": {
+		"accumulator_seconds": 0.0000000000000000104083408558608,
+		"dropped_seconds": 0.0,
+		"ecology_boundaries": 300,
+		"ecology_hz": 30,
+		"feedback_boundary": "Ecology observes the completed fourth graph tick; observations may affect only later ticks.",
+		"fixed_ticks": 1200,
+		"graph_hz": 120,
+		"schema": "xenovection.instrument-clock.v1"
+	},
+	"digests_after": {
+		"field": "2eb63ee5853f619f74372d12b9d7318c785b13c62458855f4c65597d1ee371b6",
+		"living": "5de1f952b1d8d949dcaeaad4dbba7a060d2b9cc611c47388129c28ced50244a9",
+		"optical": "a22bffa5f7434c6420646a49982010d323d6db843eead6cdc4a52aadbd526e4f"
+	},
+	"digests_before": {
+		"field": "baac38d8df0f387113bea3c6e82ea6009c721438a6e1a38a3a2419bc63d9f882",
+		"living": "b50b8234f49048881d8bf032ee080d8df1447448f28be90ccf685e9860ba6862",
+		"optical": "22e20c78e7b9d2271497243bf96f5279d2f4edf314ad72c21ed1d9a089b1e3c8"
+	},
+	"evidence_kind": "Actual Main._process with shared instrument clock; ten simulated minutes, not ten minutes of GPU uptime.",
+	"exceeded_bound_samples": 0,
+	"failures": [],
+	"gesture_attempts": {
+		"carve": 11,
+		"disturb": 11,
+		"plant": 12,
+		"resource": 11
+	},
+	"gestures": [
+		{
+			"accepted_by_living": true,
+			"accepted_by_runtime": true,
+			"point": [
+				0.0,
+				2.40000009536743,
+				0.0
+			],
+			"tick": 0,
+			"tool": "plant"
+		},
+		{
+			"accepted_by_living": true,
+			"accepted_by_runtime": true,
+			"point": [
+				4.46249151229858,
+				1.43480157852173,
+				0.0
+			],
+			"tick": 400,
+			"tool": "resource"
+		},
+		{
+			"accepted_by_living": true,
+			"accepted_by_runtime": true,
+			"point": [
+				-1.14993500709534,
+				-0.684453725814819,
+				0.0
+			],
+			"tick": 800,
+			"tool": "disturb"
+		},
+		{
+			"accepted_by_living": true,
+			"accepted_by_runtime": true,
+			"point": [
+				-4.16616630554199,
+				-2.25318098068237,
+				0.0
+			],
+			"tick": 1200,
+			"tool": "carve"
+		},
+		{
+			"accepted_by_living": true,
+			"accepted_by_runtime": true,
+			"point": [
+				2.22351002693176,
+				-2.00960254669189,
+				0.0
+			],
+			"tick": 1600,
+			"tool": "plant"
+		},
+		{
+			"accepted_by_living": true,
+			"accepted_by_runtime": true,
+			"point": [
+				3.5931921005249,
+				-0.149636432528496,
+				0.0
+			],
+			"tick": 2000,
+			"tool": "resource"
+		},
+		{
+			"accepted_by_living": true,
+			"accepted_by_runtime": true,
+			"point": [
+				-3.14943599700928,
+				1.83068704605103,
+				0.0
+			],
+			"tick": 2400,
+			"tool": "disturb"
+		},
+		{
+			"accepted_by_living": true,
+			"accepted_by_runtime": true,
+			"point": [
+				-2.78161692619324,
+				2.33853030204773,
+				0.0
+			],
+			"tick": 2800,
+			"tool": "carve"
+		},
+		{
+			"accepted_by_living": true,
+			"accepted_by_runtime": true,
+			"point": [
+				3.8662281036377,
+				0.965418696403503,
+				0.0
+			],
+			"tick": 3200,
+			"tool": "plant"
+		},
+		{
+			"accepted_by_living": true,
+			"accepted_by_runtime": true,
+			"point": [
+				1.78533256053925,
+				-1.18421006202698,
+				0.0
+			],
+			"tick": 3600,
+			"tool": "resource"
+		},
+		{
+			"accepted_by_living": true,
+			"accepted_by_runtime": true,
+			"point": [
+				-4.32628870010376,
+				-2.38134074211121,
+				0.0
+			],
+			"tick": 4000,
+			"tool": "disturb"
+		},
+		{
+			"accepted_by_living": true,
+			"accepted_by_runtime": true,
+			"point": [
+				-0.670495629310608,
+				-1.66308283805847,
+				0.0
+			],
+			"tick": 4400,
+			"tool": "carve"
+		},
+		{
+			"accepted_by_living": true,
+			"accepted_by_runtime": true,
+			"point": [
+				4.49906826019287,
+				0.392845958471298,
+				0.0
+			],
+			"tick": 4800,
+			"tool": "plant"
+		},
+		{
+			"accepted_by_living": true,
+			"accepted_by_runtime": true,
+			"point": [
+				-0.488864690065384,
+				2.13279604911804,
+				0.0
+			],
+			"tick": 5200,
+			"tool": "resource"
+		},
+		{
+			"accepted_by_living": true,
+			"accepted_by_runtime": true,
+			"point": [
+				-4.37309312820435,
+				2.1572699546814,
+				0.0
+			],
+			"tick": 5600,
+			"tool": "disturb"
+		},
+		{
+			"accepted_by_living": true,
+			"accepted_by_runtime": true,
+			"point": [
+				1.615762591362,
+				0.446582555770874,
+				0.0
+			],
+			"tick": 6000,
+			"tool": "carve"
+		},
+		{
+			"accepted_by_living": true,
+			"accepted_by_runtime": true,
+			"point": [
+				3.95672869682312,
+				-1.62330555915833,
+				0.0
+			],
+			"tick": 6400,
+			"tool": "plant"
+		},
+		{
+			"accepted_by_living": true,
+			"accepted_by_runtime": true,
+			"point": [
+				-2.63536810874939,
+				-2.38751697540283,
+				0.0
+			],
+			"tick": 6800,
+			"tool": "resource"
+		},
+		{
+			"accepted_by_living": true,
+			"accepted_by_runtime": true,
+			"point": [
+				-3.27762341499329,
+				-1.23137199878693,
+				0.0
+			],
+			"tick": 7200,
+			"tool": "disturb"
+		},
+		{
+			"accepted_by_living": true,
+			"accepted_by_runtime": true,
+			"point": [
+				3.47997546195984,
+				0.91520494222641,
+				0.0
+			],
+			"tick": 7600,
+			"tool": "carve"
+		},
+		{
+			"accepted_by_living": true,
+			"accepted_by_runtime": true,
+			"point": [
+				2.38087201118469,
+				2.32565331459045,
+				0.0
+			],
+			"tick": 8000,
+			"tool": "plant"
+		},
+		{
+			"accepted_by_living": true,
+			"accepted_by_runtime": true,
+			"point": [
+				-4.0935001373291,
+				1.86550414562225,
+				0.0
+			],
+			"tick": 8400,
+			"tool": "resource"
+		},
+		{
+			"accepted_by_living": true,
+			"accepted_by_runtime": true,
+			"point": [
+				-1.32602214813232,
+				-0.0951296761631966,
+				0.0
+			],
+			"tick": 8800,
+			"tool": "disturb"
+		},
+		{
+			"accepted_by_living": true,
+			"accepted_by_runtime": true,
+			"point": [
+				4.4352011680603,
+				-1.97924768924713,
+				0.0
+			],
+			"tick": 9200,
+			"tool": "carve"
+		},
+		{
+			"accepted_by_living": true,
+			"accepted_by_runtime": true,
+			"point": [
+				0.183119654655457,
+				-2.27139329910278,
+				0.0
+			],
+			"tick": 9600,
+			"tool": "plant"
+		},
+		{
+			"accepted_by_living": true,
+			"accepted_by_runtime": true,
+			"point": [
+				-4.48238945007324,
+				-0.736584603786469,
+				0.0
+			],
+			"tick": 10000,
+			"tool": "resource"
+		},
+		{
+			"accepted_by_living": true,
+			"accepted_by_runtime": true,
+			"point": [
+				0.971942722797394,
+				1.39068281650543,
+				0.0
+			],
+			"tick": 10400,
+			"tool": "disturb"
+		},
+		{
+			"accepted_by_living": true,
+			"accepted_by_runtime": true,
+			"point": [
+				4.23193025588989,
+				2.39937949180603,
+				0.0
+			],
+			"tick": 10800,
+			"tool": "carve"
+		},
+		{
+			"accepted_by_living": true,
+			"accepted_by_runtime": true,
+			"point": [
+				-2.06246447563171,
+				1.47817838191986,
+				0.0
+			],
+			"tick": 11200,
+			"tool": "plant"
+		},
+		{
+			"accepted_by_living": true,
+			"accepted_by_runtime": true,
+			"point": [
+				-3.70045590400696,
+				-0.631968915462494,
+				0.0
+			],
+			"tick": 11600,
+			"tool": "resource"
+		},
+		{
+			"accepted_by_living": true,
+			"accepted_by_runtime": true,
+			"point": [
+				3.01603126525879,
+				-2.23380327224731,
+				0.0
+			],
+			"tick": 12000,
+			"tool": "disturb"
+		},
+		{
+			"accepted_by_living": true,
+			"accepted_by_runtime": true,
+			"point": [
+				2.92325782775879,
+				-2.03891825675964,
+				0.0
+			],
+			"tick": 12400,
+			"tool": "carve"
+		},
+		{
+			"accepted_by_living": true,
+			"accepted_by_runtime": true,
+			"point": [
+				-3.76932263374329,
+				-0.204065814614296,
+				0.0
+			],
+			"tick": 12800,
+			"tool": "plant"
+		},
+		{
+			"accepted_by_living": true,
+			"accepted_by_runtime": true,
+			"point": [
+				-1.95194494724274,
+				1.79492318630219,
+				0.0
+			],
+			"tick": 13200,
+			"tool": "resource"
+		},
+		{
+			"accepted_by_living": true,
+			"accepted_by_runtime": true,
+			"point": [
+				4.27231740951538,
+				2.3501980304718,
+				0.0
+			],
+			"tick": 13600,
+			"tool": "disturb"
+		},
+		{
+			"accepted_by_living": true,
+			"accepted_by_runtime": true,
+			"point": [
+				0.85101580619812,
+				1.0151332616806,
+				0.0
+			],
+			"tick": 14000,
+			"tool": "carve"
+		},
+		{
+			"accepted_by_living": true,
+			"accepted_by_runtime": true,
+			"point": [
+				-4.491614818573,
+				-1.13643574714661,
+				0.0
+			],
+			"tick": 14400,
+			"tool": "plant"
+		},
+		{
+			"accepted_by_living": true,
+			"accepted_by_runtime": true,
+			"point": [
+				0.306423872709274,
+				-2.37393307685852,
+				0.0
+			],
+			"tick": 14800,
+			"tool": "resource"
+		},
+		{
+			"accepted_by_living": true,
+			"accepted_by_runtime": true,
+			"point": [
+				4.41265249252319,
+				-1.70199990272522,
+				0.0
+			],
+			"tick": 15200,
+			"tool": "disturb"
+		},
+		{
+			"accepted_by_living": true,
+			"accepted_by_runtime": true,
+			"point": [
+				-1.44351589679718,
+				0.338906198740005,
+				0.0
+			],
+			"tick": 15600,
+			"tool": "carve"
+		},
+		{
+			"accepted_by_living": true,
+			"accepted_by_runtime": true,
+			"point": [
+				-4.04067468643188,
+				2.10721921920776,
+				0.0
+			],
+			"tick": 16000,
+			"tool": "plant"
+		},
+		{
+			"accepted_by_living": true,
+			"accepted_by_runtime": true,
+			"point": [
+				2.48475313186646,
+				2.18062829971313,
+				0.0
+			],
+			"tick": 16400,
+			"tool": "resource"
+		},
+		{
+			"accepted_by_living": true,
+			"accepted_by_runtime": true,
+			"point": [
+				3.40038108825684,
+				0.500088214874268,
+				0.0
+			],
+			"tick": 16800,
+			"tool": "disturb"
+		},
+		{
+			"accepted_by_living": true,
+			"accepted_by_runtime": true,
+			"point": [
+				-3.3609938621521,
+				-1.58268892765045,
+				0.0
+			],
+			"tick": 17200,
+			"tool": "carve"
+		},
+		{
+			"accepted_by_living": true,
+			"accepted_by_runtime": true,
+			"point": [
+				-2.53428983688354,
+				-2.39245867729187,
+				0.0
+			],
+			"tick": 17600,
+			"tool": "plant"
+		}
+	],
+	"headless": true,
+	"invalid_state_samples": 0,
+	"living_accepted_gestures": {
+		"carve": 11,
+		"disturb": 11,
+		"plant": 12,
+		"resource": 11
+	},
+	"measured_loop_wall_seconds": 79.859691,
+	"memory_scope": "Fixed-capacity state and persistent render resources are checked. Sampled Godot allocations are not process RSS or GPU VRAM.",
+	"memory_tail": {
+		"engine_static_delta_bytes": 170520,
+		"engine_static_max_bytes": 129721006,
+		"engine_static_min_bytes": 129548482,
+		"engine_static_span_bytes": 172524,
+		"first_tick": 14700,
+		"last_tick": 18000,
+		"object_max": 6188,
+		"object_min": 6188,
+		"samples": 12,
+		"scope": "Godot tracked static allocations and objects; not process RSS or GPU VRAM. Diagnostic tail, not a constant-memory claim."
+	},
+	"metrics_after": {
+		"active": true,
+		"authored_points": 45,
+		"field": {
+			"advance_cpu_usec": 87,
+			"depth_copy": false,
+			"disturbances": 0,
+			"disturbances_total": 22,
+			"draw_calls_estimate": 1,
+			"elapsed": 610.000000000103,
+			"geometry_builds": 1,
+			"geometry_upload_bytes_estimate": 974356,
+			"kind": 1,
+			"line_count": 128,
+			"materials": 2,
+			"model": "bounded artistic analytic weather; not numerical fluid transport",
+			"name": "Atmospheric River",
+			"persistent_meshes": 2,
+			"screen_copy": false,
+			"segments": 96,
+			"state_digest": "2eb63ee5853f619f74372d12b9d7318c785b13c62458855f4c65597d1ee371b6",
+			"tier": 1,
+			"transport_time": 1292.65398317484,
+			"triangles": 32768,
+			"uniform_writes": 194144,
+			"vertices": 29057,
+			"visible": true
+		},
+		"gestures": 45,
+		"history_scope": "Authored gestures restart on recall/undo. Irreversible histories freeze under reverse.",
+		"id": "luminous_estuary",
+		"living": {
+			"authored_operations": 45,
+			"canopies": 0,
+			"depth_copy": false,
+			"draw_passes": 4,
+			"dropped_steps": 0,
+			"geometry_builds": 3,
+			"grid_cells": 1024,
+			"instance_capacity": 4480,
+			"instance_custom_writes": 1737327,
+			"instance_transform_writes": 1423936,
+			"instance_uploads": 6146,
+			"last_step_usec": 3625,
+			"last_upload_usec": 5,
+			"mode": "colony_front",
+			"numerical_ticks": 18480,
+			"observation": {
+				"deposition": 0.00495686366439662,
+				"excitation": 0.0,
+				"growth": 0.0,
+				"resource": 0.43953192079789
+			},
+			"peak_step_usec": 71838,
+			"procedural": true,
+			"reverse": "stateful living history freezes; authored reset is supported",
+			"screen_copy": false,
+			"segments": 0,
+			"state_texture_bytes": 16384,
+			"stems": 0,
+			"texture_uploads": 6146,
+			"tier": 1,
+			"transport_steps": 3050,
+			"upload_bytes": 196842224,
+			"world": {
+				"births": 375,
+				"consumed": 1335.1070024072,
+				"deaths": 411,
+				"energy_mean": 0.0,
+				"events": 0,
+				"excited_count": 0,
+				"family_counts": {},
+				"field_us": 2247,
+				"growth_us": 0,
+				"lineages": 0,
+				"population": 0,
+				"queries": 0,
+				"resource_mean": 0.43953192079789,
+				"segments": 0,
+				"signal_mean": 0.0000272000516293662,
+				"step_us": 2256,
+				"synchrony": 0.0,
+				"tick": 18480
+			}
+		},
+		"optical": {
+			"depth_copy": true,
+			"disturbances": 0,
+			"dropped_steps": 0,
+			"enabled": true,
+			"field_samples": 3513600,
+			"film": true,
+			"fixed_steps": 6100,
+			"geometry_builds": 1,
+			"grid_cells": 576,
+			"history_mean": 0.0678754409985328,
+			"history_peak": 0.104209942570015,
+			"layers": 1,
+			"mesh_triangles": 5120,
+			"mesh_vertices": 2665,
+			"optics": "artistic RGB bands; analytic illumination and Snell environment direction",
+			"raymarch_steps": 28,
+			"reverse_history": "freeze",
+			"screen_copy": false,
+			"texture_upload_bytes": 70283520,
+			"texture_uploads": 12202,
+			"tier": 1,
+			"uniform_writes": 114386,
+			"update_peak_usec": 53175,
+			"update_usec": 2676,
+			"visible_in_tree": true,
+			"volume": true,
+			"volume_model": "bounded analytic density; opaque-depth clipping; no multi-hit transparent transport",
+			"volume_proxy_count": 1
+		},
+		"provenance": "Synthetic fields; donor ecology with explicit weather/deposition adapter; artistic optical mapping.",
+		"reverse_freezes_history": false,
+		"schema": "xenovection.phenomena.v1",
+		"step_cpu": {
+			"field": {
+				"p50_usec": 20,
+				"p95_usec": 28,
+				"samples": 240
+			},
+			"living": {
+				"p50_usec": 68,
+				"p95_usec": 3520,
+				"samples": 240
+			},
+			"optical": {
+				"p50_usec": 24,
+				"p95_usec": 3365,
+				"samples": 240
+			}
+		},
+		"stroke_active": false,
+		"ticks": 18300,
+		"tier": 1,
+		"visible": true
+	},
+	"metrics_before": {
+		"active": true,
+		"authored_points": 0,
+		"field": {
+			"advance_cpu_usec": 20,
+			"depth_copy": false,
+			"disturbances": 0,
+			"disturbances_total": 0,
+			"draw_calls_estimate": 1,
+			"elapsed": 9.99999999999998,
+			"geometry_builds": 1,
+			"geometry_upload_bytes_estimate": 974356,
+			"kind": 1,
+			"line_count": 128,
+			"materials": 2,
+			"model": "bounded artistic analytic weather; not numerical fluid transport",
+			"name": "Atmospheric River",
+			"persistent_meshes": 2,
+			"screen_copy": false,
+			"segments": 96,
+			"state_digest": "baac38d8df0f387113bea3c6e82ea6009c721438a6e1a38a3a2419bc63d9f882",
+			"tier": 1,
+			"transport_time": 20.6539831748156,
+			"triangles": 32768,
+			"uniform_writes": 2448,
+			"vertices": 29057,
+			"visible": true
+		},
+		"gestures": 0,
+		"history_scope": "Authored gestures restart on recall/undo. Irreversible histories freeze under reverse.",
+		"id": "luminous_estuary",
+		"living": {
+			"authored_operations": 0,
+			"canopies": 125,
+			"depth_copy": false,
+			"draw_passes": 4,
+			"dropped_steps": 0,
+			"geometry_builds": 3,
+			"grid_cells": 1024,
+			"instance_capacity": 4480,
+			"instance_custom_writes": 172878,
+			"instance_transform_writes": 126283,
+			"instance_uploads": 101,
+			"last_step_usec": 6832,
+			"last_upload_usec": 7046,
+			"mode": "colony_front",
+			"numerical_ticks": 480,
+			"observation": {
+				"deposition": 0.486868945083415,
+				"excitation": 0.0,
+				"growth": 1.0,
+				"resource": 0.350388984716119
+			},
+			"peak_step_usec": 18766,
+			"procedural": true,
+			"reverse": "stateful living history freezes; authored reset is supported",
+			"screen_copy": false,
+			"segments": 2568,
+			"state_texture_bytes": 16384,
+			"stems": 125,
+			"texture_uploads": 101,
+			"tier": 1,
+			"transport_steps": 50,
+			"upload_bytes": 10482416,
+			"world": {
+				"births": 89,
+				"consumed": 298.342513449902,
+				"deaths": 0,
+				"energy_mean": 0.700156087778993,
+				"events": 856,
+				"excited_count": 0,
+				"family_counts": {
+					"0": 37,
+					"1": 45,
+					"2": 43
+				},
+				"field_us": 941,
+				"growth_us": 253,
+				"lineages": 36,
+				"population": 125,
+				"queries": 1300,
+				"resource_mean": 0.350388984716119,
+				"segments": 1584,
+				"signal_mean": 0.123568139932217,
+				"step_us": 4287,
+				"synchrony": 0.110969879150391,
+				"tick": 480
+			}
+		},
+		"optical": {
+			"depth_copy": true,
+			"disturbances": 0,
+			"dropped_steps": 0,
+			"enabled": true,
+			"field_samples": 57600,
+			"film": true,
+			"fixed_steps": 100,
+			"geometry_builds": 1,
+			"grid_cells": 576,
+			"history_mean": 0.301385799908208,
+			"history_peak": 0.880765172454343,
+			"layers": 1,
+			"mesh_triangles": 5120,
+			"mesh_vertices": 2665,
+			"optics": "artistic RGB bands; analytic illumination and Snell environment direction",
+			"raymarch_steps": 28,
+			"reverse_history": "freeze",
+			"screen_copy": false,
+			"texture_upload_bytes": 1163520,
+			"texture_uploads": 202,
+			"tier": 1,
+			"uniform_writes": 1917,
+			"update_peak_usec": 13060,
+			"update_usec": 2698,
+			"visible_in_tree": true,
+			"volume": true,
+			"volume_model": "bounded analytic density; opaque-depth clipping; no multi-hit transparent transport",
+			"volume_proxy_count": 1
+		},
+		"provenance": "Synthetic fields; donor ecology with explicit weather/deposition adapter; artistic optical mapping.",
+		"reverse_freezes_history": false,
+		"schema": "xenovection.phenomena.v1",
+		"step_cpu": {
+			"field": {
+				"p50_usec": 23,
+				"p95_usec": 58,
+				"samples": 240
+			},
+			"living": {
+				"p50_usec": 2929,
+				"p95_usec": 12919,
+				"samples": 240
+			},
+			"optical": {
+				"p50_usec": 44,
+				"p95_usec": 3499,
+				"samples": 240
+			}
+		},
+		"stroke_active": false,
+		"ticks": 300,
+		"tier": 1,
+		"visible": true
+	},
+	"numerical_hz": 30,
+	"peak_sampled_population": 125,
+	"peak_sampled_segments": 1584,
+	"physical_owner_acceptance": false,
+	"preset_id": "phenomena.luminous_estuary",
+	"resource_identity_changes": 0,
+	"samples": [
+		{
+			"digests": {
+				"field": "baac38d8df0f387113bea3c6e82ea6009c721438a6e1a38a3a2419bc63d9f882",
+				"living": "b50b8234f49048881d8bf032ee080d8df1447448f28be90ccf685e9860ba6862",
+				"optical": "22e20c78e7b9d2271497243bf96f5279d2f4edf314ad72c21ed1d9a089b1e3c8"
+			},
+			"engine_static_bytes": 128661218,
+			"living_deposition": 0.486868945083415,
+			"objects": 6188,
+			"optical_deposition": 0.301385799908208,
+			"population": 125,
+			"resources": 59,
+			"simulated_seconds": 0.0,
+			"tick": 0,
+			"world_history": 16
+		},
+		{
+			"digests": {
+				"field": "b11a81ec4f6b2bb6bfc7674b3675023826135b862e681c7c862dac8c5e4cba3f",
+				"living": "9f41aa21ae6b16c95742cc07d8294be2e7851d5e3241679d49a73248b9c37f29",
+				"optical": "1e3cde0ee39cece3892759f4700da282ab2fcf75ef6150ca2b7ee80664fd23f2"
+			},
+			"engine_static_bytes": 128631838,
+			"living_deposition": 0.505339027898344,
+			"objects": 6188,
+			"optical_deposition": 0.376336734569428,
+			"population": 106,
+			"resources": 59,
+			"simulated_seconds": 10.0,
+			"tick": 300,
+			"world_history": 26
+		},
+		{
+			"digests": {
+				"field": "d92090e7dbbf4eca7856d49fe44970ba4eb1643a399846df9e612ce6e0cdc685",
+				"living": "dbcd8a2ab64d79714e0b9ae1c76840275f108f66f6a560972ec7ccafb7fb91b1",
+				"optical": "7c22197694347ec8e6dc1dad59a24c4f1db55b6a9290325452ee9762a4325455"
+			},
+			"engine_static_bytes": 128411630,
+			"living_deposition": 0.230699608817531,
+			"objects": 6188,
+			"optical_deposition": 0.567369476242076,
+			"population": 4,
+			"resources": 59,
+			"simulated_seconds": 20.0,
+			"tick": 600,
+			"world_history": 36
+		},
+		{
+			"digests": {
+				"field": "e8cedccc89fb84fa94b107df72719764c86324d96e88066dcb8184b8a5d480ae",
+				"living": "e3c14c50b1aac52b909e7f80aa3e36201a35762e59a17f012a893b68e0a0443c",
+				"optical": "9c0bdb4a251deefd4c51f3114ddc60976898f0da26cbef6f16cbd7185a1cfd39"
+			},
+			"engine_static_bytes": 128457562,
+			"living_deposition": 0.115280552077621,
+			"objects": 6188,
+			"optical_deposition": 0.46117951786204,
+			"population": 10,
+			"resources": 59,
+			"simulated_seconds": 30.0,
+			"tick": 900,
+			"world_history": 46
+		},
+		{
+			"digests": {
+				"field": "a7d32b6a75060449ebc1c949617d34ced2c4cffae9dd67c703491f0770a7e920",
+				"living": "3f7dfdb8b904b416f11c6875db21e177f2b442fb637759c7510faad4fef18f61",
+				"optical": "6992dcc014abfcf60e3c9904ee53c4782cc8324a301c5112589ef266ca5241b5"
+			},
+			"engine_static_bytes": 128529374,
+			"living_deposition": 0.113579506370797,
+			"objects": 6188,
+			"optical_deposition": 0.554552522204109,
+			"population": 30,
+			"resources": 59,
+			"simulated_seconds": 40.0,
+			"tick": 1200,
+			"world_history": 56
+		},
+		{
+			"digests": {
+				"field": "1655a4d6aa33e56f5fb26feae2a3a7c647a23f2070f0ccc5f26fb038e7a6a642",
+				"living": "5ba3bdb667de325ff507f22f2fbc249340455d777ade2801f9f6e1e77a3c17e3",
+				"optical": "c4fda75c2f7869c51045e29447308d6fdd8c6d907f40d94592a0427174c9017a"
+			},
+			"engine_static_bytes": 128624990,
+			"living_deposition": 0.142362146215621,
+			"objects": 6188,
+			"optical_deposition": 0.469200645872028,
+			"population": 57,
+			"resources": 59,
+			"simulated_seconds": 50.0,
+			"tick": 1500,
+			"world_history": 66
+		},
+		{
+			"digests": {
+				"field": "582e8d74e24dbe37d5cf995c0cae25702d41e661d8b17154370624b487d4bc89",
+				"living": "13bbc24f66e4f55401126e4ee9d617a09f9c0429a0605f2fc28d9df794d65d27",
+				"optical": "0a0234ecb6312fc806b7c8d4efe00aeb7f536fa298f0da95ff189ae3331a99fa"
+			},
+			"engine_static_bytes": 128547126,
+			"living_deposition": 0.0932788926297885,
+			"objects": 6188,
+			"optical_deposition": 0.50061827455555,
+			"population": 9,
+			"resources": 59,
+			"simulated_seconds": 60.0,
+			"tick": 1800,
+			"world_history": 76
+		},
+		{
+			"digests": {
+				"field": "85e2ec2d2ed00e6b74564148c76ce173a39c70dceb879177b60bcda7129afaa0",
+				"living": "d41a6ad112972e5098bd7d7a9d43f23a5c5b77b819ed31ce7fb2f161a8a2b777",
+				"optical": "cae38bd9910908aa128215c54befce472667666855598bbaf73ff384fe04f218"
+			},
+			"engine_static_bytes": 128590494,
+			"living_deposition": 0.082285207004352,
+			"objects": 6188,
+			"optical_deposition": 0.615608973812444,
+			"population": 13,
+			"resources": 59,
+			"simulated_seconds": 70.0,
+			"tick": 2100,
+			"world_history": 86
+		},
+		{
+			"digests": {
+				"field": "1aa41d007bbf2c7a5080e946b38fcbea2d524650c5a7644160d2e1bb7e86c737",
+				"living": "5d9223bd033a4d998ca8544ffe33efaf2d04d8ed1bbe82aa9ec9d5f8e3bdfa5f",
+				"optical": "3747d179f2dcd38bc4926c2716e70818e311e299ef4ee40760016c860d3fa480"
+			},
+			"engine_static_bytes": 128664070,
+			"living_deposition": 0.13827831846015,
+			"objects": 6188,
+			"optical_deposition": 0.478936342861939,
+			"population": 32,
+			"resources": 59,
+			"simulated_seconds": 80.0,
+			"tick": 2400,
+			"world_history": 96
+		},
+		{
+			"digests": {
+				"field": "aef80bc757bd81dad890c6233ccf59fc4e1b057cf2871719777fc444d7723b3b",
+				"living": "695180814172f63854763291b312036d7a1e17f5b7da3d7fef7f4f6f5119ba15",
+				"optical": "78728f95b770d5e2bd55b3715258628d0c7055f22828a3197aa9db464b7e6dbe"
+			},
+			"engine_static_bytes": 128736738,
+			"living_deposition": 0.195368630111481,
+			"objects": 6188,
+			"optical_deposition": 0.777018056555435,
+			"population": 46,
+			"resources": 59,
+			"simulated_seconds": 90.0,
+			"tick": 2700,
+			"world_history": 106
+		},
+		{
+			"digests": {
+				"field": "a21e4ff56e15f424f5433f318fb7fdf50edbd28627b202a8f4470775ea028427",
+				"living": "aef733328c5020370965be973fd6a2e3f2749bbbff92f11b44f79bd97b3b057b",
+				"optical": "7d33c188964c4bdc5630d706791bc28e3e5c6d0db7cc896fdfdedc12684149f3"
+			},
+			"engine_static_bytes": 128672238,
+			"living_deposition": 0.11715009816231,
+			"objects": 6188,
+			"optical_deposition": 0.979678313546331,
+			"population": 6,
+			"resources": 59,
+			"simulated_seconds": 100.0,
+			"tick": 3000,
+			"world_history": 116
+		},
+		{
+			"digests": {
+				"field": "1f30ce8ba80f106ab1a7462344762c949c1a8c4b7e97fe2ff810b2116fe19980",
+				"living": "2f97602727c42a1b8de47fbd6c771b9981ac0df4d4cc751d857154b557325891",
+				"optical": "67d7cea7cc9876bf47a45d1e98630e99b6ea5c89ca7eb68bb4dee9c9c4c034b6"
+			},
+			"engine_static_bytes": 128705934,
+			"living_deposition": 0.0697317880314827,
+			"objects": 6188,
+			"optical_deposition": 0.943834329198199,
+			"population": 6,
+			"resources": 59,
+			"simulated_seconds": 110.0,
+			"tick": 3300,
+			"world_history": 126
+		},
+		{
+			"digests": {
+				"field": "e747142978dedd98afbbf6a0654cd4ce0946fe8de35598b42ed12e1d9c77d6d5",
+				"living": "0c0aa927b7fa0d974735bb934d257102505b7410d77833b9f8d563edd7e69ff8",
+				"optical": "f4aec078241ae7352801e90da6574063bf029a15b4ce22de1a8e6b3e8262f2db"
+			},
+			"engine_static_bytes": 128746350,
+			"living_deposition": 0.0797368212010301,
+			"objects": 6188,
+			"optical_deposition": 0.794243462130367,
+			"population": 12,
+			"resources": 59,
+			"simulated_seconds": 120.0,
+			"tick": 3600,
+			"world_history": 136
+		},
+		{
+			"digests": {
+				"field": "e030ca071c5e4d60d5c8a7f73201d5a94f3019a16ad56f3a88d5404a42c085cb",
+				"living": "3d36b76c4c9fcfc745c60af1e9621a2e5c427847ca7ec01f3cf0bcc2a4ee0df4",
+				"optical": "2bd547eca8e0da009c91f644b6815bc4b4307f567c94a1495a41fe9929aa0bb8"
+			},
+			"engine_static_bytes": 128802206,
+			"living_deposition": 0.0903481039142216,
+			"objects": 6188,
+			"optical_deposition": 0.831518291497273,
+			"population": 19,
+			"resources": 59,
+			"simulated_seconds": 130.0,
+			"tick": 3900,
+			"world_history": 146
+		},
+		{
+			"digests": {
+				"field": "5faf7d6186597f4293c55a968c5e5ad64003fa2aad53139b4d4028857f6f47ba",
+				"living": "143703f2c2d7ef3086683a74ae9aa89fb70c220d709df6dda8923e8f26fcaeaa",
+				"optical": "3544e32d1239adffc7830a94de9130d8847b6fbf7630c715ffa6f7424b394d2f"
+			},
+			"engine_static_bytes": 128799822,
+			"living_deposition": 0.0574007628061904,
+			"objects": 6188,
+			"optical_deposition": 0.97351592248208,
+			"population": 3,
+			"resources": 59,
+			"simulated_seconds": 140.0,
+			"tick": 4200,
+			"world_history": 156
+		},
+		{
+			"digests": {
+				"field": "cbc0c703f14f7e1ce18a5bb27836234ada51e6e41fa049b5b6f620a9731b025a",
+				"living": "a66a76af3f6c137cc127a3a1a9bae2f59c857fd302764509d499319700485f0c",
+				"optical": "d7045e4d3a8d4abcc02301d226cbadb3d3d82389f3d340c433f7a92f98f15b07"
+			},
+			"engine_static_bytes": 128832138,
+			"living_deposition": 0.0245921154349092,
+			"objects": 6188,
+			"optical_deposition": 0.94598030253116,
+			"population": 1,
+			"resources": 59,
+			"simulated_seconds": 150.0,
+			"tick": 4500,
+			"world_history": 166
+		},
+		{
+			"digests": {
+				"field": "b8f08432437adbb29c763827d5c2545b07c5559363bddd2f686a9368d84a6f63",
+				"living": "06f421bb8bf6a29de21d941a4f3934bdbd93b2175f9793a3a15b96da9085c43d",
+				"optical": "110eb604f8ff91f4b7dec3d28a39410abeb8c5e8f941b9c64ed189895ca9e2ea"
+			},
+			"engine_static_bytes": 128858390,
+			"living_deposition": 0.0149718603917378,
+			"objects": 6188,
+			"optical_deposition": 0.842268409277521,
+			"population": 2,
+			"resources": 59,
+			"simulated_seconds": 160.0,
+			"tick": 4800,
+			"world_history": 176
+		},
+		{
+			"digests": {
+				"field": "7cbcf0c3e13a2401e9c36052303c3388fe26469834836a87d90f6e58ceaebc79",
+				"living": "3dd304f80831af7f28effd2d21076bb69b827c27d2ab0168ff63dc96db6f887c",
+				"optical": "4fb5a490c69d55b0bdc45de1d16dc8d3843a3f0c1e903a05e20eded86c78cd24"
+			},
+			"engine_static_bytes": 128922110,
+			"living_deposition": 0.0476020499393847,
+			"objects": 6188,
+			"optical_deposition": 0.717292921350374,
+			"population": 12,
+			"resources": 59,
+			"simulated_seconds": 170.0,
+			"tick": 5100,
+			"world_history": 186
+		},
+		{
+			"digests": {
+				"field": "2b1713205e6cabc329adad1c78f02e0e8dec673f663a73dd2578de3917e95361",
+				"living": "dd4892bdab429c6dd7a55e015e4f6dfb7b4c720833c461bdab909b2f20c2e3d4",
+				"optical": "e7d1162d24e66c5935b618a6510a5fb5306f986fc46f45259538219fbf222262"
+			},
+			"engine_static_bytes": 128962790,
+			"living_deposition": 0.053926663360306,
+			"objects": 6188,
+			"optical_deposition": 0.679519308221052,
+			"population": 13,
+			"resources": 59,
+			"simulated_seconds": 180.0,
+			"tick": 5400,
+			"world_history": 196
+		},
+		{
+			"digests": {
+				"field": "fcd89e1b964299d7c679c0a83776b1ef3a69947f428b5a855a8adf2dae19380d",
+				"living": "5da408898acf8893d3bd5f8351db6a5c8e691f07fcc3472fa0b67b4c5a13ea4d",
+				"optical": "3892ea5225a5d49a32fa1c14681b9a6552cf3137595e9a677439e2615b601174"
+			},
+			"engine_static_bytes": 128981770,
+			"living_deposition": 0.0335056751503755,
+			"objects": 6188,
+			"optical_deposition": 0.705139972503798,
+			"population": 4,
+			"resources": 59,
+			"simulated_seconds": 190.0,
+			"tick": 5700,
+			"world_history": 206
+		},
+		{
+			"digests": {
+				"field": "b496488849a91edc5d0346d07a7f6e396ed8aa930b09048ab8f03d1f0d60ef6f",
+				"living": "f83c2abbbf3869239baf2cf293123f2aca93429993fa77e8894b9ed571138469",
+				"optical": "24d65c2e5754e9da2d7857eb3f9b9629ba653caf19db3f62d11e5eda0e049155"
+			},
+			"engine_static_bytes": 129037426,
+			"living_deposition": 0.0583019748048705,
+			"objects": 6188,
+			"optical_deposition": 0.668493053263876,
+			"population": 16,
+			"resources": 59,
+			"simulated_seconds": 200.0,
+			"tick": 6000,
+			"world_history": 216
+		},
+		{
+			"digests": {
+				"field": "992f512444ec8a4b4673635c475bff930963c043b7ea0ce988ad1396af239af9",
+				"living": "7b2606b6aece618523e2010fc4f60c8e2ca6d2afa3a97443f819c426cef29fee",
+				"optical": "dd39222d59d7f6c1ba942c3352526fe67070092aa7934476a7701027c6bf17fa"
+			},
+			"engine_static_bytes": 129124238,
+			"living_deposition": 0.0949366968008697,
+			"objects": 6188,
+			"optical_deposition": 0.659381835680717,
+			"population": 35,
+			"resources": 59,
+			"simulated_seconds": 210.0,
+			"tick": 6300,
+			"world_history": 226
+		},
+		{
+			"digests": {
+				"field": "e02f32059252827d910e025d28c85628531861cab7cd1259860b8bff6acb387e",
+				"living": "dcfb962d9fc8006a036a42a6dff51b28cab96381b300a9fdd2be6f11f7209117",
+				"optical": "b88d616122f0ea9a2295910859d49f10092df957d6b3fbf432c5cea417fb9eaf"
+			},
+			"engine_static_bytes": 129118526,
+			"living_deposition": 0.101189257554367,
+			"objects": 6188,
+			"optical_deposition": 0.776882581608712,
+			"population": 15,
+			"resources": 59,
+			"simulated_seconds": 220.0,
+			"tick": 6600,
+			"world_history": 236
+		},
+		{
+			"digests": {
+				"field": "212bd2f76c107af991aea59b3c22165a3ba4c346a64063ff54b8536e003a248b",
+				"living": "9bde9ac44761b8c49add90a2ec4b5f26d54faeb68c4d8b77895f3d3b700aa696",
+				"optical": "e31950bc7f51f6b8b75cf3db643b3e0d8d2c02db646eb58e8ac60ae890bcad08"
+			},
+			"engine_static_bytes": 129109810,
+			"living_deposition": 0.0431767842189777,
+			"objects": 6188,
+			"optical_deposition": 0.969526799102034,
+			"population": 1,
+			"resources": 59,
+			"simulated_seconds": 230.0,
+			"tick": 6900,
+			"world_history": 240
+		},
+		{
+			"digests": {
+				"field": "d88841283ee785f88c6c0d552d4becf068d14cbab978948f0790ebd88c7092c3",
+				"living": "ec8f06726357d802d281437e1ffa9f897b0ac76ef2c89d2dc478337691078fa3",
+				"optical": "b0dc97ad99dfd6583b1523d79e7863e07867f6e528de953580e424f04540b295"
+			},
+			"engine_static_bytes": 129111046,
+			"living_deposition": 0.0218489886649938,
+			"objects": 6188,
+			"optical_deposition": 0.927947286664609,
+			"population": 1,
+			"resources": 59,
+			"simulated_seconds": 240.0,
+			"tick": 7200,
+			"world_history": 240
+		},
+		{
+			"digests": {
+				"field": "a42ca093966d2465d6e35b4b23eb938397cf5f10c37bd6a03d23b41d4e344166",
+				"living": "cbf8b26168414f7be2c45a808f329c9bde4bfbe76682fb04661681e7dad0945c",
+				"optical": "4e510b77849957cb6cc7320fa03e0c2c418ce5009d057d8106c2938998f93739"
+			},
+			"engine_static_bytes": 129133506,
+			"living_deposition": 0.0180823385632731,
+			"objects": 6188,
+			"optical_deposition": 0.833905865015633,
+			"population": 2,
+			"resources": 59,
+			"simulated_seconds": 250.0,
+			"tick": 7500,
+			"world_history": 240
+		},
+		{
+			"digests": {
+				"field": "0c2274969c7770b0e611055e08b3014b31fa795e1769ce860769813141b7883b",
+				"living": "4c1186b24442e2edff09aa62571f3eaf0562ff3499db21d5f79fe7728ec1ab47",
+				"optical": "47fe34de54d1a6bcf8ae5eb9700315e6a618d4b954fa0edbf96ef340dc925e3b"
+			},
+			"engine_static_bytes": 129160478,
+			"living_deposition": 0.0175336360482509,
+			"objects": 6188,
+			"optical_deposition": 0.676483438028785,
+			"population": 5,
+			"resources": 59,
+			"simulated_seconds": 260.0,
+			"tick": 7800,
+			"world_history": 240
+		},
+		{
+			"digests": {
+				"field": "bf7e46624a865f2456d061d90a0dae0dcbaa991e6912a9468a0f10b3f4f52d2c",
+				"living": "60f3e642e06ee034328010e0b3610b4fb0b6bc0ab6aba5c9d0fdad02c2a793b4",
+				"optical": "8bcabca5e3241695f9e39724843f1b060c1dfa8d9be6e7bfea59c07a78569496"
+			},
+			"engine_static_bytes": 129172346,
+			"living_deposition": 0.0120842091849175,
+			"objects": 6188,
+			"optical_deposition": 0.532823307307066,
+			"population": 2,
+			"resources": 59,
+			"simulated_seconds": 270.0,
+			"tick": 8100,
+			"world_history": 240
+		},
+		{
+			"digests": {
+				"field": "8014c503982f4338afe7c421e0244011bb2196cb8b1b98af7332e9929516f305",
+				"living": "ee7f3be758a3da8aafcdc2c297fa465997ca6e35401fd30c8aa87ac9d1260417",
+				"optical": "298faba19a0e5bf2052bd737d12b97bf55b636c96ea742afec871d4130734338"
+			},
+			"engine_static_bytes": 129174834,
+			"living_deposition": 0.0136647172050881,
+			"objects": 6188,
+			"optical_deposition": 0.420529725289494,
+			"population": 2,
+			"resources": 59,
+			"simulated_seconds": 280.0,
+			"tick": 8400,
+			"world_history": 240
+		},
+		{
+			"digests": {
+				"field": "9d5994e8178824cc8020a752c9fe1211e288f1db3993e8cb4f52f945622460f9",
+				"living": "ad3692990ec57a009c0748899862762bae9c26a96a3a7adbd72f92131e3c8f69",
+				"optical": "53039dd9e9e91578ae1f6213418516c581b5c8ca5cd7094d81d15c2e9fa227b4"
+			},
+			"engine_static_bytes": 129202822,
+			"living_deposition": 0.0270181138256292,
+			"objects": 6188,
+			"optical_deposition": 0.342411067822077,
+			"population": 4,
+			"resources": 59,
+			"simulated_seconds": 290.0,
+			"tick": 8700,
+			"world_history": 240
+		},
+		{
+			"digests": {
+				"field": "ceaf48141fae2186e82962925bf7deee9cededcbfa25b6b10830e68e7aa7f95d",
+				"living": "1dcfb0f4a87882f369cba9e7e7f9e75e100f9dfca983de8add6059efffb07ec4",
+				"optical": "d410a8c9af90327989ef878d5761282873f8cca189924410b7285ea8c3db6f49"
+			},
+			"engine_static_bytes": 129226842,
+			"living_deposition": 0.0305355006490038,
+			"objects": 6188,
+			"optical_deposition": 0.26531394948631,
+			"population": 5,
+			"resources": 59,
+			"simulated_seconds": 300.0,
+			"tick": 9000,
+			"world_history": 240
+		},
+		{
+			"digests": {
+				"field": "92b2d38751a02cfcca52642897d3fc3eabcc5679dc345191eca2854672bb6e70",
+				"living": "74ab31390f2eeaaab209502e15d65560232537fe783963b83547022eef44c0ff",
+				"optical": "ae9c48114774e10626a1c1735fb20197a6dead6113e003eb09f499fc2a663e72"
+			},
+			"engine_static_bytes": 129239314,
+			"living_deposition": 0.0193142285854064,
+			"objects": 6188,
+			"optical_deposition": 0.211233976662389,
+			"population": 1,
+			"resources": 59,
+			"simulated_seconds": 310.0,
+			"tick": 9300,
+			"world_history": 240
+		},
+		{
+			"digests": {
+				"field": "5db91fc4d4b67368397dcaa68d01ca7706944a57c80704555b349b04ef7a1529",
+				"living": "92994ab40107ce76f1e605add6c89789ac8a84279a9bad9fc50265be0768afa1",
+				"optical": "ee51ad7222a3a004faba19750848e7bfe197d1e3139181a066d0779912418cc5"
+			},
+			"engine_static_bytes": 129239130,
+			"living_deposition": 0.0114413152918343,
+			"objects": 6188,
+			"optical_deposition": 0.173055100365382,
+			"population": 1,
+			"resources": 59,
+			"simulated_seconds": 320.0,
+			"tick": 9600,
+			"world_history": 240
+		},
+		{
+			"digests": {
+				"field": "e537656b1fbdda1fc37fa964a7f2751a42565b5c1bad38df1765e737a0a6b039",
+				"living": "4983019048596776c4e23a39253495c2ddc5b4e864809d54f7192087afd599f5",
+				"optical": "30aace02961ee6a4a4dabb0755a351253b075139ae1558f7801554489034be27"
+			},
+			"engine_static_bytes": 129275322,
+			"living_deposition": 0.0372462455876749,
+			"objects": 6188,
+			"optical_deposition": 0.143131666030338,
+			"population": 6,
+			"resources": 59,
+			"simulated_seconds": 330.0,
+			"tick": 9900,
+			"world_history": 240
+		},
+		{
+			"digests": {
+				"field": "04c933f8704bdfa6db4d86acad7462e4b1e775b78808214d9231b709c8763b25",
+				"living": "884f4d73ea490e39a2f77e21a062fc09519612b700dcae71c95f8aa2df24c1e7",
+				"optical": "086a90d8000f4da42ac6360a3e2e940a21c41c2fa0061c982f40eb032fee5f78"
+			},
+			"engine_static_bytes": 129325730,
+			"living_deposition": 0.0533582325690174,
+			"objects": 6188,
+			"optical_deposition": 0.131516810587492,
+			"population": 18,
+			"resources": 59,
+			"simulated_seconds": 340.0,
+			"tick": 10200,
+			"world_history": 240
+		},
+		{
+			"digests": {
+				"field": "43d8edf4f397d920b9b5c5cf89455457ee710fdec9a93832d334f7de9bcf3a86",
+				"living": "bba6980b2d543754f8a91b92922fd8a8fbe37630482037a2dd0e2f8b9b092e8d",
+				"optical": "4c8ea0f7ed2d7d41e77e9a45fca40ffdda5e6690fc8442205d6a4e4f6ffc5eeb"
+			},
+			"engine_static_bytes": 129325642,
+			"living_deposition": 0.0490330377276643,
+			"objects": 6188,
+			"optical_deposition": 0.188889347137777,
+			"population": 7,
+			"resources": 59,
+			"simulated_seconds": 350.0,
+			"tick": 10500,
+			"world_history": 240
+		},
+		{
+			"digests": {
+				"field": "35ea3ab1259f404809f81cb7ad39fe37186dfded4c5ed852845ab67868cde300",
+				"living": "691400726620031621dbfdb5a28b28e012346594d2f1f4814230298154e4ccdf",
+				"optical": "f944ba0ded0c20a93c9e371d47b202c6214f9a78738eda4ffea7b2409283806e"
+			},
+			"engine_static_bytes": 129316630,
+			"living_deposition": 0.0285930975424641,
+			"objects": 6188,
+			"optical_deposition": 0.148628137348918,
+			"population": 3,
+			"resources": 59,
+			"simulated_seconds": 360.0,
+			"tick": 10800,
+			"world_history": 240
+		},
+		{
+			"digests": {
+				"field": "3212b69c57d73897dd7ea6764831761f5a83098cca4b207dbfa0cf1ffb67b1c6",
+				"living": "8c22f2698781fd442b523a79ebf338066e99bd52da4569c5ee0769a810ba22bf",
+				"optical": "12ce4b89197d4bc75a66d289776e9ad76253a4e176206cc6b1cb17927900b705"
+			},
+			"engine_static_bytes": 129353662,
+			"living_deposition": 0.0329630564552324,
+			"objects": 6188,
+			"optical_deposition": 0.118748474915704,
+			"population": 8,
+			"resources": 59,
+			"simulated_seconds": 370.0,
+			"tick": 11100,
+			"world_history": 240
+		},
+		{
+			"digests": {
+				"field": "526f530c3159378f484734d9c0df71294e8538331f93ad80a2b7af7b73bf6404",
+				"living": "dee1c1ce12e43f395df3aaa610b940230a840717d6e9fafba9599e2a0f3f5675",
+				"optical": "3c03e384eaa0557b3545c42b7e79dbdd764d77d882ca734a4a1601dcd3ef7a4b"
+			},
+			"engine_static_bytes": 129410606,
+			"living_deposition": 0.0682697535663993,
+			"objects": 6188,
+			"optical_deposition": 0.298559840014859,
+			"population": 22,
+			"resources": 59,
+			"simulated_seconds": 380.0,
+			"tick": 11400,
+			"world_history": 240
+		},
+		{
+			"digests": {
+				"field": "21fbc61c978dec6fc5c82b2b15151e42cd5c787d2817c7f4b3368f62210fc36d",
+				"living": "037903e4b6e8f00e9f4f77778167a56aca23c187864253628e02b8cd89982736",
+				"optical": "598651215fbeb1a746d5ebf5aa340d636d5e27e7d1623ff53949cdd34b5766b3"
+			},
+			"engine_static_bytes": 129400826,
+			"living_deposition": 0.0660461110093398,
+			"objects": 6188,
+			"optical_deposition": 0.939398836553751,
+			"population": 8,
+			"resources": 59,
+			"simulated_seconds": 390.0,
+			"tick": 11700,
+			"world_history": 240
+		},
+		{
+			"digests": {
+				"field": "7578f64bcc4cc4f097892370acd3ce30f7a5cfe6621a9f8fa4f355e4abee8c35",
+				"living": "dfde97f8e5bc883d936b32ee59a58dee3781e83f4506f1718f6379978bfdc313",
+				"optical": "d2d1b2dfd699efd27992b07234f0b92fac86563daf0187f04c6c9df02bf62858"
+			},
+			"engine_static_bytes": 129395818,
+			"living_deposition": 0.0348160953445516,
+			"objects": 6188,
+			"optical_deposition": 0.946409609425474,
+			"population": 5,
+			"resources": 59,
+			"simulated_seconds": 400.0,
+			"tick": 12000,
+			"world_history": 240
+		},
+		{
+			"digests": {
+				"field": "45b6aaa9395dd7bba3e5c7a97439891f2eca818f163f23bddce80dd16caa59ec",
+				"living": "d5971dbd0993a6002ed03fec6ceddde3191815ccb2fab73934b30249022fd08e",
+				"optical": "e0c2dbd2429868a1fbf6ed1aa1b45cdbfc7269209787cc820c8110847da07a6e"
+			},
+			"engine_static_bytes": 129444074,
+			"living_deposition": 0.0499541448365525,
+			"objects": 6188,
+			"optical_deposition": 0.921044337452646,
+			"population": 15,
+			"resources": 59,
+			"simulated_seconds": 410.0,
+			"tick": 12300,
+			"world_history": 240
+		},
+		{
+			"digests": {
+				"field": "afb7be31a049cca2520ae72c157de0e5f1647537cac7ec60d47e07e210e027b0",
+				"living": "527d29d527a91866cb2c4898181b71e37f0c7b5a63f156513cda02abb676f5a8",
+				"optical": "a4597dad780f7a3d54fb9a512c729ff04feadbdd477dcb47d803c125da3224b9"
+			},
+			"engine_static_bytes": 129466898,
+			"living_deposition": 0.0605523456131583,
+			"objects": 6188,
+			"optical_deposition": 0.918551112228428,
+			"population": 14,
+			"resources": 59,
+			"simulated_seconds": 420.0,
+			"tick": 12600,
+			"world_history": 240
+		},
+		{
+			"digests": {
+				"field": "56865a3f1b686c49b2f1b82a0fd55cb26f824a099efa96b6202eb8512737aa64",
+				"living": "3d2f0fae1a107aeaa46ab45a529f84fe8dcf4e7b8a8dd348a94e0e1d24358439",
+				"optical": "3b5dc5f7c989943ec149d5ba712068a5f4e04d3b92033b2bc9333753d0c47139"
+			},
+			"engine_static_bytes": 129463502,
+			"living_deposition": 0.0366815591269261,
+			"objects": 6188,
+			"optical_deposition": 0.966604175748535,
+			"population": 3,
+			"resources": 59,
+			"simulated_seconds": 430.0,
+			"tick": 12900,
+			"world_history": 240
+		},
+		{
+			"digests": {
+				"field": "0e6fbf33a89a632b8e4ea71bfb5efd8cb3df49f0d7f7e02572385bd3e25311d5",
+				"living": "c5b2f021c04d53162a063376dfb5f1288eaadf906024881315892ece9feb4a66",
+				"optical": "a256ea181fff7fb9603d2d58f6b0aeaf44dd540609c883a90f9dc001933312b6"
+			},
+			"engine_static_bytes": 129456458,
+			"living_deposition": 0.0154772905914015,
+			"objects": 6188,
+			"optical_deposition": 0.922181212338329,
+			"population": 0,
+			"resources": 59,
+			"simulated_seconds": 440.0,
+			"tick": 13200,
+			"world_history": 240
+		},
+		{
+			"digests": {
+				"field": "cc501b71cdbd7f043d1b3850f8e8557433d29722ec513342f437750c7884b83d",
+				"living": "a2776ac59368af35fb45737b5ab4cfc22393ac092d7cf20fd608a4d7acccc9bb",
+				"optical": "bd4d14c91d4f07428950f3fc84b8c3470ec124552c8b893daccdabbc923e6f38"
+			},
+			"engine_static_bytes": 129476902,
+			"living_deposition": 0.00592857841557894,
+			"objects": 6188,
+			"optical_deposition": 0.806554038223295,
+			"population": 0,
+			"resources": 59,
+			"simulated_seconds": 450.0,
+			"tick": 13500,
+			"world_history": 240
+		},
+		{
+			"digests": {
+				"field": "479edaa5821251103bb453e62b4caf61a0bcc402f5df34277cd0c3461008eff7",
+				"living": "de65a73f2723f40207733083f15c591657707f1c607ea08b88e40ce40cd748dc",
+				"optical": "44719c432dfa58cf26cb445af88f1f2ff90f4d1e901d35aca069fc0af05d64f9"
+			},
+			"engine_static_bytes": 129498006,
+			"living_deposition": 0.00276645094319341,
+			"objects": 6188,
+			"optical_deposition": 0.676774416511951,
+			"population": 0,
+			"resources": 59,
+			"simulated_seconds": 460.0,
+			"tick": 13800,
+			"world_history": 240
+		},
+		{
+			"digests": {
+				"field": "eba2b452077cbde2a9dbff1d3adf75cb2c4bf96f975b02b60c7b7b589ac59827",
+				"living": "a8fc60c229d8c85c668aed990978b14c07591ae8822a1a6aa2cbf7472ebb2651",
+				"optical": "31355e2200f0273197b9b1002cbbcd1471428eb5cadf9f68006510edca4691d0"
+			},
+			"engine_static_bytes": 129518834,
+			"living_deposition": 0.00105968566895293,
+			"objects": 6188,
+			"optical_deposition": 0.536300724305516,
+			"population": 0,
+			"resources": 59,
+			"simulated_seconds": 470.0,
+			"tick": 14100,
+			"world_history": 240
+		},
+		{
+			"digests": {
+				"field": "1f0367bcf80cd6de0874870a54030610ef295bebea399dd72a9ca3b750cd0440",
+				"living": "23e3cdec0cee26bfdf86c8803bd4f1a351e9e9af737e15f49530870f051446ea",
+				"optical": "3fc6bea386da1c163d98fb1b5ac1556fb634ee13fb2da054e2dccabb82bb3d4d"
+			},
+			"engine_static_bytes": 129516678,
+			"living_deposition": 0.000405912749502484,
+			"objects": 6188,
+			"optical_deposition": 0.417675289837477,
+			"population": 0,
+			"resources": 59,
+			"simulated_seconds": 480.0,
+			"tick": 14400,
+			"world_history": 240
+		},
+		{
+			"digests": {
+				"field": "efddc0a0e283b6b95a63eedecd841d3a572ed7b3f4db73ff340263756b5af86b",
+				"living": "ce5baa82e5dd79e26b1b67a1c98b7ebb259870973c4ffaa11c457b14831327ea",
+				"optical": "144d8563da129ce676f10ea965c7c490bc64deb11c899619e10910fab16d2e78"
+			},
+			"engine_static_bytes": 129548482,
+			"living_deposition": 0.0199309415601811,
+			"objects": 6188,
+			"optical_deposition": 0.340614833448403,
+			"population": 3,
+			"resources": 59,
+			"simulated_seconds": 490.0,
+			"tick": 14700,
+			"world_history": 240
+		},
+		{
+			"digests": {
+				"field": "895b43613c923b0c951b6c7ecfec6bbf2a89fd407e6820da94c3f8659ad6213f",
+				"living": "00b5a3e6d15c3cd4f4c975369fb3770f75bf48c678fddc4106ada0c710243359",
+				"optical": "bd6456ebe83b1451fab997a521645e3063cec0721c6108c230e134b23a433054"
+			},
+			"engine_static_bytes": 129596818,
+			"living_deposition": 0.0347286431609332,
+			"objects": 6188,
+			"optical_deposition": 0.264203227499242,
+			"population": 12,
+			"resources": 59,
+			"simulated_seconds": 500.0,
+			"tick": 15000,
+			"world_history": 240
+		},
+		{
+			"digests": {
+				"field": "6c2f24c75a29dc8bfc0b7c50934a89cf0cb1a05eca7d31de3643b4f8c2b75eae",
+				"living": "3b67f036f34dbbbba7cf407d626cd60f3d93b49b028e9916a89ad8295ba9a030",
+				"optical": "c40b03ca503f6d6e0da2e01efbd2592ba33ebfc3edfcb36001ef69aa168ff9af"
+			},
+			"engine_static_bytes": 129621662,
+			"living_deposition": 0.0401430493139366,
+			"objects": 6188,
+			"optical_deposition": 0.223251611649497,
+			"population": 10,
+			"resources": 59,
+			"simulated_seconds": 510.0,
+			"tick": 15300,
+			"world_history": 240
+		},
+		{
+			"digests": {
+				"field": "090c85d9ed54369039d1612a1c7595220f21257fe676b33c3a8fb6b5a2f99c20",
+				"living": "751c8b4c79d12af2e02ff7c9c899c14d2cb39c89c8562905ae4984ab8a69b7ae",
+				"optical": "8d06446bbc9a0523861ff5551654f8e666173935fd17b2ed75b34c27452ce166"
+			},
+			"engine_static_bytes": 129588214,
+			"living_deposition": 0.0187111528168053,
+			"objects": 6188,
+			"optical_deposition": 0.180542862698993,
+			"population": 0,
+			"resources": 59,
+			"simulated_seconds": 520.0,
+			"tick": 15600,
+			"world_history": 240
+		},
+		{
+			"digests": {
+				"field": "654ceee31d300c2e5c8a4a8c1c1b2c16bf585ea31d7eb43ff59edf6c0029efed",
+				"living": "43af84437b1d3253f8247eb485317fe61e61d56ec678be5c22013d1cc8a199c7",
+				"optical": "511193fd14fc573fb2198fa1b0d3a78da5f4a839fcd0bfd28b6b767340dc7d3a"
+			},
+			"engine_static_bytes": 129609270,
+			"living_deposition": 0.00715800692827919,
+			"objects": 6188,
+			"optical_deposition": 0.153224004859161,
+			"population": 0,
+			"resources": 59,
+			"simulated_seconds": 530.0,
+			"tick": 15900,
+			"world_history": 240
+		},
+		{
+			"digests": {
+				"field": "805f0f7efb87213c86dc732fc1637f0f5217cf97bf0d5f604b6d53c755e8e23b",
+				"living": "5fd284fdecfb43db85b4d12df5cfd9f804dc79629f458c11a19310d89ec6653f",
+				"optical": "170fa6c905430838e91ee86c337f9899318c9e45b23e4d4c22a5a7dcb810ce4a"
+			},
+			"engine_static_bytes": 129633914,
+			"living_deposition": 0.0206642757207458,
+			"objects": 6188,
+			"optical_deposition": 0.127743896266553,
+			"population": 1,
+			"resources": 59,
+			"simulated_seconds": 540.0,
+			"tick": 16200,
+			"world_history": 240
+		},
+		{
+			"digests": {
+				"field": "0c8f60d69401d4ce048e993c65677a06bb5ccaba71bc29fe3f42b3c30cb2c9d4",
+				"living": "ecbf84d9a4b276d9a9750a90041930fd298b59d241ef00c400f6ebd7fb6e5569",
+				"optical": "103473d0992d00061c5eb36997be17b46b018322b5aea46a8994974c69fe1423"
+			},
+			"engine_static_bytes": 129660070,
+			"living_deposition": 0.0261060866259797,
+			"objects": 6188,
+			"optical_deposition": 0.115286304186343,
+			"population": 1,
+			"resources": 59,
+			"simulated_seconds": 550.0,
+			"tick": 16500,
+			"world_history": 240
+		},
+		{
+			"digests": {
+				"field": "6accc0a60c6c93d17aada60d9e4cfd3b9824678173c212cc11dc9d1723a5c905",
+				"living": "09b95d8213f5823cc9bfdc2120f3297e86d785d78b03db792cdd6f761c054916",
+				"optical": "8185457bfa09ed0e6ee27ed6e2468bc4b6fed77a019c0872c85b333590be1002"
+			},
+			"engine_static_bytes": 129656134,
+			"living_deposition": 0.0135726139517522,
+			"objects": 6188,
+			"optical_deposition": 0.105770830676178,
+			"population": 0,
+			"resources": 59,
+			"simulated_seconds": 560.0,
+			"tick": 16800,
+			"world_history": 240
+		},
+		{
+			"digests": {
+				"field": "5825b1425a5d98e2d6f482928469fb2b9ab4819ee141927d47f34b3a22b58995",
+				"living": "700753b8d4f633e05b1c346ae076fe22b5a9eb2a98ab8bc481515406f292f055",
+				"optical": "2c18fb8689fc14155969ea9597e6499602717f2c3852d5a90e29205936f6ca63"
+			},
+			"engine_static_bytes": 129677046,
+			"living_deposition": 0.0055600079393043,
+			"objects": 6188,
+			"optical_deposition": 0.0872421257584505,
+			"population": 0,
+			"resources": 59,
+			"simulated_seconds": 570.0,
+			"tick": 17100,
+			"world_history": 240
+		},
+		{
+			"digests": {
+				"field": "69dfbef599a0a8a3bd6bbef42a64dd6a70cc138493da5c51783a2d67eecddd38",
+				"living": "a27f6b7309230778e874cbea6f38189023932e5c085e7135ef7cfbf21442a863",
+				"optical": "52d32f1366724f5749bed1286435a92268a894156d4163cd501b383c61a892e8"
+			},
+			"engine_static_bytes": 129697618,
+			"living_deposition": 0.00211999367980673,
+			"objects": 6188,
+			"optical_deposition": 0.0669691659239192,
+			"population": 0,
+			"resources": 59,
+			"simulated_seconds": 580.0,
+			"tick": 17400,
+			"world_history": 240
+		},
+		{
+			"digests": {
+				"field": "7954cc4eed094ce53aa36382c64861893f4681cd5d08fae6c95a51d66709237b",
+				"living": "32838e569d1b5a224831c1a75ef79a3b39bc0842bb913a8394386f615594433f",
+				"optical": "4a4c3638a522bb0a99a89bc0c769a55e4aa0fd0112420c100d4c4fd0ec417cf3"
+			},
+			"engine_static_bytes": 129721006,
+			"living_deposition": 0.00535781397199988,
+			"objects": 6188,
+			"optical_deposition": 0.0696466808371453,
+			"population": 1,
+			"resources": 59,
+			"simulated_seconds": 590.0,
+			"tick": 17700,
+			"world_history": 240
+		},
+		{
+			"digests": {
+				"field": "2eb63ee5853f619f74372d12b9d7318c785b13c62458855f4c65597d1ee371b6",
+				"living": "5de1f952b1d8d949dcaeaad4dbba7a060d2b9cc611c47388129c28ced50244a9",
+				"optical": "a22bffa5f7434c6420646a49982010d323d6db843eead6cdc4a52aadbd526e4f"
+			},
+			"engine_static_bytes": 129719002,
+			"living_deposition": 0.00495686366439662,
+			"objects": 6188,
+			"optical_deposition": 0.0678754409985328,
+			"population": 0,
+			"resources": 59,
+			"simulated_seconds": 600.0,
+			"tick": 18000,
+			"world_history": 240
+		}
+	],
+	"schema": "xenovection.phenomena.soak.v1",
+	"simulated_seconds": 600.0,
+	"simulated_ticks": 18000,
+	"source_sha256_after": "745d47fa3ebd6a91ce1c9bd11181688ce4237199bbbce11e2e330dc76d78947c",
+	"source_sha256_before": "745d47fa3ebd6a91ce1c9bd11181688ce4237199bbbce11e2e330dc76d78947c",
+	"status": "PASS",
+	"suite": "actual-application-cross-domain-soak",
+	"tier": 1,
+	"topology_changes": 0,
+	"total_wall_seconds": 84.514656,
+	"warmup_seconds": 10.0,
+	"warmup_ticks": 300
+}
