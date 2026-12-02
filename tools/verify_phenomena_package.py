@@ -18,7 +18,7 @@ import unicodedata
 import zipfile
 
 SPECIMEN = "745d47fa3ebd6a91ce1c9bd11181688ce4237199bbbce11e2e330dc76d78947c"
-MISSION = "PHENOMENA-RENAISSANCE-001"
+MISSION = "PHENOMENA-RENAISSANCE-002"
 HEX40 = re.compile(r"[0-9a-f]{40}")
 HEX64 = re.compile(r"[0-9a-f]{64}")
 RESERVED = {"CON", "PRN", "AUX", "NUL"} | {
