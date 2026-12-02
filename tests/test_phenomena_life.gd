@@ -173,6 +173,88 @@ func _run() -> void:
 	check(prairie.coupling_observation().deposition > 0 and finite_state(prairie), "Excitable medium leaves bounded historical traces")
 	receipts.append(prairie.metrics())
 	prairie.free()
+	# Controlled ecological witnesses: a real donor lineage invests energy in
+	# dormant propagules. Removing the live population is a deliberate fixture,
+	# not a claim that the uncontrolled Estuary follows this trajectory.
+	var recovered = Living.new()
+	root.add_child(recovered)
+	var cfg: Dictionary = Living.default_config("colony_front", 7183)
+	cfg.warmup_ticks = 0
+	cfg.recovery = true
+	check(recovered.configure(cfg), "Recovery-enabled recipe configures")
+	for organism in recovered.world.organisms:
+		organism.age = 90
+		organism.energy = 0.9
+	recovered.world.resource.fill(0.9)
+	recovered._evolve_recovery(1.0)
+	check(recovered.propagules.size() > 0 and recovered.propagules.size() <= 8, "Healthy donor lineages fund bounded propagules")
+	var bank: int = recovered.propagules.size()
+	var lineage: int = int(recovered.propagules[0].parent.lineage)
+	var cell_index: int = int(recovered.propagules[0].cell)
+	var authored_plants: int = recovered.world.config.plants.size()
+	recovered.world.organisms.clear()
+	recovered._evolve_recovery(1.0)
+	check(recovered.world.organisms.is_empty() and recovered.propagules.size() == bank, "Dormancy prevents immediate recolonization")
+	recovered._numerical_ticks = Living.PROPAGULE_DORMANCY
+	recovered.world.resource.fill(0.2)
+	recovered._evolve_recovery(1.0)
+	check(recovered.world.organisms.is_empty(), "Resource-poor habitat prevents germination")
+	recovered.world.resource.fill(0.9)
+	recovered._evolve_recovery(0.1)
+	check(recovered.world.organisms.is_empty(), "Unfavourable season prevents germination")
+	recovered._evolve_recovery(1.0)
+	check(recovered.world.organisms.size() > 0 and recovered.world.organisms.size() <= 4, "Vacant fertile habitat germinates stored lineages without a population floor")
+	if not recovered.world.organisms.is_empty():
+		check(int(recovered.world.organisms[0].lineage) == lineage, "Germination inherits the original lineage")
+	check(recovered.world.config.plants.size() == authored_plants and recovered.propagules_germinated > 0, "Numerical germination leaves manual planting budget untouched")
+	check(is_equal_approx(float(recovered.world.resource[cell_index]), 0.72), "Germination debits local nutrient availability")
+	check(recovered.propagules_created == recovered.propagules.size() + recovered.propagules_germinated + recovered.propagules_lost, "Bank custody balances")
+	recovered.world.organisms.clear()
+	recovered._numerical_ticks = Living.PROPAGULE_LIFETIME
+	recovered._evolve_recovery(1.0)
+	check(recovered.world.organisms.is_empty() and recovered.propagules.is_empty(), "Expired bank permits genuine extinction")
+	var snapshot: Dictionary = recovered.authored_snapshot()
+	recovered.reset()
+	var recovery_digest: String = recovered.state_digest()
+	check(recovered.restore_authored(snapshot) and recovered.state_digest() == recovery_digest, "Recovery config and initial seeded history reconstruct")
+	receipts.append({"recovery_fixture": recovered.metrics(), "initial_bank": bank})
+	recovered.free()
+
+	var extinct = make("colony_front", 0)
+	extinct.world.organisms.clear()
+	for i in range(240):
+		extinct._step(null)
+	check(extinct.world.organisms.is_empty() and extinct.propagules.is_empty(), "Legacy extinction-permitting mode never injects organisms")
+	extinct.free()
+
+	var drag = make("glass_mycelium", 0)
+	var reference = make("glass_mycelium", 0)
+	drag.config.habitat_feedback = true
+	for node in [drag, reference]:
+		node.deposit.fill(1.0)
+		for i in range(1024):
+			node.world.resource[i] = float(i % 32) / 31.0
+	var original: PackedFloat32Array = drag.world.resource.duplicate()
+	drag._transport_fields(wind)
+	reference._transport_fields(wind)
+	check(drag.world.resource != reference.world.resource, "Persistent matter reduces resource transport under shared wind")
+	var drag_error := 0.0
+	var reference_error := 0.0
+	for i in range(1024):
+		drag_error += absf(drag.world.resource[i] - original[i])
+		reference_error += absf(reference.world.resource[i] - original[i])
+	check(drag_error < reference_error, "Deposited habitat retains more of the original gradient")
+	drag.reset()
+	reference.reset()
+	drag.parameters.coupling = 0.0
+	reference.parameters.coupling = 0.0
+	for i in range(60):
+		drag._step(wind)
+		reference._step(wind)
+	check(drag.state_digest() == reference.state_digest(), "Zero coupling removes habitat mobility feedback")
+	drag.free()
+	reference.free()
+
 	var report := {"schema": "xenovection.phenomena.life.contracts.v1", "passed": passed, "failed": failed,
 		"failures": failures, "scope": "Headless numerical/resource contracts; not GPU or owner visual acceptance", "receipts": receipts}
 	print("PHENOMENA_LIFE_RESULT ", JSON.stringify(report))
