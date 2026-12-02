@@ -9,6 +9,7 @@ uniform mat4 world_to_volume;
 uniform vec3 extent = vec3(7.0, 4.5, 3.0);
 uniform vec3 tint : source_color = vec3(0.28, 0.63, 0.92);
 uniform int march_steps = 28;
+uniform bool adaptive_sampling = false;
 uniform int mode = 0;
 uniform float phase_time = 0.0;
 uniform float density = 0.38;
@@ -68,17 +69,41 @@ void fragment() {
 		vec3 scene_p = (world_to_volume * INV_VIEW_MATRIX * view_p).xyz;
 		end = min(end, dot(scene_p - local_eye, ray));
 	}
+	// The envelope is exactly zero outside the normalized unit ellipsoid.
+	// Adaptive mode intersects it analytically after opaque-depth clipping,
+	// then budgets midpoint samples using the original reference spacing.
+	int active_steps = march_steps;
+	if (adaptive_sampling && end > begin) {
+		float reference_span = end - begin;
+		vec3 o = local_eye / extent;
+		vec3 d = ray / extent;
+		float aa = dot(d, d);
+		float bb = dot(o, d);
+		float cc = dot(o, o) - 1.0;
+		float discriminant = bb * bb - aa * cc;
+		if (discriminant <= 0.0) {
+			end = begin;
+		} else {
+			float root = sqrt(discriminant);
+			begin = max(begin, (-bb - root) / aa);
+			end = min(end, (-bb + root) / aa);
+			active_steps = clamp(int(ceil(float(march_steps) * max(0.0, end - begin) / reference_span)), 1, march_steps);
+		}
+	}
 	float transmittance = 1.0;
 	vec3 radiance = vec3(0.0);
-	float ds = max(end - begin, 0.0) / float(march_steps);
+	float ds = max(end - begin, 0.0) / float(active_steps);
+	float shaft = pow(max(dot(ray, normalize(vec3(0.5, 0.3, -1.0))), 0.0), 8.0);
 	for (int i = 0; i < 40; i++) {
-		if (i >= march_steps || transmittance < 0.025 || ds <= 0.0) { break; }
+		if (i >= active_steps || transmittance < 0.025 || ds <= 0.0) { break; }
 		vec3 p = local_eye + ray * (begin + (float(i) + 0.5) * ds);
+		// Skip work known to have precisely zero density, including in reference mode.
+		vec3 envelope_point = p / extent;
+		if (dot(envelope_point, envelope_point) >= 1.0) { continue; }
 		vec2 uv = p.xy / (extent.xy * 2.0) + vec2(0.5);
 		vec4 field = texture(field_map, uv);
 		float memory = texture(history_map, uv).r;
 		float alpha = 1.0 - exp(-bounded_density(p, field, memory) * ds * 0.42);
-		float shaft = pow(max(dot(ray, normalize(vec3(0.5, 0.3, -1.0))), 0.0), 8.0);
 		vec3 emission = mix(tint, vec3(0.86, 0.42, 0.20), clamp(memory * 0.65 + field.b * coupling * 0.2, 0.0, 0.75));
 		emission *= 0.55 + shaft * 0.9 + excitation * memory * 0.9;
 		radiance += transmittance * alpha * emission;
