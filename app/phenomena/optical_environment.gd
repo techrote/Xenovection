@@ -137,6 +137,7 @@ func _apply_visibility() -> void:
 		films[i].visible = bool(configuration.get("film", true)) and i < layer_count
 	volume.visible = bool(configuration.get("volume", false))
 	_send(volume_material, _volume_cache, "march_steps", MARCH_STEPS[tier])
+	_send(volume_material, _volume_cache, "adaptive_sampling", bool(configuration.get("adaptive_sampling", false)))
 
 func set_tier(value: int) -> void:
 	_ensure_resources()
@@ -146,6 +147,11 @@ func set_tier(value: int) -> void:
 func set_volume_enabled(value: bool) -> void:
 	_ensure_resources()
 	configuration.volume = value
+	_apply_visibility()
+
+func set_adaptive_sampling(value: bool) -> void:
+	_ensure_resources()
+	configuration.adaptive_sampling = value
 	_apply_visibility()
 
 func reset(seed_value: int = 73) -> void:
@@ -327,6 +333,7 @@ func metrics() -> Dictionary:
 	return {"enabled": visible, "visible_in_tree": is_visible_in_tree(), "film": films.size() > 0 and films[0].visible,
 		"layers": int(films.size() > 0 and films[0].visible) + int(films.size() > 1 and films[1].visible),
 		"volume": volume != null and volume.visible, "tier": tier, "raymarch_steps": MARCH_STEPS[tier],
+		"adaptive_sampling": bool(configuration.get("adaptive_sampling", false)),
 		"volume_proxy_count": 1 if volume != null and volume.visible else 0,
 		"depth_copy": volume != null and volume.visible, "screen_copy": false,
 		"grid_cells": GRID * GRID, "fixed_steps": fixed_steps, "dropped_steps": dropped_steps,
