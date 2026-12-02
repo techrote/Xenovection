@@ -16,12 +16,16 @@ contains 37 scenes and 24 patches; all 108 payload hashes and 104 capture
 hashes were recomputed. Extract the inner ZIP and run Launch-Xenovection.cmd.
 This is software-device qualification, not TITAN RTX acceptance.
 
-The successor on this branch adds unassisted paired-seed numerical recovery
-coverage, per-sample bank accounting in the application soak and a matched
-owner volume profiling launcher. Its exact-source fresh qualification and
-newly packaged evaluator are **pending**. Do not attribute the preceding
-artifact's PASS to a modified candidate. See
-[evidence recovery and admission record](evidence/mainline-mergedown-002/REPORT.md).
+The successor adds unassisted paired-seed numerical recovery coverage,
+per-sample bank accounting in the application soak and matched physical
+volume profiling. Exact source [7590d71ec3f9](https://github.com/techrote/Xenovection/commit/7590d71ec3f97a28fe8ef773ded1a83a507dc6d3)
+passed **133/133 fresh hosted Windows stages** on 2 December 2026.
+[Download the independently verified cumulative evaluator](https://github.com/techrote/Xenovection/actions/runs/46980094561/artifacts/15663356615)
+and extract the inner ZIP. All 109 payload and 104 capture hashes match.
+The new 116 living assertions passed in source and extracted execution.
+See [final delivery closure](evidence/mainline-mergedown-002/DELIVERY.md)
+and [historical recovery record](evidence/mainline-mergedown-002/REPORT.md).
+Physical owner acceptance remains pending.
 The six planned additional compositions remain successor work, not a reason
 to replay the already integrated lineage.
 
