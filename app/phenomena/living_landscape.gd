@@ -71,7 +71,7 @@ static func default_config(mode: String = "dendritic_tide", seed_value: int = 42
 	return {"mode": mode, "seed": seed_value, "extent": [14.0, 8.0], "height": 1.4,
 		"film": 0.52 if mode == "glass_mycelium" else 0.18,
 		"warmup_ticks": 180 if mode != "signal_prairie" else 0,
-		"tier": 1, "enabled": true, "recovery": false, "habitat_feedback": false}
+		"tier": 1, "enabled": true, "recovery": false, "habitat_feedback": false, "material_style": 0}
 
 
 func configure(candidate: Dictionary) -> bool:
@@ -83,7 +83,7 @@ func configure(candidate: Dictionary) -> bool:
 	for flag in ["recovery", "habitat_feedback"]:
 		if not next.get(flag) is bool:
 			return false
-	for key in ["seed", "height", "film", "warmup_ticks", "tier"]:
+	for key in ["seed", "height", "film", "warmup_ticks", "tier", "material_style"]:
 		if not World.numeric(next.get(key)):
 			return false
 	if not next.extent is Array or next.extent.size() != 2:
@@ -96,6 +96,7 @@ func configure(candidate: Dictionary) -> bool:
 	next.film = clampf(float(next.film), 0.0, 0.85)
 	next.warmup_ticks = clampi(int(next.warmup_ticks), 0, 600)
 	next.tier = clampi(int(next.tier), 0, 2)
+	next.material_style = clampi(int(next.material_style), 0, 2)
 	next.extent = [clampf(float(next.extent[0]), 6.0, 20.0), clampf(float(next.extent[1]), 4.0, 14.0)]
 	config = next
 	_extent = Vector2(float(config.extent[0]), float(config.extent[1]))
@@ -581,7 +582,7 @@ func metrics() -> Dictionary:
 		"draw_passes": 3 + (1 if _canopies != null and _canopies.visible else 0),
 		"screen_copy": false, "depth_copy": false, "state_texture_bytes": N * N * 16,
 		"observation": coupling_observation(), "tier": _tier, "procedural": true,
-		"recovery_enabled": bool(config.get("recovery", false)), "habitat_feedback": bool(config.get("habitat_feedback", false)),
+		"material_style": int(config.get("material_style", 0)), "recovery_enabled": bool(config.get("recovery", false)), "habitat_feedback": bool(config.get("habitat_feedback", false)),
 		"propagules": propagules.size(), "propagules_created": propagules_created,
 		"propagules_germinated": propagules_germinated, "propagules_lost": propagules_lost,
 		"reverse": "stateful living history freezes; authored reset is supported"}
@@ -742,6 +743,9 @@ func _upload_geometry() -> void:
 				# visually distinct from glass caps and preserve the fine roots.
 				var angle := float(o.lineage % 7) * 0.39 + float(o.phase) * 0.12
 				basis = Basis(Vector3.BACK, angle) * Basis.from_scale(Vector3(radius * 2.8, radius * 0.68, radius * 0.7))
+			if int(config.get("material_style", 0)) == 1:
+				var angle := float(o.lineage % 13) * 0.47 + float(o.phase) * 0.06
+				basis = Basis(Vector3.BACK, angle) * Basis.from_scale(Vector3(radius * 2.2, radius * 0.42, radius * 0.55))
 			_write_instance(2, canopy_count, Transform3D(basis, head_point), custom)
 			canopy_count += 1
 	_strands.multimesh.visible_instance_count = segment_count
@@ -794,6 +798,7 @@ func _apply_materials() -> void:
 		var cache: Dictionary = pair[1]
 		Bridge.set_uniform(material, "life_time", elapsed, cache)
 		Bridge.set_uniform(material, "mode", mode_index, cache)
+		Bridge.set_uniform(material, "material_style", int(config.get("material_style", 0)), cache)
 		Bridge.set_uniform(material, "domain_extent", _extent, cache)
 		Bridge.set_uniform(material, "terrain_height", _height, cache)
 		Bridge.set_uniform(material, "film_amount", float(config.film), cache)
