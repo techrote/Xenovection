@@ -44,6 +44,70 @@ func finite_state(node) -> bool:
 	return node.segment_count <= Living.MAX_SEGMENTS and node.stem_count <= 192 and node.canopy_count <= 192
 
 
+## Unassisted numerical campaign, not a GPU or full-application witness.
+## Retain every adverse seed: actual extinction is a valid ecological outcome.
+func natural_recovery_campaign(seed_value: int, recovery: bool, feedback: bool, wind) -> Dictionary:
+	var node = Living.new()
+	root.add_child(node)
+	var cfg: Dictionary = Living.default_config("colony_front", seed_value)
+	cfg.warmup_ticks = 180
+	cfg.recovery = recovery
+	cfg.habitat_feedback = feedback
+	var configured: bool = node.configure(cfg)
+	check(configured, "Natural recovery campaign configures: %d/%s/%s" % [seed_value, recovery, feedback])
+	if not configured:
+		node.free()
+		return {}
+	# Fixed resolved Estuary-like inputs; no planting, feeding, disturbance,
+	# population edits, resource fills, forced seasons or presentation uploads.
+	node.parameters.merge({"growth": 0.65, "density": 0.6, "memory": 0.82,
+		"coupling": 0.95, "flow": 1.2}, true)
+	var initial_tick: int = node._numerical_ticks
+	var plants: Array = node.world.config.plants.duplicate(true)
+	var sources: Array = node.world.config.sources.duplicate(true)
+	var samples: Array = []
+	var valid := true
+	var previous_population := -1
+	var zero_to_positive := 0
+	var peak := 0
+	var ticks := 90 * 30
+	for tick in range(ticks + 1):
+		if tick % 30 == 0:
+			var population: int = node.world.organisms.size()
+			peak = maxi(peak, population)
+			if previous_population == 0 and population > 0:
+				zero_to_positive += 1
+			previous_population = population
+			var cells := {}
+			for record in node.propagules:
+				var cell_index: int = int(record.cell)
+				var age: int = node._numerical_ticks - int(record.born)
+				if cells.has(cell_index) or cell_index < 0 or cell_index >= 1024 or age < 0 or age >= Living.PROPAGULE_LIFETIME:
+					valid = false
+				cells[cell_index] = true
+			if not finite_state(node) or node.propagules.size() > Living.MAX_PROPAGULES:
+				valid = false
+			if node.propagules_created != node.propagules.size() + node.propagules_germinated + node.propagules_lost:
+				valid = false
+			if not recovery and (not node.propagules.is_empty() or node.propagules_created != 0):
+				valid = false
+			samples.append({"second": tick / 30, "population": population,
+				"dormant": node.propagules.size(), "created": node.propagules_created,
+				"germinated": node.propagules_germinated, "lost": node.propagules_lost})
+		if tick < ticks:
+			node._step(wind)
+	check(valid, "Natural trajectory finite, bounded and bank-balanced: %d/%s/%s" % [seed_value, recovery, feedback])
+	check(node._numerical_ticks == initial_tick + ticks and node.authored_operations.is_empty()
+		and node.world.config.plants == plants and node.world.config.sources == sources,
+		"Natural trajectory completes without authored intervention: %d/%s/%s" % [seed_value, recovery, feedback])
+	var report := {"seed": seed_value, "recovery": recovery, "habitat_feedback": feedback,
+		"measured_ticks": ticks, "warmup_ticks": initial_tick, "samples": samples,
+		"peak_population": peak, "zero_to_positive_samples": zero_to_positive,
+		"extinct_at_end": previous_population == 0, "state_digest": node.state_digest()}
+	node.free()
+	return report
+
+
 func _initialize() -> void:
 	_run.call_deferred()
 
@@ -254,6 +318,18 @@ func _run() -> void:
 	check(drag.state_digest() == reference.state_digest(), "Zero coupling removes habitat mobility feedback")
 	drag.free()
 	reference.free()
+
+	# Paired seeds, matched fixed inputs, and an independent repeat. Recovery
+	# frequency is a reported outcome, never a forced pass threshold.
+	var natural: Array = []
+	for seed_value in [7183, 7184, 7185]:
+		natural.append(natural_recovery_campaign(seed_value, true, true, wind))
+		natural.append(natural_recovery_campaign(seed_value, false, true, wind))
+	natural.append(natural_recovery_campaign(7183, true, false, wind))
+	var repeated: Dictionary = natural_recovery_campaign(7183, true, true, wind)
+	check(not repeated.is_empty() and repeated == natural[0], "Natural seeded trajectory and complete bank ledger replay exactly")
+	receipts.append({"natural_recovery": natural, "repeat": repeated,
+		"scope": "90 simulated seconds per seed after 180-tick warmup; constant analytic wind and resolved inputs; no interventions or presentation uploads. Not the full Estuary scene."})
 
 	var report := {"schema": "xenovection.phenomena.life.contracts.v1", "passed": passed, "failed": failed,
 		"failures": failures, "scope": "Headless numerical/resource contracts; not GPU or owner visual acceptance", "receipts": receipts}

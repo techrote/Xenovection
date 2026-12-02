@@ -128,6 +128,30 @@ def main() -> int:
         profile_lines.append(f'"Xenovection.console.exe" --rendering-method forward_plus --rendering-driver vulkan --disable-vsync -- --preset=phenomena.{scene} --tier={tier} --warmup=120 --profile-frames=600 --profile="%~dp0owner-phenomena/{scene}-tier{tier}.json"')
     profile_lines += ['echo Retain the owner-phenomena folder with your visual notes.', 'pause']
     launchers["Profile-Phenomena.cmd"] = '\r\n'.join(profile_lines) + '\r\n'
+    # Match the hosted Fog Skeleton fixed/adaptive experiment on the owner GPU.
+    # Keep scene/field tier, frozen ticks, warmup and measurement length constant.
+    # Refuse to overwrite previous measurements or accept stale/missing receipts.
+    volume_lines = ['@echo off', 'cd /d "%~dp0"',
+                    'if exist "owner-volume-comparison" goto existing',
+                    'mkdir "owner-volume-comparison"', 'if errorlevel 1 goto failed']
+    for name, budget, extra in (
+        ("disabled", 0, "--no-volume"), ("fixed16", 0, ""),
+        ("fixed28", 1, ""), ("fixed40", 2, ""), ("adaptive28", 1, "--adaptive-volume"),
+    ):
+        receipt = f'owner-volume-comparison/{name}.json'
+        engine_log = f'owner-volume-comparison/{name}-engine.log'
+        volume_lines += [
+            f'echo Profiling {name}',
+            f'"Xenovection.console.exe" --rendering-method forward_plus --rendering-driver vulkan --resolution 1920x1080 --disable-vsync --log-file "%~dp0{engine_log}" -- --preset=phenomena.fog_skeleton --clean --tier=1 --volume-tier={budget} --phenomena-prewarm=120 --hold-phenomena --warmup=120 --profile-frames=600 --profile="%~dp0{receipt}" {extra}',
+            'if errorlevel 1 goto failed', f'if not exist "{receipt}" goto failed',
+        ]
+    volume_lines += ['echo Retain all receipts and engine logs in owner-volume-comparison.',
+                     'pause', 'exit /b 0', ':existing',
+                     'echo Rename the existing owner-volume-comparison folder before rerunning.',
+                     'pause', 'exit /b 1', ':failed',
+                     'echo Profiling stopped. Retain partial receipts and logs; do not treat them as a complete comparison.',
+                     'pause', 'exit /b 1']
+    launchers["Profile-Volumes.cmd"] = '\r\n'.join(volume_lines) + '\r\n'
     for filename, content in launchers.items():
         (package / filename).write_bytes(content.encode("utf-8"))
     hashes = {}

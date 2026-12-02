@@ -1,6 +1,31 @@
 # Xenovection
 
-## PHENOMENA-RENAISSANCE-001 — Draft/HOLD
+## MAINLINE-MERGEDOWN-002 — cumulative candidate / Draft/HOLD
+
+[PR #20](https://github.com/techrote/Xenovection/pull/20) is the proposed
+single cumulative admission vehicle. Accepted main remains FOUND-002 until
+explicit physical owner acceptance and authorised promotion. All six
+unaccepted constituent/intermediate heads (#11, #12, #15, #16, #18, #19)
+are preserved in its ancestry; do not replay their overlapping changes.
+
+The previously qualified exact application
+[4b2097b594a1](https://github.com/techrote/Xenovection/commit/4b2097b594a16f7506094ddc60c70e84f4325444)
+passed 133/133 hosted Windows stages. The independently downloaded
+[Windows evaluator](https://github.com/techrote/Xenovection/actions/runs/46776387141/artifacts/15559826146)
+contains 37 scenes and 24 patches; all 108 payload hashes and 104 capture
+hashes were recomputed. Extract the inner ZIP and run Launch-Xenovection.cmd.
+This is software-device qualification, not TITAN RTX acceptance.
+
+The successor on this branch adds unassisted paired-seed numerical recovery
+coverage, per-sample bank accounting in the application soak and a matched
+owner volume profiling launcher. Its exact-source fresh qualification and
+newly packaged evaluator are **pending**. Do not attribute the preceding
+artifact's PASS to a modified candidate. See
+[evidence recovery and admission record](evidence/mainline-mergedown-002/REPORT.md).
+The six planned additional compositions remain successor work, not a reason
+to replay the already integrated lineage.
+
+## Historical PHENOMENA-RENAISSANCE-001 — Draft/HOLD
 
 This branch adds **twelve coupled phenomena** to the inherited 25-scene
 instrument: coherent vortices and weather, persistent living landscapes,

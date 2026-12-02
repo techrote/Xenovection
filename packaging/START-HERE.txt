@@ -104,6 +104,12 @@ COST AND OWNER EVIDENCE
 Profile-Phenomena.cmd records Luminous Estuary FULL and Fog Skeleton in all
 three tiers (600 measured frames after 120 warm-up frames). Keep the generated
 owner-phenomena folder with notes on stutter, interaction and visual appearance.
+Profile-Volumes.cmd runs a separate matched Fog Skeleton comparison: disabled,
+fixed 16/28/40 steps and adaptive 28-step ceiling. Each uses full field detail,
+120 frozen phenomenon ticks and 600 measured frames after warmup, requesting
+1920x1080 and disabled VSync. Retain all JSON receipts and engine logs; compare
+actual render-target dimensions and effective VSync before comparing percentiles.
+Rename the existing owner-volume-comparison folder before repeating.
 F10 saves a current performance receipt; F12 saves a screenshot. The application
 shows the output location. Frame p50/p95, CPU/render-device timing, draw counts,
 component work, geometry rebuilds, texture uploads and effect flags are recorded.

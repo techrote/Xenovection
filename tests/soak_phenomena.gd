@@ -94,6 +94,13 @@ func _bounded() -> bool:
 	var segments := 0
 	if population > World.MAX_POP or world.history.size() > 240: return false
 	if world.config.sources.size() > 16 or world.config.plants.size() > 32: return false
+	if life.propagules.size() > 128: return false
+	if life.propagules_created != life.propagules.size() + life.propagules_germinated + life.propagules_lost: return false
+	var bank_cells := {}
+	for record in life.propagules:
+		var cell_index: int = int(record.cell)
+		if cell_index < 0 or cell_index >= 1024 or bank_cells.has(cell_index): return false
+		bank_cells[cell_index] = true
 	if life.authored_operations.size() > 64 or p.gestures.size() > 64: return false
 	if p.history.size() > 24 or p.redo_history.size() > 24: return false
 	if p.field.impulses.size() > 8 or p.optics.disturbances.size() > 12: return false
@@ -118,7 +125,7 @@ func _state_finite() -> bool:
 	var p = application.phenomena
 	return _finite([p.field.parameters, p.field.impulses, p.field.elapsed, p.field.transport_time,
 		p.living.world.organisms, p.living.world.effective, p.living.world.history,
-		p.living.authored_operations, p.living.elapsed, p.living.coupling_observation(),
+		p.living.authored_operations, p.living.propagules, p.living.elapsed, p.living.coupling_observation(),
 		p.optics.disturbances, p.optics.phase_time, p.optics.accumulator,
 		p.gestures, application.bus.get_parameters(), application.bus.clocks])
 
@@ -133,6 +140,8 @@ func _observe(tick: int, resources: Array, builds: Array) -> void:
 		"objects": int(Performance.get_monitor(Performance.OBJECT_COUNT)),
 		"resources": int(Performance.get_monitor(Performance.OBJECT_RESOURCE_COUNT)),
 		"population": p.living.world.organisms.size(), "world_history": p.living.world.history.size(),
+		"dormant": p.living.propagules.size(), "propagules_created": p.living.propagules_created,
+		"propagules_germinated": p.living.propagules_germinated, "propagules_lost": p.living.propagules_lost,
 		"living_deposition": p.living.coupling_observation().deposition,
 		"optical_deposition": p.optics.history_mean, "digests": _digests()})
 
