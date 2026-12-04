@@ -46,7 +46,7 @@ jobs:
         with:
           name: Xenovection-Windows-${{ github.event.pull_request.head.sha || github.sha }}
           path: |
-            build/Xenovection-PHENOMENA-RENAISSANCE-002-Windows-*.zip
+            build/Xenovection-LIVING-WORLDS-RENAISSANCE-003-Windows-*.zip
             build/package-receipt.json
             build/windows-evidence/**
           if-no-files-found: error

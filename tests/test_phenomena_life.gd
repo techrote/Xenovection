@@ -1,6 +1,7 @@
 extends SceneTree
 ## Tests the new living bridge independently of the protected 81 World contracts.
 const Living = preload("res://phenomena/living_landscape.gd")
+const Flux = preload("res://phenomena/conservative_flux.gd")
 var passed := 0
 var failed := 0
 var failures: Array = []
@@ -114,6 +115,7 @@ func _initialize() -> void:
 
 func _run() -> void:
 	var wind := Wind.new()
+	_living_world_contracts(wind)
 	var mode_digests: Array = []
 	for mode in Living.MODES:
 		var node = make(mode)
@@ -335,3 +337,95 @@ func _run() -> void:
 		"failures": failures, "scope": "Headless numerical/resource contracts; not GPU or owner visual acceptance", "receipts": receipts}
 	print("PHENOMENA_LIFE_RESULT ", JSON.stringify(report))
 	quit(0 if failed == 0 else 1)
+
+
+
+# Matched frozen-field and full numerical controls. These are scheduled
+# qualification assertions, not claimed execution results.
+func _living_world_contracts(wind) -> void:
+	var r := PackedFloat32Array()
+	var s := PackedFloat32Array()
+	var d := PackedFloat32Array()
+	var winds := PackedVector2Array()
+	r.resize(1024)
+	s.resize(1024)
+	d.resize(1024)
+	winds.resize(64)
+	winds.fill(Vector2(0.2, 0.0))
+	r[528] = 0.8
+	s[528] = 0.6
+	var initial_r := Flux.total(r)
+	var initial_s := Flux.total(s)
+	var zero_r := r.duplicate()
+	var zero_s := s.duplicate()
+	var zero: Dictionary = Flux.transport(zero_r, zero_s, d, winds, 32, 0.0, true)
+	check(zero_r == r and zero_s == s and zero.resource_moved == 0.0, "Zero conservative transport is exact identity")
+	var drag_r := r.duplicate()
+	var drag_s := s.duplicate()
+	d.fill(1.0)
+	var drag: Dictionary = Flux.transport(drag_r, drag_s, d, winds, 32, 1.0, true)
+	var free_flow: Dictionary = Flux.transport(r, s, d, winds, 32, 1.0, false)
+	check(r[529] > 0.0 and s[529] > 0.0 and r[527] == 0.0, "Positive analytical wind transfers resource and signal downstream")
+	check(absf(Flux.total(r) - initial_r) < 0.00001 and absf(Flux.total(s) - initial_s) < 0.00001, "Closed boundary face transfers conserve both transported scalars")
+	check(drag.resource_moved < free_flow.resource_moved and drag.signal_moved < free_flow.signal_moved, "Deposited habitat reduces actual flux")
+	winds.fill(Vector2(0.3, -0.3))
+	r.fill(0.99)
+	s.fill(0.01)
+	var dense_r := Flux.total(r)
+	var dense_s := Flux.total(s)
+	for i in range(20):
+		Flux.transport(r, s, d, winds, 32, 10.0, false)
+	var bounded := true
+	for values in [r, s]:
+		for value in values:
+			bounded = bounded and is_finite(float(value)) and value >= 0.0 and value <= 1.0
+	check(bounded and absf(Flux.total(r) - dense_r) < 0.002 and absf(Flux.total(s) - dense_s) < 0.002, "Saturated 20-sweep transport retains bounds and scalar budgets")
+	var digests: Array = []
+	for repeat in range(2):
+		var node = Living.new()
+		root.add_child(node)
+		var cfg: Dictionary = Living.default_config("colony_front", 7183)
+		cfg.world_profile = "estuary"
+		cfg.warmup_ticks = 0
+		cfg.recovery = true
+		cfg.habitat_feedback = true
+		check(node.configure(cfg) and node.world.config.reproduce, "New profile enables real numerical life cycle")
+		for step in range(300):
+			node._step(wind)
+		var ledger: Dictionary = node.world_ledger
+		check(finite_state(node) and ledger.flux_steps == 50 and ledger.resource_moved > 0.0, "Profile executes bounded actual transport")
+		check(ledger.max_resource_error < 0.0001 and ledger.max_signal_error < 0.0001, "Every profile flux sweep has bounded roundoff")
+		check(ledger.deposit_decay > 0.0 and ledger.recycle_accepted > 0.0 and absf(ledger.recycle_accepted + ledger.recycle_rejected - ledger.recycle_potential) < 0.00001, "Recycling source and saturation are accounted")
+		digests.append(node.state_digest())
+		receipts.append({"living_world_profile": cfg.world_profile, "ledger": ledger.duplicate(true), "state_digest": node.state_digest()})
+		node.free()
+	check(digests[0] == digests[1], "New profile repeats numerical and accounting histories")
+	# Long natural trajectories: no painting or resource injection during the run.
+	# Survival, extinction and lack of zero-to-positive transition are all outcomes.
+	for seed in [7183, 7184]:
+		for recover in [false, true]:
+			var node = Living.new()
+			root.add_child(node)
+			var cfg: Dictionary = Living.default_config("colony_front", seed)
+			cfg.world_profile = "basin"
+			cfg.recovery = recover
+			cfg.habitat_feedback = true
+			cfg.warmup_ticks = 0
+			check(node.configure(cfg), "Natural basin campaign configures")
+			var samples: Array = []
+			var valid := true
+			for step in range(2700):
+				node._step(wind)
+				if step % 150 == 149:
+					var state: Dictionary = node.world.metrics()
+					valid = valid and finite_state(node)
+					samples.append({"tick": node.world.tick, "active": state.population,
+						"dormant": node.propagules.size(), "resource": state.resource_mean,
+						"births": state.births, "deaths": state.deaths,
+						"season": node.world_ledger.season})
+			check(valid and node.world.tick == 2700 and node.authored_operations.is_empty(), "Basin fixed 90s unassisted trajectory")
+			check(node.propagules_created == node.propagules_germinated + node.propagules_lost + node.propagules.size(), "Basin dormant bank accounts for every propagule")
+			receipts.append({"living_world_profile": "basin", "seed": seed, "recovery": recover,
+				"unassisted": true, "samples": samples, "ledger": node.world_ledger.duplicate(true),
+				"state_digest": node.state_digest()})
+			node.free()

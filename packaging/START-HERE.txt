@@ -1,11 +1,11 @@
-XENOVECTION — PHENOMENA-RENAISSANCE-002
+XENOVECTION — LIVING-WORLDS-RENAISSANCE-003
 Draft/HOLD — owner Windows 11 / TITAN RTX evaluation pending
 
 START
 Extract the complete folder. Run Launch-Xenovection.cmd or Launch-Phenomena.cmd.
 No Godot editor or Python installation is required. The intended renderer is
 native Vulkan Forward+. Launch-Original-Instrument.cmd opens the inherited
-instrument. All 25 predecessor scenes remain alongside 12 new phenomena.
+instrument. All 37 predecessor scenes remain alongside eight new living worlds.
 
 SEE FIRST — A 20-MINUTE OWNER TOUR
 Use the main scene picker for the two references, then F8 for the new gallery.
@@ -133,6 +133,18 @@ PACKAGE
 BUILD.json identifies the exact source commit and tree.
 SHA256SUMS.json covers the complete payload. qualification/SOURCE.json identifies
 the source tests embedded for independent extracted-executable qualification.
-samples/ contains 37 editable scenes and 24 indexed patches.
+samples/ contains 45 editable scenes and 32 indexed patches.
 documentation/ includes source-boundary, living and optics notes.
 The archive includes no hosted software-renderer DLLs for the owner's machine.
+
+LIVING WORLDS — EXPERIMENTAL SUCCESSOR
+Open F8 and select the eight appended worlds, from Luminous Estuary · Succession
+to Scar Archipelago. The Life status shows season, transported resource and
+recycled resource. Move Flow and Coupling to test actual resource transport;
+Density and Growth change supply and organism activity. Memory and Decay
+change deposit persistence and the explicitly accounted recycling source.
+Use Plant, Feed and Carve as authored interventions, not natural recovery.
+A zero active population is an admissible outcome. Recalling a scene resets
+its seeded evolution, not its elapsed ecological history. There is no audio
+output in this checkpoint; the patch is a visual modulation instrument.
+See documentation/phenomena/LIVING-WORLDS-003.md for limits and test scope.

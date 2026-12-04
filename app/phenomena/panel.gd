@@ -112,7 +112,7 @@ func setup(application) -> void:
 	host.ui._button(actions, "Step", "phenomena_step")
 	status = host.ui._label("", 11, host.ui.MUTED)
 	status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	status.custom_minimum_size.y = 74
+	status.custom_minimum_size.y = 94
 	status.clip_text = true
 	add_child(status)
 	host.ui._section(self, "Perform and remember", "F7 opens the editable patch and XY pad. F5/F6 save/recall authored gestures and macros. A stroke holds up to 32 samples; long drags continue in another undo unit. Undo restarts evolution from the edited initial gestures. Reverse freezes irreversible histories.")
@@ -145,3 +145,6 @@ func refresh() -> void:
 	if is_instance_valid(p.living):
 		status.text += "\nLife %d · dormant %d · germinated %d" % [p.living.world.organisms.size(), p.living.propagules.size(), p.living.propagules_germinated]
 		status.text += " · recovery" if bool(p.living.config.get("recovery", false)) else " · no recovery"
+		if not str(p.living.config.get("world_profile", "")).is_empty():
+			var ledger: Dictionary = p.living.world_ledger
+			status.text += "\nSeason %.2f · moved %.1f · recycled %.2f" % [ledger.season, ledger.resource_moved, ledger.recycle_accepted]

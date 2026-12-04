@@ -8,7 +8,8 @@ $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.Drawing
 $Ids = @('vortex_lattice','atmospheric_river','pressure_garden','dendritic_tide',
     'glass_mycelium','signal_prairie','colony_front','spectral_reef',
-    'optical_bloom','fog_skeleton','defect_loom','luminous_estuary')
+    'optical_bloom','fog_skeleton','defect_loom','luminous_estuary',
+        'estuary_succession', 'membrane_cathedral', 'spectral_reefs', 'dormant_basin', 'vortex_orchard', 'breathing_expanse', 'lantern_marsh', 'scar_archipelago')
 $Files = @($Ids | Where-Object { Test-Path (Join-Path $Evidence ("phenomena-$_" + '.png')) })
 if ($Files.Count -eq 0) { Write-Host 'No completed renaissance captures to preview.'; exit 0 }
 $Font = [System.Drawing.Font]::new('Segoe UI', 13)

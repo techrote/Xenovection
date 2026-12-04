@@ -44,7 +44,7 @@ func _run() -> void:
 	app.ecology.set_process(false)
 	var source: String = app.dataset.manifest.revision
 	var shared_bus: int = app.bus.get_instance_id()
-	check(app.presets.size() == 37 and Catalogue.validate(app.presets).ok, "All25 predecessors plus12 authored phenomena have unique stable identities")
+	check(app.presets.size() == 45 and Catalogue.validate(app.presets).ok, "All37 predecessors plus8 living worlds have unique stable identities")
 	check(app.bus.targets.size() <= 256, "Shared typed registry remains within inherited256-target bound")
 	for id in Scenes.IDS:
 		scene(id)

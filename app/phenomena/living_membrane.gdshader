@@ -15,7 +15,7 @@ uniform float temperature = 0.45;
 uniform float tension = 0.45;
 uniform bool canopy = false;
 uniform int mode = 0;
-uniform int material_style = 0; // 0 inherited, 1 glass lamellae, 2 mineral accretions
+uniform int material_style = 0; // 0 inherited, 1 glass lamellae, 2 mineral accretions, 3 signal-gated luminous film
 varying vec4 living_state;
 varying vec2 landscape_uv;
 varying vec3 world_point;
@@ -102,6 +102,14 @@ void fragment() {
 			colour = mix(vec3(0.16, 0.28, 0.25), vec3(0.8, 0.56, 0.27), grain * 0.55 + facet * 0.35);
 			colour += spectral * (facet * 0.32 + rim * 0.45) + signal * vec3(0.12, 0.45, 0.20);
 		}
+	}
+	if (material_style == 3) {
+		// No additional render pass: actual numerical signal and deposit gate light.
+		float habitat = smoothstep(0.04, 0.42, deposited) * (1.0 - scar);
+		float pulse = smoothstep(0.08, 0.58, signal) * habitat;
+		float nourishment = clamp(state.r, 0.0, 1.0);
+		colour = mix(colour, spectral * 0.45, 0.35) + pulse * mix(vec3(0.10, 0.75, 0.84), vec3(0.92, 0.46, 0.12), nourishment);
+		alpha = max(alpha * 0.72, habitat * film_amount * (0.15 + 0.55 * pulse));
 	}
 	ALBEDO = colour;
 	ALPHA = clamp(alpha, 0.0, 0.78);

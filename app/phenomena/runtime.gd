@@ -372,7 +372,9 @@ static func _timing(values: Array) -> Dictionary:
 	var ordered := values.duplicate()
 	ordered.sort()
 	return {"samples": ordered.size(), "p50_usec": ordered[int((ordered.size() - 1) * 0.5)] if not ordered.is_empty() else 0,
-		"p95_usec": ordered[int((ordered.size() - 1) * 0.95)] if not ordered.is_empty() else 0}
+		"p95_usec": ordered[int((ordered.size() - 1) * 0.95)] if not ordered.is_empty() else 0,
+		"p99_usec": ordered[int((ordered.size() - 1) * 0.99)] if not ordered.is_empty() else 0,
+		"max_usec": ordered.back() if not ordered.is_empty() else 0}
 
 func metrics() -> Dictionary:
 	return {"schema": SCHEMA, "active": active, "visible": visible, "id": recipe.get("id", ""), "tier": tier,

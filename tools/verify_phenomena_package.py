@@ -18,7 +18,7 @@ import unicodedata
 import zipfile
 
 SPECIMEN = "745d47fa3ebd6a91ce1c9bd11181688ce4237199bbbce11e2e330dc76d78947c"
-MISSION = "PHENOMENA-RENAISSANCE-002"
+MISSION = "LIVING-WORLDS-RENAISSANCE-003"
 HEX40 = re.compile(r"[0-9a-f]{40}")
 HEX64 = re.compile(r"[0-9a-f]{64}")
 RESERVED = {"CON", "PRN", "AUX", "NUL"} | {
@@ -28,6 +28,7 @@ PHENOMENA = {"phenomena." + name for name in (
     "vortex_lattice", "atmospheric_river", "pressure_garden", "dendritic_tide",
     "glass_mycelium", "signal_prairie", "colony_front", "spectral_reef",
     "optical_bloom", "fog_skeleton", "defect_loom", "luminous_estuary",
+    "estuary_succession", "membrane_cathedral", "spectral_reefs", "dormant_basin", "vortex_orchard", "breathing_expanse", "lantern_marsh", "scar_archipelago",
 )}
 REQUIRED_QUALIFICATION = {
     "test_phenomena_fields.gd", "test_phenomena_life.gd", "test_phenomena_optics.gd",
@@ -115,8 +116,8 @@ def inspect_examples(archive: zipfile.ZipFile, entries: dict) -> dict:
     require(isinstance(index, dict) and index.get("schema") == "xenovection.examples.v1",
             "Incorrect example index schema")
     scenes, patches = index.get("scenes"), index.get("patches")
-    require(isinstance(scenes, list) and len(scenes) == 37, "Expected exactly 37 scenes")
-    require(isinstance(patches, list) and len(patches) == 24, "Expected exactly 24 patches")
+    require(isinstance(scenes, list) and len(scenes) == 45, "Expected exactly 45 scenes")
+    require(isinstance(patches, list) and len(patches) == 32, "Expected exactly 32 patches")
     scene_ids, scene_paths, patch_ids, patch_paths = set(), set(), set(), set()
     for row in scenes:
         require(isinstance(row, dict), "Malformed scene index row")
@@ -138,7 +139,7 @@ def inspect_examples(archive: zipfile.ZipFile, entries: dict) -> dict:
         scene_ids.add(identity)
         scene_paths.add(name)
     require({s for s in scene_ids if s.startswith("phenomena.")} == PHENOMENA,
-            "The 12 required phenomenon scene identities do not match")
+            "The 20 required phenomenon scene identities do not match")
     for row in patches:
         require(isinstance(row, dict), "Malformed patch index row")
         identity, relative, preset_id = row.get("id"), row.get("patch"), row.get("preset_id")

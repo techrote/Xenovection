@@ -36,7 +36,7 @@ func _run() -> void:
 	var source_revision: String = app.dataset.manifest.revision
 	var bus_id: int = app.bus.get_instance_id()
 	check(app._ready_done and app.ecology.hosted and app.ecology.bus == app.bus, "Application and ecology share exactly one authoritative modulation bus")
-	check(app.presets.size() == 37 and Catalogue.validate(app.presets).ok, "Unified application exposes all25 retained and12 new unique persistent compositions")
+	check(app.presets.size() == 45 and Catalogue.validate(app.presets).ok, "Unified application exposes all37 retained and8 new unique persistent compositions")
 	check(app.bus.targets.size() <= 256 and app.bus.targets.has("matter.region2.optical_mix") and app.bus.targets.has("optical.transmission") and app.bus.targets.has("eco.growth"), "One bounded registry contains every required domain")
 	for preset in app.presets.slice(19, 25):
 		app.apply_preset(Catalogue.index_of(app.presets, preset.stable_id))

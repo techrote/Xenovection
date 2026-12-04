@@ -217,7 +217,7 @@ try {
     $Payload = Join-Path $TestRoot 'Xenovection'
     $EmbeddedBuild = Get-Content -Raw (Join-Path $Payload 'BUILD.json') | ConvertFrom-Json
     if ($EmbeddedBuild.source_sha -ne $SourceSha -or $EmbeddedBuild.tree_sha -ne $SourceTree -or
-        $EmbeddedBuild.mission -ne 'PHENOMENA-RENAISSANCE-002') { throw 'Extracted BUILD identity mismatch' }
+        $EmbeddedBuild.mission -ne 'LIVING-WORLDS-RENAISSANCE-003') { throw 'Extracted BUILD identity mismatch' }
     $Qualification.embedded_build = $EmbeddedBuild
     $Qualification.source_tree = $SourceTree
     $PayloadHashes = Get-Content -Raw (Join-Path $Payload 'SHA256SUMS.json') | ConvertFrom-Json -AsHashtable
@@ -636,7 +636,8 @@ try {
     $Qualification.phenomena = @()
     $Phenomena = @('vortex_lattice','atmospheric_river','pressure_garden','dendritic_tide',
         'glass_mycelium','signal_prairie','colony_front','spectral_reef',
-        'optical_bloom','fog_skeleton','defect_loom','luminous_estuary')
+        'optical_bloom','fog_skeleton','defect_loom','luminous_estuary',
+        'estuary_succession', 'membrane_cathedral', 'spectral_reefs', 'dormant_basin', 'vortex_orchard', 'breathing_expanse', 'lantern_marsh', 'scar_archipelago')
     foreach ($Phenomenon in $Phenomena) {
         $Name = 'phenomena-' + $Phenomenon
         $ProfilePath = Join-Path $Evidence ($Name + '.json')

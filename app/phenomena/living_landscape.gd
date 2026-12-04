@@ -17,8 +17,13 @@ const PROPAGULE_INTERVAL := 30
 const PROPAGULE_DORMANCY := 180
 const PROPAGULE_LIFETIME := 7200
 const SCHEMA := "xenovection.living-landscape.v1"
+const Profiles = preload("res://phenomena/world_profiles.gd")
+const Flux = preload("res://phenomena/conservative_flux.gd")
 
 var world = World.new()
+# Only new living-world recipes use this ledger; the historical path stays unchanged.
+var world_ledger: Dictionary = {}
+var _profile: Dictionary = {}
 var config: Dictionary = {}
 var parameters: Dictionary = {}
 ## Dormant lineage records are numerical history, never authored planting slots.
@@ -80,6 +85,9 @@ func configure(candidate: Dictionary) -> bool:
 		return false
 	var next := default_config(mode, 4291)
 	next.merge(candidate, true)
+	var profile_name = next.get("world_profile", "")
+	if not profile_name is String or (not profile_name.is_empty() and not Profiles.DATA.has(profile_name)):
+		return false
 	for flag in ["recovery", "habitat_feedback"]:
 		if not next.get(flag) is bool:
 			return false
@@ -96,9 +104,10 @@ func configure(candidate: Dictionary) -> bool:
 	next.film = clampf(float(next.film), 0.0, 0.85)
 	next.warmup_ticks = clampi(int(next.warmup_ticks), 0, 600)
 	next.tier = clampi(int(next.tier), 0, 2)
-	next.material_style = clampi(int(next.material_style), 0, 2)
+	next.material_style = clampi(int(next.material_style), 0, 3 if not profile_name.is_empty() else 2)
 	next.extent = [clampf(float(next.extent[0]), 6.0, 20.0), clampf(float(next.extent[1]), 4.0, 14.0)]
 	config = next
+	_profile = Profiles.DATA.get(profile_name, {}).duplicate(true)
 	_extent = Vector2(float(config.extent[0]), float(config.extent[1]))
 	_height = float(config.height)
 	_tier = int(config.tier)
@@ -129,7 +138,16 @@ func reset(seed_value: int = -1) -> void:
 		initial.params.mutation = 0.09
 		initial.params.resource = 1.0
 		initial.sources = [[0.20, 0.48, 0.25], [0.78, 0.24, 1.0], [0.79, 0.76, 1.0], [0.28, 0.54, -0.45]]
+	if not _profile.is_empty():
+		initial.sources = _profile.sources.duplicate(true)
+		# Unlike the historical nonreproductive modes, every new profile permits
+		# actual reproduction and death. No population-floor intervention.
+		initial.reproduce = true
 	world.reset(initial)
+	world_ledger = {"flux_steps": 0, "resource_moved": 0.0, "signal_moved": 0.0,
+		"resource_error_abs": 0.0, "signal_error_abs": 0.0, "max_resource_error": 0.0,
+		"max_signal_error": 0.0, "deposit_decay": 0.0, "recycle_potential": 0.0,
+		"recycle_accepted": 0.0, "recycle_rejected": 0.0, "season": 0.0}
 	propagules.clear()
 	propagules_created = 0
 	propagules_germinated = 0
@@ -194,9 +212,14 @@ func _step(field_component) -> void:
 	# A slow resource season gives bounded growth a genuine retreat/recovery
 	# phase. Deposited structure survives the population's shorter energy cycle.
 	var season := 0.5 + 0.5 * sin(elapsed * 0.15 + 0.75)
+	var supply := 0.10 + season * 0.90
+	if not _profile.is_empty():
+		season = 0.5 + 0.5 * sin(elapsed * float(_profile.rate) + float(_profile.phase))
+		supply = lerpf(float(_profile.floor), 1.0, season)
+		world_ledger.season = season
 	world.apply_effective({"eco.growth": float(parameters.growth) * 2.0,
 		"eco.interaction": 0.6 + float(parameters.coupling) * 1.3,
-		"eco.resource": (0.35 + float(parameters.density) * 1.4) * (0.10 + season * 0.90),
+		"eco.resource": (0.35 + float(parameters.density) * 1.4) * supply,
 		"eco.alignment": 0.25 + float(parameters.coupling) * 1.5,
 		"eco.excitation": 0.5 + float(parameters.storm) * 1.5,
 		"eco.mutation": 0.02 + float(parameters.temperature) * 0.13})
@@ -322,6 +345,16 @@ func _transport_fields(field_component) -> void:
 			if not wind.is_finite():
 				wind = Vector3.ZERO
 			winds[y * 8 + x] = Vector2(wind.x / _extent.x, -wind.y / _extent.y).limit_length(0.3)
+	if not _profile.is_empty():
+		var coupling := float(parameters.coupling) * float(parameters.flow) * 0.12 * N
+		var result: Dictionary = Flux.transport(world.resource, world.signal_field, deposit, winds, N, coupling, bool(config.get("habitat_feedback", false)))
+		world_ledger.flux_steps += 1
+		for key in ["resource_moved", "signal_moved", "resource_error_abs", "signal_error_abs"]:
+			world_ledger[key] = float(world_ledger[key]) + float(result[key])
+		world_ledger.max_resource_error = maxf(float(world_ledger.max_resource_error), float(result.resource_error_abs))
+		world_ledger.max_signal_error = maxf(float(world_ledger.max_signal_error), float(result.signal_error_abs))
+		transport_steps += 1
+		return
 	var r: PackedFloat32Array = world.resource.duplicate()
 	var s: PackedFloat32Array = world.signal_field.duplicate()
 	var scale_value := float(parameters.coupling) * float(parameters.flow) * 0.12
@@ -344,9 +377,26 @@ func _transport_fields(field_component) -> void:
 func _evolve_deposition() -> void:
 	var retention := 1.0 - (0.001 + (1.0 - float(parameters.memory)) * 0.035 + float(parameters.decay) * 0.009)
 	var healing := 1.0 - (0.001 + float(parameters.growth) * 0.012)
-	for i in range(N * N):
-		deposit[i] *= retention
-		scars[i] *= healing
+	if _profile.is_empty():
+		for i in range(N * N):
+			deposit[i] *= retention
+			scars[i] *= healing
+	else:
+		# Deposit is an artistic structural-memory scalar, not conserved biomass.
+		# Explicitly account for this open-system resource source and saturation.
+		for i in range(N * N):
+			var old: float = deposit[i]
+			deposit[i] *= retention
+			scars[i] *= healing
+			var loss: float = maxf(0.0, old - deposit[i])
+			var potential: float = loss * float(_profile.recycle)
+			var before: float = world.resource[i]
+			world.resource[i] = minf(1.0, before + potential)
+			var accepted := clampf(float(world.resource[i]) - before, 0.0, potential)
+			world_ledger.deposit_decay += loss
+			world_ledger.recycle_potential += potential
+			world_ledger.recycle_accepted += accepted
+			world_ledger.recycle_rejected += potential - accepted
 	for o in world.organisms:
 		var amount := (0.006 + float(o.energy) * 0.025) * (0.3 + float(parameters.growth))
 		if int(o.kind) == 3:
@@ -560,6 +610,8 @@ func state_digest() -> String:
 	var state := [world.digest(), deposit, scars, _numerical_ticks]
 	if bool(config.get("recovery", false)):
 		state.append([propagules, propagules_created, propagules_germinated, propagules_lost])
+	if not _profile.is_empty():
+		state.append([config.world_profile, world_ledger])
 	return var_to_bytes(state).hex_encode().sha256_text()
 
 
@@ -585,6 +637,7 @@ func metrics() -> Dictionary:
 		"material_style": int(config.get("material_style", 0)), "recovery_enabled": bool(config.get("recovery", false)), "habitat_feedback": bool(config.get("habitat_feedback", false)),
 		"propagules": propagules.size(), "propagules_created": propagules_created,
 		"propagules_germinated": propagules_germinated, "propagules_lost": propagules_lost,
+		"world_profile": str(config.get("world_profile", "")), "world_ledger": world_ledger.duplicate() if not _profile.is_empty() else {},
 		"reverse": "stateful living history freezes; authored reset is supported"}
 
 
