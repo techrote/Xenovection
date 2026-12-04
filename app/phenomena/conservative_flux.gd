@@ -11,15 +11,15 @@ static func total(values: PackedFloat32Array) -> float:
 	return sum
 
 
-static func transport(resource: PackedFloat32Array, signal: PackedFloat32Array,
+static func transport(resource: PackedFloat32Array, signal_values: PackedFloat32Array,
 		deposit: PackedFloat32Array, winds: PackedVector2Array, n: int,
 		scale_value: float, habitat_feedback: bool) -> Dictionary:
 	var report := {"resource_moved": 0.0, "signal_moved": 0.0,
 		"resource_error_abs": 0.0, "signal_error_abs": 0.0}
-	if n != 32 or resource.size() != n * n or signal.size() != n * n or deposit.size() != n * n or winds.size() != 64 or not is_finite(scale_value) or scale_value <= 0.0:
+	if n != 32 or resource.size() != n * n or signal_values.size() != n * n or deposit.size() != n * n or winds.size() != 64 or not is_finite(scale_value) or scale_value <= 0.0:
 		return report
 	var before_r := total(resource)
-	var before_s := total(signal)
+	var before_s := total(signal_values)
 	var dr := PackedFloat64Array()
 	var ds := PackedFloat64Array()
 	dr.resize(n * n)
@@ -46,7 +46,7 @@ static func transport(resource: PackedFloat32Array, signal: PackedFloat32Array,
 				var donor := i if speed > 0.0 else j
 				var receiver := j if speed > 0.0 else i
 				var mr := minf(resource[donor], 1.0 - resource[receiver]) * f
-				var ms := minf(signal[donor], 1.0 - signal[receiver]) * f
+				var ms := minf(signal_values[donor], 1.0 - signal_values[receiver]) * f
 				dr[donor] -= mr
 				dr[receiver] += mr
 				ds[donor] -= ms
@@ -55,7 +55,7 @@ static func transport(resource: PackedFloat32Array, signal: PackedFloat32Array,
 				report.signal_moved += ms
 	for i in range(n * n):
 		resource[i] = clampf(float(resource[i]) + dr[i], 0.0, 1.0)
-		signal[i] = clampf(float(signal[i]) + ds[i], 0.0, 1.0)
+		signal_values[i] = clampf(float(signal_values[i]) + ds[i], 0.0, 1.0)
 	report.resource_error_abs = absf(total(resource) - before_r)
-	report.signal_error_abs = absf(total(signal) - before_s)
+	report.signal_error_abs = absf(total(signal_values) - before_s)
 	return report
