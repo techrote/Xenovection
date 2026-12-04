@@ -1,0 +1,34 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS Seeded optical history is reproducible
+PASS Optical history is bounded to two 24 by 24 buffers
+PASS Optical layers share immutable mesh and material
+PASS Full volume has one proxy and 28 samples
+PASS Equal fixed boundaries give equal history across 30 and 60 Hz presentations
+PASS Field compression and life observations accumulate measured history
+PASS Evolution retains mesh material and texture identities
+PASS Ordinary evolution causes no topology rebuilds
+PASS Pause retains history and performs no texture upload
+PASS Reverse changes analytic phase but honestly freezes irreversible history
+PASS Direct disturbance leaves a spatially located persistent deposit
+PASS Distant optical history is not globally painted by a local gesture
+PASS Negative disturbance carves deposited optical matter
+PASS Authored disturbance count strength and coordinates are bounded
+PASS Nonfinite gestures cannot contaminate history
+PASS Nonfinite external deposition observations cannot contaminate optical history
+PASS Presentation tier cannot alter numerical deposition history
+PASS Performance and Excess use strict 16 and 40 step ceilings
+PASS Performance bounds transparent stacking to one film
+PASS Explicit tier setter clamps quality without resetting history
+PASS Explicit volume-off control preserves history and immediately removes its draw
+PASS Configuration-only volume control applies without a tier transition
+PASS Actual spatial living deposition changes local optical matter
+PASS Optical setup does not mutate authored scene data
+PASS Optical form 0 reuses the bounded parameter mesh
+PASS Optical form 1 reuses the bounded parameter mesh
+PASS Optical form 2 reuses the bounded parameter mesh
+PASS Volume material declares explicit opaque depth and sample budget
+PASS Diagnostics declare depth sampling without claiming screen refraction
+PASS 60 simulated second soak bounds memory and expires transient sources
+PASS Soak does not rebuild or reallocate render resources
+PHENOMENA_OPTICS_RESULT {"checks":31,"failures":[],"graphical_qualification":false,"metrics":{"depth_copy":true,"disturbances":0,"dropped_steps":0,"enabled":true,"field_samples":380160,"film":true,"fixed_steps":600,"geometry_builds":1,"grid_cells":576,"history_mean":0.758702517820999,"history_peak":0.887529886215052,"layers":1,"mesh_triangles":5120,"mesh_vertices":2665,"optics":"artistic RGB bands; analytic illumination and Snell environment direction","raymarch_steps":28,"reverse_history":"freeze","screen_copy":false,"texture_upload_bytes":8375040,"texture_uploads":1454,"tier":1,"uniform_writes":4394,"update_peak_usec":25087,"update_usec":983,"visible_in_tree":true,"volume":true,"volume_model":"bounded analytic density; opaque-depth clipping; no multi-hit transparent transport","volume_proxy_count":1}}

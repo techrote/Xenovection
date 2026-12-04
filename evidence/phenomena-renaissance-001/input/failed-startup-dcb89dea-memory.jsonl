@@ -1,0 +1,13 @@
+{"seconds": 0.006, "godot_VmSize": 146008, "godot_VmHWM": 140, "godot_VmRSS": 140, "godot_Threads": 1, "host_MemFree": 1175148, "host_MemAvailable": 1238372, "host_SwapFree": 0}
+{"seconds": 0.568, "godot_VmSize": 165248, "godot_VmHWM": 15068, "godot_VmRSS": 15068, "godot_Threads": 2, "host_MemFree": 1172904, "host_MemAvailable": 1216616, "host_SwapFree": 0}
+{"seconds": 1.118, "godot_VmSize": 174236, "godot_VmHWM": 16412, "godot_VmRSS": 16412, "godot_Threads": 3, "host_MemFree": 1173844, "host_MemAvailable": 1215160, "host_SwapFree": 0}
+{"seconds": 1.68, "godot_VmSize": 830776, "godot_VmHWM": 19424, "godot_VmRSS": 19424, "godot_Threads": 11, "host_MemFree": 1193492, "host_MemAvailable": 1240064, "host_SwapFree": 0}
+{"seconds": 2.199, "godot_VmSize": 831568, "godot_VmHWM": 20724, "godot_VmRSS": 20724, "godot_Threads": 11, "host_MemFree": 1193360, "host_MemAvailable": 1236224, "host_SwapFree": 0}
+{"seconds": 2.776, "godot_VmSize": 833720, "godot_VmHWM": 24780, "godot_VmRSS": 24780, "godot_Threads": 11, "host_MemFree": 1247952, "host_MemAvailable": 1334496, "host_SwapFree": 0}
+{"seconds": 3.278, "godot_VmSize": 2233352, "godot_VmHWM": 125168, "godot_VmRSS": 125168, "godot_Threads": 27, "host_MemFree": 1183524, "host_MemAvailable": 1279352, "host_SwapFree": 0}
+{"seconds": 3.778, "godot_VmSize": 2264364, "godot_VmHWM": 241112, "godot_VmRSS": 241112, "godot_Threads": 26, "host_MemFree": 1227788, "host_MemAvailable": 1351348, "host_SwapFree": 0}
+{"seconds": 4.284, "godot_VmSize": 2268068, "godot_VmHWM": 336248, "godot_VmRSS": 336248, "godot_Threads": 26, "host_MemFree": 1190112, "host_MemAvailable": 1280804, "host_SwapFree": 0}
+{"seconds": 4.785, "godot_VmSize": 2284344, "godot_VmHWM": 373184, "godot_VmRSS": 373184, "godot_Threads": 27, "host_MemFree": 1174424, "host_MemAvailable": 1258412, "host_SwapFree": 0}
+{"seconds": 5.285, "godot_VmSize": 2428336, "godot_VmHWM": 428052, "godot_VmRSS": 428052, "godot_Threads": 30, "host_MemFree": 1187616, "host_MemAvailable": 1251044, "host_SwapFree": 0}
+{"seconds": 5.788, "godot_VmSize": 2443900, "godot_VmHWM": 443784, "godot_VmRSS": 443784, "godot_Threads": 30, "host_MemFree": 1189996, "host_MemAvailable": 1234016, "host_SwapFree": 0}
+{"seconds": 6.372, "monitor_finished": true}

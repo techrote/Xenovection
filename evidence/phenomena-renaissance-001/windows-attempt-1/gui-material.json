@@ -1,0 +1,16 @@
+{
+	"checks": 4,
+	"details": {},
+	"device": "llvmpipe (LLVM 23.1.6, 256 bits)",
+	"display": "Windows",
+	"evidence_kind": "Real graphical pointer and keyboard authoring; no physical GPU throughput claim",
+	"failures": [
+		"Actual preset picker click opens the composition menu",
+		"Inherited Living weather membrane opens through actual preset picker"
+	],
+	"passed": 2,
+	"platform": "Windows",
+	"renderer": "forward_plus",
+	"status": "FAIL",
+	"suite": "graphical-generated-optical-authoring"
+}

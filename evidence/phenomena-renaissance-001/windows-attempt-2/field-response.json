@@ -1,0 +1,179 @@
+{
+	"checks": 58,
+	"device": "llvmpipe (LLVM 23.1.6, 256 bits)",
+	"failures": [],
+	"platform": "Windows",
+	"renderer": "forward_plus",
+	"scenes": [
+		{
+			"chaos_response": {},
+			"disturbance_response": {
+				"difference": 0.0372429835128134,
+				"lit_a": 2821,
+				"lit_b": 2900,
+				"samples": 21879
+			},
+			"evolution": {
+				"difference": 0.0452175628362063,
+				"lit_a": 2900,
+				"lit_b": 2856,
+				"samples": 21879
+			},
+			"kind": 0,
+			"metrics": {
+				"advance_cpu_usec": 5,
+				"depth_copy": false,
+				"disturbances": 1,
+				"disturbances_total": 1,
+				"draw_calls_estimate": 1,
+				"elapsed": 6.99999999999998,
+				"geometry_builds": 1,
+				"geometry_upload_bytes_estimate": 1172244,
+				"kind": 0,
+				"line_count": 160,
+				"materials": 2,
+				"model": "bounded artistic analytic weather; not numerical fluid transport",
+				"name": "Vortex Lattice",
+				"persistent_meshes": 2,
+				"screen_copy": false,
+				"segments": 96,
+				"state_digest": "f81003e2eaeb72687c81d3fe6cfb64b56548eb137fbb6227200f6f628ba676c4",
+				"tier": 1,
+				"transport_time": 9.80000000000003,
+				"triangles": 38912,
+				"uniform_writes": 1122,
+				"vertices": 35265,
+				"visible": true
+			}
+		},
+		{
+			"chaos_response": {},
+			"disturbance_response": {
+				"difference": 0.0350891883555865,
+				"lit_a": 1875,
+				"lit_b": 2132,
+				"samples": 21879
+			},
+			"evolution": {
+				"difference": 0.0478167661694729,
+				"lit_a": 2132,
+				"lit_b": 1696,
+				"samples": 21879
+			},
+			"kind": 1,
+			"metrics": {
+				"advance_cpu_usec": 6,
+				"depth_copy": false,
+				"disturbances": 1,
+				"disturbances_total": 1,
+				"draw_calls_estimate": 1,
+				"elapsed": 6.99999999999998,
+				"geometry_builds": 1,
+				"geometry_upload_bytes_estimate": 1172244,
+				"kind": 1,
+				"line_count": 160,
+				"materials": 2,
+				"model": "bounded artistic analytic weather; not numerical fluid transport",
+				"name": "Atmospheric River",
+				"persistent_meshes": 2,
+				"screen_copy": false,
+				"segments": 96,
+				"state_digest": "f72934c40afb39e4ed9f9d028e3ef66fd4244b0fac792e641ee4ad3abacc03dc",
+				"tier": 1,
+				"transport_time": 9.80000000000003,
+				"triangles": 38912,
+				"uniform_writes": 2218,
+				"vertices": 35265,
+				"visible": true
+			}
+		},
+		{
+			"chaos_response": {},
+			"disturbance_response": {
+				"difference": 0.00442427419448294,
+				"lit_a": 7357,
+				"lit_b": 7357,
+				"samples": 21879
+			},
+			"evolution": {
+				"difference": 0.0237007049135511,
+				"lit_a": 7357,
+				"lit_b": 7356,
+				"samples": 21879
+			},
+			"kind": 2,
+			"metrics": {
+				"advance_cpu_usec": 6,
+				"depth_copy": false,
+				"disturbances": 1,
+				"disturbances_total": 1,
+				"draw_calls_estimate": 2,
+				"elapsed": 6.99999999999998,
+				"geometry_builds": 1,
+				"geometry_upload_bytes_estimate": 1172244,
+				"kind": 2,
+				"line_count": 160,
+				"materials": 2,
+				"model": "bounded artistic analytic weather; not numerical fluid transport",
+				"name": "Pressure Membrane",
+				"persistent_meshes": 2,
+				"screen_copy": false,
+				"segments": 96,
+				"state_digest": "4f3de3aa805845288da3abd5226aa1a4e203521b69a1a88d9dad15f46ba9d26a",
+				"tier": 1,
+				"transport_time": 9.80000000000003,
+				"triangles": 38912,
+				"uniform_writes": 3314,
+				"vertices": 35265,
+				"visible": true
+			}
+		},
+		{
+			"chaos_response": {
+				"difference": 0.0696888758214081,
+				"lit_a": 7887,
+				"lit_b": 7646,
+				"samples": 21879
+			},
+			"disturbance_response": {
+				"difference": 0.0700958677020088,
+				"lit_a": 7811,
+				"lit_b": 7769,
+				"samples": 21879
+			},
+			"evolution": {
+				"difference": 0.085397675030583,
+				"lit_a": 7769,
+				"lit_b": 7887,
+				"samples": 21879
+			},
+			"kind": 3,
+			"metrics": {
+				"advance_cpu_usec": 41,
+				"depth_copy": false,
+				"disturbances": 1,
+				"disturbances_total": 1,
+				"draw_calls_estimate": 1,
+				"elapsed": 6.99999999999998,
+				"geometry_builds": 1,
+				"geometry_upload_bytes_estimate": 1172244,
+				"kind": 3,
+				"line_count": 160,
+				"materials": 2,
+				"model": "bounded artistic analytic weather; not numerical fluid transport",
+				"name": "Defect Loom",
+				"persistent_meshes": 2,
+				"screen_copy": false,
+				"segments": 96,
+				"state_digest": "a6e95e77c0f034200ac94de1f54b6a179d15d2a9d0bb89094b255e3b7dfaf03e",
+				"tier": 1,
+				"transport_time": 9.80000000000003,
+				"triangles": 38912,
+				"uniform_writes": 4412,
+				"vertices": 35265,
+				"visible": true
+			}
+		}
+	],
+	"scope": "Hosted graphical field-layer response; not owner GPU qualification or actual pointer input"
+}

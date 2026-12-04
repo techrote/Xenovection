@@ -1,0 +1,426 @@
+name: Phenomena evidence recovery
+
+# Recovery-only workflow. Publish this file only after the pinned source run completes.
+# No application/test execution, export, source mutation, or owner qualification.
+on:
+  push:
+    branches: ['renaissance/phenomena-renaissance-001']
+    paths: ['.github/workflows/phenomena-evidence-review.yml']
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: phenomena-evidence-review-ab7cc9d
+  cancel-in-progress: false
+
+jobs:
+  recover-evidence:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Check out only the pinned verifier source
+        uses: actions/checkout@v4
+        with:
+          ref: ab7cc9df4a9349252b798e9b726e081acdc32f28
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Download completed evidence and independently inspect archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          python - <<'PY'
+          import base64, hashlib, json, os, pathlib, struct, subprocess, sys, urllib.error, urllib.parse, urllib.request, zipfile
+          
+          REPO = "techrote/Xenovection"
+          RUN = 46557504481
+          SOURCE = "ab7cc9df4a9349252b798e9b726e081acdc32f28"
+          TREE = "e682a5e7e7ae546b9d0576f8ac1ff5cee5d1cb18"
+          OUT = pathlib.Path(os.environ["RUNNER_TEMP"]) / "phenomena-evidence-review"
+          OUT.mkdir(parents=True, exist_ok=True)
+          MAX_ARCHIVE = 512 * 1024 * 1024
+          
+          class ReviewError(Exception):
+              pass
+          
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, request, fp, code, msg, headers, url):
+                  return None
+          
+          opener = urllib.request.build_opener(NoRedirect)
+          
+          def need(condition, message):
+              if not condition:
+                  raise ReviewError(message)
+          
+          def api_open(path):
+              # Authorization is constructed only for this hardcoded GitHub API origin.
+              request = urllib.request.Request(
+                  "https://api.github.com/repos/" + REPO + path,
+                  headers={"Authorization": "Bearer " + os.environ["GH_TOKEN"],
+                           "Accept": "application/vnd.github+json",
+                           "X-GitHub-Api-Version": "2022-11-28", "User-Agent": "Xenovection-evidence-review"})
+              return opener.open(request, timeout=60)
+          
+          def api_json(path):
+              try:
+                  with api_open(path) as response:
+                      raw = response.read(4 * 1024 * 1024 + 1)
+              except urllib.error.HTTPError as error:
+                  raise ReviewError("GitHub metadata request failed with HTTP " + str(error.code)) from None
+              need(len(raw) <= 4 * 1024 * 1024, "GitHub metadata exceeded its byte budget")
+              return json.loads(raw)
+          
+          def anonymous_storage(url):
+              # A new Request has no Authorization header. Every further redirect repeats
+              # that rule; the authenticated API Request is never reused for storage.
+              for _ in range(6):
+                  parsed = urllib.parse.urlsplit(url)
+                  need(parsed.scheme == "https" and parsed.hostname and parsed.username is None
+                       and parsed.password is None and parsed.port in (None, 443), "Unsafe artifact redirect")
+                  request = urllib.request.Request(url, headers={"User-Agent": "Xenovection-evidence-review"})
+                  try:
+                      return opener.open(request, timeout=60)
+                  except urllib.error.HTTPError as error:
+                      if error.code not in (301, 302, 303, 307, 308):
+                          raise ReviewError("Anonymous artifact storage returned HTTP " + str(error.code)) from None
+                      location = error.headers.get("Location")
+                      need(bool(location), "Artifact storage redirect has no location")
+                      url = urllib.parse.urljoin(url, location)
+              raise ReviewError("Too many anonymous artifact redirects")
+          
+          def artifact_response(identity):
+              try:
+                  return api_open("/actions/artifacts/" + str(identity) + "/zip")
+              except urllib.error.HTTPError as error:
+                  if error.code not in (301, 302, 303, 307, 308):
+                      raise ReviewError("GitHub artifact endpoint returned HTTP " + str(error.code)) from None
+                  location = error.headers.get("Location")
+                  need(bool(location), "GitHub artifact redirect has no location")
+                  return anonymous_storage(location)
+          
+          def emit(label, value):
+              print("XENO_REVIEW_" + label + " " + json.dumps(value, separators=(",", ":"), sort_keys=True))
+          
+          def emit_bytes(label, name, raw):
+              emit(label + "_BEGIN", {"name": name, "bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest(),
+                   "git_blob_sha": hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest()})
+              encoded = base64.b64encode(raw).decode("ascii")
+              for index, start in enumerate(range(0, len(encoded), 4096)):
+                  print("XENO_REVIEW_" + label + "_CHUNK " + name + " " + str(index) + " " + encoded[start:start + 4096])
+              emit(label + "_END", {"name": name, "chunks": (len(encoded) + 4095) // 4096})
+          
+          def file_hash(path):
+              with path.open("rb") as stream:
+                  return hashlib.file_digest(stream, "sha256").hexdigest()
+          
+          def member(archive, name, maximum):
+              info = archive.getinfo(name)
+              need(not info.is_dir() and info.file_size <= maximum, "Selected artifact member exceeds its budget")
+              return archive.read(info)  # ZipFile also checks the selected member's CRC.
+          
+          def main():
+              run = api_json("/actions/runs/" + str(RUN))
+              need(run.get("status") == "completed", "Source run is not completed; wait before starting this collector")
+              need(run.get("head_sha") == SOURCE, "Source run commit differs from the pinned candidate")
+              need(run.get("head_commit", {}).get("tree_id") == TREE, "Source run tree differs from the pinned candidate")
+              listing = api_json("/actions/runs/" + str(RUN) + "/artifacts?per_page=100")
+              expected_name = "Xenovection-Windows-" + SOURCE
+              matches = [item for item in listing.get("artifacts", [])
+                         if item.get("name") == expected_name and not item.get("expired")]
+              need(len(matches) == 1, "Expected exactly one unexpired source artifact")
+              artifact = matches[0]
+              need(0 < int(artifact["size_in_bytes"]) <= MAX_ARCHIVE, "Artifact is outside the download byte budget")
+              outer = OUT / "source-actions-artifact.zip"
+              partial = OUT / "source-actions-artifact.zip.partial"
+              checksum, count = hashlib.sha256(), 0
+              with artifact_response(artifact["id"]) as response, partial.open("wb") as target:
+                  while block := response.read(1024 * 1024):
+                      count += len(block)
+                      need(count <= MAX_ARCHIVE, "Artifact download exceeded its byte budget")
+                      checksum.update(block)
+                      target.write(block)
+              need(count == int(artifact["size_in_bytes"]), "Downloaded artifact byte count differs from service metadata")
+              outer_sha = checksum.hexdigest()
+              need(artifact.get("digest") == "sha256:" + outer_sha, "Downloaded artifact differs from service SHA-256")
+              partial.replace(outer)
+              transport = {"source_run": RUN, "source_run_conclusion": run.get("conclusion"),
+                           "source_sha": SOURCE, "tree_sha": TREE, "artifact_id": artifact["id"],
+                           "outer_bytes": count, "outer_sha256": outer_sha,
+                           "scope": "Evidence recovery and archive inspection; no application or tests are executed"}
+              emit("SOURCE", transport)
+              (OUT / "source-artifact.json").write_text(json.dumps(transport, indent=2) + "\n")
+              with zipfile.ZipFile(outer) as archive:
+                  infos = archive.infolist()
+                  names = [item.filename for item in infos]
+                  need(len(names) <= 10000 and len(set(names)) == len(names), "Ambiguous or excessive outer ZIP entries")
+                  need(sum(item.file_size for item in infos) <= 2 * 1024 * 1024 * 1024, "Outer ZIP exceeds expanded budget")
+                  for name in names:
+                      need(not name.startswith("/") and "\\" not in name
+                           and ".." not in pathlib.PurePosixPath(name).parts, "Unsafe outer ZIP path")
+                  qname = "windows-evidence/qualification.json"
+                  qraw = member(archive, qname, 2 * 1024 * 1024)
+                  qualification = json.loads(qraw)
+                  (OUT / "qualification-original.json").write_bytes(qraw)
+                  emit_bytes("QUALIFICATION", "qualification.json", qraw)
+                  emit("QUALIFICATION_SUMMARY", {
+                      "status": qualification.get("status"), "source_sha": qualification.get("source_sha"),
+                      "source_tree": qualification.get("source_tree"), "failure": qualification.get("failure"),
+                      "failed_steps": [s.get("name") for s in qualification.get("steps", []) if s.get("status") == "FAIL"],
+                      "passed_steps": sum(s.get("status") == "PASS" for s in qualification.get("steps", [])),
+                      "owner_titan_rtx_qualification": qualification.get("owner_titan_rtx_qualification")})
+                  inner_name = "Xenovection-PHENOMENA-RENAISSANCE-001-Windows-" + SOURCE[:12] + ".zip"
+                  inner = pathlib.Path(os.environ["RUNNER_TEMP"]) / "phenomena-inner-evaluator.zip"
+                  info = archive.getinfo(inner_name)
+                  need(info.file_size <= MAX_ARCHIVE, "Inner evaluator exceeds byte budget")
+                  with archive.open(info) as source, inner.open("wb") as target:
+                      while block := source.read(1024 * 1024):
+                          target.write(block)
+                  inspection = OUT / "independent-archive-verification.json"
+                  result = subprocess.run([sys.executable, "tools/verify_phenomena_package.py", str(inner),
+                                           "--source-sha", SOURCE, "--tree-sha", TREE, "--output", str(inspection)],
+                                          check=False, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+                  need(inspection.is_file(), "Existing archive verifier did not produce a receipt")
+                  emit("ARCHIVE", json.loads(inspection.read_text()))
+                  emit_bytes("ARCHIVE_RECEIPT", "independent-archive-verification.json", inspection.read_bytes())
+                  need(result.returncode == 0, "Independent archive verifier failed; see retained receipt")
+                  need(qualification.get("source_sha") == SOURCE and qualification.get("source_tree") == TREE,
+                       "Qualification receipt differs from pinned source/tree")
+                  ids = ["vortex_lattice", "atmospheric_river", "pressure_garden", "dendritic_tide",
+                         "glass_mycelium", "signal_prairie", "colony_front", "spectral_reef",
+                         "optical_bloom", "fog_skeleton", "defect_loom", "luminous_estuary"]
+                  profiles = ["windows-evidence/phenomena-" + identity + ".json" for identity in ids]
+                  profiles += ["windows-evidence/phenomena-volume-tier-" + str(tier) + ".json"
+                               for tier in (-1, 0, 1, 2)]
+                  # These exact witness paths are written by the pinned windows_evaluator.ps1.
+                  selected = profiles + ["windows-evidence/phenomena-optical-witness/optical-graphics.json",
+                                         "windows-evidence/phenomena-soak.json", "windows-evidence/gui-phenomena.json",
+                                         "windows-evidence/phenomena-field-response.json"]
+                  fields = ("schema", "status", "suite", "checks", "failures", "platform", "device", "driver",
+                            "renderer", "build", "composition_id", "samples", "source_unchanged",
+                            "screen_width", "screen_height", "render_target_pixels", "viewport", "viewport_scope",
+                            "camera", "clocks", "wall_frame", "render_cpu", "render_gpu",
+                            "gpu_timing_available", "application_update", "draw_calls_3d", "rendered_primitives",
+                            "engine_static_bytes", "engine_video_bytes", "instrument_clock", "phenomena",
+                            "field_difference", "changed_pixels", "opaque_foreground_difference", "captures",
+                            "input_events", "simulated_ticks", "simulated_seconds", "total_wall_seconds",
+                            "memory_tail", "invalid_state_samples", "exceeded_bound_samples",
+                            "resource_identity_changes", "topology_changes", "peak_sampled_population", "metrics_after",
+                            "scenes")
+                  records = OUT / "records"
+                  records.mkdir(exist_ok=True)
+                  retained = {}
+                  missing = []
+                  raw_record_bytes = 0
+                  for name in selected:
+                      if name not in names:
+                          missing.append(name)
+                          emit("MISSING", {"path": name, "source_qualification": qualification.get("status")})
+                          continue
+                      raw = member(archive, name, 4 * 1024 * 1024)
+                      value = json.loads(raw)
+                      if name in profiles:
+                          need(value.get("build", {}).get("source_sha") == SOURCE
+                               and value.get("build", {}).get("tree_sha") == TREE,
+                               "Selected profile differs from pinned source/tree")
+                      compact = {key: value[key] for key in fields if key in value}
+                      need(len(json.dumps(compact).encode("utf-8")) <= 65536, "Compact evidence record exceeds budget")
+                      basename = pathlib.PurePosixPath(name).name
+                      (records / basename).write_bytes(raw)
+                      retained[name] = {"bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest()}
+                      emit("RECORD", {"path": name, **retained[name], "data": compact})
+                      if name not in profiles or "phenomena-volume-tier-" in name:
+                          raw_record_bytes += len(raw)
+                          need(raw_record_bytes <= 1024 * 1024, "Raw receipt transport exceeds its byte budget")
+                          emit_bytes("RAW_RECORD", basename, raw)
+                  # Profiles request --disable-vsync. The actual backend may report a
+                  # fallback; absence of a warning is not proof of the effective mode.
+                  for profile in profiles:
+                      name = profile.removesuffix(".json") + "-engine.log"
+                      if name not in names:
+                          missing.append(name)
+                          emit("ENGINE_LOG_MISSING", {"profile": profile, "path": name})
+                          continue
+                      raw = member(archive, name, 4 * 1024 * 1024)
+                      fallback = [line for line in raw.decode("utf-8", errors="replace").splitlines()
+                                  if "falling back" in line.casefold()
+                                  and ("v-sync" in line.casefold() or "vsync" in line.casefold())]
+                      need(len(fallback) <= 32 and all(len(line) <= 2048 for line in fallback),
+                           "VSync fallback evidence exceeds its log budget")
+                      (records / pathlib.PurePosixPath(name).name).write_bytes(raw)
+                      retained[name] = {"bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest()}
+                      mode = "fallback-reported-see-lines" if fallback else "disabled-requested-no-fallback-reported"
+                      if any("mode enabled" in line.casefold() for line in fallback):
+                          mode = "fallback-to-enabled-reported"
+                      emit("PROFILE_PRESENTATION", {"profile": profile, "engine_log": name, **retained[name],
+                            "vsync_requested": "disabled", "presentation_evidence": mode,
+                            "vsync_fallback_lines": fallback})
+                  witness_logs = ["windows-evidence/phenomena-strokes-contracts.log",
+                                  "windows-evidence/extracted-test_phenomena_strokes.log",
+                                  "windows-evidence/gui-phenomena-engine.log",
+                                  "windows-evidence/extracted-graphical-phenomena.log",
+                                  "windows-evidence/phenomena-optical-witness-engine.log",
+                                  "windows-evidence/extracted-phenomena-optical-coupling.log"]
+                  for name in witness_logs:
+                      if name not in names:
+                          missing.append(name)
+                          emit("WITNESS_LOG_MISSING", {"path": name})
+                          continue
+                      raw = member(archive, name, 1024 * 1024)
+                      basename = pathlib.PurePosixPath(name).name
+                      (records / basename).write_bytes(raw)
+                      retained[name] = {"bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest()}
+                      emit_bytes("WITNESS_LOG", basename, raw)
+                  # Preserve original PNGs; small dependent jobs transport bounded log batches.
+                  image_specs = []
+                  field_ids = {"vortex_lattice", "atmospheric_river", "pressure_garden", "fog_skeleton"}
+                  life_ids = {"dendritic_tide", "glass_mycelium", "signal_prairie", "colony_front"}
+                  for identity in ids:
+                      group = "gallery-field" if identity in field_ids else "gallery-life" if identity in life_ids else "gallery-optical"
+                      name = "phenomena-" + identity + ".png"
+                      image_specs.append(("windows-evidence/" + name, "gallery/" + name, group, "gallery", identity))
+                  for number in (0, 1):
+                      name = "phenomena-preview-" + str(number) + ".png"
+                      image_specs.append(("windows-evidence/" + name, "gallery/" + name,
+                                          "contact-sheets", "contact-sheet-from-native-captures", None))
+                  for name in ("gui-phenomena-authoring.png", "gui-phenomena-world.png"):
+                      image_specs.append(("windows-evidence/" + name, "gallery/" + name,
+                                          "gui", "native-gui-capture", None))
+                  for name in ("coupling-0.png", "coupling-1.png", "coupling-2.png", "coupling-3.png",
+                               "opaque-depth-off.png", "opaque-depth-on.png", "film-0.png", "film-1.png", "film-2.png"):
+                      group = "optical-films" if name.startswith("film-") else "optical-controls"
+                      image_specs.append(("windows-evidence/phenomena-optical-witness/" + name,
+                                          "optical-witness/" + name, group, "native-optical-witness", None))
+                  image_root = OUT / "native-images"
+                  image_root.mkdir(exist_ok=True)
+                  image_bytes = 0
+                  image_index = []
+                  scenes = {row["id"]: row for row in qualification.get("phenomena", [])}
+                  for name, relative, group, kind, identity in image_specs:
+                      if name not in names:
+                          missing.append(name)
+                          emit("IMAGE_MISSING", {"path": name})
+                          continue
+                      raw = member(archive, name, 4 * 1024 * 1024)
+                      need(raw[:8] == b"\x89PNG\r\n\x1a\n" and len(raw) >= 24, "Selected scene is not a PNG")
+                      width, height = struct.unpack(">II", raw[16:24])
+                      need(0 < width * height <= 16000000, "Selected PNG exceeds pixel budget")
+                      sha = hashlib.sha256(raw).hexdigest()
+                      if identity is not None:
+                          declared = scenes.get("phenomena." + identity, {}).get("capture_sha256")
+                          need(declared == sha, "Gallery PNG differs from original qualification receipt")
+                      image_bytes += len(raw)
+                      need(image_bytes <= 16 * 1024 * 1024, "Requested native PNGs exceed recovery budget")
+                      destination = image_root / relative
+                      destination.parent.mkdir(parents=True, exist_ok=True)
+                      destination.write_bytes(raw)
+                      row = {"artifact_path": name, "path": relative, "group": group, "kind": kind,
+                             "bytes": len(raw), "sha256": sha, "width": width, "height": height,
+                             "git_blob_sha": hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest(),
+                             "qualification_capture_sha_verified": identity is not None}
+                      image_index.append(row)
+                      retained[name] = row
+                      emit("IMAGE_IDENTITY", row)
+                  index = {**transport, "source_qualification_status": qualification.get("status"),
+                           "image_count": len(image_index), "image_bytes": image_bytes, "images": image_index,
+                           "scope": "Original artifact PNG bytes. Contact sheets are workflow layouts of native captures. No AI images."}
+                  index_path = image_root / "image-index.json"
+                  index_path.write_text(json.dumps(index, indent=2, sort_keys=True) + "\n")
+                  emit("IMAGE_INDEX", index)
+                  emit_bytes("IMAGE_INDEX_ORIGINAL", "image-index.json", index_path.read_bytes())
+                  review = {**transport, "review_status": "INCOMPLETE" if missing else "PASS",
+                            "missing_expected_evidence": missing, "source_qualification_status": qualification.get("status"),
+                            "inner_sha256": file_hash(inner), "retained_original_records": retained,
+                            "qualification_original_sha256": hashlib.sha256(qraw).hexdigest(),
+                            "archive_verification_sha256": file_hash(inspection),
+                            "image_index_sha256": file_hash(index_path), "image_count": len(image_index),
+                            "physical_owner_acceptance": False}
+                  (OUT / "evidence-review-receipt.json").write_text(json.dumps(review, indent=2, sort_keys=True) + "\n")
+                  emit("RECEIPT", review)
+                  emit_bytes("REVIEW_RECEIPT", "evidence-review-receipt.json", (OUT / "evidence-review-receipt.json").read_bytes())
+                  need(not (qualification.get("status") == "PASS" and missing),
+                       "Source qualification claims PASS but required recovery evidence is missing")
+          
+          try:
+              main()
+          except Exception as error:
+              # HTTP exceptions may contain signed storage URLs. Never print their text,
+              # request headers, environment, or a traceback containing such a URL.
+              message = str(error) if isinstance(error, ReviewError) else "Details withheld; inspect retained evidence and source code"
+              emit("ERROR", {"type": type(error).__name__, "message": message})
+              sys.exit(1)
+          PY
+      - name: Retain original outer archive and recovery receipts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: phenomena-evidence-review-ab7cc9d-${{ github.run_id }}
+          path: ${{ runner.temp }}/phenomena-evidence-review/
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Retain native originals for bounded image transport
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: phenomena-native-originals-ab7cc9d-${{ github.run_id }}
+          path: ${{ runner.temp }}/phenomena-evidence-review/native-images/
+          if-no-files-found: error
+          retention-days: 30
+
+  native-image-transport:
+    name: Native originals (${{ matrix.group }})
+    needs: recover-evidence
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [gallery-field, gallery-life, gallery-optical, contact-sheets, gui, optical-controls, optical-films]
+    steps:
+      - name: Download verified original image collection
+        uses: actions/download-artifact@v4
+        with:
+          name: phenomena-native-originals-ab7cc9d-${{ github.run_id }}
+          path: ${{ runner.temp }}/phenomena-native-transport
+      - name: Emit a bounded batch of original PNG bytes
+        env:
+          IMAGE_GROUP: ${{ matrix.group }}
+        shell: bash
+        run: |
+          python - <<'PY'
+          import base64, hashlib, json, os, pathlib, struct
+          root = pathlib.Path(os.environ["RUNNER_TEMP"]) / "phenomena-native-transport"
+          index = json.loads((root / "image-index.json").read_text())
+          assert index["source_sha"] == "ab7cc9df4a9349252b798e9b726e081acdc32f28"
+          assert index["tree_sha"] == "e682a5e7e7ae546b9d0576f8ac1ff5cee5d1cb18"
+          assert index["source_run"] == 46557504481
+          group = os.environ["IMAGE_GROUP"]
+          selected = [row for row in index["images"] if row["group"] == group]
+          assert 1 <= len(selected) <= 6
+          assert sum(row["bytes"] for row in selected) <= 2 * 1024 * 1024
+          def emit(label, value):
+              print("XENO_REVIEW_" + label + " " + json.dumps(value, separators=(",", ":"), sort_keys=True))
+          identity = {"group": group, "source_sha": index["source_sha"], "tree_sha": index["tree_sha"],
+                      "source_run": index["source_run"], "outer_sha256": index["outer_sha256"]}
+          emit("IMAGE_BATCH_SOURCE", identity)
+          for row in selected:
+              relative = pathlib.PurePosixPath(row["path"])
+              assert not relative.is_absolute() and ".." not in relative.parts and "\\" not in row["path"]
+              raw = root.joinpath(*relative.parts).read_bytes()
+              assert len(raw) == row["bytes"] and hashlib.sha256(raw).hexdigest() == row["sha256"]
+              assert hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest() == row["git_blob_sha"]
+              assert raw[:8] == b"\x89PNG\r\n\x1a\n"
+              assert list(struct.unpack(">II", raw[16:24])) == [row["width"], row["height"]]
+              name = row["path"]
+              emit("IMAGE_BEGIN", {"name": name, **row})
+              encoded = base64.b64encode(raw).decode("ascii")
+              for number, start in enumerate(range(0, len(encoded), 4096)):
+                  print("XENO_REVIEW_IMAGE_CHUNK " + name + " " + str(number) + " " + encoded[start:start + 4096])
+              emit("IMAGE_END", {"name": name, "chunks": (len(encoded) + 4095) // 4096})
+          emit("IMAGE_BATCH_RECEIPT", {**identity, "images": len(selected),
+               "bytes": sum(row["bytes"] for row in selected),
+               "scope": "Byte-exact original PNG transport; no rendering or owner qualification"})
+          PY

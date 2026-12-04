@@ -1,0 +1,95 @@
+{
+  "schema": "xenovection.phenomena.living.evidence.v1",
+  "recorded_at_utc": "2026-12-01T00:40:16.502993+00:00",
+  "status": "Draft/HOLD",
+  "engine": "4.7.2.stable.official.ed1daf0bf",
+  "numerical_contracts": {
+    "command": "godot --headless --path app --script ../tests/test_phenomena_life.gd",
+    "passed": 72,
+    "failed": 0,
+    "log": "contracts.log",
+    "log_sha256": "5acdecd8f7fffc820a9d1c214cc795bdf09759483e457990b46ae8e1667b13fa",
+    "report": "contracts.json",
+    "report_sha256": "30db993ea6eb864f24b94f8d5f30dddaf6f8096b41ff21c859295042bbc47ccb",
+    "tested_component_file_sha256": {
+      "app/phenomena/living_landscape.gd": "543c54adefc03426936687b6aa9ba31ecc8b1580e0fd6f9a1a525b7723f2b537",
+      "app/phenomena/living_fiber.gdshader": "36522b0dd94082e42fd52f18995a0d57e97c2fbb1c7eaaadfe23e003b0d4459e",
+      "app/phenomena/living_membrane.gdshader": "6e63a5a6752c3eb7d21453ac082b5b48bafe532e33f8fc32cc018fb9b6700f41",
+      "tests/test_phenomena_life.gd": "feabc1d03c62d9ad11dbfb3afa1d78c92641cd632d26ee860c6b48a63e5bca0b",
+      "app/ecology/world.gd": "d090c6bbf18819d686e937cb252101ccc30f5e4aaa7cb60fdec622b0cb28fda4",
+      "app/rendering/optical/material_bridge.gd": "38b603f8ededfa50636c784a5d05fa22740221677151bab172f5c718f786f529",
+      "app/rendering/optical/generated_optical_contract.gdshaderinc": "20da5c3c83896aa7d6a387b190fbd02008ff488c926f0f8f8047a21840f00535",
+      "app/rendering/optical/spectral_field.gdshaderinc": "e4bc38908736b6b4c87079b70cf4ceb9c8fece4028e867a44e038053a0038104",
+      "app/rendering/optical/spectral_math.gdshaderinc": "6418262959cedc4e15cf3a079592c24586914414f3074d2ab4ec933097df951f"
+    },
+    "scope": "Headless numerical/resource proof; no graphical execution or target-GPU claim"
+  },
+  "graphical_iterations": {
+    "device": "Linux Mesa llvmpipe (LLVM 19.1.7,256 bits), Vulkan1.4.305 Forward+",
+    "nominal_window": "1000x650; retained image dimensions recorded per capture",
+    "command_template": "python tools/run_graphical.py --icd /tmp/xenovection-phenomena-runtime/lvp_icd.json --library-path /tmp/xenovection-phenomena-runtime --timeout 240 -- --path app --audio-driver Dummy --rendering-method forward_plus --rendering-driver vulkan --resolution 1000x650 -- --preset=phenomena.<id> --clean [--close-optics] --capture=<path> --capture-frame=90 --exit-after-capture",
+    "captures": [
+      {
+        "name": "dendritic_tide",
+        "image": "dendritic_tide.png",
+        "image_sha256": "263d749e026be0ba38efad0a92e518633c48d9f6c282bb0a671d67375d9bcd76",
+        "log": "dendritic_tide.log",
+        "log_sha256": "ecfaba1888e7273b4777ad6265a7ef06ebdb4b0ace04021358f765949f9b0b55",
+        "image_size": [
+          1000,
+          625
+        ],
+        "inspected": true,
+        "review": "Default framing before principal camera tuning; fine branches and historical contours visible.",
+        "existing_close_optics_flag": false,
+        "source_binding": "Working-tree visual iteration; exact application/source hashes were not captured at launch. Predates the final buffer-upload cache refinement. Do not use as exact-head release qualification."
+      },
+      {
+        "name": "glass_mycelium",
+        "image": "glass_mycelium.png",
+        "image_sha256": "9766f275f70c28d3a18740d73986597359f618d8be166b20ab57e29e63c190c1",
+        "log": "glass_mycelium.log",
+        "log_sha256": "42cccd9049f5c59e8a89be1eec072135385408f3bb129be1f019b9cc219fec66",
+        "image_size": [
+          1000,
+          625
+        ],
+        "inspected": true,
+        "review": "Combined native app; deposited loops and spectral film visible; optical component continued separate refinement.",
+        "existing_close_optics_flag": false,
+        "source_binding": "Working-tree visual iteration; exact application/source hashes were not captured at launch. Predates the final buffer-upload cache refinement. Do not use as exact-head release qualification."
+      },
+      {
+        "name": "signal_prairie",
+        "image": "signal_prairie.png",
+        "image_sha256": "2d50fbbed5d157318f4507e95758c6be05f83fc901661b10fc18537d3105179d",
+        "log": "signal_prairie.log",
+        "log_sha256": "95618df4dbc1d7bb9e1e82a8196730001519f3012c6aead9030f35fc6e12877b",
+        "image_size": [
+          1000,
+          625
+        ],
+        "inspected": true,
+        "review": "Close comparison; excitable crowns and stems legible. Near full-frame coverage motivated a less aggressive default camera.",
+        "existing_close_optics_flag": true,
+        "source_binding": "Working-tree visual iteration; exact application/source hashes were not captured at launch. Predates the final buffer-upload cache refinement. Do not use as exact-head release qualification."
+      },
+      {
+        "name": "colony_front_refined",
+        "image": "colony_front_refined.png",
+        "image_sha256": "461490dd0c142c312e25daa289f0431af6004c5bdc5ad2aa43c1c3d9f640c4a8",
+        "log": "colony_front_refined.log",
+        "log_sha256": "84a879fc3fbd58e7242d5f89d4c423b92ba2f1c0b7d6f65006e40d82e19602cd",
+        "image_size": [
+          1000,
+          625
+        ],
+        "inspected": true,
+        "review": "Refined narrow translucent lamellae preserve fine roots and moving territorial trails; replaces round-body-dominant iteration.",
+        "existing_close_optics_flag": false,
+        "source_binding": "Working-tree visual iteration; exact application/source hashes were not captured at launch. Predates the final buffer-upload cache refinement. Do not use as exact-head release qualification."
+      }
+    ]
+  },
+  "owner_evaluation": "Pending Windows11/TITAN RTX visual, performance and interaction acceptance"
+}

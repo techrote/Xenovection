@@ -1,0 +1,451 @@
+{
+  "schema": "xenovection.phenomena.fields.visual_review.v1",
+  "source": "ab7cc9df4a9349252b798e9b726e081acdc32f28",
+  "tree": "e682a5e7e7ae546b9d0576f8ac1ff5cee5d1cb18",
+  "run": 46557504481,
+  "job": 142336187091,
+  "artifact": 15447832891,
+  "artifact_sha256": "289926a553404d3b0507e91e2f209a33e6c4e326f6aa8449d10ca6cf3d928894",
+  "recovery_collector": "d181ce1111121b414445bd061757e6e6000dc67a",
+  "scope": "Original final PNGs reviewed at their native 1000×625 resolution. Software rendering only; owner physical GPU, aesthetic and interaction acceptance remains pending.",
+  "manual_capture_count": 5,
+  "comparison_baseline": "b891be6c46e4fc9376d96b12980b8566c0fa0dc5",
+  "baseline_cpu": "AMD EPYC 9V45 96-Core Processor",
+  "final_cpu": "AMD EPYC 7763 64-Core Processor",
+  "performance_comparison_limit": "Different hosted CPUs and evolved phases; run-to-run timing differences are not controlled application performance regressions.",
+  "scenes": [
+    {
+      "id": "phenomena.vortex_lattice",
+      "disposition": "PROMOTE",
+      "finding": "Four coherent centers, bridges and individually separated fine trajectories remain legible. No new clipping or material blocker observed.",
+      "capture": "phenomena-vortex_lattice.png",
+      "capture_sha256": "b9d1cf993d9c29c7f32d2f1a9e9484e1709d28193cd8fe26b04f981f7890b3c0",
+      "profile_sha256": "8457e13d72ef44239f19d7478c16f7a5049906a3f300479a49b172fb9ce1f1e0",
+      "pixels": [
+        1000,
+        625
+      ],
+      "samples": 90,
+      "wall_frame": {
+        "max_ms": 171.317,
+        "mean_ms": 165.954466666667,
+        "p50_ms": 164.445,
+        "p95_ms": 170.673,
+        "p99_ms": 171.317
+      },
+      "application_update": {
+        "max_ms": 16.81,
+        "mean_ms": 12.3585555555556,
+        "p50_ms": 10.634,
+        "p95_ms": 16.439,
+        "p99_ms": 16.81
+      },
+      "render_gpu": {
+        "max_ms": 151.942001342773,
+        "mean_ms": 150.464400058323,
+        "p50_ms": 150.382995605469,
+        "p95_ms": 151.703994750977,
+        "p99_ms": 151.942001342773
+      },
+      "draw_calls_3d": 2,
+      "field": {
+        "advance_cpu_usec": 19,
+        "depth_copy": false,
+        "disturbances": 0,
+        "disturbances_total": 0,
+        "draw_calls_estimate": 1,
+        "elapsed": 19.9666666666668,
+        "geometry_builds": 1,
+        "geometry_upload_bytes_estimate": 1073300,
+        "kind": 0,
+        "line_count": 144,
+        "materials": 2,
+        "model": "bounded artistic analytic weather; not numerical fluid transport",
+        "name": "Vortex Lattice",
+        "persistent_meshes": 2,
+        "screen_copy": false,
+        "segments": 96,
+        "state_digest": "0aa194c460f5bdf297ee1d5347a0c3c91efa3d1eca83e622b389d353f7cb0af2",
+        "tier": 1,
+        "transport_time": 29.8051481536253,
+        "triangles": 35840,
+        "uniform_writes": 4840,
+        "vertices": 32161,
+        "visible": true
+      },
+      "field_step_cpu": {
+        "p50_usec": 20,
+        "p95_usec": 41,
+        "samples": 240
+      },
+      "vsync_fallback_enabled": true
+    },
+    {
+      "id": "phenomena.atmospheric_river",
+      "disposition": "CANDIDATE",
+      "finding": "Five coherent stream bands remain legible, but retained filaments merge into bright ribbon cores. Standalone fine-detail/depth curation remains incomplete; retain the transport mechanism.",
+      "capture": "phenomena-atmospheric_river.png",
+      "capture_sha256": "f6cacc35866716947efcfee5b286f84131d4c94848da83b99a84b7af29f61f35",
+      "profile_sha256": "edf2b730414cf479dd561f45c08a94d2bc440b9b9aefff0c3f7a239da7b35a82",
+      "pixels": [
+        1000,
+        625
+      ],
+      "samples": 90,
+      "wall_frame": {
+        "max_ms": 84.466,
+        "mean_ms": 79.7392,
+        "p50_ms": 80.109,
+        "p95_ms": 81.212,
+        "p99_ms": 84.466
+      },
+      "application_update": {
+        "max_ms": 10.116,
+        "mean_ms": 5.92145555555556,
+        "p50_ms": 6.42,
+        "p95_ms": 7.034,
+        "p99_ms": 10.116
+      },
+      "render_gpu": {
+        "max_ms": 73.9690017700195,
+        "mean_ms": 70.7096777174208,
+        "p50_ms": 70.5869979858398,
+        "p95_ms": 71.411003112793,
+        "p99_ms": 73.9690017700195
+      },
+      "draw_calls_3d": 2,
+      "field": {
+        "advance_cpu_usec": 21,
+        "depth_copy": false,
+        "disturbances": 0,
+        "disturbances_total": 0,
+        "draw_calls_estimate": 1,
+        "elapsed": 12.0666666666666,
+        "geometry_builds": 1,
+        "geometry_upload_bytes_estimate": 875412,
+        "kind": 1,
+        "line_count": 112,
+        "materials": 2,
+        "model": "bounded artistic analytic weather; not numerical fluid transport",
+        "name": "Atmospheric River",
+        "persistent_meshes": 2,
+        "screen_copy": false,
+        "segments": 96,
+        "state_digest": "48778fe6edf84977bc8375560687b805ac33a1f66b3bb2a8e4cfdb5b3c03f82b",
+        "tier": 1,
+        "transport_time": 21.3656142854717,
+        "triangles": 29696,
+        "uniform_writes": 2944,
+        "vertices": 25953,
+        "visible": true
+      },
+      "field_step_cpu": {
+        "p50_usec": 24,
+        "p95_usec": 50,
+        "samples": 240
+      },
+      "vsync_fallback_enabled": true
+    },
+    {
+      "id": "phenomena.pressure_garden",
+      "disposition": "PROMOTE",
+      "finding": "The oval pressure skeleton and pink living paths remain distinguishable. The new phase changes their arrangement without erasing the compositional layers.",
+      "capture": "phenomena-pressure_garden.png",
+      "capture_sha256": "1fae65ec4a5138984b67b9516d9fcaee637759612ee027699f26fc90d6524ae5",
+      "profile_sha256": "bf63835118ee75ad08224c82dd9aa4ace721c50da54cbe7ce62d8ae2d03f3c8c",
+      "pixels": [
+        1000,
+        625
+      ],
+      "samples": 90,
+      "wall_frame": {
+        "max_ms": 156.627,
+        "mean_ms": 129.5953,
+        "p50_ms": 122.908,
+        "p95_ms": 153.432,
+        "p99_ms": 156.627
+      },
+      "application_update": {
+        "max_ms": 50.785,
+        "mean_ms": 35.9736222222222,
+        "p50_ms": 31.537,
+        "p95_ms": 50.087,
+        "p99_ms": 50.785
+      },
+      "render_gpu": {
+        "max_ms": 104.291000366211,
+        "mean_ms": 90.5832775539822,
+        "p50_ms": 88.4329986572266,
+        "p95_ms": 101.46199798584,
+        "p99_ms": 104.291000366211
+      },
+      "draw_calls_3d": 7,
+      "field": {
+        "advance_cpu_usec": 18,
+        "depth_copy": false,
+        "disturbances": 0,
+        "disturbances_total": 0,
+        "draw_calls_estimate": 2,
+        "elapsed": 19.4000000000001,
+        "geometry_builds": 1,
+        "geometry_upload_bytes_estimate": 751732,
+        "kind": 2,
+        "line_count": 92,
+        "materials": 2,
+        "model": "bounded artistic analytic weather; not numerical fluid transport",
+        "name": "Pressure Membrane",
+        "persistent_meshes": 2,
+        "screen_copy": false,
+        "segments": 96,
+        "state_digest": "50473862aae28f46712258f75d246331fd71ee4a8567c5a2aec8514aa8991a24",
+        "tier": 1,
+        "transport_time": 29.1375307882586,
+        "triangles": 25856,
+        "uniform_writes": 4704,
+        "vertices": 22073,
+        "visible": true
+      },
+      "field_step_cpu": {
+        "p50_usec": 28,
+        "p95_usec": 42,
+        "samples": 240
+      },
+      "vsync_fallback_enabled": true
+    },
+    {
+      "id": "phenomena.defect_loom",
+      "disposition": "GALLERY",
+      "finding": "Central phase defect, spectral bands and fine sheet threads remain distinct. Retain as LAB/perceptual experiment without physical-optics claims.",
+      "capture": "phenomena-defect_loom.png",
+      "capture_sha256": "be5297d2b5d9c4bbb9e964b5133af028bf9eda7e5aa853352ee53e3f2c945be9",
+      "profile_sha256": "71148953e8b786a135fd76bb901af5cdb886efa17c31ca77742d2d7f007ca458",
+      "pixels": [
+        1000,
+        625
+      ],
+      "samples": 90,
+      "wall_frame": {
+        "max_ms": 56.468,
+        "mean_ms": 52.9317777777778,
+        "p50_ms": 53.898,
+        "p95_ms": 55.103,
+        "p99_ms": 56.468
+      },
+      "application_update": {
+        "max_ms": 6.812,
+        "mean_ms": 4.37451111111111,
+        "p50_ms": 5.735,
+        "p95_ms": 6.354,
+        "p99_ms": 6.812
+      },
+      "render_gpu": {
+        "max_ms": 47.1199989318848,
+        "mean_ms": 45.5545111762153,
+        "p50_ms": 45.5750007629395,
+        "p95_ms": 45.9280014038086,
+        "p99_ms": 47.1199989318848
+      },
+      "draw_calls_3d": 2,
+      "field": {
+        "advance_cpu_usec": 26,
+        "depth_copy": false,
+        "disturbances": 0,
+        "disturbances_total": 0,
+        "draw_calls_estimate": 1,
+        "elapsed": 8.13333333333332,
+        "geometry_builds": 1,
+        "geometry_upload_bytes_estimate": 1073300,
+        "kind": 3,
+        "line_count": 144,
+        "materials": 2,
+        "model": "bounded artistic analytic weather; not numerical fluid transport",
+        "name": "Defect Loom",
+        "persistent_meshes": 2,
+        "screen_copy": false,
+        "segments": 96,
+        "state_digest": "d35f04f6503233f63fb5f9496a6fb5e44189d20c866c767ac7f9777ac1c7fc1e",
+        "tier": 1,
+        "transport_time": 11.8275281271262,
+        "triangles": 35840,
+        "uniform_writes": 2002,
+        "vertices": 32161,
+        "visible": true
+      },
+      "field_step_cpu": {
+        "p50_usec": 40,
+        "p95_usec": 52,
+        "samples": 240
+      },
+      "vsync_fallback_enabled": true
+    },
+    {
+      "id": "phenomena.fog_skeleton",
+      "disposition": "CANDIDATE",
+      "finding": "Soft atmospheric lobes add depth while the fine vortex skeleton stays visible. Density remains a sampled-field response within an analytical envelope, not exact strand tracing.",
+      "capture": "phenomena-fog_skeleton.png",
+      "capture_sha256": "79057e7deced28b9c9f1328bd48172a32dfb7258a60fd467574d04ffa18d1056",
+      "profile_sha256": "409884c8eca23744b08a6a303c58e325068abe0c6e6a359251679d19fec25df4",
+      "pixels": [
+        1000,
+        625
+      ],
+      "samples": 90,
+      "wall_frame": {
+        "max_ms": 126.595,
+        "mean_ms": 120.876377777778,
+        "p50_ms": 119.725,
+        "p95_ms": 125.962,
+        "p99_ms": 126.595
+      },
+      "application_update": {
+        "max_ms": 16.363,
+        "mean_ms": 11.2357666666667,
+        "p50_ms": 10.088,
+        "p95_ms": 15.941,
+        "p99_ms": 16.363
+      },
+      "render_gpu": {
+        "max_ms": 107.619003295898,
+        "mean_ms": 106.528133307563,
+        "p50_ms": 106.388000488281,
+        "p95_ms": 107.430000305176,
+        "p99_ms": 107.619003295898
+      },
+      "draw_calls_3d": 2,
+      "field": {
+        "advance_cpu_usec": 17,
+        "depth_copy": false,
+        "disturbances": 0,
+        "disturbances_total": 0,
+        "draw_calls_estimate": 1,
+        "elapsed": 18.1666666666667,
+        "geometry_builds": 1,
+        "geometry_upload_bytes_estimate": 628052,
+        "kind": 0,
+        "line_count": 72,
+        "materials": 2,
+        "model": "bounded artistic analytic weather; not numerical fluid transport",
+        "name": "Vortex Lattice",
+        "persistent_meshes": 2,
+        "screen_copy": false,
+        "segments": 96,
+        "state_digest": "729b639f4fabf0808f7fb6866e48c70ea94c718a99246ad5dddeeab21e01220d",
+        "tier": 1,
+        "transport_time": 27.5958678336025,
+        "triangles": 22016,
+        "uniform_writes": 4408,
+        "vertices": 18193,
+        "visible": true
+      },
+      "field_step_cpu": {
+        "p50_usec": 21,
+        "p95_usec": 44,
+        "samples": 240
+      },
+      "vsync_fallback_enabled": true
+    }
+  ],
+  "native_field_checks": [
+    {
+      "phase": "source_headless",
+      "checks": 31,
+      "failures": []
+    },
+    {
+      "phase": "extracted_headless",
+      "checks": 31,
+      "failures": []
+    },
+    {
+      "phase": "extracted_native",
+      "checks": 58,
+      "failures": []
+    }
+  ],
+  "input": {
+    "checks": 102,
+    "passed": 102,
+    "status": "PASS",
+    "input_events": 203,
+    "held_escape": [
+      {
+        "event": "escape_during_held_stroke",
+        "gestures_after": 3,
+        "gestures_before": 2,
+        "history_after_release": 3,
+        "history_before_escape": 3,
+        "painting_active": false,
+        "points": 2,
+        "stroke_active": false
+      }
+    ]
+  },
+  "volume_controls": [
+    {
+      "file": "phenomena-volume-tier--1.json",
+      "wall_frame": {
+        "max_ms": 25.129,
+        "mean_ms": 24.0039555555556,
+        "p50_ms": 23.981,
+        "p95_ms": 24.505,
+        "p99_ms": 25.129
+      },
+      "ticks": 120,
+      "field_digest": "23f4469c85100b2ed6808ae673a41e456f2d39fa12189cfbaa2236fd3d9faa22",
+      "field_tier": 1,
+      "volume_enabled": false,
+      "film": false,
+      "ray_steps": 16
+    },
+    {
+      "file": "phenomena-volume-tier-0.json",
+      "wall_frame": {
+        "max_ms": 80.483,
+        "mean_ms": 79.3301888888889,
+        "p50_ms": 79.329,
+        "p95_ms": 80.074,
+        "p99_ms": 80.483
+      },
+      "ticks": 120,
+      "field_digest": "23f4469c85100b2ed6808ae673a41e456f2d39fa12189cfbaa2236fd3d9faa22",
+      "field_tier": 1,
+      "volume_enabled": true,
+      "film": false,
+      "ray_steps": 16
+    },
+    {
+      "file": "phenomena-volume-tier-1.json",
+      "wall_frame": {
+        "max_ms": 117.354,
+        "mean_ms": 114.489966666667,
+        "p50_ms": 114.398,
+        "p95_ms": 115.334,
+        "p99_ms": 117.354
+      },
+      "ticks": 120,
+      "field_digest": "23f4469c85100b2ed6808ae673a41e456f2d39fa12189cfbaa2236fd3d9faa22",
+      "field_tier": 1,
+      "volume_enabled": true,
+      "film": false,
+      "ray_steps": 28
+    },
+    {
+      "file": "phenomena-volume-tier-2.json",
+      "wall_frame": {
+        "max_ms": 152.502,
+        "mean_ms": 149.416244444444,
+        "p50_ms": 149.226,
+        "p95_ms": 150.846,
+        "p99_ms": 152.502
+      },
+      "ticks": 120,
+      "field_digest": "23f4469c85100b2ed6808ae673a41e456f2d39fa12189cfbaa2236fd3d9faa22",
+      "field_tier": 1,
+      "volume_enabled": true,
+      "film": false,
+      "ray_steps": 40
+    }
+  ],
+  "volume_full_median_increment_ms": 90.417,
+  "blocking_findings": []
+}

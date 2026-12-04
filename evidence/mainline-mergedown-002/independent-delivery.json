@@ -1,0 +1,55 @@
+{
+  "schema": "xenovection.mainline-mergedown.independent-delivery.v1",
+  "qualified_source": "7590d71ec3f97a28fe8ef773ded1a83a507dc6d3",
+  "qualified_tree": "abd22afc6b4b3f35f9f15557ec3fc136f5e31563",
+  "workflow_run": 46980094561,
+  "job_id": 143818427356,
+  "artifact_id": 15663356615,
+  "artifact_expiry": "2027-01-01T22:42:48Z",
+  "outer": {
+    "bytes": 72776395,
+    "sha256": "05e47c46881f82a3db3768c52b29f0c991a4743e33f6475d04e8e368884db668"
+  },
+  "inner": {
+    "name": "Xenovection-PHENOMENA-RENAISSANCE-002-Windows-7590d71ec3f9.zip",
+    "bytes": 39258587,
+    "sha256": "ca0530df823bb550b4eda5a7b5c49cbda72a4b12c8d81e2d4c28b8daf86d4416"
+  },
+  "archive_crc": "PASS",
+  "path_checks": "PASS",
+  "payload_hashes": {
+    "checked": 109,
+    "failed": 0,
+    "undeclared": 0
+  },
+  "capture_hashes": {
+    "checked": 104,
+    "failed": 0
+  },
+  "hosted_stages": {
+    "passed": 133,
+    "failed": 0
+  },
+  "scene_count": 37,
+  "patch_count": 24,
+  "scene_patch_bytes_equal_to_predecessor": true,
+  "binary64": {
+    "checked_each": 11568,
+    "source_mismatches": 0,
+    "extracted_mismatches": 0
+  },
+  "natural_trajectories_each": 8,
+  "natural_sample_rows_each": 728,
+  "natural_source_extracted_equal": true,
+  "physical_owner_acceptance": false,
+  "independent_windows_execution": false,
+  "qualified_evidence_sha256": {
+    "windows-evidence/qualification.json": "1e8e1a713e433fcff75d1f7dd81502285e026deafdcdf557f54ed6994e126896",
+    "windows-evidence/capture-health.json": "34622793df3b96c2246b6a86b2c46e7390b7ec198704444f3d4b111c72391eed",
+    "windows-evidence/phenomena-soak.json": "f38b94ec4d1f5ddf13c9a0d52eec994f772a017dd42d00b7a2662ba97a0d262b",
+    "windows-evidence/phenomena-life-contracts.log": "a1bb62e004435788dfaeae89df8a905bd07cab65b1ea76250d25b87302197728",
+    "windows-evidence/extracted-test_phenomena_life.log": "956d5aad8a5db02c5de3473b08b2ba6de2a54f23c2174e116d006db0e2634e39",
+    "windows-evidence/source-binary64-exactness.json": "3561b2069947e7814504108b4effff778968d8954cee0f72cc451453033e862c",
+    "windows-evidence/extracted-source-binary64-exactness.json": "99954f78d61a29fbef9ee9ffcd26f44a9e8e6fdc26a91a2e7b553960bf8ef4c7"
+  }
+}
