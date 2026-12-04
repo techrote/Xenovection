@@ -14,6 +14,8 @@ var isolate: CheckButton
 var status: Label
 var freezes: Dictionary = {}
 var description: Label
+var audio_toggle: CheckButton
+var audio_level: HSlider
 
 func setup(application) -> void:
 	host = application
@@ -55,6 +57,23 @@ func setup(application) -> void:
 			host.phenomena.optics.set_adaptive_sampling(i == 2)
 			host.phenomena.optics.set_volume_enabled(i != 0))
 	add_child(volume_quality)
+	var audio_row := HBoxContainer.new()
+	add_child(audio_row)
+	audio_toggle = CheckButton.new()
+	audio_toggle.text = "Ecological audio"
+	audio_toggle.set_meta("target", "phenomena.audio")
+	audio_toggle.focus_mode = Control.FOCUS_NONE
+	audio_toggle.tooltip_text = "Optional real-time sonification of the new living worlds. Silent in original scenes and scientific mode."
+	audio_toggle.toggled.connect(func(value: bool): host.phenomena.set_audio_enabled(value))
+	audio_row.add_child(audio_toggle)
+	audio_level = HSlider.new()
+	audio_level.min_value = 0.0
+	audio_level.max_value = 1.0
+	audio_level.step = 0.01
+	audio_level.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	audio_level.tooltip_text = "Ecological audio gain"
+	audio_level.value_changed.connect(func(value: float): host.phenomena.audio_gain = value)
+	audio_row.add_child(audio_level)
 	var graphics_row := HBoxContainer.new()
 	add_child(graphics_row)
 	render_scale = OptionButton.new()
@@ -124,6 +143,10 @@ func refresh() -> void:
 	for i in range(gallery.item_count):
 		if gallery.get_item_metadata(i) == host.presets[host.preset_index].stable_id: gallery.select(i)
 	quality.select(p.tier)
+	audio_toggle.disabled = not p.audio_available()
+	audio_toggle.set_pressed_no_signal(p.audio_enabled and p.audio_available())
+	audio_level.set_value_no_signal(p.audio_gain)
+	audio_level.editable = p.audio_available()
 	volume_quality.disabled = not is_instance_valid(p.optics)
 	var volume_mode := 0
 	if is_instance_valid(p.optics) and p.optics.volume.visible:

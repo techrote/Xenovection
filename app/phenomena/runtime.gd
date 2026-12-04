@@ -4,6 +4,8 @@ const Field = preload("res://phenomena/field_dynamics.gd")
 const Living = preload("res://phenomena/living_landscape.gd")
 const Optical = preload("res://phenomena/optical_environment.gd")
 const Scenes = preload("res://phenomena/scenes.gd")
+const EcoAudio = preload("res://phenomena/ecological_audio.gd")
+const AUDIO_QUEUE_CAP := 8
 const SCHEMA := "xenovection.phenomena.v1"
 const MAX_GESTURES := 64
 const MAX_STROKE_POINTS := 32
@@ -29,6 +31,16 @@ var _reverse_frozen := false
 var last_point := Vector3.ZERO
 var last_parameters: Dictionary = {}
 var _stroke_index := -1
+var audio_enabled := false
+var audio_gain := 0.65
+var audio_model = EcoAudio.new()
+var audio_player: AudioStreamPlayer
+var audio_queue: Array = []
+var audio_blocks := 0
+var audio_dropped := 0
+var audio_skips := 0
+var audio_previous_events := -1
+var audio_previous_flux := 0.0
 
 func register_targets(bus) -> void:
 	for key in Scenes.MACROS:
@@ -41,6 +53,14 @@ func set_defaults(bus, preset: Dictionary) -> void:
 		bus.set_base("phenomena." + key, float(recipe.get("macros", {}).get(key, Scenes.MACROS[key][0])))
 
 func configure(data: Dictionary) -> void:
+	_stop_audio()
+	audio_player = null
+	audio_model = EcoAudio.new()
+	audio_blocks = 0
+	audio_dropped = 0
+	audio_skips = 0
+	audio_previous_events = -1
+	audio_previous_flux = 0.0
 	for child in get_children():
 		remove_child(child)
 		child.free()
@@ -118,7 +138,77 @@ func step(values: Dictionary, bus, force: bool = false) -> void:
 		samples.append(Time.get_ticks_usec() - started)
 		if samples.size() > 240: samples.pop_front()
 	ticks += 1
+	if audio_enabled and audio_available() and not force and not _reverse_frozen and not frozen.living and enabled.living:
+		_generate_audio()
 	_refresh_visibility()
+
+func audio_available() -> bool:
+	return active and is_instance_valid(living) and not str(living.config.get("world_profile", "")).is_empty()
+
+func set_audio_enabled(value: bool) -> void:
+	if audio_enabled == value: return
+	_stop_audio()
+	audio_enabled = value
+	audio_model = EcoAudio.new()
+	audio_previous_events = -1
+	audio_previous_flux = 0.0
+
+func _generate_audio() -> void:
+	var life: Dictionary = living.coupling_observation()
+	var state: Dictionary = living.world.metrics()
+	var ledger: Dictionary = living.world_ledger
+	var event_count: int = int(state.births) + int(state.deaths) + int(living.propagules_germinated)
+	var flux_total: float = float(ledger.get("resource_moved", 0.0))
+	var event_delta := 0 if audio_previous_events < 0 else maxi(0, event_count - audio_previous_events)
+	var flux_delta := 0.0 if audio_previous_events < 0 else maxf(0.0, flux_total - audio_previous_flux)
+	audio_previous_events = event_count
+	audio_previous_flux = flux_total
+	var wind := Vector3.ZERO
+	if is_instance_valid(field) and enabled.field:
+		wind = field.sample_field(Vector3.ZERO)
+	var density: float = float(optics.history_mean) if is_instance_valid(optics) and enabled.optical else 0.0
+	var observation := {"population": float(state.population) / 64.0, "resource": life.resource,
+		"growth": life.growth, "excitation": life.excitation, "territory": life.deposition,
+		"weather": wind.length() / 3.0, "pan": 0.5 + 0.15 * wind.x,
+		"optical": density, "flux": flux_delta / 8.0, "events": float(event_delta) / 4.0}
+	var block: PackedVector2Array = audio_model.render(observation, audio_gain)
+	audio_blocks += 1
+	if audio_queue.size() >= AUDIO_QUEUE_CAP:
+		audio_queue.pop_front()
+		audio_dropped += 1
+	audio_queue.append(block)
+
+func _stop_audio() -> void:
+	if is_instance_valid(audio_player):
+		var playback := audio_player.get_stream_playback() as AudioStreamGeneratorPlayback
+		if playback != null: audio_skips = playback.get_skips()
+		audio_player.stop()
+	audio_queue.clear()
+
+func present_audio(allowed: bool) -> void:
+	if not allowed or not audio_enabled or not audio_available() or frozen.living or not enabled.living or _reverse_frozen:
+		_stop_audio()
+		return
+	# Pure PCM blocks are still inspectable in headless contracts; no device is opened.
+	if DisplayServer.get_name() == "headless": return
+	if not is_instance_valid(audio_player):
+		audio_player = AudioStreamPlayer.new()
+		audio_player.name = "EcologicalAudio"
+		var stream := AudioStreamGenerator.new()
+		stream.mix_rate = EcoAudio.SAMPLE_RATE
+		stream.buffer_length = 0.25
+		audio_player.stream = stream
+		add_child(audio_player)
+	if not audio_player.playing:
+		if audio_queue.size() < 3: return
+		audio_player.play()
+	var playback := audio_player.get_stream_playback() as AudioStreamGeneratorPlayback
+	if playback == null: return
+	while not audio_queue.is_empty() and playback.can_push_buffer(EcoAudio.BLOCK):
+		var block: PackedVector2Array = audio_queue.front()
+		if not playback.push_buffer(block): break
+		audio_queue.pop_front()
+	audio_skips = playback.get_skips()
 
 func _refresh_visibility() -> void:
 	var nodes: Array = [field, living, optics]
@@ -382,5 +472,6 @@ func metrics() -> Dictionary:
 		"field": field.metrics() if is_instance_valid(field) else {}, "living": living.metrics() if is_instance_valid(living) else {},
 		"optical": optics.metrics() if is_instance_valid(optics) else {},
 		"step_cpu": {"field": _timing(_timings.field), "living": _timing(_timings.living), "optical": _timing(_timings.optical)},
+		"audio": {"enabled": audio_enabled, "available": audio_available(), "blocks": audio_blocks, "queued": audio_queue.size(), "dropped": audio_dropped, "device_skips": audio_skips, "playing": is_instance_valid(audio_player) and audio_player.playing},
 		"provenance": "Synthetic fields; donor ecology with explicit weather/deposition adapter; artistic optical mapping.",
 		"history_scope": "Authored gestures restart on recall/undo. Irreversible histories freeze under reverse."}

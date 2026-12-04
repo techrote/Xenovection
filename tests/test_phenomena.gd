@@ -2,6 +2,7 @@ extends SceneTree
 ## Actual shared-application contracts: routes, histories, cadence and isolation.
 const Main = preload("res://main.gd")
 const Runtime = preload("res://phenomena/runtime.gd")
+const EcoAudio = preload("res://phenomena/ecological_audio.gd")
 const Scenes = preload("res://phenomena/scenes.gd")
 const Catalogue = preload("res://convergence/composition_catalogue.gd")
 const Store = preload("res://convergence/composition_store.gd")
@@ -61,6 +62,37 @@ func _run() -> void:
 		check(source == app.dataset.manifest.revision, "Synthetic presentation cannot mutate exact source: " + id)
 		receipts.append({"id": id, "ticks": app.phenomena.ticks, "builds": builds(), "domains": app.phenomena.enabled.duplicate()})
 
+	# Audio contracts: actual deterministic PCM, finite bounds, causal variation,
+	# queue ownership and pause/scene lifecycle. Headless does not prove a device.
+	var oscillator = EcoAudio.new()
+	var repeat_oscillator = EcoAudio.new()
+	var control_oscillator = EcoAudio.new()
+	var input := {"population": 0.6, "resource": 0.4, "growth": 0.7, "excitation": 0.8,
+		"weather": 0.5, "flux": 0.25, "territory": 0.4, "optical": 0.8, "events": 1.0, "pan": 0.75}
+	var first: PackedVector2Array = oscillator.render(input, 1.0)
+	var repeated: PackedVector2Array = repeat_oscillator.render(input, 1.0)
+	var silent: PackedVector2Array = control_oscillator.render(input, 0.0)
+	var valid := first.size() == EcoAudio.BLOCK
+	var peak := 0.0
+	for frame in first:
+		valid = valid and frame.is_finite() and absf(frame.x) <= EcoAudio.PEAK_LIMIT + 0.000001 and absf(frame.y) <= EcoAudio.PEAK_LIMIT + 0.000001
+		peak = maxf(peak, maxf(absf(frame.x), absf(frame.y)))
+	check(valid and peak > 0.001 and first == repeated, "Ecological stereo PCM is bounded, nonzero and deterministic")
+	check(silent.count(Vector2.ZERO) == EcoAudio.BLOCK, "Zero initial gain is exact silence")
+	var altered: Dictionary = input.duplicate()
+	altered.resource = 0.9
+	check(oscillator.render(altered, 1.0) != repeat_oscillator.render(input, 1.0), "Resource observations causally change equal-history PCM")
+	scene("estuary_succession")
+	app.phenomena.set_audio_enabled(true)
+	run_frames(30, 1.0 / 30.0)
+	check(app.phenomena.audio_available() and app.phenomena.audio_blocks == 30 and app.phenomena.audio_queue.size() <= Runtime.AUDIO_QUEUE_CAP, "Living world produces one bounded PCM block per shared tick")
+	app.bus.paused = true
+	run_frames(2, 1.0 / 30.0)
+	check(app.phenomena.audio_blocks == 30 and app.phenomena.audio_queue.is_empty(), "Pause clears PCM queue and stops generation")
+	app.bus.paused = false
+	scene("vortex_lattice")
+	check(not app.phenomena.audio_available() and app.phenomena.audio_queue.is_empty(), "Changing to an inherited scene releases PCM history")
+	app.phenomena.set_audio_enabled(false)
 	# Changing render cadence and tier cannot change equal-tick shared observations.
 	var cadences: Array = []
 	for hz in [30, 60, 120]:
