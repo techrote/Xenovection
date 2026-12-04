@@ -280,6 +280,11 @@ try {
     ) -TimeoutSeconds 1200
     $Qualification.phenomena_soak = Get-Content -Raw (Join-Path $Evidence 'phenomena-soak.json') | ConvertFrom-Json
     if ($Qualification.phenomena_soak.status -ne 'PASS') { throw 'Renaissance persistence soak failed' }
+    Invoke-ExtractedScript -Name 'extracted-living-world-unassisted-soak' -ScriptName 'soak_phenomena.gd' -UserArguments @(
+        '--living-world-unassisted', "--receipt=$(Join-Path $Evidence 'living-world-unassisted-soak.json')"
+    ) -TimeoutSeconds 1200
+    $Qualification.living_world_unassisted_soak = Get-Content -Raw (Join-Path $Evidence 'living-world-unassisted-soak.json') | ConvertFrom-Json
+    if ($Qualification.living_world_unassisted_soak.status -ne 'PASS' -or -not $Qualification.living_world_unassisted_soak.unassisted) { throw 'Unassisted living-world persistence soak failed' }
     $ExtractedBits = Join-Path $Evidence 'extracted-source-f64.bin'
     Invoke-ExtractedScript -Name 'extracted-source-export' -ScriptName 'export_source_bits.gd' -UserArguments @(
         "--output=$ExtractedBits"

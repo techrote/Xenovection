@@ -93,6 +93,24 @@ func _run() -> void:
 	scene("vortex_lattice")
 	check(not app.phenomena.audio_available() and app.phenomena.audio_queue.is_empty(), "Changing to an inherited scene releases PCM history")
 	app.phenomena.set_audio_enabled(false)
+	# Record actual effective macro values, clock deltas and accepted intervention
+	# samples in order; replay the same three numerical domains from the seed.
+	scene("estuary_succession")
+	check(app.phenomena.begin_timeline(), "Living-world timeline starts at reproducible authored reset")
+	run_frames(4, 1.0 / 30.0)
+	check(app.phenomena.perform("resource", Vector3(2, -1, 0), 0.7), "Timed resource intervention is accepted")
+	check(app.phenomena.begin_stroke("disturb", Vector3(-2, 1, 0), 0.7), "Timed stroke starts")
+	check(app.phenomena.extend_stroke(Vector3(-1, 1, 0)), "Timed stroke records another sample")
+	app.phenomena.end_stroke()
+	app.set_parameter("phenomena.flow", 1.1)
+	run_frames(12, 1.0 / 30.0)
+	var timeline_expected := digest()
+	check(app.phenomena.stop_timeline() and app.phenomena.timeline_data.events.size() == 19, "Timeline contains sixteen ticks and three accepted samples")
+	check(app.phenomena.replay_timeline(), "Same-recipe numerical timeline replay starts")
+	for batch in range(10):
+		if app.phenomena.present_timeline(): break
+	check(app.phenomena.timeline_result == "match" and digest() == timeline_expected, "Timed interventions and macro inputs reproduce all three numerical digests")
+	check(app.phenomena.gestures.size() == 2 and app.phenomena.authored_point_count() == 3, "Timeline restores final authored stroke identities")
 	# Changing render cadence and tier cannot change equal-tick shared observations.
 	var cadences: Array = []
 	for hz in [30, 60, 120]:

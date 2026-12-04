@@ -16,6 +16,12 @@ var freezes: Dictionary = {}
 var description: Label
 var audio_toggle: CheckButton
 var audio_level: HSlider
+var audio_row: HBoxContainer
+var timeline_row: HBoxContainer
+var timeline_record: Button
+var timeline_replay: Button
+var timeline_export: Button
+var timeline_note: Label
 
 func setup(application) -> void:
 	host = application
@@ -57,7 +63,7 @@ func setup(application) -> void:
 			host.phenomena.optics.set_adaptive_sampling(i == 2)
 			host.phenomena.optics.set_volume_enabled(i != 0))
 	add_child(volume_quality)
-	var audio_row := HBoxContainer.new()
+	audio_row = HBoxContainer.new()
 	add_child(audio_row)
 	audio_toggle = CheckButton.new()
 	audio_toggle.text = "Ecological audio"
@@ -134,6 +140,31 @@ func setup(application) -> void:
 	status.custom_minimum_size.y = 94
 	status.clip_text = true
 	add_child(status)
+	timeline_row = HBoxContainer.new()
+	add_child(timeline_row)
+	timeline_record = Button.new()
+	timeline_record.text = "Record/reset"
+	timeline_record.tooltip_text = "Restarts from authored initial conditions, then records actual shared ticks and interventions."
+	timeline_record.pressed.connect(func():
+		if host.phenomena.timeline_recording:
+			host.phenomena.stop_timeline()
+		else:
+			host.phenomena.begin_timeline()
+		refresh())
+	timeline_row.add_child(timeline_record)
+	timeline_replay = Button.new()
+	timeline_replay.text = "Replay"
+	timeline_replay.pressed.connect(func(): host.phenomena.replay_timeline())
+	timeline_row.add_child(timeline_replay)
+	timeline_export = Button.new()
+	timeline_export.text = "Export"
+	timeline_export.tooltip_text = "Writes the numerical timeline to user://living-world-timeline.json."
+	timeline_export.pressed.connect(func():
+		if host.phenomena.export_timeline(): timeline_note.text = "Saved to user://living-world-timeline.json")
+	timeline_row.add_child(timeline_export)
+	timeline_note = host.ui._label("", 11, host.ui.MUTED)
+	timeline_note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	add_child(timeline_note)
 	host.ui._section(self, "Perform and remember", "F7 opens the editable patch and XY pad. F5/F6 save/recall authored gestures and macros. A stroke holds up to 32 samples; long drags continue in another undo unit. Undo restarts evolution from the edited initial gestures. Reverse freezes irreversible histories.")
 	refresh()
 
@@ -147,6 +178,14 @@ func refresh() -> void:
 	audio_toggle.set_pressed_no_signal(p.audio_enabled and p.audio_available())
 	audio_level.set_value_no_signal(p.audio_gain)
 	audio_level.editable = p.audio_available()
+	audio_row.visible = p.audio_available()
+	timeline_row.visible = p.audio_available()
+	timeline_note.visible = p.audio_available()
+	timeline_record.text = "Stop recording" if p.timeline_recording else "Record/reset"
+	timeline_record.disabled = p.timeline_replaying
+	timeline_replay.disabled = p.timeline_recording or p.timeline_replaying or not p.timeline_data.has("digest") or bool(p.timeline_data.get("truncated", true))
+	timeline_export.disabled = p.timeline_recording or p.timeline_replaying or not p.timeline_data.has("digest")
+	timeline_note.text = "Timeline: %s · %d events" % [p.timeline_result, p.timeline_data.get("events", []).size()]
 	volume_quality.disabled = not is_instance_valid(p.optics)
 	var volume_mode := 0
 	if is_instance_valid(p.optics) and p.optics.volume.visible:

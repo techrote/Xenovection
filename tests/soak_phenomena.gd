@@ -13,6 +13,8 @@ var application
 var checks := 0
 var failures: Array[String] = []
 var receipt_path := "user://phenomena-soak.json"
+var unassisted := false
+var composition := "luminous_estuary"
 var samples: Array = []
 var gestures: Array = []
 var invalid_states := 0
@@ -24,6 +26,9 @@ var peak_segments := 0
 
 func _initialize() -> void:
 	for argument in OS.get_cmdline_user_args():
+		if argument == "--living-world-unassisted":
+			unassisted = true
+			composition = "dormant_basin"
 		if argument.begins_with("--receipt="):
 			receipt_path = argument.trim_prefix("--receipt=")
 	_run.call_deferred()
@@ -142,6 +147,7 @@ func _observe(tick: int, resources: Array, builds: Array) -> void:
 		"population": p.living.world.organisms.size(), "world_history": p.living.world.history.size(),
 		"dormant": p.living.propagules.size(), "propagules_created": p.living.propagules_created,
 		"propagules_germinated": p.living.propagules_germinated, "propagules_lost": p.living.propagules_lost,
+		"resource_mean": p.living.coupling_observation().resource, "world_ledger": p.living.world_ledger.duplicate(true),
 		"living_deposition": p.living.coupling_observation().deposition,
 		"optical_deposition": p.optics.history_mean, "digests": _digests()})
 
@@ -170,8 +176,8 @@ func _run() -> void:
 	root.add_child(application)
 	application.set_process(false)
 	application.ecology.set_process(false)
-	var index: int = Catalogue.index_of(application.presets, "phenomena.luminous_estuary")
-	check(index >= 0, "Cross-domain Luminous Estuary exists in the actual application")
+	var index: int = Catalogue.index_of(application.presets, "phenomena." + composition)
+	check(index >= 0, "Cross-domain composition exists in the actual application: " + composition)
 	if index < 0:
 		_write_receipt({"status": "FAIL", "checks": checks, "failures": failures})
 		application.free()
@@ -211,7 +217,7 @@ func _run() -> void:
 	_observe(0, initial_resources, initial_builds)
 	var measured_start := Time.get_ticks_usec()
 	for tick in range(TICKS):
-		if tick % GESTURE_INTERVAL == 0:
+		if not unassisted and tick % GESTURE_INTERVAL == 0:
 			var event: int = tick / GESTURE_INTERVAL
 			var operation: String = ["plant", "resource", "disturb", "carve"][event % 4]
 			var point := Vector3(4.5 * sin(event * 1.7), 2.4 * cos(event * 0.93), 0.0)
@@ -259,12 +265,20 @@ func _run() -> void:
 	check(final_filaments.mesh_build_count == initial_filaments.mesh_build_count
 		and final_filaments.instance_upload_count == initial_filaments.instance_upload_count,
 		"Coupled growth does not rebuild or upload the protected source filament population")
-	check(gestures.size() == 45 and gesture_counts.plant > 0 and gesture_counts.resource > 0
-		and gesture_counts.disturb > 0 and gesture_counts.carve > 0,
-		"Forty-five scheduled spatial actions exercise all four authoring operations")
-	check(living_accepts.plant > 0 and living_accepts.resource > 0
-		and living_accepts.disturb > 0 and living_accepts.carve > 0,
-		"Planting, resources, disturbances and carving each reach actual living state")
+	if unassisted:
+		check(gestures.is_empty() and p.gestures.is_empty() and p.living.authored_operations.is_empty(),
+			"Unassisted living-world soak injects no authored interventions")
+		check(str(p.living.config.get("world_profile", "")) == "basin" and p.living.world_ledger.flux_steps > 0,
+			"New Basin profile actually executes conservative transport")
+		check(p.living.world_ledger.max_resource_error < 0.0001 and p.living.world_ledger.max_signal_error < 0.0001,
+			"Conservative transport maintains scalar roundoff bounds throughout the soak")
+	else:
+		check(gestures.size() == 45 and gesture_counts.plant > 0 and gesture_counts.resource > 0
+			and gesture_counts.disturb > 0 and gesture_counts.carve > 0,
+			"Forty-five scheduled spatial actions exercise all four authoring operations")
+		check(living_accepts.plant > 0 and living_accepts.resource > 0
+			and living_accepts.disturb > 0 and living_accepts.carve > 0,
+			"Planting, resources, disturbances and carving each reach actual living state")
 	check(initial_digests.field != final_digests.field and initial_digests.living != final_digests.living
 		and initial_digests.optical != final_digests.optical,
 		"All three cross-domain histories evolve throughout the sustained run")
@@ -276,7 +290,7 @@ func _run() -> void:
 	var receipt := {
 		"schema": "xenovection.phenomena.soak.v1", "suite": "actual-application-cross-domain-soak",
 		"status": "PASS" if failures.is_empty() else "FAIL", "checks": checks, "failures": failures,
-		"preset_id": "phenomena.luminous_estuary", "tier": p.tier,
+		"preset_id": "phenomena." + composition, "unassisted": unassisted, "tier": p.tier,
 		"simulated_ticks": TICKS, "numerical_hz": 30, "simulated_seconds": TICKS * DT,
 		"warmup_ticks": WARMUP_TICKS, "warmup_seconds": WARMUP_TICKS * DT,
 		"measured_loop_wall_seconds": measured_seconds,

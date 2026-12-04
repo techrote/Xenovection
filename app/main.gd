@@ -663,6 +663,8 @@ func _process(delta: float) -> void:
 	optical.visible = workspace_mode != "planar"
 	if workspace_mode == "planar": matter.hide()
 	phenomena.visible = phenomena.active and not scientific and workspace_mode != "planar"
+	if phenomena.visible and phenomena.present_timeline():
+		bus.paused = true
 	phenomena.present_audio(phenomena.visible and not bus.paused and not bool(bus.clocks.displacement.paused) and float(bus.clocks.displacement.rate) > 0.0)
 	_hud_elapsed += delta
 	if _hud_elapsed > 0.5:

@@ -6,6 +6,8 @@ const Optical = preload("res://phenomena/optical_environment.gd")
 const Scenes = preload("res://phenomena/scenes.gd")
 const EcoAudio = preload("res://phenomena/ecological_audio.gd")
 const AUDIO_QUEUE_CAP := 8
+const TIMELINE_CAP := 20000
+const TIMELINE_SCHEMA := "xenovection.living-world-timeline.v1"
 const SCHEMA := "xenovection.phenomena.v1"
 const MAX_GESTURES := 64
 const MAX_STROKE_POINTS := 32
@@ -41,6 +43,11 @@ var audio_dropped := 0
 var audio_skips := 0
 var audio_previous_events := -1
 var audio_previous_flux := 0.0
+var timeline_data: Dictionary = {}
+var timeline_recording := false
+var timeline_replaying := false
+var timeline_cursor := 0
+var timeline_result := "none"
 
 func register_targets(bus) -> void:
 	for key in Scenes.MACROS:
@@ -53,6 +60,11 @@ func set_defaults(bus, preset: Dictionary) -> void:
 		bus.set_base("phenomena." + key, float(recipe.get("macros", {}).get(key, Scenes.MACROS[key][0])))
 
 func configure(data: Dictionary) -> void:
+	timeline_data = {}
+	timeline_recording = false
+	timeline_replaying = false
+	timeline_cursor = 0
+	timeline_result = "none"
 	_stop_audio()
 	audio_player = null
 	audio_model = EcoAudio.new()
@@ -107,7 +119,7 @@ func configure(data: Dictionary) -> void:
 	_refresh_visibility()
 
 func step(values: Dictionary, bus, force: bool = false) -> void:
-	if not active or (bus.paused and not force): return
+	if not active or timeline_replaying or (bus.paused and not force): return
 	var p: Dictionary = {"tier": tier}
 	for key in Scenes.MACROS:
 		p[key] = float(values.get("phenomena." + key, bus.get_base("phenomena." + key)))
@@ -115,6 +127,7 @@ func step(values: Dictionary, bus, force: bool = false) -> void:
 	_reverse_frozen = false
 	var nodes: Array = [field, living, optics]
 	var clocks := ["filament", "displacement", "normal"]
+	var deltas := [0.0, 0.0, 0.0]
 	for i in range(DOMAINS.size()):
 		var domain: String = DOMAINS[i]
 		var node = nodes[i]
@@ -124,23 +137,128 @@ func step(values: Dictionary, bus, force: bool = false) -> void:
 		if not force and (bool(clock.paused) or rate <= 0.0):
 			_reverse_frozen = _reverse_frozen or rate < 0.0
 			continue
-		# Isolation changes presentation, never numerical progression.
-		node.visible = true
 		var dt: float = (1.0 / 30.0) * (1.0 if force else minf(rate, 4.0))
-		var started := Time.get_ticks_usec()
-		match domain:
-			"field": field.advance(dt, p)
-			"living": living.advance(dt, p, field if enabled.field else null)
-			"optical":
-				var observations: Dictionary = living.coupling_observation(true) if is_instance_valid(living) and enabled.living else {}
-				optics.advance(dt, p, field if enabled.field else null, observations)
-		var samples: Array = _timings[domain]
-		samples.append(Time.get_ticks_usec() - started)
-		if samples.size() > 240: samples.pop_front()
+		deltas[i] = dt
+		_advance_domain(i, dt, p)
 	ticks += 1
+	if timeline_recording:
+		_timeline_event({"kind": "tick", "parameters": p.duplicate(), "deltas": deltas,
+			"enabled": enabled.duplicate(), "frozen": frozen.duplicate(), "reverse": _reverse_frozen})
 	if audio_enabled and audio_available() and not force and not _reverse_frozen and not frozen.living and enabled.living:
 		_generate_audio()
 	_refresh_visibility()
+
+func _advance_domain(index: int, dt: float, p: Dictionary) -> void:
+	var nodes: Array = [field, living, optics]
+	var node = nodes[index]
+	if not is_instance_valid(node) or dt <= 0.0: return
+	# Isolation changes presentation, never numerical progression.
+	node.visible = true
+	var started := Time.get_ticks_usec()
+	var domain: String = DOMAINS[index]
+	match domain:
+		"field": field.advance(dt, p)
+		"living": living.advance(dt, p, field if enabled.field else null)
+		"optical":
+			var observations: Dictionary = living.coupling_observation(true) if is_instance_valid(living) and enabled.living else {}
+			optics.advance(dt, p, field if enabled.field else null, observations)
+	var samples: Array = _timings[domain]
+	samples.append(Time.get_ticks_usec() - started)
+	if samples.size() > 240: samples.pop_front()
+
+func timeline_digest() -> Array:
+	return [field.state_digest() if is_instance_valid(field) else "",
+		living.state_digest() if is_instance_valid(living) else "",
+		optics.state_digest() if is_instance_valid(optics) else ""]
+
+func begin_timeline() -> bool:
+	if not audio_available() or timeline_replaying: return false
+	# Restart is intentional: existing gestures become reproducible initial
+	# conditions. Recording never labels an arbitrary elapsed state as a seed.
+	restart()
+	timeline_data = {"schema": TIMELINE_SCHEMA, "seed": int(recipe.seed),
+		"initial": authored_snapshot(), "events": [], "truncated": false}
+	timeline_recording = true
+	timeline_result = "recording"
+	return true
+
+func _timeline_event(event: Dictionary) -> void:
+	if not timeline_recording: return
+	if timeline_data.events.size() >= TIMELINE_CAP:
+		timeline_data.truncated = true
+		stop_timeline()
+		return
+	timeline_data.events.append(event)
+
+func stop_timeline() -> bool:
+	if not timeline_recording: return false
+	timeline_recording = false
+	timeline_data.final = authored_snapshot()
+	timeline_data.digest = timeline_digest()
+	timeline_data.ticks = ticks
+	timeline_result = "truncated" if bool(timeline_data.truncated) else "recorded"
+	return true
+
+func replay_timeline() -> bool:
+	if timeline_recording or timeline_replaying or timeline_data.is_empty() or bool(timeline_data.get("truncated", true)):
+		return false
+	if not timeline_data.has("digest") or timeline_data.initial.recipe_id != str(recipe.id) or int(timeline_data.seed) != int(recipe.seed):
+		return false
+	var tape := timeline_data
+	var original := recipe.duplicate(true)
+	configure(original)
+	_restore_settings(tape.initial)
+	timeline_data = tape
+	timeline_replaying = true
+	timeline_result = "replaying"
+	return true
+
+func present_timeline() -> bool:
+	if not timeline_replaying: return false
+	# Bounded replay work per rendered frame; never synchronously replay minutes.
+	for batch in range(4):
+		if timeline_cursor >= timeline_data.events.size(): break
+		var event: Dictionary = timeline_data.events[timeline_cursor]
+		timeline_cursor += 1
+		if event.kind == "gesture":
+			if not _apply_gesture(event.gesture):
+				timeline_replaying = false
+				timeline_result = "intervention mismatch"
+				return true
+		else:
+			var parameters: Dictionary = event.parameters
+			set_tier(int(parameters.tier))
+			enabled = event.enabled.duplicate()
+			frozen = event.frozen.duplicate()
+			last_parameters = parameters.duplicate()
+			_reverse_frozen = bool(event.reverse)
+			for index in range(DOMAINS.size()):
+				_advance_domain(index, float(event.deltas[index]), parameters)
+			ticks += 1
+			_refresh_visibility()
+	if timeline_cursor < timeline_data.events.size(): return false
+	timeline_replaying = false
+	timeline_result = "match" if timeline_digest() == timeline_data.digest and ticks == int(timeline_data.ticks) else "digest mismatch"
+	var final_state: Dictionary = timeline_data.final
+	gestures = final_state.gestures.duplicate(true)
+	set_tier(int(final_state.tier))
+	selected = str(final_state.selected)
+	isolated = bool(final_state.isolated)
+	frozen = final_state.frozen.duplicate()
+	enabled = final_state.enabled.duplicate()
+	tool = str(final_state.tool)
+	history.clear()
+	redo_history.clear()
+	_refresh_visibility()
+	return true
+
+func export_timeline() -> bool:
+	if timeline_recording or timeline_replaying or not timeline_data.has("digest"): return false
+	var file := FileAccess.open("user://living-world-timeline.json", FileAccess.WRITE)
+	if file == null: return false
+	file.store_string(JSON.stringify(timeline_data, "", false, true))
+	file.close()
+	return true
 
 func audio_available() -> bool:
 	return active and is_instance_valid(living) and not str(living.config.get("world_profile", "")).is_empty()
@@ -179,14 +297,14 @@ func _generate_audio() -> void:
 	audio_queue.append(block)
 
 func _stop_audio() -> void:
-	if is_instance_valid(audio_player):
+	if is_instance_valid(audio_player) and audio_player.playing:
 		var playback := audio_player.get_stream_playback() as AudioStreamGeneratorPlayback
 		if playback != null: audio_skips = playback.get_skips()
 		audio_player.stop()
 	audio_queue.clear()
 
 func present_audio(allowed: bool) -> void:
-	if not allowed or not audio_enabled or not audio_available() or frozen.living or not enabled.living or _reverse_frozen:
+	if not allowed or timeline_replaying or not audio_enabled or not audio_available() or frozen.living or not enabled.living or _reverse_frozen:
 		_stop_audio()
 		return
 	# Pure PCM blocks are still inspectable in headless contracts; no device is opened.
@@ -239,7 +357,7 @@ func ray_to_plane(camera: Camera3D, point: Vector2) -> Dictionary:
 	return {"valid": distance > 0.0 and absf(hit.x) <= 9.0 and absf(hit.y) <= 6.0, "point": hit}
 
 func perform(operation: String, point: Vector3, strength: float = 0.8) -> bool:
-	if not active or operation not in TOOLS or operation == "navigate" or not point.is_finite() or not is_finite(strength): return false
+	if not active or timeline_replaying or operation not in TOOLS or operation == "navigate" or not point.is_finite() or not is_finite(strength): return false
 	if gestures.size() >= MAX_GESTURES: return false
 	var gesture := {"tool": operation, "point": [clampf(point.x, -9.0, 9.0), clampf(point.y, -6.0, 6.0), 0.0], "strength": clampf(strength, 0.0, 2.0)}
 	if not _apply_gesture(gesture): return false
@@ -247,13 +365,14 @@ func perform(operation: String, point: Vector3, strength: float = 0.8) -> bool:
 	if history.size() > 24: history.pop_front()
 	redo_history.clear()
 	gestures.append(gesture)
+	_timeline_event({"kind": "gesture", "gesture": gesture.duplicate(true)})
 	return true
 
 func begin_stroke(operation: String, point: Vector3, strength: float = 0.8) -> bool:
 	# A point list is one bounded authored/undo unit. A new mouse-down finalizes
 	# any previous unit; it never reapplies its last sample.
 	end_stroke()
-	if not active or operation not in TOOLS or operation == "navigate" or not point.is_finite() or not is_finite(strength): return false
+	if not active or timeline_replaying or operation not in TOOLS or operation == "navigate" or not point.is_finite() or not is_finite(strength): return false
 	if gestures.size() >= MAX_GESTURES: return false
 	var sample := [clampf(point.x, -9.0, 9.0), clampf(point.y, -6.0, 6.0), 0.0]
 	var gesture := {"tool": operation, "point": sample, "points": [sample.duplicate()], "strength": clampf(strength, 0.0, 2.0)}
@@ -263,11 +382,12 @@ func begin_stroke(operation: String, point: Vector3, strength: float = 0.8) -> b
 	redo_history.clear()
 	gestures.append(gesture)
 	_stroke_index = gestures.size() - 1
+	_timeline_event({"kind": "gesture", "gesture": gesture.duplicate(true)})
 	return true
 
 
 func extend_stroke(point: Vector3) -> bool:
-	if not active or not point.is_finite() or not is_stroke_active(): return false
+	if not active or timeline_replaying or not point.is_finite() or not is_stroke_active(): return false
 	var gesture: Dictionary = gestures[_stroke_index]
 	var sample := [clampf(point.x, -9.0, 9.0), clampf(point.y, -6.0, 6.0), 0.0]
 	# Holding a stationary pointer does not consume the authored point budget.
@@ -278,6 +398,7 @@ func extend_stroke(point: Vector3) -> bool:
 		return begin_stroke(str(gesture.tool), Vector3(float(sample[0]), float(sample[1]), 0.0), float(gesture.strength))
 	if not _apply_stroke_sample(str(gesture.tool), sample, float(gesture.strength)): return false
 	gesture.points.append(sample)
+	_timeline_event({"kind": "gesture", "gesture": {"tool": gesture.tool, "point": sample.duplicate(), "points": [sample.duplicate()], "strength": gesture.strength}})
 	return true
 
 
@@ -367,12 +488,14 @@ func _apply_gesture(gesture: Dictionary) -> bool:
 	return true
 
 func restart() -> void:
+	if timeline_replaying: return
 	var saved := authored_snapshot()
 	var data := recipe.duplicate(true)
 	configure(data)
 	_restore_settings(saved)
 
 func undo(redo: bool = false) -> void:
+	if timeline_replaying: return
 	var source: Array = redo_history if redo else history
 	var destination: Array = history if redo else redo_history
 	if source.is_empty(): return
@@ -472,6 +595,7 @@ func metrics() -> Dictionary:
 		"field": field.metrics() if is_instance_valid(field) else {}, "living": living.metrics() if is_instance_valid(living) else {},
 		"optical": optics.metrics() if is_instance_valid(optics) else {},
 		"step_cpu": {"field": _timing(_timings.field), "living": _timing(_timings.living), "optical": _timing(_timings.optical)},
+		"timeline": {"state": timeline_result, "events": timeline_data.get("events", []).size(), "cursor": timeline_cursor},
 		"audio": {"enabled": audio_enabled, "available": audio_available(), "blocks": audio_blocks, "queued": audio_queue.size(), "dropped": audio_dropped, "device_skips": audio_skips, "playing": is_instance_valid(audio_player) and audio_player.playing},
 		"provenance": "Synthetic fields; donor ecology with explicit weather/deposition adapter; artistic optical mapping.",
 		"history_scope": "Authored gestures restart on recall/undo. Irreversible histories freeze under reverse."}
