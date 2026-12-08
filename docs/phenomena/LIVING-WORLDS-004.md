@@ -66,6 +66,16 @@ All owner profile launchers now use one helper targeting stock Windows PowerShel
 
 Process completion and stdout/stderr closure now share one profile deadline. A wrapper exiting successfully while another process retains an output pipe is reported as timed out and incomplete, with the available bytes retained. An exited wrapper's PID is never reused for a tree-kill request, and descendant cleanup is explicitly unverified. Error inspection still recognizes byte-order-marked UTF-8, UTF-16 and UTF-32 output; the retained logs keep their exact original bytes. This bounds the runner's wait without claiming a synthetic inherited-pipe failure was observed in Godot itself.
 
+Hosted Windows owner qualification explicitly requests `-DummyAudio`, which
+adds the native `--audio-driver Dummy` argument and records that choice in the
+run status. The ordinary owner launchers retain their existing host-selected
+audio defaults. This corrects the third candidate's observed WASAPI
+initialization errors without weakening engine-error detection, changing the
+600-frame workload or claiming that hosted qualification exercises a physical
+audio endpoint. The campaign process launcher also shares one exit/output
+deadline and now has a separate 56-check real-process regression gate; its
+[focused Windows workflow](../WINDOWS-RUNNER-CONTRACTS.md) can run independently.
+
 ## Measurements and evidence scope
 
 Local differential tests run with Godot `4.7.2.stable.official.ed1daf0bf`. Native graphics use Forward+ on Mesa llvmpipe software Vulkan. These checks establish numerical parity, rendered effects and UI operation on the reported software device. They do not establish physical TITAN RTX frame rates, monitor appearance, auditory quality or owner acceptance.
@@ -92,7 +102,7 @@ Local differential tests run with Godot `4.7.2.stable.official.ed1daf0bf`. Nativ
 | Screenshots and workspace Help | 17 native checks use 24 inputs for two rapid captures, complete PNG decoding, full-path success/failure feedback and both Help contexts. Nine portable PNG-write checks and 18 combined normal/POSIX-limit checks preserve previous images on failure. |
 | Pointer cancellation | 47 native checks use 75 inputs; eight baseline failures include continuing paint and a delayed selection commit after Escape. The correction preserves exact held-state digests and allows a new intentional gesture. |
 | Capture-audit controls | 31 real-PNG contracts retain strict ordinary image health and reject missing, mismatched, altered or unbound opaque-depth controls. The fresh 84-check native witness binds all 40 images. A separate CLI regression covers complete and refused receipt persistence, including the reproduced short-write false success. |
-| Owner profiling | Three portable launcher-generation checks and 71 helper contracts pass locally. The real generated CMD, stock PowerShell environment/contracts and extracted native workload are required Windows gates. Older 44-check evidence retains its original scope. |
+| Owner profiling | Three portable launcher-generation checks and 77 helper contracts pass locally. The real generated CMD, stock PowerShell environment/contracts and extracted native workload are required Windows gates. Older 44- and 71-check evidence retains its original scope. |
 | Particle time balance | 453 checks pass against the frozen numerical trajectory, including 49 cases that failed under the former accounting. |
 | Exact source byte validation | 136 checks cover malformed node/edge payloads, atomic real-file refusal and valid bit-preserving round trips; the original 71 core checks still pass. |
 

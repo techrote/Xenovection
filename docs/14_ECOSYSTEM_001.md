@@ -1,5 +1,7 @@
 # ECOSYSTEM-001 — Artificial visual life
 
+**Historical standalone record.** This document preserves the original ECOSYSTEM-001 architecture, controls and qualification status. The current integrated application keeps the ecology world alive while switching between planar and spatial views, uses the shared clock and synthesis graph, and returns to the instrument without reloading the scene. See the [persistent spatial ecology contract](17_SPATIAL_ECOLOGY.md) and the current workspace's F1 guide. Statements below about a separate bus, deferred integration and return-time reload belong to the original standalone candidate.
+
 Issue #14. Draft/HOLD, no merge. Accepted FOUND-002 main a2ef77814e857b1a9e08680e3d1ab43e1eba3de0 is tree-identical to qualified application 3034d0c80b8f089bbd379b964cee73d1c2f6519b. FOUND-003 #11 matter-contracts failed in run 46099284880; SYNTH-002 #12 synth-contracts failed in run 46099460641. Do not import either failed state. OPTICAL-003 is independent.
 
 ## Controls and experiments

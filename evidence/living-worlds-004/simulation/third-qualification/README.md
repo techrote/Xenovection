@@ -44,3 +44,7 @@ The reader accepted the complete previously retained Linux normal-save file matr
 An additional negative control presents the real first Windows artifact as this third candidate. `prior-artifact-rejection.json` retains all nine rejection reasons: source/tree mismatch, the actually failed campaign, its failed capture audit, missing newer stages, the older package's missing owner helper and absent newer save/environment receipts. Its passing numerical results remain observations of the older artifact. No historical failure is relabelled.
 
 All scripts here are scoped evidence utilities. The source review uses structural comparisons and manual reading, not a universal parser for arbitrary future harness syntax. The artifact checker validates recorded execution and bytes; it does not establish that a packed script can be decompiled to its source, physical GPU performance, audible output, power-loss durability or an unlimited-session memory plateau.
+
+## Later source-bound reader extension
+
+After the fourth candidate was published, the generic artifact reader was extended to derive owner/native minima and early wiring requirements from the exact supplied source. Its report schema is now `xenovection.candidate-artifact-review.v2`. The third-source requirements and all original receipts above remain unchanged. The controls, new source identity and added receipt scope are recorded in `../fourth-qualification/README.md`. This extension does not relabel an earlier campaign or reader result.

@@ -57,6 +57,8 @@ Finish in Luminous Estuary with FULL, then EXCESS if appropriate for your GPU.
 MOVE AND TOUCH
 Middle mouse drag: orbit. Shift + middle mouse: pan. Wheel: zoom.
 Hold right mouse and WASD / Q / E: fly. F: focus.
+Escape ends active camera, painting and source-selection gestures, including
+simultaneous held mouse buttons. A fresh press can start another gesture.
 R: reset the current preset, clearing interventions and restoring its camera,
 macros and clocks. Use F5 first if you want to retain your authored scene.
 H: clean view. Tab: show/hide the rail. Space: pause/play.
@@ -84,24 +86,33 @@ from saved initial conditions and interventions, with a fresh undo/redo stack.
 It does not restore an elapsed simulation checkpoint. The Scenes page can
 save/open named files.
 F8 > Numerical timeline records elapsed seeded evolution. Record/reset starts
-from your authored initial conditions, Stop recording seals the tape, and
-Export timeline saves a named JSON file. Import validates a compatible file
+from your authored initial conditions and resumes transport. Stop recording
+seals the tape without pausing the running world; Export timeline saves that
+stored take to a named JSON file. Import validates a compatible file
 in the background before changing the current scene. Cancel import retains the
 current world. Replay checks a private copy of the retained take; Cancel check
-also retains the current world. Reconstruction then verifies field, living,
-optical and continuation state. A progress display and Cancel replay remain
-available. Completed or cancelled reconstruction stays paused. A new edit or
-resumed simulation clears the live verification label but keeps the original
-take available for export or another Replay.
+also retains the current world. Reconstruction compares field, living and
+optical continuation signatures and reports a match or a specific failure.
+A compatible file can still finish with a numerical mismatch; that result is
+labelled unverified. A progress display and Cancel replay remain available.
+Completed or cancelled reconstruction stays paused. After a verified replay,
+the next live tick, Step or accepted intervention clears the current-world
+verification label but keeps the original take for export or another Replay.
 The file preserves exact binary64 numerical inputs; it is bounded to 20,000
-records and 16 MiB. Truncated recordings cannot be replayed. It is tied to the
+records and 16 MiB. Attempting one more event beyond the cap stops recording
+and marks it truncated; truncated recordings cannot be replayed. A complete
+take stopped at exactly 20,000 events is within the limit. The file is tied to the
 pinned engine and model version. Camera motion, synthesis graph edits and
 audio-device output are outside this numerical replay.
 V reverses supported analytical clocks. Phenomenon histories (Field, Living
 and Optical) advance at up to 4x forward; zero and reverse rates hold their
-numerical histories. Step advances one forward tick. Resume forward clocks to
-continue them. Record/reset and the private Replay copy include synchronous
-work; very large authored histories can briefly delay input.
+numerical histories. Step advances one forward tick in enabled, unfrozen
+domains, independently of shared clock pause or rate. Resume forward clocks
+to continue normal evolution. Record/reset, Restart, Undo/Redo and composition
+recall reconstruct authored conditions synchronously. Stop, Export, the private
+Replay copy, scene setup and disposal of large results also include work before
+the interface can respond again. Large histories can visibly delay input;
+the background check and batched replay are not a hard frame-time guarantee.
 
 IF A COLONY BECOMES QUIET
 Colonies can bloom, collapse and become empty. Plant can reseed an empty world;
@@ -144,8 +155,12 @@ render scale, anti-aliasing and effective VSync across runs. The helper checks
 source identity, native rendering, 600 samples and stable presentation; it does
 not force the driver to honor requested settings.
 F10 saves a current performance receipt; F12 saves a screenshot. The application
-shows the output location. Frame p50/p95, CPU/render-device timing, draw counts,
-component work, geometry rebuilds, texture uploads and effect flags are recorded.
+shows the output location. F12 reports the full path on success and replaces
+any previous Saved message with an error on failure. Rapid captures receive
+distinct default filenames. PNG encoding and verified file writing are
+synchronous, so a large capture can delay input. Frame p50/p95, CPU/render-device
+timing, draw counts, component work, geometry rebuilds, texture uploads and
+effect flags are recorded.
 
 Cloud Vulkan checks establish rendering and package execution on the reported
 software device. They do not establish physical TITAN RTX performance, monitor

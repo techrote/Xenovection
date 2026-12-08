@@ -1,5 +1,7 @@
 # Qualification wiring check
 
+Process deadline and native stock-shell checks have a separate [Windows runner contract scope](WINDOWS-RUNNER-CONTRACTS.md); their opt-in job does not export or qualify an application.
+
 Before exporting or changing a qualification script, run:
 
 ```text

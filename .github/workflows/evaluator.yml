@@ -13,6 +13,64 @@ permissions:
   contents: read
 
 jobs:
+  runner-contracts:
+    # Opt-in tooling verification only; no engine, package or application soak.
+    if: >-
+      github.event_name == 'push' &&
+      github.ref_name == 'renaissance/living-worlds-004' &&
+      contains(github.event.head_commit.message, '[runner-contracts]')
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify actual Windows runner contracts
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $Directory = Join-Path $PWD 'build/windows-runner-contracts'
+          New-Item -ItemType Directory -Force -Path $Directory | Out-Null
+          $Receipt = [ordered]@{
+            schema = 'xenovection.windows-runner-contracts.v1'; status = 'RUNNING'
+            source_sha = (git rev-parse HEAD).Trim(); tree_sha = (git rev-parse 'HEAD^{tree}').Trim()
+            app_tree_sha = (git rev-parse 'HEAD:app').Trim()
+            application_qualified = $false; godot_executed = $false; package_created = $false
+            scope = 'Native Windows PowerShell 7 campaign launcher and stock 5.1 child environment; real bounded Python/PowerShell fixtures only.'
+            source_sha256 = [ordered]@{}; process = $null; environment = $null; error = $null
+          }
+          foreach ($Path in @('tools/windows_evaluator.ps1', 'packaging/Profile-Owner.ps1', 'tests/test_windows_evaluator_process.ps1', 'tests/test_windows_powershell_environment.ps1', '.github/workflows/evaluator.yml')) {
+            $Receipt.source_sha256[$Path] = (Get-FileHash -LiteralPath $Path -Algorithm SHA256).Hash.ToLowerInvariant()
+          }
+          try {
+            & (Join-Path $PSHOME 'pwsh.exe') -NoProfile -File tests/test_windows_evaluator_process.ps1 -OutputDirectory (Join-Path $Directory 'process') *> (Join-Path $Directory 'process.log')
+            if ($LASTEXITCODE -ne 0) { throw "Process contracts failed with exit $LASTEXITCODE" }
+            $Receipt.process = Get-Content -Raw (Join-Path $Directory 'process/campaign-process-contracts.json') | ConvertFrom-Json
+            if ($Receipt.process.checks -lt 56 -or $Receipt.process.failures.Count -ne 0 -or -not $Receipt.process.native_windows) { throw 'Native process receipt incomplete' }
+            & (Join-Path $PSHOME 'pwsh.exe') -NoProfile -File tests/test_windows_powershell_environment.ps1 -OutputDirectory (Join-Path $Directory 'environment') *> (Join-Path $Directory 'environment.log')
+            if ($LASTEXITCODE -ne 0) { throw "Environment contracts failed with exit $LASTEXITCODE" }
+            $Receipt.environment = Get-Content -Raw (Join-Path $Directory 'environment/powershell-environment-contracts.json') | ConvertFrom-Json
+            if ($Receipt.environment.checks -lt 11 -or $Receipt.environment.failures.Count -ne 0 -or
+                -not $Receipt.environment.native_windows_powershell -or -not $Receipt.environment.stock_shell.powershell.StartsWith('5.1.')) { throw 'Native stock-shell environment receipt incomplete' }
+            $Receipt.status = 'PASS'
+          }
+          catch { $Receipt.status = 'FAIL'; $Receipt.error = $_.Exception.Message; throw }
+          finally {
+            [System.IO.File]::WriteAllText((Join-Path $Directory 'runner-contracts.json'), ($Receipt | ConvertTo-Json -Depth 16), [System.Text.UTF8Encoding]::new($false))
+          }
+      - name: Upload runner receipts and logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Xenovection-Runner-Contracts-${{ github.sha }}
+          path: |
+            build/windows-runner-contracts/**/*.json
+            build/windows-runner-contracts/**/*.log
+          if-no-files-found: error
+          retention-days: 30
   windows:
     # Integration work checkpoints stay cheap; [qualify] pushes run the complete
     # exact-source campaign. No inherited test is skipped within that campaign.

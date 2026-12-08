@@ -1,0 +1,39 @@
+{
+  "source_sha": "f8716fdd3359ad7c4e848e69ff1cf3e06884cbe4",
+  "tree_sha": "76b4addf498dd785d175b2c6724a6210e20bff57",
+  "source_path": "tools/windows_evaluator.ps1",
+  "source_sha256": "be8f0cebbbbeddc41488196fa7549728d917661f6c6f19b55283b1c25b11adc2",
+  "powershell": "7.5.2",
+  "platform": "Linux",
+  "method": "Extract and execute only the actual Invoke-Checked FunctionDefinitionAst from the frozen harness. Its body is not edited.",
+  "command": [
+    "/tmp/xeno-owner-tools/pwsh",
+    "-NoProfile",
+    "-File",
+    "probe.ps1",
+    "-Source",
+    "<frozen-checkout>/tools/windows_evaluator.ps1",
+    "-Fixture",
+    "engine.py",
+    "-Python",
+    "<python3>",
+    "-OutputDirectory",
+    "<new-output-directory>"
+  ],
+  "expected": "Completion or timeout of the whole retained-output operation within the stated one-second stage budget plus bounded cleanup.",
+  "observed": {
+    "returned_seconds": 3.1094974,
+    "stage_elapsed_seconds": 3.076,
+    "stage_status": "PASS",
+    "timeout": false,
+    "function_threw": false
+  },
+  "status": "CONFIRMED_TOOLING_LIMITATION",
+  "product_changed": false,
+  "scope": "Bounded Python wrapper/child and actual PowerShell 7 harness function on Linux. No Godot, native Windows, numerical model or application run. No new claim about prior or active qualification outcomes.",
+  "limits": [
+    "This does not establish that an actual Godot child has exhibited this condition.",
+    "The wrapper exits 0 and the leaf self-terminates after three seconds. The available complete output is retained.",
+    "The frozen Windows candidate is unchanged. Its workflow-level timeout remains a separate limit; this probe concerns the per-stage timeout and recorded stage status."
+  ]
+}

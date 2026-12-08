@@ -1,0 +1,49 @@
+{
+  "schema": "xenovection.documentation-review.v1",
+  "source_sha": "f8716fdd3359ad7c4e848e69ff1cf3e06884cbe4",
+  "tree_sha": "76b4addf498dd785d175b2c6724a6210e20bff57",
+  "application_tree_sha1": "be97b9099c10bc01b0212f501c6b6f28e3f1987a",
+  "review_mode": "Source and existing-evidence review; no new runtime matrix",
+  "product_or_helper_changes": false,
+  "scope": "Post-freeze documentation changes; not retroactively included in existing candidate packages. Draft/HOLD retained.",
+  "documents": {
+    "README.md": {
+      "before_sha256": "7b482a411e886f6c89df743b72f13aba05d51f3cd50a09653159242f563d39e7",
+      "after_sha256": "cf508f104a323149136c38ffbd2fe48e9e37040b8854f937ef4e7b80bb0ed8d0"
+    },
+    "docs/08_INTERACTION_AND_AUTHORING.md": {
+      "before_sha256": "93b0d6be627333eb801394b693bdb4158d99e6a20c4b87407066834cbb961621",
+      "after_sha256": "fba93626256827ecbe8fd948fbefd0aed4f1d5a51e184ba22da8d96c2cfcae6a"
+    },
+    "docs/14_ECOSYSTEM_001.md": {
+      "before_sha256": "44be9c32592874579d4921203640877937446fa6c7790905e43abfb19fbde3ec",
+      "after_sha256": "211ef1960c258684d10da58bf50375116939231f83907bef7f2c6e244d62c7f8"
+    },
+    "docs/phenomena/TIMELINES.md": {
+      "before_sha256": "70b699ca7bab119d9b920d812bd1f074bb5e35617d3e8124ab6f4d4d28fc307a",
+      "after_sha256": "20f74d3e5a72fe272df81bc318a7d20f1a4630c1be5b0ef38f1f423b3b0ab85a"
+    },
+    "packaging/START-HERE.txt": {
+      "before_sha256": "695238a4e8488ce7e4835e2583536d2283a287b461c0973e64ae8c8c80a1bdb1",
+      "after_sha256": "f8985416bb40d78d989824d4c1835b9ce32a7929a337b2cdac39048e118d829c"
+    }
+  },
+  "implementation_sha256": {
+    "app/main.gd": "732ec538967a5d897d1ba50f062457b81e85c3c80228a6ce89fa855316047883",
+    "app/phenomena/runtime.gd": "9c9e7b43587042ad5dfc6438b569855dd8f50f5c5926278c43bff17197392c11",
+    "app/phenomena/panel.gd": "9547fc04933958e1dec875b22bff0d1f4d254c22cd0ea52179aac2b0db33735c",
+    "app/phenomena/timeline_store.gd": "4e2792b0400418be9946f37cf1e3df0da0a6ef175f04fe001085ab28bbf47203",
+    "app/ecology/workspace.gd": "17f2ee499c7cd32a7d9829eb9a8f7075f8023e8a87d668003e84294d2dbe5e41",
+    "app/convergence/life_panel.gd": "85f92f3b1eb0eceb330e05ada9a236790e7e376c89516dc3ae1891b3ed84a9a6",
+    "app/core/verified_file.gd": "8478d31920cb42423b32ae8c3b76d272ae65a6958b8e3566eb5ce22c4de5b13e",
+    "app/interaction/exploration_camera.gd": "2bba002dea417487e784dbd3a1feb3b1f8ab0e2f423d53f405e82fc93317eab0",
+    "app/ui/instrument_help.gd": "1b9bfd47eb02308fc70b05e27875cab2070c3b629dbfef271db49bea41ebd43c",
+    "tools/package_evaluator.py": "b542bee4a4a563d2c5dff87914c92f3f9603fdb38d194bd688cc4162c474aae2"
+  },
+  "verification": {
+    "git_diff_check": "PASS",
+    "app_and_tools_diff_empty": true,
+    "relative_document_links_checked": 35,
+    "relative_document_links": "PASS"
+  }
+}

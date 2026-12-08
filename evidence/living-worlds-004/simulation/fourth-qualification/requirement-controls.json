@@ -1,0 +1,277 @@
+{
+  "schema": "xenovection.candidate-requirement-controls.v1",
+  "status": "PASS",
+  "checks": 23,
+  "failures": [],
+  "results": [
+    {
+      "passed": true,
+      "case": "Third source retains its original requirements",
+      "requirements": {
+        "owner_contract_minimum": 44,
+        "help_screenshot_minimum": 17,
+        "pointer_cancel_minimum": null,
+        "wiring_stages": [],
+        "wiring_regression_tests": 0,
+        "harness_sha256": "d03bf83f0df3b2ed6dfed2cbaa79fc5a1e620d662739967b2b58404847076444"
+      }
+    },
+    {
+      "passed": true,
+      "case": "Fourth source requires owner 71, pointer 47 and both wiring gates",
+      "requirements": {
+        "owner_contract_minimum": 71,
+        "help_screenshot_minimum": 17,
+        "pointer_cancel_minimum": 47,
+        "wiring_stages": [
+          "qualification-wiring-contracts",
+          "qualification-wiring-regressions"
+        ],
+        "wiring_regression_tests": 8,
+        "harness_sha256": "be8f0cebbbbeddc41488196fa7549728d917661f6c6f19b55283b1c25b11adc2"
+      }
+    },
+    {
+      "passed": true,
+      "case": "Constructed owner row: third, 44 checks, 5.1.control",
+      "assertions": 1,
+      "rejected": []
+    },
+    {
+      "passed": true,
+      "case": "Constructed owner row: fourth, 44 checks, 5.1.control",
+      "assertions": 1,
+      "rejected": [
+        {
+          "passed": false,
+          "description": "Owner profile failure contracts actually ran under stock Windows PowerShell",
+          "required_checks": 71,
+          "observed_checks": 44
+        }
+      ]
+    },
+    {
+      "passed": true,
+      "case": "Constructed owner row: fourth, 70 checks, 5.1.control",
+      "assertions": 1,
+      "rejected": [
+        {
+          "passed": false,
+          "description": "Owner profile failure contracts actually ran under stock Windows PowerShell",
+          "required_checks": 71,
+          "observed_checks": 70
+        }
+      ]
+    },
+    {
+      "passed": true,
+      "case": "Constructed owner row: fourth, 71 checks, 5.1.control",
+      "assertions": 1,
+      "rejected": []
+    },
+    {
+      "passed": true,
+      "case": "Constructed owner row: fourth, 71 checks, 7.5.control",
+      "assertions": 1,
+      "rejected": [
+        {
+          "passed": false,
+          "description": "Owner profile failure contracts actually ran under stock Windows PowerShell",
+          "required_checks": 71,
+          "observed_checks": 71
+        }
+      ]
+    },
+    {
+      "passed": true,
+      "case": "third complete constructed stage list accepted",
+      "assertions": 1,
+      "rejected": []
+    },
+    {
+      "passed": true,
+      "case": "fourth complete constructed stage list accepted",
+      "assertions": 2,
+      "rejected": []
+    },
+    {
+      "passed": true,
+      "case": "Missing stage rejected: extracted-graphical-pointer_cancel",
+      "assertions": 2,
+      "rejected": [
+        {
+          "passed": false,
+          "description": "All source-required numerical/save/environment/input stages actually ran",
+          "missing": [
+            "extracted-graphical-pointer_cancel"
+          ]
+        }
+      ]
+    },
+    {
+      "passed": true,
+      "case": "Missing stage rejected: qualification-wiring-contracts",
+      "assertions": 2,
+      "rejected": [
+        {
+          "passed": false,
+          "description": "All source-required numerical/save/environment/input stages actually ran",
+          "missing": [
+            "qualification-wiring-contracts"
+          ]
+        },
+        {
+          "passed": false,
+          "description": "Both wiring gates ran before runtime preparation"
+        }
+      ]
+    },
+    {
+      "passed": true,
+      "case": "Missing stage rejected: qualification-wiring-regressions",
+      "assertions": 2,
+      "rejected": [
+        {
+          "passed": false,
+          "description": "All source-required numerical/save/environment/input stages actually ran",
+          "missing": [
+            "qualification-wiring-regressions"
+          ]
+        },
+        {
+          "passed": false,
+          "description": "Both wiring gates ran before runtime preparation"
+        }
+      ]
+    },
+    {
+      "passed": true,
+      "case": "Late wiring gates rejected",
+      "assertions": 2,
+      "rejected": [
+        {
+          "passed": false,
+          "description": "Both wiring gates ran before runtime preparation"
+        }
+      ]
+    },
+    {
+      "passed": true,
+      "case": "Exact owner helper accepted",
+      "assertions": 1,
+      "rejected": []
+    },
+    {
+      "passed": true,
+      "case": "Changed owner helper rejected",
+      "assertions": 1,
+      "rejected": [
+        {
+          "passed": false,
+          "description": "Packaged owner helper is the exact committed helper"
+        }
+      ]
+    },
+    {
+      "passed": true,
+      "case": "Actual Linux source pointer receipt cannot qualify as extracted Windows",
+      "assertions": 11,
+      "rejected": [
+        {
+          "passed": false,
+          "description": "Actual native pointer cancellation receipt covers the full source-required input path",
+          "required_checks": 47
+        },
+        {
+          "passed": false,
+          "description": "Native pointer receipt identifies the exact extracted source and tree"
+        },
+        {
+          "passed": false,
+          "description": "Native pointer raw log agrees with the retained receipt and exact embedded dispatch"
+        }
+      ]
+    },
+    {
+      "passed": true,
+      "case": "Constructed pointer reader control: complete metadata control",
+      "assertions": 11,
+      "rejected": []
+    },
+    {
+      "passed": true,
+      "case": "Constructed pointer reader control: 46-check receipt",
+      "assertions": 11,
+      "rejected": [
+        {
+          "passed": false,
+          "description": "Actual native pointer cancellation receipt covers the full source-required input path",
+          "required_checks": 47
+        }
+      ]
+    },
+    {
+      "passed": true,
+      "case": "Constructed pointer reader control: retained active paint owner",
+      "assertions": 11,
+      "rejected": [
+        {
+          "passed": false,
+          "description": "Retained pointer observations show release before mouse-up and stable held motion: LMB Escape"
+        }
+      ]
+    },
+    {
+      "passed": true,
+      "case": "Actual frozen local static checker and eight regressions pass",
+      "static_exit": 0,
+      "regression_exit": 0,
+      "static_output": "{\"status\": \"PASS\", \"counts\": {\"ordinary_source_contracts\": 43, \"ordinary_extracted_contracts\": 43, \"package_preflight\": 44, \"all_extracted_dispatches\": 65, \"bootstrap_allowlist\": 65, \"staged_sources\": 73, \"required_custody\": 47, \"required_by_dispatch\": 46, \"external_drivers\": 1, \"renderer_local\": 2, \"legacy_custody_exceptions\": 18}, \"errors\": []}\n",
+      "regression_output": "........\n----------------------------------------------------------------------\nRan 8 tests in 0.262s\n\nOK\n"
+    },
+    {
+      "passed": true,
+      "case": "Complete real local wiring receipt and logs accepted",
+      "assertions": 5,
+      "rejected": []
+    },
+    {
+      "passed": true,
+      "case": "Wrong wiring source hash rejected",
+      "assertions": 5,
+      "rejected": [
+        {
+          "passed": false,
+          "description": "Every wiring input hash binds to the supplied frozen source",
+          "expected_files": 78,
+          "recorded_files": 78
+        }
+      ]
+    },
+    {
+      "passed": true,
+      "case": "Incomplete wiring regression count rejected",
+      "assertions": 5,
+      "rejected": [
+        {
+          "passed": false,
+          "description": "Actual wiring regression log completed every source-declared test without skips",
+          "required_tests": 8
+        }
+      ]
+    }
+  ],
+  "sources": {
+    "third": {
+      "sha": "d8d3121ee43718cf8e37bf9fae913415b863872e",
+      "tree": "4838a2557ed74f1719a860c7e3a3d2ba7b2176ed"
+    },
+    "fourth": {
+      "sha": "f8716fdd3359ad7c4e848e69ff1cf3e06884cbe4",
+      "tree": "76b4addf498dd785d175b2c6724a6210e20bff57"
+    }
+  },
+  "reader_sha256": "3fce3a8b321b2f6d22d5799910c7479f0b96d1bfd0a9a5b3a0dbbac059c3f7c2",
+  "executed_payload": false,
+  "scope": "Reader controls only. Constructed stage/owner rows and explicitly adapted pointer metadata test acceptance boundaries. The unchanged Linux pointer receipt is rejected as Windows evidence. Actual local static wiring receipts and eight regression results come from a temporary exact-source copy. No Windows, Godot, packaged application or new numerical execution."
+}

@@ -80,11 +80,11 @@ $FixtureProcess = {
 }
 
 function Invoke-FixtureSuite {
-    param([string]$Name, [string]$Scenario = 'valid')
+    param([string]$Name, [string]$Scenario = 'valid', [switch]$DummyAudio)
     $script:ActiveSuite = $Name
     $script:Scenario = $Scenario
     $script:ProcessCalls = 0
-    return Invoke-OwnerProfileSuite -PackageDirectory $Package -Suite $Name -TimeoutSeconds 2 -ProcessRunner $FixtureProcess
+    return Invoke-OwnerProfileSuite -PackageDirectory $Package -Suite $Name -TimeoutSeconds 2 -ProcessRunner $FixtureProcess -DummyAudio:$DummyAudio
 }
 
 # Original owner workloads remain literal: independent field-tier profiles are
@@ -122,6 +122,19 @@ $Result = Invoke-FixtureSuite 'Ecosystem' 'wrong-eco'
 Assert-OwnerContract ($Result.status -eq 'FAIL') 'Ecology validates its own receipt schema and selected preset'
 $Result = Invoke-FixtureSuite 'Volumes' 'consistent-fallback'
 Assert-OwnerContract ($Result.status -eq 'PASS' -and -not $Result.jobs[0].measurement.effective_vsync_disabled -and -not $Result.jobs[0].measurement.requested_window_size_matches) 'Consistent driver/display fallback is reported as observed, never mislabeled as requested settings'
+
+$DefaultAudioRun = Invoke-FixtureSuite 'This-PC'
+$DummyAudioRun = Invoke-FixtureSuite 'This-PC' -DummyAudio
+$DefaultArguments = $DefaultAudioRun.jobs[0].arguments
+$DummyArguments = $DummyAudioRun.jobs[0].arguments
+$DefaultSeparator = [Array]::IndexOf($DefaultArguments, '--')
+$DummySeparator = [Array]::IndexOf($DummyArguments, '--')
+$ExpectedPrefix = @('--rendering-method', 'forward_plus', '--rendering-driver', 'vulkan', '--disable-vsync', '--log-file', (Join-Path $DefaultAudioRun.output_directory 'hybrid-engine.log'))
+Assert-OwnerContract (-not $DefaultAudioRun.dummy_audio_requested -and $null -eq $DefaultAudioRun.audio_driver_requested -and ($DefaultArguments[0..($DefaultSeparator - 1)] -join '|') -ceq ($ExpectedPrefix -join '|')) 'Owner defaults retain the original native arguments and host-selected audio driver'
+Assert-OwnerContract ($DummyAudioRun.dummy_audio_requested -and $DummyAudioRun.audio_driver_requested -eq 'Dummy' -and $DummySeparator -eq ($DefaultSeparator + 2) -and $DummyArguments[$DummySeparator - 2] -eq '--audio-driver' -and $DummyArguments[$DummySeparator - 1] -eq 'Dummy') 'Explicit DummyAudio adds its native driver argument before the user argument separator'
+Assert-OwnerContract (($DefaultArguments[($DefaultSeparator + 1)..($DefaultArguments.Count - 2)] -join '|') -ceq ($DummyArguments[($DummySeparator + 1)..($DummyArguments.Count - 2)] -join '|')) 'Explicit Dummy audio preserves the original preset, warmup and 600-frame workload'
+$SavedDummy = Get-Content -Raw (Join-Path $DummyAudioRun.output_directory 'status.json') | ConvertFrom-Json
+Assert-OwnerContract ($SavedDummy.dummy_audio_requested -and $SavedDummy.audio_driver_requested -eq 'Dummy' -and ($SavedDummy.jobs[0].arguments -join '|') -ceq ($DummyArguments -join '|')) 'The persisted status records the explicit audio request and exact process arguments'
 
 # Real child processes test the production launcher boundary, output retention,
 # argument quoting, zero-exit engine errors and timeouts independently of fixtures.
@@ -166,9 +179,12 @@ Assert-OwnerContract ($Result.exit_code -eq 0 -and $Result.engine_error) 'Separa
 $Python = (Get-Command python -ErrorAction Stop).Source
 $PipeChild = Join-Path $OutputDirectory 'inherited pipe child.py'
 $PipeSource = @'
-import codecs, os, subprocess, sys, time
+import codecs, json, os, subprocess, sys, time
 from pathlib import Path
 mode = sys.argv[1]
+if mode == 'capture-arguments':
+    Path(sys.argv[2]).write_text(json.dumps(sys.argv[3:]))
+    raise SystemExit(0)
 if mode == 'leaf':
     time.sleep(float(sys.argv[2]))
     raise SystemExit(0)
@@ -203,6 +219,14 @@ child = subprocess.Popen([sys.executable, __file__, 'leaf', '.9' if mode == 'lat
 raise SystemExit(0)
 '@
 [System.IO.File]::WriteAllText($PipeChild, $PipeSource)
+foreach ($AudioRun in @($DefaultAudioRun, $DummyAudioRun)) {
+    $Mode = $(if ($AudioRun.dummy_audio_requested) { 'dummy' } else { 'default' })
+    $Prefix = Join-Path $OutputDirectory ('audio-arguments-' + $Mode)
+    $CapturedPath = $Prefix + '.json'
+    $Result = Invoke-OwnerProcess -Executable $Python -Arguments (@($PipeChild, 'capture-arguments', $CapturedPath) + $AudioRun.jobs[0].arguments) -WorkingDirectory $OutputDirectory -LogPrefix $Prefix -EngineLog ($Prefix + '-engine.log') -TimeoutSeconds 3
+    $ObservedArguments = Get-Content -Raw $CapturedPath | ConvertFrom-Json
+    Assert-OwnerContract ($Result.exit_code -eq 0 -and -not $Result.timeout -and $Result.pipes_complete -and ($ObservedArguments -join '|') -ceq ($AudioRun.jobs[0].arguments -join '|')) "The actual child receives the status-recorded native arguments: $Mode audio"
+}
 $PipeObservations = [System.Collections.Generic.List[object]]::new()
 foreach ($Mode in @('stdout-only', 'stderr-only', 'late-wrapper')) {
     $Prefix = Join-Path $OutputDirectory ('pipe-' + $Mode)

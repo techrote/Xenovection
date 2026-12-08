@@ -18,3 +18,5 @@ evidence/living-worlds-004/integration/first-windows-candidate/*.json -text
 evidence/living-worlds-004/integration/first-windows-candidate/*.log -text
 evidence/living-worlds-004/integration/second-windows-candidate/*.json -text
 evidence/living-worlds-004/integration/second-windows-candidate/*.log -text
+evidence/living-worlds-004/integration/third-windows-candidate/*.json -text
+evidence/living-worlds-004/integration/third-windows-candidate/*.log -text

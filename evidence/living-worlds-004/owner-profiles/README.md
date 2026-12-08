@@ -142,7 +142,7 @@ summaries and the exact investigation scripts are retained. The
 and [normal exit receipt](lifecycle-controls/native-pipeline-counterexample/process-exit.json)
 are separate from the subsequent interrupted experiment.
 
-## Allocator intervention was not reached
+## Earlier allocator intervention was not reached
 
 A separate diagnostic process supplied a small C library through child-only
 `LD_PRELOAD`. The library creates one waiting observer thread. Its intended
@@ -167,6 +167,25 @@ The helper's small smoke check is retained under its explicitly named
 in a separate non-Godot process; it must not be confused with the aborted native
 application experiment. Further native memory diagnosis was paused to resolve
 the first Windows campaign's concrete capture-audit failure.
+
+## Completed smaller allocator comparison
+
+A later [narrow comparison](lifecycle-controls/allocator-small/README.md) on
+unchanged fourth-candidate application source `f8716fdd3359` completed both an
+observe-only process and an explicit-trim process. Each selected Scientific
+once, rendered twelve paused frames, released Main and waited for quiescence.
+Fresh per-run user/cache locations were requested. Both exited normally and
+produced byte-identical 800×600 native images, with one live node and zero
+orphans after Main release.
+
+The observe-only process's median RSS was 712,404 kB before and 712,416 kB after
+the observation. The explicit-trim process changed from 710,884 to 592,124 kB,
+a reduction of 118,760 kB (about 116.0 MiB); `malloc_trim(0)` returned 1. Raw
+samples, allocator accounting, XML, source manifests and diagnostic sources
+are retained. This demonstrates releasable residency in that smaller process,
+but does not identify ownership or explain the earlier repeated-scene growth.
+No production allocator or cache policy was changed. The prior interrupted
+experiment remains incomplete and the broader memory concern remains open.
 
 ## Independent checked-writer review
 

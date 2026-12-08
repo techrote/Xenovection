@@ -1,0 +1,24 @@
+{
+  "schema": "xenovection.windows-candidate-review.v1",
+  "status": "FAILED",
+  "source_sha": "d8d3121ee43718cf8e37bf9fae913415b863872e",
+  "tree_sha": "4838a2557ed74f1719a860c7e3a3d2ba7b2176ed",
+  "run_id": 47986314003,
+  "job_id": 147207510955,
+  "artifact_id": 16137580780,
+  "outer_archive_bytes": 59346935,
+  "outer_archive_sha256": "f3bf9676ea9a68e8ee71b71af9177da2fd108fc9fd112baeb677f0825cdbb96b",
+  "inner_archive_bytes": 39721280,
+  "inner_archive_sha256": "67007e3b8ad4a31febf80f59dd4301849ff6c60fcac7546299a2d3489d4a4399",
+  "steps": 132,
+  "passed_steps": 131,
+  "failed_steps": [
+    "extracted-owner-this-pc-profile"
+  ],
+  "payload_files": 134,
+  "scenes": 45,
+  "patches": 32,
+  "qualification_complete": false,
+  "failure": "The strict real owner-profile gate found WASAPI audio initialization errors on the hosted machine. Its Godot child exited zero and wrote 600 samples; the campaign remains failed.",
+  "scope": "Independent archive identity/integrity and raw completed-gate inspection; no retrospective qualification and no physical owner acceptance."
+}

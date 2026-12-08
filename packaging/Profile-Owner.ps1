@@ -4,6 +4,7 @@ param(
     [ValidateSet('This-PC', 'Ecosystem', 'Integrated', 'Phenomena', 'Volumes')]
     [string]$Suite = 'This-PC',
     [ValidateRange(1, 7200)][int]$TimeoutSeconds = 900,
+    [switch]$DummyAudio,
     [switch]$FunctionsOnly
 )
 
@@ -265,6 +266,7 @@ function Test-OwnerProfileReceipt {
 
 function Invoke-OwnerProfileSuite {
     param([string]$PackageDirectory, [string]$Suite, [int]$TimeoutSeconds = 900,
+        [switch]$DummyAudio,
         [scriptblock]$ProcessRunner = ${function:Invoke-OwnerProcess})
     $Folders = @{ 'This-PC' = 'owner-performance'; Ecosystem = 'owner-ecosystem'; Integrated = 'owner-integrated'; Phenomena = 'owner-phenomena'; Volumes = 'owner-volume-comparison' }
     if (-not $Folders.ContainsKey($Suite)) { throw "Unknown owner suite: $Suite" }
@@ -273,6 +275,7 @@ function Invoke-OwnerProfileSuite {
     $Jobs = @(Get-OwnerProfileJobs $Suite)
     $Status = [ordered]@{ schema = 'xenovection.owner-profile.v1'; status = 'RUNNING'; suite = $Suite
         started_utc = [DateTime]::UtcNow.ToString('o'); output_directory = $Directory; expected_jobs = $Jobs.Count
+        dummy_audio_requested = [bool]$DummyAudio; audio_driver_requested = $(if ($DummyAudio) { 'Dummy' } else { $null })
         scope = $(if ($Suite -eq 'Volumes') { 'Frozen shared field/optical state; volume enablement and ray budget variants. Effective settings must match.' } else { 'Independent evolving scene workloads; this suite does not isolate one rendering cost.' })
         physical_gpu_qualification = 'Inspect the recorded device; this runner cannot establish owner visual acceptance or physical GPU provenance'
         jobs = [System.Collections.Generic.List[object]]::new(); error = $null }
@@ -289,6 +292,7 @@ function Invoke-OwnerProfileSuite {
             $EngineLog = Join-Path $Directory ($Job.name + '-engine.log')
             if (Test-Path -LiteralPath $ReceiptPath) { throw 'Refusing to accept a pre-existing receipt in this run' }
             $Arguments = @('--rendering-method', 'forward_plus', '--rendering-driver', 'vulkan', '--disable-vsync', '--log-file', $EngineLog)
+            if ($DummyAudio) { $Arguments += @('--audio-driver', 'Dummy') }
             if ($Suite -eq 'Volumes') { $Arguments += @('--resolution', '1920x1080') }
             $Arguments += @('--') + $Job.arguments
             $Arguments += $(if ($Suite -eq 'Ecosystem') { '--eco-profile=' + $ReceiptPath } else { '--profile=' + $ReceiptPath })
@@ -329,7 +333,7 @@ function Invoke-OwnerProfileSuite {
 
 if (-not $FunctionsOnly) {
     try {
-        $Result = Invoke-OwnerProfileSuite -PackageDirectory $PSScriptRoot -Suite $Suite -TimeoutSeconds $TimeoutSeconds
+        $Result = Invoke-OwnerProfileSuite -PackageDirectory $PSScriptRoot -Suite $Suite -TimeoutSeconds $TimeoutSeconds -DummyAudio:$DummyAudio
         if ($Result.status -ne 'PASS') { exit 1 }
         exit 0
     }

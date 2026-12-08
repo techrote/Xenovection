@@ -1,10 +1,10 @@
 {
-  "README.md": "718aa2eae64526df2ec60f5dcf3149ce0b29f65dec66d488dc50c0c5b4d33fe7",
+  "README.md": "bd0192b8f02398b5d5b04565f9fe770ab8c3494d1271dd8b6a43bfe5af9d430e",
   "check_review_controls.py": "b497bb1c91661d369c9519bd13b46b35bcefec7d1e08d32417b716a112dbe658",
   "prior-artifact-rejection.json": "2fb5d15234eca7ffe4a487978d49194e92fc30ccb2abcb652daf7dbe9cf8da26",
   "published-wiring.json": "7d36372390fa1682422653e80f8f01ba875ff7b05983f4989de17fa97567ca40",
   "reader-controls.json": "3c5dd202a2b97f4632c5f41c18073977f2ee844ac3dcf14ef9cd40f5eb644996",
-  "review_artifact.py": "838f09966d691b3dd388f044064b3cd50a8eae46f7766de07ad51b3603dfa266",
+  "review_artifact.py": "3fce3a8b321b2f6d22d5799910c7479f0b96d1bfd0a9a5b3a0dbbac059c3f7c2",
   "review_wiring.py": "c2dff7dc6655ea3391ae79f03074e798b0a1b59f94e015385f12ddfba16677ba",
   "wiring.json": "4aa328b93feebd3c99bd75f1f449fbd6b83611b3034fedb9104c610a33ca3e75"
 }

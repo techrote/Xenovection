@@ -16,7 +16,7 @@ The `renaissance/living-worlds-004` branch, reviewed in [draft PR #22](https://g
 
 Pressure Garden and Spectral Reefs in the native application. These retained development captures use Forward+ on llvmpipe software Vulkan; their [rendering record](evidence/living-worlds-004/rendering/README.md) includes the exact visibility-return and occlusion checks.
 
-Press **B** for a searchable catalogue with categories and saved favourites, or **F1** for the in-app controls guide. In the 3D instrument, **F8** exposes living habitat views, authored interventions, independent domain freezes, graphics controls and numerical timelines. A timeline can be exported, imported and replayed with exact binary64 inputs and verified continuation state. It does not record camera motion or audio-device output. The separate planar ecology workspace has its own configuration and observation controls, described in its F1 guide. See [the current implementation and qualification record](docs/phenomena/LIVING-WORLDS-004.md) and [timeline format and controls](docs/phenomena/TIMELINES.md).
+Press **B** for a searchable catalogue with categories and saved favourites, or **F1** for the in-app controls guide. In the 3D instrument, **F8** exposes living habitat views, authored interventions, independent domain freezes, graphics controls and numerical timelines. A timeline preserves exact binary64 inputs; replay reconstructs its numerical result and reports whether the recorded continuation signatures match. The result stays paused. A later live tick or accepted intervention clears the current-world verification label while retaining the original take for export or another replay. Timelines do not record camera motion, synthesis graph history or audio-device output. The separate planar ecology workspace has its own configuration and observation controls, described in its F1 guide. See [the current implementation and qualification record](docs/phenomena/LIVING-WORLDS-004.md) and [timeline format and controls](docs/phenomena/TIMELINES.md).
 
 This is a **Draft/HOLD development candidate**. Accepted `main` and earlier donor branches retain their own scope. The [predecessor Windows run](https://github.com/techrote/Xenovection/actions/runs/47436067406) passed all 142 stages; that result belongs to predecessor commit `2797cd50aedac390d70367c62e477795d587cc51`, not to subsequent changes. Exact candidate qualification is tracked in the current implementation record.
 
@@ -45,7 +45,7 @@ godot --path app --rendering-method forward_plus --rendering-driver vulkan
 | 6 · Dense interference | 46,080 source edges; the Source tab also offers an 81,920-edge stress specimen |
 | 7 · Vortex atlas | 4,608 spatial samples and 6,144 exact streamline/coupling edges from an analytical synthetic field |
 
-Orbit with **MMB**, pan with **Shift+MMB**, zoom with the wheel, or hold **RMB** to fly with **WASD/QE**. Click a source item or drag a through-depth region, then choose **Knot / Ribbon / Membrane / Filaments**. **F** focuses selection, **I** isolates, **G** toggles scientific mode, **Space** pauses, **V** reverses, **R** resets. **F5/F6** save/recall a source-bound scene; **F10** writes measured frame statistics. The Clocks tab separates filament, sky, normal, displacement and palette time.
+Orbit with **MMB**, pan with **Shift+MMB**, zoom with the wheel, or hold **RMB** to fly with **WASD/QE**. Click a source item or drag a through-depth region, then choose **Knot / Ribbon / Membrane / Filaments**. **Esc** ends active camera, painting and selection gestures. **F** focuses selection, **I** isolates, **G** toggles scientific mode, **Space** pauses, **V** reverses, **R** resets. **F5/F6** save/recall a source-bound authored composition; numerical histories restart on recall. **F10** writes measured frame statistics. The Clocks tab separates filament, sky, normal, displacement and palette time.
 
 ### Runtime boundaries
 
@@ -68,9 +68,11 @@ The historical numerical verifier requires NumPy. The renderer folders contain f
 
 [Development measurements and receipts](evidence/found-002/README.md) identify the tested revisions, density sweep, disabled-pass costs, exact numerical comparison and adversarial interaction checks. The final Actions artifact separately records the packaged Windows source SHA, native graphical captures and software-renderer qualification.
 
-## ECOSYSTEM-001 (Draft/HOLD)
+## Planar and spatial ecology (Draft/HOLD)
 
-Open **Life > Open Ecosystem** from the original source instrument, or run `Launch-Ecosystem.cmd` in the ECOSYSTEM-001 package. Six separately seeded artificial-life environments share bounded resource/signal fields, local neighborhood coupling, explicit fixed-step simulation, developmental branching, growth, trails and optional inheritance. The ecology view is planar and independent of the source instrument; returning reloads the original scene. See [ecology controls, model, experimental protocol and limitations](docs/14_ECOSYSTEM_001.md). Exact-head hosted Windows evidence and owner hardware measurements are distinct. Do not treat source delivery as qualification.
+Open **F4 > Life > Open Ecosystem**, or run `Launch-Ecosystem.cmd`. The Life panel's six seeded ecology presets use one persistent planar numerical world with resource/signal fields, local coupling, branching, growth, trails and optional inheritance. **Show spatial ecology** presents that same world in 3D. Switching views or returning to the instrument retains its organisms and seed; it does not reload the scene. These Life presets are separate from the twenty Phenomena recipes in F8.
+
+The planar workspace's **F5/F6** saves and recalls its authored initial configuration; the instrument's **F5/F6** saves and recalls the whole composition. Both recalls restart numerical history. See the [persistent spatial ecology contract](docs/17_SPATIAL_ECOLOGY.md) for the integration and the [historical ECOSYSTEM-001 record](docs/14_ECOSYSTEM_001.md) for the original model and experiments. Hosted Windows evidence and owner hardware measurements remain distinct; source delivery alone is not qualification.
 
 ## Founding architecture
 

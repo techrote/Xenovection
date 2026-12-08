@@ -9,6 +9,9 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 if ($PSVersionTable.PSVersion.Major -lt 7) { throw 'Run this parent-boundary contract under PowerShell 7' }
 $RepoRoot = Split-Path -Parent $PSScriptRoot
+# The production launcher shares its finite collector/decoder with this helper.
+. (Join-Path $RepoRoot 'packaging/Profile-Owner.ps1') -FunctionsOnly
+Set-StrictMode -Version Latest
 $Evidence = [System.IO.Path]::GetFullPath($OutputDirectory)
 [System.IO.Directory]::CreateDirectory($Evidence) | Out-Null
 $Steps = [System.Collections.Generic.List[object]]::new()

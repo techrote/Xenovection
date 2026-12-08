@@ -1,0 +1,11 @@
+{
+  "source_sha": "f8716fdd3359ad7c4e848e69ff1cf3e06884cbe4",
+  "tree_sha": "76b4addf498dd785d175b2c6724a6210e20bff57",
+  "clean": true,
+  "files": {
+    "app/main.gd": "732ec538967a5d897d1ba50f062457b81e85c3c80228a6ce89fa855316047883",
+    "app/interaction/exploration_camera.gd": "2bba002dea417487e784dbd3a1feb3b1f8ab0e2f423d53f405e82fc93317eab0",
+    "app/data/synthetic_foundry.json": "745d47fa3ebd6a91ce1c9bd11181688ce4237199bbbce11e2e330dc76d78947c",
+    "tools/run_graphical.py": "44baad30abcc85ea5b6477de91e5651885198d278a921205105be519204a0014"
+  }
+}
