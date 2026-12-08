@@ -1,0 +1,255 @@
+{
+	"checks": 84,
+	"device": "llvmpipe (LLVM 23.1.6, 256 bits)",
+	"failures": [],
+	"graphical_qualification": true,
+	"renderer": "forward_plus",
+	"resolution": [
+		1000,
+		650
+	],
+	"scenes": [
+		{
+			"authored_unchanged": true,
+			"camera_return": {
+				"changed": 0,
+				"maximum": 0.0,
+				"mean_channel_error": 0.0,
+				"pixels": 650000
+			},
+			"final_return": {
+				"changed": 0,
+				"maximum": 0.0,
+				"mean_channel_error": 0.0,
+				"pixels": 650000
+			},
+			"id": "pressure_garden",
+			"numerical_unchanged": true,
+			"opaque_foreground_max_error": 0.0,
+			"priorities": [
+				-10,
+				-2,
+				-1,
+				0,
+				1,
+				2,
+				3
+			],
+			"resources_unchanged": true,
+			"reverse_optics_return": {
+				"changed": 0,
+				"maximum": 0.0,
+				"mean_channel_error": 0.0,
+				"pixels": 650000
+			},
+			"simulation_ticks": 240,
+			"two_optical_films": true,
+			"visibility": [
+				{
+					"layer": "terrain",
+					"removal": {
+						"changed": 54273,
+						"maximum": 0.91764709353447,
+						"mean_channel_error": 0.00121915138095952,
+						"pixels": 650000
+					},
+					"return": {
+						"changed": 0,
+						"maximum": 0.0,
+						"mean_channel_error": 0.0,
+						"pixels": 650000
+					}
+				},
+				{
+					"layer": "canopies",
+					"removal": {
+						"changed": 14678,
+						"maximum": 1.14117648871616,
+						"mean_channel_error": 0.000806238325970629,
+						"pixels": 650000
+					},
+					"return": {
+						"changed": 0,
+						"maximum": 0.0,
+						"mean_channel_error": 0.0,
+						"pixels": 650000
+					}
+				},
+				{
+					"layer": "living",
+					"removal": {
+						"changed": 58668,
+						"maximum": 2.54117646068335,
+						"mean_channel_error": 0.00749950335583554,
+						"pixels": 650000
+					},
+					"return": {
+						"changed": 0,
+						"maximum": 0.0,
+						"mean_channel_error": 0.0,
+						"pixels": 650000
+					}
+				},
+				{
+					"layer": "field",
+					"removal": {
+						"changed": 80003,
+						"maximum": 1.47843142692,
+						"mean_channel_error": 0.00621257140685016,
+						"pixels": 650000
+					},
+					"return": {
+						"changed": 0,
+						"maximum": 0.0,
+						"mean_channel_error": 0.0,
+						"pixels": 650000
+					}
+				},
+				{
+					"layer": "optics",
+					"removal": {
+						"changed": 111294,
+						"maximum": 1.60000005131587,
+						"mean_channel_error": 0.0327421246822981,
+						"pixels": 650000
+					},
+					"return": {
+						"changed": 0,
+						"maximum": 0.0,
+						"mean_channel_error": 0.0,
+						"pixels": 650000
+					}
+				},
+				{
+					"layer": "second-film",
+					"removal": {
+						"changed": 91107,
+						"maximum": 1.05098040169105,
+						"mean_channel_error": 0.0115314333815932,
+						"pixels": 650000
+					},
+					"return": {
+						"changed": 0,
+						"maximum": 0.0,
+						"mean_channel_error": 0.0,
+						"pixels": 650000
+					}
+				}
+			]
+		},
+		{
+			"authored_unchanged": true,
+			"camera_return": {
+				"changed": 0,
+				"maximum": 0.0,
+				"mean_channel_error": 0.0,
+				"pixels": 650000
+			},
+			"final_return": {
+				"changed": 0,
+				"maximum": 0.0,
+				"mean_channel_error": 0.0,
+				"pixels": 650000
+			},
+			"id": "spectral_reefs",
+			"numerical_unchanged": true,
+			"opaque_foreground_max_error": 0.0,
+			"priorities": [
+				-10,
+				-2,
+				-1,
+				0,
+				1,
+				2,
+				3
+			],
+			"resources_unchanged": true,
+			"reverse_optics_return": {
+				"changed": 0,
+				"maximum": 0.0,
+				"mean_channel_error": 0.0,
+				"pixels": 650000
+			},
+			"simulation_ticks": 240,
+			"two_optical_films": false,
+			"visibility": [
+				{
+					"layer": "terrain",
+					"removal": {
+						"changed": 115555,
+						"maximum": 2.31764709623531,
+						"mean_channel_error": 0.0410337689451467,
+						"pixels": 650000
+					},
+					"return": {
+						"changed": 0,
+						"maximum": 0.0,
+						"mean_channel_error": 0.0,
+						"pixels": 650000
+					}
+				},
+				{
+					"layer": "canopies",
+					"removal": {
+						"changed": 47822,
+						"maximum": 1.47450985014439,
+						"mean_channel_error": 0.00347342398462578,
+						"pixels": 650000
+					},
+					"return": {
+						"changed": 0,
+						"maximum": 0.0,
+						"mean_channel_error": 0.0,
+						"pixels": 650000
+					}
+				},
+				{
+					"layer": "living",
+					"removal": {
+						"changed": 123715,
+						"maximum": 2.89019608264789,
+						"mean_channel_error": 0.0676770114129767,
+						"pixels": 650000
+					},
+					"return": {
+						"changed": 0,
+						"maximum": 0.0,
+						"mean_channel_error": 0.0,
+						"pixels": 650000
+					}
+				},
+				{
+					"layer": "field",
+					"removal": {
+						"changed": 99784,
+						"maximum": 1.01568630337715,
+						"mean_channel_error": 0.00484562104197983,
+						"pixels": 650000
+					},
+					"return": {
+						"changed": 0,
+						"maximum": 0.0,
+						"mean_channel_error": 0.0,
+						"pixels": 650000
+					}
+				},
+				{
+					"layer": "optics",
+					"removal": {
+						"changed": 150139,
+						"maximum": 0.843137294054031,
+						"mean_channel_error": 0.00790188660047948,
+						"pixels": 650000
+					},
+					"return": {
+						"changed": 0,
+						"maximum": 0.0,
+						"mean_channel_error": 0.0,
+						"pixels": 650000
+					}
+				}
+			]
+		}
+	],
+	"scope": "Native artistic transparent ordering and opaque depth; no multi-hit optical transport claim"
+}

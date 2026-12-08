@@ -1,0 +1,29 @@
+{
+  "checks": 9,
+  "failures": [],
+  "native_control": {
+    "bytes": 12445,
+    "complete": true,
+    "error": 0,
+    "ok_with_incomplete_bytes": false
+  },
+  "png_bytes": 12445,
+  "scope": "Actual PNG buffer decode and production verified writer; native direct-write negative control is reported separately.",
+  "status": "PASS",
+  "suite": "screenshot-write-contract",
+  "write_limit_expected": false,
+  "writes": [
+    {
+      "attempt": 0,
+      "bytes": 12445,
+      "error": 0,
+      "preserved_prior": false
+    },
+    {
+      "attempt": 1,
+      "bytes": 12445,
+      "error": 0,
+      "preserved_prior": false
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "source_commit": "cba90bb5baae84e8899cf7f7bbe2f395d772a2b2",
+  "upstream_worker_commit": "d9d4044e6d134b961818f5602c488d7bbf33cddc",
+  "included_authored_restore_commit": "c7717a25eaadfa7d92cd6f3bfa51d861f3ed2015",
+  "source_status": "Stable owned worktree; product and fixture files unchanged throughout execution. New review artifacts are the only uncommitted files.",
+  "engine": "4.7.2.stable.official.ed1daf0bf",
+  "command": "godot --headless --path app --script ../evidence/living-worlds-004/simulation/replay_preparation_review.gd",
+  "component_blobs": {
+    "app/phenomena/runtime.gd": "7bac8002da910981a1da7cb3b9911d1d0f16afc8",
+    "app/phenomena/timeline_import_job.gd": "3044e73875d37e251ae40ceae9bbf3e039051047",
+    "app/phenomena/timeline_store.gd": "75d143e8f9eeeba5417dc841fdac1411f29308de",
+    "app/phenomena/panel.gd": "b9029daccbef670033347a7b7de29d8fc4d1e55f",
+    "tests/timeline_fixture_support.gd": "5cf3a6359e1c4d26dc354b488687d3b898d5d9df"
+  },
+  "result": {
+    "checks": 184,
+    "failures": [],
+    "passed": 184,
+    "receipts": [
+      {
+        "cancelled": 9,
+        "case": "mixed-owner-cycles",
+        "consumed": 6,
+        "cycles": 18,
+        "observed_frames": 45,
+        "reconfigured": 3
+      },
+      {
+        "case": "maximum-private-copy",
+        "copy_usec": 106726,
+        "entry_usec": 110231,
+        "events": 20000,
+        "json_bytes": 14312802,
+        "late_cancel_usec": 40339,
+        "observed_frames": 184,
+        "scope": "One synchronous deep copy remains before the managed worker starts. No maximum trajectory is executed and no native-input or GPU claim is made.",
+        "worker_validation_usec": 1676216
+      }
+    ],
+    "scope": "Independent bounded worker ownership, WeakRef release and nested-copy isolation review. Maximum-shape inputs are synthetic and never executed. Durations are single shared-host headless observations, not latency guarantees or a five-hour soak."
+  },
+  "provisional_result": {
+    "checks": 184,
+    "failures": [],
+    "passed": 184,
+    "receipts": [
+      {
+        "cancelled": 9,
+        "case": "mixed-owner-cycles",
+        "consumed": 6,
+        "cycles": 18,
+        "observed_frames": 43,
+        "reconfigured": 3
+      },
+      {
+        "case": "maximum-private-copy",
+        "copy_usec": 81512,
+        "entry_usec": 82909,
+        "events": 20000,
+        "json_bytes": 14312802,
+        "late_cancel_usec": 45879,
+        "observed_frames": 194,
+        "scope": "One synchronous deep copy remains before the managed worker starts. No maximum trajectory is executed and no native-input or GPU claim is made.",
+        "worker_validation_usec": 1764797
+      }
+    ],
+    "scope": "Independent bounded worker ownership, WeakRef release and nested-copy isolation review. Maximum-shape inputs are synthetic and never executed. Durations are single shared-host headless observations, not latency guarantees or a five-hour soak."
+  },
+  "provisional_source_scope": "Initial exploratory execution targeted the authoring worktree at observed af403e6 while four lines in _restore_settings were being edited before c7717a2. Core worker/store code was unchanged, but exact whole-runtime provenance is not asserted for that first observation. Stable owned-worktree execution above supplies the final source binding.",
+  "findings": [
+    "No concrete shared-state, stale-result, duplicate-owner or retained Thread/job/runtime lifetime defect reproduced in the bounded review.",
+    "One managed job owns either file validation or retained-tape preparation. Both entry paths refuse another operation while busy; cancellation and configuration invalidation prevent stale publication.",
+    "Private nested initial/event/final arrays and a copied recipe remain independent of deliberate caller-side mutations after launch. Joined results are consumed once on the main thread.",
+    "Tree-owned and detached destruction release the runtime, job and Thread WeakRefs after joining.",
+    "Preparation still performs one synchronous deep copy before background validation. Cancelling a completed maximum result must synchronously release its large dictionary, observed at 40.339 ms in the stable run."
+  ],
+  "limitations": [
+    "The 18 mixed cycles and explicit weak references are bounded lifecycle evidence, not a complete heap profile or five-hour soak.",
+    "The maximum 20,000-event envelope is structurally valid but synthetic; its numerical trajectory is never executed or claimed verified.",
+    "Single headless durations describe this shared host and input only. The maximum data derives from a genuine local take and is not byte-identical to the earlier maximum-entry adverse fixture; no speedup ratio or hard response-time guarantee is claimed.",
+    "Immediate cancellation releases UI ownership without interrupting the bounded worker. Another preparation waits until that worker is reaped; destruction synchronously joins remaining work.",
+    "The final stable run measured 110.231 ms entry including 106.726 ms private copy, 1.676216 s worker validation, and 40.339 ms completed-result cancellation. These costs remain visible limitations."
+  ],
+  "sha256": {
+    "app/phenomena/runtime.gd": "8cf594592c4b7b0e2b36c99602591b71e546d38932faa1ce5050ebc6f0501ddb",
+    "app/phenomena/timeline_import_job.gd": "c0d60471af30e3ed89c1b177caec2ce4172ae8a679410cc40f57d6aee1b28e85",
+    "app/phenomena/timeline_store.gd": "3c6f6c8e3924367add82f03fc6ca206a67c2dcca890e9da72ddd6108d3fb7588",
+    "app/phenomena/panel.gd": "b86532f2c696bbc75c5a17744dbf62512657e8d6500f1a2e74e8f27aa68b9e13",
+    "tests/timeline_fixture_support.gd": "f65cf07a60f421c34cdc3db6d680ca708c1f8a8abc1056b7879b1e20a498f30f",
+    "evidence/living-worlds-004/simulation/replay_preparation_review.gd": "2ca58d76e383acfba9331befc114515a56f03f11d1b937bb3afc7267664f3b1b",
+    "evidence/living-worlds-004/simulation/replay-preparation-review.txt": "86c58eeeae2b11303d6975407151cb6bb36a24009fdfb04a4b1cdb00913144f1",
+    "evidence/living-worlds-004/simulation/replay-preparation-provisional.txt": "2375c77083a45af0ca0e4f250b3bf6e19c269d3fbf1dbea706589e8a0a8da09b"
+  }
+}

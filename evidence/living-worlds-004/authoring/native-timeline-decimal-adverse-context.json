@@ -1,0 +1,10 @@
+{
+  "adverse_receipt": "native-timeline-decimal-adverse.json",
+  "application_source_commit": "6671803687654bca2b353c7c64d5b0ab5247dd39",
+  "test_source_commit": "a08f205df6ce018ece8ebf604faa5c42ddcda625",
+  "test_path": "tests/gui_timeline_probe.gd",
+  "test_context": "The GUI script existed as an uncommitted file during this run and was subsequently committed byte-for-byte in a08f205. Runtime/Main code was the 6671803 authoring tree, before exact numeric transport.",
+  "command": "python3 tools/run_graphical.py --icd /tmp/xeno-render-tools/mesa/usr/share/vulkan/icd.d/lvp_icd.json --library-path /tmp/xeno-render-tools/mesa/usr/lib/x86_64-linux-gnu --timeout 180 -- --path app --audio-driver Dummy --rendering-method forward_plus --rendering-driver vulkan --disable-vsync --script ../tests/gui_timeline_probe.gd -- --preset=phenomena.estuary_succession --tier=0 --output-prefix=/tmp/xeno-authoring-gui-timeline",
+  "native_or_owner_gpu": false,
+  "outcome": "28/30 native checks passed. Actual file import of a 254-tick live take reported a numerical digest mismatch. This adverse result motivated exact binary64 input transport; no gate was weakened."
+}

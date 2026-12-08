@@ -1,0 +1,8 @@
+{
+  "schema": "xenovection.native-process-exit.v1",
+  "exit_code": 0,
+  "termination_reason": null,
+  "elapsed_seconds": 29.836646492999535,
+  "samples": 119,
+  "peak_rss_kB": 447112
+}

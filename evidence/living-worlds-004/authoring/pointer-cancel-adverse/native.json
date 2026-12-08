@@ -1,0 +1,160 @@
+{
+	"checks": [
+		{
+			"label": "Fixture starts on a paused phenomenon with an unobstructed disturbance point",
+			"ok": true
+		},
+		{
+			"label": "Actual LMB starts a paint stroke",
+			"ok": true
+		},
+		{
+			"label": "Actual RMB starts flight while the LMB stroke is still active",
+			"ok": true
+		},
+		{
+			"label": "Escape releases captured camera navigation",
+			"ok": true
+		},
+		{
+			"label": "Escape also ends the simultaneously held paint stroke",
+			"ok": false
+		},
+		{
+			"label": "Continued held LMB motion after Escape adds no intervention or numerical change",
+			"ok": false
+		},
+		{
+			"label": "Final LMB release relinquishes any remaining authoring ownership",
+			"ok": true
+		},
+		{
+			"label": "A second actual simultaneous-button gesture starts for the catalogue control",
+			"ok": true
+		},
+		{
+			"label": "Opening Browse ends both authoring and camera capture",
+			"ok": true
+		},
+		{
+			"label": "The targeted pointer sequences preserve the immutable source",
+			"ok": true
+		}
+	],
+	"device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+	"failures": [
+		"Escape also ends the simultaneously held paint stroke",
+		"Continued held LMB motion after Escape adds no intervention or numerical change"
+	],
+	"input_events": 15,
+	"observations": {
+		"after_browse": {
+			"camera": {
+				"distance": 10.5,
+				"fov": 48.0,
+				"pitch": 0.23000003397464752,
+				"pivot": "(-0.000001, -0.0, 0.0)",
+				"position": "(3.02125, 2.393764, 9.766879)",
+				"yaw": 0.30000007152557373
+			},
+			"digest": [
+				"f22e26c0c8df12bf1796ed7bf4398451823ef42e98ae50ca57af42c32ebac4ac",
+				"",
+				"d845a6dc1298fc7f52e467cff293b7979d17307c91832331ef79e9c50b2807dc"
+			],
+			"flying": false,
+			"gestures": 2,
+			"history": 2,
+			"left_held": true,
+			"mouse_mode": 0,
+			"orbiting": false,
+			"painting": false,
+			"panning": false,
+			"right_held": true,
+			"samples": 3,
+			"stroke": false
+		},
+		"after_escape": {
+			"camera": {
+				"distance": 10.5,
+				"fov": 48.0,
+				"pitch": 0.23000001907348633,
+				"pivot": "(-0.0, -0.0, 0.0)",
+				"position": "(3.02125, 2.393764, 9.766879)",
+				"yaw": 0.30000001192092896
+			},
+			"digest": [
+				"67529266cf0f7e22ac0b0b531f2ccbcbe07a1c795634f43d992c477763f7a1fb",
+				"",
+				"c29b2e73804bd8e98e9447e38afe23537622069411a7f16fcf46949d16d14645"
+			],
+			"flying": false,
+			"gestures": 1,
+			"history": 1,
+			"left_held": true,
+			"mouse_mode": 0,
+			"orbiting": false,
+			"painting": true,
+			"panning": false,
+			"right_held": true,
+			"samples": 1,
+			"stroke": true
+		},
+		"after_held_motion": {
+			"camera": {
+				"distance": 10.5,
+				"fov": 48.0,
+				"pitch": 0.23000001907348633,
+				"pivot": "(-0.0, -0.0, 0.0)",
+				"position": "(3.02125, 2.393764, 9.766879)",
+				"yaw": 0.30000001192092896
+			},
+			"digest": [
+				"eafe69dd404c384ed2fbac4ee7991318460b1f6bb90d3a55f45605c6d3c34376",
+				"",
+				"5aa9766f633c392e53205faef32344dc3a074a3e5c3efc46371fc963f2ea359a"
+			],
+			"flying": false,
+			"gestures": 1,
+			"history": 1,
+			"left_held": true,
+			"mouse_mode": 0,
+			"orbiting": false,
+			"painting": true,
+			"panning": false,
+			"right_held": false,
+			"samples": 2,
+			"stroke": true
+		},
+		"before_escape": {
+			"camera": {
+				"distance": 10.5,
+				"fov": 48.0,
+				"pitch": -0.23000001907348633,
+				"pivot": "(0.0, 0.0, 0.0)",
+				"position": "(3.02125, 2.393764, 9.76688)",
+				"yaw": 0.30000001192092896
+			},
+			"digest": [
+				"67529266cf0f7e22ac0b0b531f2ccbcbe07a1c795634f43d992c477763f7a1fb",
+				"",
+				"c29b2e73804bd8e98e9447e38afe23537622069411a7f16fcf46949d16d14645"
+			],
+			"flying": true,
+			"gestures": 1,
+			"history": 1,
+			"left_held": true,
+			"mouse_mode": 2,
+			"orbiting": false,
+			"painting": true,
+			"panning": false,
+			"right_held": true,
+			"samples": 1,
+			"stroke": true
+		}
+	},
+	"renderer": "forward_plus",
+	"scope": "Two targeted actual input sequences on the frozen application: Escape during simultaneous LMB painting/RMB flight, and Browse release control. No source changes; paused numerical domain.",
+	"status": "FAIL",
+	"suite": "native-simultaneous-pointer-cancel"
+}

@@ -1,0 +1,72 @@
+{
+  "schema": "xenovection.capture-audit-write-contracts.v1",
+  "checks": 21,
+  "failures": [],
+  "skipped": [],
+  "cases": [
+    {
+      "case": "complete replacement",
+      "exit_code": 0,
+      "marker": {
+        "captures_checked": 1,
+        "failures": [],
+        "receipt": "/tmp/xeno-audit-write-tzde8mru/audit.json",
+        "status": "PASS",
+        "visual_review_required": true
+      },
+      "stdout": "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org\n\nXENOVECTION_CAPTURE_AUDIT {\"captures_checked\":1,\"failures\":[],\"receipt\":\"/tmp/xeno-audit-write-tzde8mru/audit.json\",\"status\":\"PASS\",\"visual_review_required\":true}\n",
+      "stderr": "",
+      "child_file_limit_bytes": null
+    },
+    {
+      "case": "occupied destination",
+      "exit_code": 1,
+      "marker": {
+        "captures_checked": 1,
+        "failures": [
+          "Cannot write image-audit receipt: /tmp/xeno-audit-write-tzde8mru/occupied.json (Failed)"
+        ],
+        "receipt": "/tmp/xeno-audit-write-tzde8mru/occupied.json",
+        "status": "FAIL",
+        "visual_review_required": true
+      },
+      "stdout": "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org\n\nXENOVECTION_CAPTURE_AUDIT {\"captures_checked\":1,\"failures\":[\"Cannot write image-audit receipt: /tmp/xeno-audit-write-tzde8mru/occupied.json (Failed)\"],\"receipt\":\"/tmp/xeno-audit-write-tzde8mru/occupied.json\",\"status\":\"FAIL\",\"visual_review_required\":true}\n",
+      "stderr": "",
+      "child_file_limit_bytes": null
+    },
+    {
+      "case": "file-size failure",
+      "exit_code": 1,
+      "marker": {
+        "captures_checked": 1,
+        "failures": [
+          "Cannot write image-audit receipt: /tmp/xeno-audit-write-tzde8mru/audit.json (File corrupt)"
+        ],
+        "receipt": "/tmp/xeno-audit-write-tzde8mru/audit.json",
+        "status": "FAIL",
+        "visual_review_required": true
+      },
+      "stdout": "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org\n\nXENOVECTION_CAPTURE_AUDIT {\"captures_checked\":1,\"failures\":[\"Cannot write image-audit receipt: /tmp/xeno-audit-write-tzde8mru/audit.json (File corrupt)\"],\"receipt\":\"/tmp/xeno-audit-write-tzde8mru/audit.json\",\"status\":\"FAIL\",\"visual_review_required\":true}\n",
+      "stderr": "",
+      "child_file_limit_bytes": 256
+    },
+    {
+      "case": "unhealthy image",
+      "exit_code": 1,
+      "marker": {
+        "captures_checked": 1,
+        "failures": [
+          "Capture is black, empty or effectively uniform: healthy.png"
+        ],
+        "receipt": "/tmp/xeno-audit-write-tzde8mru/audit.json",
+        "status": "FAIL",
+        "visual_review_required": true
+      },
+      "stdout": "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org\n\nXENOVECTION_CAPTURE_AUDIT {\"captures_checked\":1,\"failures\":[\"Capture is black, empty or effectively uniform: healthy.png\"],\"receipt\":\"/tmp/xeno-audit-write-tzde8mru/audit.json\",\"status\":\"FAIL\",\"visual_review_required\":true}\n",
+      "stderr": "",
+      "child_file_limit_bytes": null
+    }
+  ],
+  "graphical_qualification": false,
+  "scope": "Production audit CLI with real PNG fixtures and child-only file-size fault injection; no rendering performance claim"
+}

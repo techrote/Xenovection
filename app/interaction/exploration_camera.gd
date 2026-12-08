@@ -58,7 +58,8 @@ func _input(event: InputEvent) -> void:
 	# Release must work even when the pointer is now over a UI control.
 	if event is InputEventKey and event.pressed and event.keycode == KEY_ESCAPE and (_flying or _orbiting or _panning):
 		release_pointer()
-		get_viewport().set_input_as_handled()
+		# Main must also receive Escape to finish any simultaneous paint or
+		# selection gesture. Releasing the camera alone leaves that owner live.
 		return
 	if event is InputEventMouseButton and not event.pressed:
 		if event.button_index == MOUSE_BUTTON_RIGHT and _flying:

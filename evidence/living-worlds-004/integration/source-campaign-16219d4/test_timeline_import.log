@@ -1,0 +1,42 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS Functional import fixture is a genuine take recorded on this platform
+PASS Maximum 20,000-event envelope writes an actual bounded file
+PASS Maximum-file validation starts in the managed worker
+PASS Starting validation retains numerical state, authored state and existing tape
+PASS Runtime mutation boundaries refuse conflicting edits during validation
+PASS The main loop advances while the maximum file is checked
+PASS Cancellation immediately releases import ownership
+PASS Cancellation retains the entire previous world and tape
+PASS Repeated import cannot accumulate workers while cancellation is being reaped
+PASS Cancelled worker is joined after a scene reconfiguration
+PASS A stale cancelled result cannot overwrite a replacement scene
+PASS Another import starts after worker cleanup
+PASS Completed validation remains private until the main thread consumes it
+PASS Cancellation also discards a completed but unconsumed result
+PASS Shutdown fixture starts an actual outstanding worker
+PASS Runtime shutdown joins its outstanding worker before destruction
+PASS A detached runtime can own a bounded validation task
+PASS Predelete cleanup also joins workers for runtimes never added to a tree
+XENOVECTION_ECOLOGY_READY Mycelial Atlas
+XENOVECTION_READY {"build":{"source_sha":"working-tree","status":"Draft/HOLD"},"edges":11520,"nodes":288,"preset":"hybrid","source":"found-001-synthetic-foundry","source_revision":"sha256:745d47fa3ebd6a91ce1c9bd11181688ce4237199bbbce11e2e330dc76d78947c"}
+PASS Production file callback exposes immediate import cancellation
+PASS Conflicting panel controls are visibly disabled while checking a file
+PASS Panel cancellation preserves current composition and transport
+PASS Panel cancellation safely reaps the abandoned worker
+PASS Private validated transaction imports and reconstructs a genuine take exactly
+PASS Successful transaction restores the recorded composition and terminal controls
+PASS Invalid async import retains the previous world, tape and pause state: malformed
+PASS Import refusal has bounded visible error text: malformed
+PASS Invalid async import retains the previous world, tape and pause state: oversized
+PASS Import refusal has bounded visible error text: oversized
+PASS Invalid async import retains the previous world, tape and pause state: long-engine
+PASS Import refusal has bounded visible error text: long-engine
+PASS Invalid async import retains the previous world, tape and pause state: contradictory-sidecar
+PASS Import refusal has bounded visible error text: contradictory-sidecar
+PASS Original source compositions expose numerical timeline import in F8
+PASS Cancel import remains visible through its parent row when Phenomena is inactive
+PASS Inactive imports expose only the eligible action with accurate cancellation help
+PASS Cancelling from an original source composition retains that exact composition
+PASS Original-source cancelled import releases its bounded worker
+TIMELINE_IMPORT_RESULT {"checks":37,"failures":[],"passed":37,"receipts":[{"bytes":14760126,"cancel_usec":27,"case":"managed-maximum-file","events":20000,"request_usec":1644,"scope":"Cancellation is immediate ownership release; shutdown waits for the one bounded worker. No hard real-time claim.","shutdown_join_usec":1559879},{"case":"production-panel","maximum_request_usec":1276,"reference_frames":19,"result":"match","worker_validation_usec":3086}],"scope":"Actual file/worker/cancellation ownership plus production panel callback. Maximum synthetic envelope is validated but its expected numerical digest is not claimed as executed."}

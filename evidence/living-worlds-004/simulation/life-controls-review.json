@@ -1,0 +1,214 @@
+{
+  "engine": "4.7.2.stable.official.ed1daf0bf",
+  "command": "godot --headless --path app --script ../tests/test_timeline_life_controls.gd",
+  "before_source": {
+    "base_source": "84854da61f6d55c453f9f7e7b4ea0ef881301f1c",
+    "scope": "Managed preparation API d9d4044 is present; original Life control and original Main viewport component baselines are restored only for this adverse comparison. Other behavior is unchanged.",
+    "blobs": {
+      "app/convergence/life_panel.gd": "e67d2e6f3b7873578b7af792185258d24dc1ba4a",
+      "app/main.gd": "24ac9e780752427dcf61e7c3fc03430cd38d4bfc"
+    }
+  },
+  "after_source": "244ebfb3027510186dea4296b5fd34fd653521b9",
+  "after_components": {
+    "app/convergence/life_panel.gd": "b78138e88b2f1d792bd284981cc39dde3b5123e5",
+    "app/main.gd": "0ffdab822f2dafa29c05bc2ded003ab10bb8eb99",
+    "app/phenomena/runtime.gd": "b5fb9fead5531b8571906a2a9fef7e31395d33f2",
+    "app/phenomena/panel.gd": "b9029daccbef670033347a7b7de29d8fc4d1e55f",
+    "app/phenomena/timeline_import_job.gd": "3044e73875d37e251ae40ceae9bbf3e039051047",
+    "app/ecology/world.gd": "1faec41a7875c86a2954b8cf9bf93613810e0897"
+  },
+  "before_result": {
+    "checks": 103,
+    "failures": [
+      "Active, preset and seed controls visibly disable on the real process ownership edge: import",
+      "Pause, Step and Reset visibly disable while timeline work is pending: import",
+      "Every shared numerical parameter visibly disables: import",
+      "Refused active toggle retains the world and restores its visible state: import",
+      "Refused preset callback retains the complete world and restores selection: import",
+      "Refused seed callback retains the pending seed and restores the editor: import",
+      "Refused parameter callback restores exact state, slider and caption: import / growth",
+      "Refused parameter callback restores exact state, slider and caption: import / interaction",
+      "Refused parameter callback restores exact state, slider and caption: import / diffusion",
+      "Refused parameter callback restores exact state, slider and caption: import / resource",
+      "Refused parameter callback restores exact state, slider and caption: import / alignment",
+      "Refused parameter callback restores exact state, slider and caption: import / excitation",
+      "Refused parameter callback restores exact state, slider and caption: import / mutation",
+      "Refused parameter callback restores exact state, slider and caption: import / material",
+      "Refused direct callback has no pause/reset/step side effects: import / Pause ecology",
+      "Refused direct callback has no pause/reset/step side effects: import / Step ecology",
+      "Refused direct callback has no pause/reset/step side effects: import / Reset ecology",
+      "Actual Main viewport handler refuses a spatial Plant intervention: import",
+      "Actual Main viewport handler still inspects an existing organism: import",
+      "Representation detail can change without altering numerical or authored state: import",
+      "The actual camera wheel handler still navigates while numerical controls are held: import",
+      "Production Cancel releases ownership while retaining ecology and transport: import",
+      "Ordinary ecology pause control resumes after Cancel: import",
+      "Active, preset and seed controls visibly disable on the real process ownership edge: preparation",
+      "Pause, Step and Reset visibly disable while timeline work is pending: preparation",
+      "Every shared numerical parameter visibly disables: preparation",
+      "Refused active toggle retains the world and restores its visible state: preparation",
+      "Refused preset callback retains the complete world and restores selection: preparation",
+      "Refused seed callback retains the pending seed and restores the editor: preparation",
+      "Refused parameter callback restores exact state, slider and caption: preparation / growth",
+      "Refused parameter callback restores exact state, slider and caption: preparation / interaction",
+      "Refused parameter callback restores exact state, slider and caption: preparation / diffusion",
+      "Refused parameter callback restores exact state, slider and caption: preparation / resource",
+      "Refused parameter callback restores exact state, slider and caption: preparation / alignment",
+      "Refused parameter callback restores exact state, slider and caption: preparation / excitation",
+      "Refused parameter callback restores exact state, slider and caption: preparation / mutation",
+      "Refused parameter callback restores exact state, slider and caption: preparation / material",
+      "Refused direct callback has no pause/reset/step side effects: preparation / Pause ecology",
+      "Refused direct callback has no pause/reset/step side effects: preparation / Step ecology",
+      "Refused direct callback has no pause/reset/step side effects: preparation / Reset ecology",
+      "Actual Main viewport handler refuses a spatial Plant intervention: preparation",
+      "Actual Main viewport handler still inspects an existing organism: preparation",
+      "Representation detail can change without altering numerical or authored state: preparation",
+      "The actual camera wheel handler still navigates while numerical controls are held: preparation",
+      "Production Cancel releases ownership while retaining ecology and transport: preparation",
+      "Ordinary ecology pause control resumes after Cancel: preparation",
+      "Active, preset and seed controls visibly disable on the real process ownership edge: reconstruction",
+      "Pause, Step and Reset visibly disable while timeline work is pending: reconstruction",
+      "Every shared numerical parameter visibly disables: reconstruction",
+      "Refused active toggle retains the world and restores its visible state: reconstruction",
+      "Refused preset callback retains the complete world and restores selection: reconstruction",
+      "Refused seed callback retains the pending seed and restores the editor: reconstruction",
+      "Refused parameter callback restores exact state, slider and caption: reconstruction / growth",
+      "Refused parameter callback restores exact state, slider and caption: reconstruction / interaction",
+      "Refused parameter callback restores exact state, slider and caption: reconstruction / diffusion",
+      "Refused parameter callback restores exact state, slider and caption: reconstruction / resource",
+      "Refused parameter callback restores exact state, slider and caption: reconstruction / alignment",
+      "Refused parameter callback restores exact state, slider and caption: reconstruction / excitation",
+      "Refused parameter callback restores exact state, slider and caption: reconstruction / mutation",
+      "Refused parameter callback restores exact state, slider and caption: reconstruction / material",
+      "Refused direct callback has no pause/reset/step side effects: reconstruction / Pause ecology",
+      "Refused direct callback has no pause/reset/step side effects: reconstruction / Step ecology",
+      "Refused direct callback has no pause/reset/step side effects: reconstruction / Reset ecology",
+      "Actual Main viewport handler refuses a spatial Plant intervention: reconstruction",
+      "Actual Main viewport handler still inspects an existing organism: reconstruction",
+      "Representation detail can change without altering numerical or authored state: reconstruction",
+      "The actual camera wheel handler still navigates while numerical controls are held: reconstruction",
+      "Production Cancel releases ownership while retaining ecology and transport: reconstruction",
+      "Ordinary ecology pause control resumes after Cancel: reconstruction"
+    ],
+    "passed": 34,
+    "receipts": [
+      {
+        "ecology_paused": false,
+        "held_digest": "4ad686309ad5fe9710d0c50a1c5c22eb710deb332e0744c0f769aecdc91b59a6",
+        "held_tick": 5,
+        "parameter_count": 8,
+        "phase": "import",
+        "plants_before": 0,
+        "transport_paused": false
+      },
+      {
+        "ecology_paused": false,
+        "held_digest": "689c201af43cf7cd831e9be262ca66e758c6de47b4bf3653d5f46ab9b64d22f4",
+        "held_tick": 5,
+        "parameter_count": 8,
+        "phase": "preparation",
+        "plants_before": 0,
+        "transport_paused": false
+      },
+      {
+        "ecology_paused": false,
+        "held_digest": "689c201af43cf7cd831e9be262ca66e758c6de47b4bf3653d5f46ab9b64d22f4",
+        "held_tick": 5,
+        "parameter_count": 8,
+        "phase": "reconstruction",
+        "plants_before": 0,
+        "transport_paused": true
+      }
+    ],
+    "scope": "Actual Main, production Life widget signals, timeline import/Replay/Cancel callbacks and viewport input handlers. Worker result consumption is held to make ownership deterministic; no native OS pointer or throughput claim."
+  },
+  "after_result": {
+    "checks": 103,
+    "failures": [],
+    "passed": 103,
+    "receipts": [
+      {
+        "ecology_paused": false,
+        "held_digest": "4ad686309ad5fe9710d0c50a1c5c22eb710deb332e0744c0f769aecdc91b59a6",
+        "held_tick": 5,
+        "parameter_count": 8,
+        "phase": "import",
+        "plants_before": 0,
+        "transport_paused": false
+      },
+      {
+        "ecology_paused": false,
+        "held_digest": "689c201af43cf7cd831e9be262ca66e758c6de47b4bf3653d5f46ab9b64d22f4",
+        "held_tick": 5,
+        "parameter_count": 8,
+        "phase": "preparation",
+        "plants_before": 0,
+        "transport_paused": false
+      },
+      {
+        "ecology_paused": false,
+        "held_digest": "689c201af43cf7cd831e9be262ca66e758c6de47b4bf3653d5f46ab9b64d22f4",
+        "held_tick": 5,
+        "parameter_count": 8,
+        "phase": "reconstruction",
+        "plants_before": 0,
+        "transport_paused": true
+      }
+    ],
+    "scope": "Actual Main, production Life widget signals, timeline import/Replay/Cancel callbacks and viewport input handlers. Worker result consumption is held to make ownership deterministic; no native OS pointer or throughput claim."
+  },
+  "discovery_result": {
+    "after_pause": true,
+    "after_preset": {
+      "busy": true,
+      "digest": "fefefeda8995ebcbce95140870a3903bc6295268261ece47c54493cbda0c4318",
+      "preset": 0,
+      "tick": 0
+    },
+    "after_slider": {
+      "bus_growth": 1.77,
+      "growth": 1.77
+    },
+    "after_viewport": {
+      "life_owns_pointer": true,
+      "plants_after": 1,
+      "plants_before": 0,
+      "spatial_visible": true
+    },
+    "before": {
+      "bus_growth": 1.0,
+      "busy": true,
+      "digest": "4ad686309ad5fe9710d0c50a1c5c22eb710deb332e0744c0f769aecdc91b59a6",
+      "growth": 1.0,
+      "life_panel_visible": true,
+      "paused": false,
+      "preset": 2,
+      "tick": 5
+    },
+    "scope": "Actual Main, production file callback and visible Life control signals during pending import; The actual Main input handler also receives a viewport click; native OS pointer delivery is not part of this headless witness."
+  },
+  "findings": [
+    "The original visible Life controls bypassed shared timeline ownership: parameter edits changed the numerical world and shared bus, pause changed transport, preset reset the world, and the actual Main spatial Plant path appended an authored plant while file validation was pending.",
+    "Numerical Life controls now disable on the timeline busy edge and guard direct callbacks. Refused callbacks restore the actual displayed values. The separately owned Main fix rejects destructive Life pointer tools while allowing Inspect.",
+    "Import, retained-tape preparation and reconstruction all pass exact world/configuration/effective-parameter/pending-seed/clock preservation checks; cancellation re-enables ordinary authoring.",
+    "Presentation controls, existing-organism inspection and actual camera wheel navigation remain available. Protected donor ecology/world.gd is unchanged."
+  ],
+  "limitations": [
+    "The 69 baseline failures are cumulative state-preservation assertions after attempted edits; they are not 69 independent defects. Later preservation checks can fail because an earlier callback already changed the world.",
+    "The controlled before run restores only original Life and Main viewport component blobs on the managed-preparation runtime. It is a component comparison, not a historical exact-head qualification.",
+    "The discovery probe is an exploratory actual-Main observation. The controlled suite supplies exact component source binding for the correction.",
+    "Worker result consumption is deliberately held while the genuine worker runs, so all busy intervals are deterministic regardless of thread completion speed.",
+    "The suite invokes production control signals and input handlers headlessly; it does not claim native OS input delivery, frame rate, or an extended-duration soak."
+  ],
+  "sha256": {
+    "tests/test_timeline_life_controls.gd": "758692539a1561934277406b0e2b325c8471a0f8f894c0512b7179e864de5367",
+    "app/convergence/life_panel.gd": "85f92f3b1eb0eceb330e05ada9a236790e7e376c89516dc3ae1891b3ed84a9a6",
+    "app/main.gd": "daa36d08bafb171bd6a25d85fc41939d13ff2017844dcc6543d798a8b7d17985",
+    "app/ecology/world.gd": "d090c6bbf18819d686e937cb252101ccc30f5e4aaa7cb60fdec622b0cb28fda4",
+    "evidence/living-worlds-004/simulation/life_controls_adverse_review.gd": "2a12a26d19bd5cde9afc6bbcf9c3a030862df9455ce6cd375fce8b7f96634c23",
+    "evidence/living-worlds-004/simulation/life-controls-adverse.txt": "c4834c6d7dadf31295a47116d58aa19683685e1ba7daac3bc0ed2491a48c6d16",
+    "evidence/living-worlds-004/simulation/life-controls-before.txt": "ee6a774f0b849831f9aa189e0bd31f575196513b28348658cab6fb0e28253d4f",
+    "evidence/living-worlds-004/simulation/life-controls-after.txt": "67cb560a3b707b4b7686d2a15ebafcac9d4d653b35808edfc35514bd64cf5b4e"
+  }
+}

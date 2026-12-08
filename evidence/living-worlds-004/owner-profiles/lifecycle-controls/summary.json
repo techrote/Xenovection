@@ -1,0 +1,307 @@
+{
+  "schema": "xenovection.lifecycle-isolation.v1",
+  "scope": "Independent diagnostic processes with the same tracked application bytes. No throughput comparison or physical GPU qualification. Native device is llvmpipe Vulkan Forward+.",
+  "runs": {
+    "four-cycle-attempt": {
+      "exit": {
+        "schema": "xenovection.native-process-exit.v1",
+        "exit_code": -15,
+        "termination_reason": "investigator_rss_budget_2000000_kB",
+        "elapsed_seconds": 127.3467994319999,
+        "samples": 255,
+        "peak_rss_kB": 2036324
+      },
+      "completed_transition_records": 96,
+      "phases": [
+        {
+          "cycle": 0,
+          "scene": "phenomena_scar_archipelago",
+          "static_bytes": 165051800,
+          "rss_kB": 1337116,
+          "sample_time_offset_seconds": 0.04128122329711914
+        },
+        {
+          "cycle": 1,
+          "scene": "phenomena_scar_archipelago",
+          "static_bytes": 165055216,
+          "rss_kB": 1704392,
+          "sample_time_offset_seconds": -0.14223718643188477
+        }
+      ],
+      "runtime_manifest_digest": "0e655576454c3e7344a84c1dad09dac8b1ede356e11f0b1f6e298463ba6c942d",
+      "runtime_unchanged": true,
+      "completed_transitions": 95,
+      "intended_transitions": 180
+    },
+    "headless-pairs": {
+      "exit": {
+        "schema": "xenovection.native-process-exit.v1",
+        "exit_code": 0,
+        "termination_reason": null,
+        "elapsed_seconds": 29.836646492999535,
+        "samples": 119,
+        "peak_rss_kB": 447112
+      },
+      "completed_transition_records": 17,
+      "phases": [
+        {
+          "cycle": 0,
+          "scene": "scientific",
+          "static_bytes": 125249151,
+          "rss_kB": 241552,
+          "sample_time_offset_seconds": -0.08108139038085938
+        },
+        {
+          "cycle": 0,
+          "scene": "stress",
+          "static_bytes": 271919391,
+          "rss_kB": 428568,
+          "sample_time_offset_seconds": 0.12087678909301758
+        },
+        {
+          "cycle": 1,
+          "scene": "scientific",
+          "static_bytes": 135518507,
+          "rss_kB": 438436,
+          "sample_time_offset_seconds": -0.11290621757507324
+        },
+        {
+          "cycle": 1,
+          "scene": "stress",
+          "static_bytes": 271921347,
+          "rss_kB": 439156,
+          "sample_time_offset_seconds": 0.02701878547668457
+        },
+        {
+          "cycle": 2,
+          "scene": "scientific",
+          "static_bytes": 135520555,
+          "rss_kB": 440384,
+          "sample_time_offset_seconds": 0.034754037857055664
+        },
+        {
+          "cycle": 2,
+          "scene": "stress",
+          "static_bytes": 271923371,
+          "rss_kB": 444028,
+          "sample_time_offset_seconds": 0.04492831230163574
+        },
+        {
+          "cycle": 3,
+          "scene": "scientific",
+          "static_bytes": 135522459,
+          "rss_kB": 444028,
+          "sample_time_offset_seconds": -0.009941339492797852
+        },
+        {
+          "cycle": 3,
+          "scene": "stress",
+          "static_bytes": 271925467,
+          "rss_kB": 440612,
+          "sample_time_offset_seconds": 0.10800004005432129
+        },
+        {
+          "cycle": 4,
+          "scene": "scientific",
+          "static_bytes": 135585927,
+          "rss_kB": 440912,
+          "sample_time_offset_seconds": 0.05970191955566406
+        },
+        {
+          "cycle": 4,
+          "scene": "stress",
+          "static_bytes": 271988839,
+          "rss_kB": 442052,
+          "sample_time_offset_seconds": 0.1102149486541748
+        },
+        {
+          "cycle": 5,
+          "scene": "scientific",
+          "static_bytes": 135587855,
+          "rss_kB": 442052,
+          "sample_time_offset_seconds": 0.0205380916595459
+        },
+        {
+          "cycle": 5,
+          "scene": "stress",
+          "static_bytes": 271990959,
+          "rss_kB": 443968,
+          "sample_time_offset_seconds": -0.01331019401550293
+        },
+        {
+          "cycle": 6,
+          "scene": "scientific",
+          "static_bytes": 135589975,
+          "rss_kB": 443968,
+          "sample_time_offset_seconds": 0.00439000129699707
+        },
+        {
+          "cycle": 6,
+          "scene": "stress",
+          "static_bytes": 271992935,
+          "rss_kB": 443968,
+          "sample_time_offset_seconds": 0.11711931228637695
+        },
+        {
+          "cycle": 7,
+          "scene": "scientific",
+          "static_bytes": 135591951,
+          "rss_kB": 443968,
+          "sample_time_offset_seconds": -0.06218886375427246
+        },
+        {
+          "cycle": 7,
+          "scene": "stress",
+          "static_bytes": 271994767,
+          "rss_kB": 443036,
+          "sample_time_offset_seconds": 0.0052111148834228516
+        },
+        {
+          "cycle": 8,
+          "scene": "after_free",
+          "static_bytes": 71516467,
+          "rss_kB": 432280,
+          "sample_time_offset_seconds": 0.0406651496887207
+        }
+      ],
+      "runtime_manifest_digest": "0e655576454c3e7344a84c1dad09dac8b1ede356e11f0b1f6e298463ba6c942d",
+      "runtime_unchanged": true,
+      "completed_cycles": 8
+    },
+    "native-pairs": {
+      "exit": {
+        "schema": "xenovection.native-process-exit.v1",
+        "exit_code": 0,
+        "termination_reason": null,
+        "elapsed_seconds": 98.97939936799958,
+        "samples": 392,
+        "peak_rss_kB": 1938288
+      },
+      "completed_transition_records": 17,
+      "phases": [
+        {
+          "cycle": 0,
+          "scene": "scientific",
+          "static_bytes": 148627835,
+          "rss_kB": 632148,
+          "sample_time_offset_seconds": 0.017971515655517578
+        },
+        {
+          "cycle": 0,
+          "scene": "stress",
+          "static_bytes": 307136041,
+          "rss_kB": 1816684,
+          "sample_time_offset_seconds": 0.09246563911437988
+        },
+        {
+          "cycle": 1,
+          "scene": "scientific",
+          "static_bytes": 161883641,
+          "rss_kB": 1846924,
+          "sample_time_offset_seconds": 0.056238412857055664
+        },
+        {
+          "cycle": 1,
+          "scene": "stress",
+          "static_bytes": 307137993,
+          "rss_kB": 1887124,
+          "sample_time_offset_seconds": -0.01009058952331543
+        },
+        {
+          "cycle": 2,
+          "scene": "scientific",
+          "static_bytes": 161885689,
+          "rss_kB": 1888348,
+          "sample_time_offset_seconds": -0.12476301193237305
+        },
+        {
+          "cycle": 2,
+          "scene": "stress",
+          "static_bytes": 307140017,
+          "rss_kB": 1882544,
+          "sample_time_offset_seconds": 0.0423731803894043
+        },
+        {
+          "cycle": 3,
+          "scene": "scientific",
+          "static_bytes": 161887593,
+          "rss_kB": 1888904,
+          "sample_time_offset_seconds": -0.0439448356628418
+        },
+        {
+          "cycle": 3,
+          "scene": "stress",
+          "static_bytes": 307142113,
+          "rss_kB": 1883164,
+          "sample_time_offset_seconds": -0.03638744354248047
+        },
+        {
+          "cycle": 4,
+          "scene": "scientific",
+          "static_bytes": 161889621,
+          "rss_kB": 1888864,
+          "sample_time_offset_seconds": 0.05995941162109375
+        },
+        {
+          "cycle": 4,
+          "scene": "stress",
+          "static_bytes": 307144045,
+          "rss_kB": 1891676,
+          "sample_time_offset_seconds": 0.11720657348632812
+        },
+        {
+          "cycle": 5,
+          "scene": "scientific",
+          "static_bytes": 161891549,
+          "rss_kB": 1891744,
+          "sample_time_offset_seconds": -0.11080336570739746
+        },
+        {
+          "cycle": 5,
+          "scene": "stress",
+          "static_bytes": 307146165,
+          "rss_kB": 1927696,
+          "sample_time_offset_seconds": -0.06515932083129883
+        },
+        {
+          "cycle": 6,
+          "scene": "scientific",
+          "static_bytes": 161893669,
+          "rss_kB": 1927620,
+          "sample_time_offset_seconds": 0.12079691886901855
+        },
+        {
+          "cycle": 6,
+          "scene": "stress",
+          "static_bytes": 307148141,
+          "rss_kB": 1927800,
+          "sample_time_offset_seconds": 0.0648047924041748
+        },
+        {
+          "cycle": 7,
+          "scene": "scientific",
+          "static_bytes": 161895645,
+          "rss_kB": 1927868,
+          "sample_time_offset_seconds": -0.0962066650390625
+        },
+        {
+          "cycle": 7,
+          "scene": "stress",
+          "static_bytes": 307149973,
+          "rss_kB": 1930760,
+          "sample_time_offset_seconds": -0.0502016544342041
+        },
+        {
+          "cycle": 8,
+          "scene": "after_free",
+          "static_bytes": 94278291,
+          "rss_kB": 1920016,
+          "sample_time_offset_seconds": 0.042235374450683594
+        }
+      ],
+      "runtime_manifest_digest": "0e655576454c3e7344a84c1dad09dac8b1ede356e11f0b1f6e298463ba6c942d",
+      "runtime_unchanged": true,
+      "completed_cycles": 8
+    }
+  }
+}

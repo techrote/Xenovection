@@ -1,0 +1,13 @@
+# Escape leaves a simultaneous paint stroke active
+
+This focused native probe reproduces a cancellation defect on the unchanged, frozen third candidate `d8d3121ee43718cf8e37bf9fae913415b863872e`, tree `4838a2557ed74f1719a860c7e3a3d2ba7b2176ed`. It delivers fifteen actual Godot input events through the production event routing. Eight of ten assertions pass; the two failed assertions are the defect, and the process exits with code one. No product source changed during this observation.
+
+The paused Vortex Lattice scene receives a left-button press, beginning an accepted disturbance stroke. With the left button still held, a right-button press begins captured camera flight. Both owners are active. Escape restores the visible pointer and clears camera navigation, but `Main._painting_phenomena` and the runtime stroke remain active. The left and right buttons are still held, and the numerical digests have not yet changed.
+
+The probe releases only the right button, waits beyond the existing stroke sampling interval, and moves with the left button still held. The retained stroke grows from **one sample to two** and both field and optical numerical digests change. This establishes an actual additional intervention after Escape, rather than merely a stale boolean. Releasing the left button then ends the stroke normally.
+
+A nearby positive control starts the same simultaneous-button gesture and opens **Browse [B]**. That production modal route clears both painting and navigation before opening the catalogue. The immutable scientific source remains unchanged throughout.
+
+Source review identifies the event ownership boundary: `ExplorationCamera._input` handles Escape while navigating, calls `release_pointer()`, and marks the event handled. Main's common Escape release action lives in `_unhandled_input`, so it does not receive that event and cannot finish its concurrently owned paint stroke. Main and camera already release their owners on application/window focus-out; Browse and Help explicitly invoke the common release action. This probe does not claim a failure in those paths or inject a focus-loss notification.
+
+The raw `native.json` retains before-Escape, after-Escape, after-held-motion and after-Browse states, including button ownership, sample/history counts and exact numerical digest strings. `native.log`, `probe.gd` and `context.json` preserve the execution, procedure and exact source/artifact hashes. The run uses Linux llvmpipe software Vulkan and Dummy audio. It is a separate adverse observation about the frozen candidate, not a claim that the current broad Windows campaign includes this targeted regression.

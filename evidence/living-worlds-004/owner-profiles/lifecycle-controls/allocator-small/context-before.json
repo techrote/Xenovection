@@ -1,0 +1,18 @@
+{
+  "source_sha": "f8716fdd3359ad7c4e848e69ff1cf3e06884cbe4",
+  "tree_sha": "76b4addf498dd785d175b2c6724a6210e20bff57",
+  "clean_before": true,
+  "files": {
+    "app/main.gd": "732ec538967a5d897d1ba50f062457b81e85c3c80228a6ce89fa855316047883",
+    "app/interaction/exploration_camera.gd": "2bba002dea417487e784dbd3a1feb3b1f8ab0e2f423d53f405e82fc93317eab0",
+    "app/data/synthetic_foundry.json": "745d47fa3ebd6a91ce1c9bd11181688ce4237199bbbce11e2e330dc76d78947c",
+    "tools/run_graphical.py": "44baad30abcc85ea5b6477de91e5651885198d278a921205105be519204a0014"
+  },
+  "diagnostic_files": {
+    "monitor.py": "1e4471ed517b6b843c57b40045d87624294f47a307a0ab2c0f0927b1e948e979",
+    "allocator_probe.c": "a942c0f8cfb8e574a50e722c7c2762de2c3f9a996a502ee7dddd6f74fed1385e",
+    "observe.gd": "6cc257f6205c2746d7101873c02ff1463a614fc9d169f5a619912f35f7eb060b",
+    "allocator_probe.so": "9d4a1febc33e019930bfb7174cad037df406ed88d61ac0bc5756dc569b43a1c5"
+  },
+  "scope": "Two separate native one-Scientific-scene process observations, no-op then trim. Lower explicit memory budget; no stress or full-catalogue claim."
+}

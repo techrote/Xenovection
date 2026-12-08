@@ -1,0 +1,47 @@
+{
+  "source_unchanged": true,
+  "scenes": [
+    {
+      "name": "estuary_succession",
+      "before_image": "estuary_succession-returned.png",
+      "after_image": "estuary_succession-feather.png",
+      "mean_channel_error": 0.0005355979370915033,
+      "pixels_over_sum_0_01": 10964,
+      "central_crop_max_channel_error": 0.0,
+      "numerical_unchanged": true,
+      "recipe_unchanged": true
+    },
+    {
+      "name": "spectral_reefs",
+      "before_image": "spectral_reefs-returned.png",
+      "after_image": "spectral_reefs-feather.png",
+      "mean_channel_error": 0.008838827614379085,
+      "pixels_over_sum_0_01": 50777,
+      "central_crop_max_channel_error": 0.0,
+      "numerical_unchanged": true,
+      "recipe_unchanged": true
+    },
+    {
+      "name": "breathing_expanse",
+      "before_image": "breathing_expanse-returned.png",
+      "after_image": "breathing_expanse-feather.png",
+      "mean_channel_error": 0.0013970869076797385,
+      "pixels_over_sum_0_01": 23572,
+      "central_crop_max_channel_error": 0.0,
+      "numerical_unchanged": true,
+      "recipe_unchanged": true
+    },
+    {
+      "name": "scar_archipelago",
+      "before_image": "scar_archipelago-returned.png",
+      "after_image": "scar_archipelago-feather.png",
+      "mean_channel_error": 0.003561462162990196,
+      "pixels_over_sum_0_01": 24475,
+      "central_crop_max_channel_error": 0.0,
+      "numerical_unchanged": true,
+      "recipe_unchanged": true
+    }
+  ],
+  "diagnostic_exact": true,
+  "selection_note": "The zero-feather returned image shares the same visibility history as the feathered image. Earlier images before the removal control are retained separately as evidence of an existing transparent draw-order issue."
+}

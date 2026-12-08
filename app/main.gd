@@ -2,6 +2,7 @@ extends Node3D
 ## Unified instrument: source, authoring, numerical ecology and rendering have explicit owners.
 
 const SourceModel = preload("res://core/source_model.gd")
+const VerifiedFile = preload("res://core/verified_file.gd")
 const SelectionState = preload("res://core/selection_state.gd")
 const ModulationBus = preload("res://core/modulation_bus.gd")
 const SynthGraph = preload("res://core/synth_graph.gd")
@@ -31,6 +32,8 @@ const LifePanel = preload("res://convergence/life_panel.gd")
 const Phenomena = preload("res://phenomena/runtime.gd")
 const PhenomenaScenes = preload("res://phenomena/scenes.gd")
 const PhenomenaPanel = preload("res://phenomena/panel.gd")
+const SceneBrowser = preload("res://ui/scene_browser.gd")
+const InstrumentHelp = preload("res://ui/instrument_help.gd")
 
 var source = SourceModel.new()
 var selection = SelectionState.new()
@@ -53,6 +56,8 @@ var presets: Array = _composition_presets()
 var matter = Matter.new()
 var phenomena = Phenomena.new()
 var phenomena_panel
+var scene_browser
+var instrument_help
 var _painting_phenomena := false
 var _last_paint_msec := 0
 var preset_index: int = 0
@@ -70,6 +75,7 @@ var _hud_elapsed: float = 0.0
 var _frame: int = 0
 var _args: Dictionary = {}
 var _captured: bool = false
+var _screenshot_name_tick := 0
 var _source_sha: String = ""
 var _file_dialog: FileDialog
 var _composition_dialog: FileDialog
@@ -137,6 +143,7 @@ func _ecology_boundary(values: Dictionary, force: bool = false) -> void:
 		ecology.step_resolved(values, force)
 
 func _step_ecology_manual() -> void:
+	if replay_controls_locked(): return
 	if scientific:
 		return
 	instrument_clock.step_ecology(bus, synth, _ecology_boundary, false)
@@ -163,6 +170,7 @@ func _set_ecology_lfo(enabled: bool) -> void:
 		ui.show_message("Ecology modulation refused: " + str(candidate.get("error", synth_error)), 8)
 
 func set_ecology_enabled(enabled: bool) -> void:
+	if replay_controls_locked(): return
 	if enabled: scientific = false
 	ecology.simulation_enabled = enabled
 	if enabled:
@@ -176,6 +184,7 @@ func set_ecology_enabled(enabled: bool) -> void:
 	ui.set_transport(scientific, bus.paused)
 
 func set_workspace(mode: String, frame_domain: bool = false, enable_ecology: bool = true) -> void:
+	if replay_controls_locked(): return
 	if not mode in ["instrument", "planar", "spatial"] or not is_instance_valid(ecology):
 		return
 	var started := Time.get_ticks_usec()
@@ -246,7 +255,7 @@ func _ready() -> void:
 	ui.action_requested.connect(handle_action)
 	ui.parameter_changed.connect(set_parameter)
 	ui.preset_selected.connect(apply_preset)
-	ui.clock_changed.connect(func(clock: String, setting: Dictionary): bus.set_clock(clock, setting))
+	ui.clock_changed.connect(set_clock)
 	selection.changed.connect(_selection_changed)
 	probe.load_specimen("res://data/synthetic_foundry.json")
 	for index in range(presets.size()):
@@ -310,6 +319,13 @@ func _ready() -> void:
 		if _args.has("volume-tier") and is_instance_valid(phenomena.optics):
 			phenomena.optics.set_tier(clampi(int(_args["volume-tier"]), 0, 2))
 	_setup_file_dialog()
+	scene_browser = SceneBrowser.new()
+	ui.add_child(scene_browser)
+	scene_browser.setup(presets, ui.root.theme)
+	scene_browser.scene_requested.connect(apply_preset)
+	scene_browser.message_requested.connect(func(message: String): ui.show_message(message, 8))
+	instrument_help = InstrumentHelp.new()
+	ui.add_child(instrument_help)
 	recorder.setup(get_viewport())
 	_ready_done = true
 	if _args.has("ecosystem"):
@@ -405,6 +421,7 @@ func _rebuild_modulation() -> void:
 		synth_error = synth.last_error
 
 func load_density(channels: int) -> void:
+	if replay_controls_locked(): return
 	density = clampi(channels, 4, 128)
 	var result: Dictionary = source.load_json("res://data/synthetic_foundry.json") if density == 48 else source.generate_synthetic(density)
 	if not result.ok:
@@ -413,6 +430,7 @@ func load_density(channels: int) -> void:
 	_bind_source()
 
 func load_spatial_flow() -> void:
+	if replay_controls_locked(): return
 	var result: Dictionary = source.generate_spatial_flow()
 	if not result.ok:
 		ui.show_message("Spatial source refused: " + str(result.error), 8)
@@ -462,6 +480,9 @@ func _bind_source() -> void:
 	_selection_changed()
 
 func apply_preset(index: int) -> void:
+	if replay_controls_locked():
+		ui.preset_picker.select(preset_index)
+		return
 	var prepared_at := Time.get_ticks_usec()
 	_applying_composition = true
 	synth = SynthGraph.new()
@@ -522,6 +543,9 @@ func apply_preset(index: int) -> void:
 		synth_panel.refresh()
 
 func install_synth_patch(data: Dictionary, recall: bool = false, morph: bool = false) -> bool:
+	if replay_controls_locked():
+		synth_error = "Cancel timeline replay before editing or recalling a patch."
+		return false
 	synth_error = ""
 	var migrated := Catalogue.migrate_patch(data, presets)
 	if not migrated.ok:
@@ -565,6 +589,7 @@ func install_synth_patch(data: Dictionary, recall: bool = false, morph: bool = f
 	return true
 
 func stop_synth() -> void:
+	if replay_controls_locked(): return
 	if synth.patch.is_empty():
 		return
 	synth.detach(bus)
@@ -573,7 +598,25 @@ func stop_synth() -> void:
 	_rebuild_modulation()
 	_sync_ui()
 
+func replay_controls_locked() -> bool:
+	if not is_instance_valid(phenomena) or not phenomena.timeline_busy(): return false
+	if is_instance_valid(ui):
+		var operation: String = "import" if phenomena.timeline_importing else "replay"
+		ui.show_message("Timeline %s is running. Cancel it in F8 before changing the world." % operation, 5)
+	return true
+
+
+func set_clock(clock: String, setting: Dictionary) -> void:
+	if replay_controls_locked():
+		ui.sync_clocks(bus.clocks)
+		return
+	bus.set_clock(clock, setting)
+
+
 func set_parameter(target: String, value: Variant) -> void:
+	if replay_controls_locked():
+		_sync_ui()
+		return
 	if target.begins_with("matter.edit."):
 		matter.edit(bus,target.trim_prefix("matter.edit."),value)
 	elif target == "modulation.enabled":
@@ -620,7 +663,7 @@ func _process(delta: float) -> void:
 	_frame += 1
 	_refresh_target_availability()
 	var effective: Dictionary
-	if ecology.automated:
+	if ecology.automated or phenomena.timeline_busy():
 		effective = bus.evaluate(0.0)
 	else:
 		effective = instrument_clock.advance(bus, synth, delta, scientific, _ecology_boundary)
@@ -650,7 +693,8 @@ func _process(delta: float) -> void:
 	var clocks: Dictionary = bus.get_clocks()
 	filaments.update_clocks(clocks)
 	optical.update_clocks(clocks)
-	matter.update(bus,effective,clocks,delta,scientific,_args.has("no-matter"),optical.get_environment_context())
+	var world_delta: float = 0.0 if phenomena.timeline_busy() else delta
+	matter.update(bus,effective,clocks,world_delta,scientific,_args.has("no-matter"),optical.get_environment_context())
 	spatial_ecology.visible = _spatial_requested and ecology.simulation_enabled and not scientific and workspace_mode != "planar"
 	var presentation_alpha: float = 1.0 if ecology.paused or not ecology.simulation_enabled else float(posmod(instrument_clock.ticks, 4)) / 4.0 + float(instrument_clock.accumulator) / EcologyWorld.DT
 	ecology.presentation_alpha = presentation_alpha
@@ -665,6 +709,12 @@ func _process(delta: float) -> void:
 	phenomena.visible = phenomena.active and not scientific and workspace_mode != "planar"
 	if phenomena.visible and phenomena.present_timeline():
 		bus.paused = true
+		ui.set_transport(scientific, bus.paused)
+		phenomena_panel.refresh()
+		if phenomena.timeline_result == "match":
+			ui.show_message("Numerical replay verified · %d recorded ticks · result held paused" % int(phenomena.timeline_data.ticks), 6)
+		else:
+			ui.show_message("Replay finished without verification · see F8 for the result and details", 8)
 	phenomena.present_audio(phenomena.visible and not bus.paused and not bool(bus.clocks.displacement.paused) and float(bus.clocks.displacement.rate) > 0.0)
 	_hud_elapsed += delta
 	if _hud_elapsed > 0.5:
@@ -680,9 +730,12 @@ func _process(delta: float) -> void:
 		_captured = true
 		_capture(str(_args.capture))
 	if _args.has("profile") and _frame >= warmup + int(_args.get("profile-frames", 240)):
-		recorder.save(str(_args.profile), evidence_context())
-		print("XENOVECTION_PROFILE_SAVED ", str(_args.profile))
-		get_tree().quit(0)
+		var error: Error = recorder.save(str(_args.profile), evidence_context())
+		if error == OK:
+			print("XENOVECTION_PROFILE_SAVED ", str(_args.profile))
+		else:
+			push_error("XENOVECTION_PROFILE_FAILED %s: %s" % [str(_args.profile), error_string(error)])
+		get_tree().quit(0 if error == OK else 1)
 
 func evidence_context() -> Dictionary:
 	# Canvas stretching can make both visible_rect and ViewportTexture.size logical.
@@ -769,8 +822,13 @@ func _source_descriptor() -> Dictionary:
 	return {"kind": "external", "source_id": id}
 
 func _unhandled_input(event: InputEvent) -> void:
-	if not _ready_done or workspace_mode == "planar":
+	if not _ready_done:
 		return
+	if event is InputEventKey and event.pressed and not event.echo and event.keycode in [KEY_B, KEY_F1]:
+		handle_action("scene_browser" if event.keycode == KEY_B else "help")
+		get_viewport().set_input_as_handled()
+		return
+	if workspace_mode == "planar": return
 	if event is InputEventKey and event.pressed and not event.echo:
 		match event.keycode:
 			KEY_SPACE: handle_action("pause")
@@ -810,6 +868,9 @@ func _unhandled_input(event: InputEvent) -> void:
 			get_viewport().set_input_as_handled()
 			return
 		if not scientific and spatial_ecology.visible and life_panel.owns_spatial_pointer():
+			if ecology.tools.selected != 0 and replay_controls_locked():
+				get_viewport().set_input_as_handled()
+				return
 			var hit: Dictionary = spatial_ecology.ray_to_domain(camera, event.position)
 			if hit.valid:
 				ecology.intervene_at(hit.point)
@@ -862,6 +923,7 @@ func _input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 
 func _paint_phenomenon(screen: Vector2, first_sample: bool = false) -> bool:
+	if replay_controls_locked(): return false
 	if not phenomena.active or scientific or workspace_mode == "planar": return false
 	# Crossing the control rail suspends sampling without painting through UI.
 	if ui.owns_point(screen): return not first_sample
@@ -871,10 +933,24 @@ func _paint_phenomenon(screen: Vector2, first_sample: bool = false) -> bool:
 	if not first_sample and Vector3(hit.point.x, hit.point.y, 0.0) == phenomena.last_point: return true
 	var applied: bool = phenomena.begin_stroke(phenomena.tool, hit.point) if first_sample else phenomena.extend_stroke(hit.point)
 	if not applied:
-		ui.show_message("No room for this intervention; change tool, undo or reset", 4)
+		if phenomena.gestures.size() >= Phenomena.MAX_GESTURES:
+			if phenomena.history.is_empty():
+				ui.show_message("All 64 stroke slots are used. Choose this scene again in Browse [B] for a fresh history; Restart preserves these strokes.", 8)
+			else:
+				ui.show_message("All 64 stroke slots are used. Undo a recent stroke to make room.", 6)
+		else:
+			ui.show_message("No room for this intervention; try another tool or undo a recent stroke.", 5)
 	return applied
 
 func handle_action(action: String) -> void:
+	if action in ["scene_browser", "help"]:
+		handle_action("release")
+		if action == "scene_browser": scene_browser.open(Catalogue.stable_id(presets[preset_index]))
+		else: instrument_help.open(ui.root.theme, workspace_mode)
+		return
+	if phenomena.timeline_busy() and not action in ["release", "panel", "clean", "profile", "screenshot", "focus", "phenomena_focus", "phenomena_workspace"]:
+		replay_controls_locked()
+		return
 	if action in ["phenomena_next", "phenomena_previous"]:
 		var current: int = PhenomenaScenes.IDS.find(str(phenomena.recipe.get("id", "")))
 		var next: int = posmod(current + (1 if action == "phenomena_next" else -1), PhenomenaScenes.IDS.size()) if current >= 0 else 0
@@ -900,8 +976,10 @@ func handle_action(action: String) -> void:
 			phenomena_panel.refresh()
 			return
 		if action in ["undo", "redo"] and ui.tabs.current_tab == ui.tabs.get_node("Phenomena").get_index():
-			phenomena.undo(action == "redo")
-			ui.show_message("Authored gesture edited; evolution restarted from initial conditions", 5)
+			if phenomena.undo(action == "redo"):
+				ui.show_message("Authored gesture edited; evolution restarted from initial conditions", 5)
+			else:
+				ui.show_message("No authored stroke available to " + action + ".", 5)
 			phenomena_panel.refresh()
 			return
 	if action in ["undo", "redo"] and is_instance_valid(synth_panel) and ui.tabs.current_tab == ui.tabs.get_node("Synth").get_index():
@@ -982,17 +1060,23 @@ func handle_action(action: String) -> void:
 		"import": _file_dialog.popup_centered_ratio(0.65)
 		"export_selection": _save_json("user://selection.json", selection.get_reference())
 		"export_source":
-			if source.export_json("user://source.json") == OK: ui.show_message("Saved source.json · " + OS.get_user_data_dir(), 8)
+			var error: Error = source.export_json("user://source.json")
+			if error == OK: ui.show_message("Saved source.json · " + OS.get_user_data_dir(), 8)
+			else: ui.show_message("Source not saved · " + error_string(error), 8)
 		"export_replay":
-			if replay.export_json("user://samples.json") == OK: ui.show_message("Saved samples.json · derived calibration samples", 6)
+			var error: Error = replay.export_json("user://samples.json")
+			if error == OK: ui.show_message("Saved samples.json · derived calibration samples", 6)
+			else: ui.show_message("Samples not saved · " + error_string(error), 8)
 		"save_scene": save_scene("user://scene.json")
 		"load_scene": load_scene("user://scene.json")
 		"save_scene_as": _open_composition_dialog(true)
 		"open_scene": _open_composition_dialog(false)
 		"recover_scene": load_scene("user://scene.json.bak")
 		"profile":
-			if recorder.save("user://performance.json", evidence_context()) == OK: ui.show_message("Saved performance.json · " + OS.get_user_data_dir(), 8)
-		"screenshot": _capture("user://capture-%d.png" % Time.get_unix_time_from_system())
+			var error: Error = recorder.save("user://performance.json", evidence_context())
+			if error == OK: ui.show_message("Saved performance.json · " + OS.get_user_data_dir(), 8)
+			else: ui.show_message("Performance report not saved · " + error_string(error), 8)
+		"screenshot": _capture(_new_screenshot_path())
 	_sync_ui()
 
 func _sync_ui() -> void:
@@ -1052,6 +1136,7 @@ func _open_composition_dialog(saving: bool) -> void:
 	_composition_dialog.popup_centered_ratio(0.72)
 
 func _import_source(path: String) -> void:
+	if replay_controls_locked(): return
 	var result: Dictionary = source.load_json(path)
 	if result.ok:
 		density = 0
@@ -1080,6 +1165,7 @@ func save_scene(path: String) -> void:
 		ui.show_message("Could not atomically save composition", 6)
 
 func load_scene(path: String) -> bool:
+	if replay_controls_locked(): return false
 	var file := FileAccess.open(path, FileAccess.READ)
 	if file == null:
 		ui.show_message("Save a scene first with F5")
@@ -1165,7 +1251,7 @@ func load_scene(path: String) -> bool:
 		var settings: Dictionary = data.clocks[clock]
 		bus.set_clock(clock, settings)
 		if bus.clocks.has(clock) and is_finite(float(settings.get("time", 0.0))):
-			bus.clocks[clock].time = clampf(float(settings.get("time", 0.0)), -86400.0, 86400.0)
+			bus.clocks[clock].time = clampf(float(settings.get("time", 0.0)), -ModulationBus.MAX_CLOCK_TIME, ModulationBus.MAX_CLOCK_TIME)
 	scientific = bool(data.get("scientific", false))
 	bus.paused = bool(data.get("paused", false))
 	bus.enabled = bool(data.get("modulation_enabled", true))
@@ -1194,13 +1280,13 @@ func load_scene(path: String) -> bool:
 	ui.show_message("Composition restored · exact source IDs · authored histories restarted")
 	return true
 
-func _save_json(path: String, content: Dictionary) -> void:
-	var file := FileAccess.open(path, FileAccess.WRITE)
-	if file == null:
-		ui.show_message("Could not write " + path, 6)
-		return
-	file.store_string(JSON.stringify(content, "\t"))
-	ui.show_message("Saved " + path.get_file() + " · " + OS.get_user_data_dir(), 8)
+func _save_json(path: String, content: Dictionary) -> Error:
+	var error: Error = VerifiedFile.write(path, JSON.stringify(content, "\t").to_utf8_buffer())
+	if error != OK:
+		ui.show_message("Could not save %s: %s" % [path.get_file(), error_string(error)], 8)
+		return error
+	ui.show_message("Saved " + ProjectSettings.globalize_path(path), 8)
+	return OK
 
 func _capture(path: String) -> void:
 	if DisplayServer.get_name() == "headless":
@@ -1208,11 +1294,30 @@ func _capture(path: String) -> void:
 		return
 	await RenderingServer.frame_post_draw
 	var screenshot: Image = get_viewport().get_texture().get_image()
-	var error: Error = screenshot.save_png(path)
+	var error: Error = _write_screenshot(path, screenshot)
 	print("XENOVECTION_CAPTURE ", path, " result=", error)
-	if error == OK: ui.show_message("Saved " + path.get_file())
+	var absolute := ProjectSettings.globalize_path(path)
+	if error == OK: ui.show_message("Saved screenshot · " + absolute, 8)
+	else: ui.show_message("Screenshot not saved · %s · %s" % [error_string(error), absolute], 10)
 	if _args.has("exit-after-capture"):
 		get_tree().quit(0 if error == OK else 1)
+
+func _new_screenshot_path() -> String:
+	# Pending captures can share the same draw and wall-clock second. A local
+	# monotonic name keeps each request distinct without touching simulation RNG.
+	var seconds := int(Time.get_unix_time_from_system())
+	_screenshot_name_tick = maxi(Time.get_ticks_usec(), _screenshot_name_tick + 1)
+	var path := "user://capture-%d-%d-%d.png" % [seconds, OS.get_process_id(), _screenshot_name_tick]
+	while FileAccess.file_exists(path) or DirAccess.dir_exists_absolute(ProjectSettings.globalize_path(path)):
+		_screenshot_name_tick += 1
+		path = "user://capture-%d-%d-%d.png" % [seconds, OS.get_process_id(), _screenshot_name_tick]
+	return path
+
+static func _write_screenshot(path: String, screenshot: Image) -> Error:
+	if screenshot == null or screenshot.is_empty(): return ERR_INVALID_DATA
+	var encoded: PackedByteArray = screenshot.save_png_to_buffer()
+	if encoded.is_empty(): return ERR_INVALID_DATA
+	return VerifiedFile.write(path, encoded)
 
 func _load_build_info() -> void:
 	if FileAccess.file_exists("res://build_info.json"):

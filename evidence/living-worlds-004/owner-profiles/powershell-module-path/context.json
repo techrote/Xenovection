@@ -1,0 +1,20 @@
+{
+  "schema": "xenovection.owner-module-boundary-review.v1",
+  "failed_candidate": "287868fa40e9d316786301b00ba9c5feedf8b818",
+  "failed_run": 47983212265,
+  "failed_artifact": 16133179376,
+  "artifact_sha256": "292e24a4f575104e309169c8a7bc073796b24c9c41954e62ec7af54b4a5160f7",
+  "raw_failure_evidence": "../../integration/second-windows-candidate/",
+  "evaluator_correction": "6732679",
+  "launcher_and_test_commit": "2d9b935",
+  "environment_case_followup": "f0f617b",
+  "helper_sha256": "561e5e3b84abecc45a4ade3833408293464c561775a5312e97beebb81c446501",
+  "reviewed_at_utc": "2026-12-08T04:19:49.062886+00:00",
+  "primary_references": [
+    "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_psmodulepath?view=powershell-7.4",
+    "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_psmodulepath?view=powershell-5.1",
+    "https://github.com/PowerShell/PowerShell/blob/v7.5.2/src/System.Management.Automation/engine/NativeCommandProcessor.cs"
+  ],
+  "native_windows_confirmation": "Pending the next full Windows campaign; local surrogate does not execute Windows PowerShell",
+  "scope": "Native failed artifact plus real local process-boundary contracts. Workload, hash validation and native5.1 gate remain intact."
+}

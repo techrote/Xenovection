@@ -1,0 +1,76 @@
+extends SceneTree
+const Main = preload("res://main.gd")
+var out := "/tmp/xeno-lifecycle-pipelines"
+var checkpoint: FileAccess
+var samples: Array = []
+var failures: Array[String] = []
+func _initialize() -> void:
+	_run.call_deferred()
+func _settle(frames: int = 4) -> void:
+	for i in range(frames):
+		await process_frame
+		await RenderingServer.frame_post_draw
+func _record(phase: String, cycle: int = -1, index: int = -1, scene: String = "") -> Dictionary:
+	var result := {"unix_time":Time.get_unix_time_from_system(),"phase":phase,"cycle":cycle,"index":index,"scene":scene,"objects":int(Performance.get_monitor(Performance.OBJECT_COUNT)),"nodes":int(Performance.get_monitor(Performance.OBJECT_NODE_COUNT)),"resources":int(Performance.get_monitor(Performance.OBJECT_RESOURCE_COUNT)),"orphans":int(Performance.get_monitor(Performance.OBJECT_ORPHAN_NODE_COUNT)),"static_bytes":int(Performance.get_monitor(Performance.MEMORY_STATIC)),"video_bytes":RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_VIDEO_MEM_USED)}
+	result.static_peak_bytes = int(Performance.get_monitor(Performance.MEMORY_STATIC_MAX))
+	result.message_buffer_peak_bytes = int(Performance.get_monitor(Performance.MEMORY_MESSAGE_BUFFER_MAX))
+	for pair in [["pipeline_canvas", Performance.PIPELINE_COMPILATIONS_CANVAS], ["pipeline_mesh", Performance.PIPELINE_COMPILATIONS_MESH], ["pipeline_surface", Performance.PIPELINE_COMPILATIONS_SURFACE], ["pipeline_draw", Performance.PIPELINE_COMPILATIONS_DRAW], ["pipeline_specialization", Performance.PIPELINE_COMPILATIONS_SPECIALIZATION]]:
+		result[pair[0]] = int(Performance.get_monitor(pair[1]))
+	checkpoint.store_line(JSON.stringify(result))
+	checkpoint.flush()
+	return result
+func _run() -> void:
+	checkpoint = FileAccess.open(out.path_join("transitions.jsonl"), FileAccess.WRITE)
+	if DisplayServer.get_name() == "headless" or RenderingServer.get_current_rendering_driver_name() != "vulkan":
+		push_error("Native Vulkan is required for lifecycle witness")
+		quit(1)
+		return
+	root.size = Vector2i(800,600)
+	root.content_scale_size = Vector2i(800,600)
+	var app := Main.new()
+	root.add_child(app)
+	app.set_process(false)
+	app.ecology.set_process(false)
+	var source_hash := FileAccess.get_sha256("res://data/synthetic_foundry.json")
+	await _settle()
+	samples.append(_record("before_cycles"))
+	var transitions := 0
+	for cycle in range(3):
+		for index in range(app.presets.size()):
+			_record("before_transition",cycle,index,str(app.presets[index].id))
+			var old_children: Array = []
+			for child in app.phenomena.get_children(): old_children.append(child.get_instance_id())
+			app.apply_preset(index)
+			app.bus.paused = false
+			app._process(1.0/30.0)
+			app.bus.paused = true
+			app.ui.clean_view = true
+			app.ui.root.hide()
+			app._frame_canvas()
+			app._process(0.0)
+			for old in old_children:
+				if is_instance_id_valid(old): failures.append("Retained obsolete phenomenon node at cycle %d index %d" % [cycle,index])
+			await _settle()
+			var current := _record("transition",cycle,index,str(app.presets[index].id))
+			if current.orphans != 0: failures.append("Orphan node at cycle %d index %d" % [cycle,index])
+			transitions += 1
+			if index == app.presets.size()-1: samples.append(current)
+		print("NATIVE_LIFECYCLE_CYCLE ",cycle," ",JSON.stringify(samples.back()))
+	await create_timer(2.0).timeout
+	samples.append(_record("before_free"))
+	var unchanged := source_hash == FileAccess.get_sha256("res://data/synthetic_foundry.json")
+	app.free()
+	await _settle(8)
+	samples.append(_record("after_free_initial"))
+	await create_timer(10.0).timeout
+	await _settle()
+	samples.append(_record("after_free_10_seconds"))
+	var image := root.get_texture().get_image()
+	var receipt := {"observed_window_pixels":[DisplayServer.window_get_size().x,DisplayServer.window_get_size().y],"observed_final_image_pixels":[image.get_width(),image.get_height()],"schema":"xenovection.native-lifecycle-investigation.v1","scene_count":45,"cycles":3,"completed_transitions":transitions,"failures":failures,"specimen_unchanged":unchanged,"samples":samples,"renderer":RenderingServer.get_current_rendering_method(),"driver":RenderingServer.get_current_rendering_driver_name(),"device":RenderingServer.get_video_adapter_name(),"scope":"Bounded 135-transition lifecycle and explicit free/quiescence investigation; memory interpretation uses separate process RSS samples, not just engine counters"}
+	var file := FileAccess.open(out.path_join("lifecycle.json"),FileAccess.WRITE)
+	file.store_string(JSON.stringify(receipt,"\t"))
+	file.flush()
+	file.close()
+	checkpoint.close()
+	print("NATIVE_LIFECYCLE_COMPLETE ",transitions," failures=",failures.size()," source_unchanged=",unchanged)
+	quit(0 if failures.is_empty() and unchanged and transitions==135 else 1)

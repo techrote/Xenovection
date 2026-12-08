@@ -1,0 +1,52 @@
+{
+    "schema":  "xenovection.owner-profile.v1",
+    "status":  "FAIL",
+    "suite":  "This-PC",
+    "started_utc":  "2026-12-08T04:59:03.1629622Z",
+    "output_directory":  "D:\\a\\Xenovection\\Xenovection\\build\\windows-test-copy\\Xenovection\\owner-performance\\run-20261208T045903133Z-731528fd",
+    "expected_jobs":  1,
+    "scope":  "Independent evolving scene workloads; this suite does not isolate one rendering cost.",
+    "physical_gpu_qualification":  "Inspect the recorded device; this runner cannot establish owner visual acceptance or physical GPU provenance",
+    "jobs":  [
+                 {
+                     "name":  "hybrid",
+                     "status":  "FAIL",
+                     "arguments":  [
+                                       "--rendering-method",
+                                       "forward_plus",
+                                       "--rendering-driver",
+                                       "vulkan",
+                                       "--disable-vsync",
+                                       "--log-file",
+                                       "D:\\a\\Xenovection\\Xenovection\\build\\windows-test-copy\\Xenovection\\owner-performance\\run-20261208T045903133Z-731528fd\\hybrid-engine.log",
+                                       "--",
+                                       "--preset=hybrid",
+                                       "--warmup=120",
+                                       "--profile-frames=600",
+                                       "--profile=D:\\a\\Xenovection\\Xenovection\\build\\windows-test-copy\\Xenovection\\owner-performance\\run-20261208T045903133Z-731528fd\\hybrid.json"
+                                   ],
+                     "engine_log":  "hybrid-engine.log",
+                     "process":  {
+                                     "exit_code":  0,
+                                     "timeout":  false,
+                                     "engine_error":  true,
+                                     "elapsed_seconds":  408.388,
+                                     "stdout":  "hybrid-stdout.log",
+                                     "stderr":  "hybrid-stderr.log"
+                                 }
+                 }
+             ],
+    "error":  "Process failed (exit 0, timeout=False, engine_error=True)",
+    "build":  {
+                  "schema":  "xenovection.build.v1",
+                  "source_sha":  "d8d3121ee43718cf8e37bf9fae913415b863872e",
+                  "tree_sha":  "4838a2557ed74f1719a860c7e3a3d2ba7b2176ed",
+                  "repository":  "https://github.com/techrote/Xenovection",
+                  "godot":  "4.7.2.stable.official.ed1daf0bf",
+                  "status":  "Draft/HOLD",
+                  "mission":  "LIVING-WORLDS-RENAISSANCE-004",
+                  "primary_renderer":  "Vulkan Forward+",
+                  "specimen_sha256":  "745d47fa3ebd6a91ce1c9bd11181688ce4237199bbbce11e2e330dc76d78947c"
+              },
+    "finished_utc":  "2026-12-08T05:05:51.7612195Z"
+}

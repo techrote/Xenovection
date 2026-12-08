@@ -1,0 +1,22 @@
+{
+  "checks": 27,
+  "failures": [],
+  "passed": 27,
+  "receipts": [
+    {
+      "cancel_usec": 26,
+      "case": "maximum-retained-tape",
+      "copy_usec": 86761,
+      "entry_usec": 88138,
+      "events": 20000,
+      "scope": "One synchronous bounded private copy, background full validation, immediate cancellation ownership; synthetic maximum trajectory not executed."
+    },
+    {
+      "case": "production-replay-panel",
+      "frames": 19,
+      "recorded_ticks": 30,
+      "scope": "Genuine locally recorded take; prepared replay and cancellation preserve camera/graph/transport semantics."
+    }
+  ],
+  "scope": "Actual worker/copy ownership and production Replay/Cancel UI callbacks. Public synchronous validation remains strict; no format or numerical-policy changes."
+}

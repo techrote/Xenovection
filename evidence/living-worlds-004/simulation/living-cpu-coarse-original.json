@@ -1,0 +1,136 @@
+{
+  "failures": [],
+  "profiles": [
+    {
+      "cached_usec": [
+        3649.49166666667,
+        1794.98333333333,
+        1772.14166666667,
+        1805.525
+      ],
+      "digest": "119aadcf69157a4dbcad18211258c9a0652688b8a8d063faeb4eb871b8b2369b",
+      "profile": "estuary",
+      "reference_usec": [
+        2571.75,
+        2161.23333333333,
+        1905.11666666667,
+        2300.75
+      ]
+    },
+    {
+      "cached_usec": [
+        1617.7,
+        1565.575,
+        1924.90833333333,
+        1916.74166666667
+      ],
+      "digest": "95620fb5658584f339f1e434cdcaf426cd36a83d74789c7e5b2141fd1716f897",
+      "profile": "cathedral",
+      "reference_usec": [
+        2210.61666666667,
+        2109.275,
+        1900.43333333333,
+        2120.90833333333
+      ]
+    },
+    {
+      "cached_usec": [
+        2466.44166666667,
+        3611.725,
+        2823.71666666667,
+        3429.70833333333
+      ],
+      "digest": "1fe89dfbe7883817b2cbafecbf2af245ca45b89ff445fae05a40294ddbed9da5",
+      "profile": "reef",
+      "reference_usec": [
+        1644.76666666667,
+        4866.8,
+        2614.05833333333,
+        2202.99166666667
+      ]
+    },
+    {
+      "cached_usec": [
+        4293.00833333333,
+        1669.225,
+        1695.16666666667,
+        1899.85833333333
+      ],
+      "digest": "0bc5ada1fd56b12dc2ee7dd5ed66a9a4c7bf7e26102f9345742032f7ca722299",
+      "profile": "basin",
+      "reference_usec": [
+        3924.68333333333,
+        1782.575,
+        1746.125,
+        1696.89166666667
+      ]
+    },
+    {
+      "cached_usec": [
+        2036.09166666667,
+        2283.33333333333,
+        2146.225,
+        4230.73333333333
+      ],
+      "digest": "b58def1d5e6292608c35ddbc353cb1b044e987f1f28696912a0ff81d6e83853e",
+      "profile": "orchard",
+      "reference_usec": [
+        2517.74166666667,
+        2905.53333333333,
+        1794.34166666667,
+        2145.45833333333
+      ]
+    },
+    {
+      "cached_usec": [
+        1574.69166666667,
+        1932.15,
+        2643.03333333333,
+        3413.875
+      ],
+      "digest": "7484982b708f6cfa756b8013ff2b5e921859e16ffe81aa36291b3a8d1e9e3741",
+      "profile": "expanse",
+      "reference_usec": [
+        1842.075,
+        2159.51666666667,
+        1947.875,
+        2670.15
+      ]
+    },
+    {
+      "cached_usec": [
+        2372.08333333333,
+        1683.20833333333,
+        1795.5,
+        1919.63333333333
+      ],
+      "digest": "b417f6b99b00be7548ef794f1feaccddd8c57a4e1f868e2a05d751121639e47e",
+      "profile": "marsh",
+      "reference_usec": [
+        4818.325,
+        1854.64166666667,
+        2448.99166666667,
+        2124.66666666667
+      ]
+    },
+    {
+      "cached_usec": [
+        1748.55833333333,
+        1777.81666666667,
+        1547.95,
+        1536.90833333333
+      ],
+      "digest": "69969b63f92f85d4f613eaeabd833baa6c74e5d8e556803155f6a91a833e06b5",
+      "profile": "archipelago",
+      "reference_usec": [
+        2746.31666666667,
+        2153.20833333333,
+        1694.475,
+        1918.63333333333
+      ]
+    }
+  ],
+  "schema": "xenovection.living-cpu-comparison.v1",
+  "scope": "Shared Linux CPU,120 natural ticks after60-tick warmup; rendering/upload costs excluded",
+  "interpretation": "Exploratory grouped measurements are noisy, include adverse ratios, and establish no universal speedup. Preserved without exclusion."
+}

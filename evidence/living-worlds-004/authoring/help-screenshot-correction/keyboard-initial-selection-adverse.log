@@ -1,0 +1,44 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.305 - Forward+ - Using Device #0: Unknown - llvmpipe (LLVM 19.1.7, 256 bits)
+
+XENOVECTION_ECOLOGY_READY Mycelial Atlas
+XENOVECTION_READY {"build":{"source_sha":"working-tree","status":"Draft/HOLD"},"edges":11520,"nodes":288,"preset":"phenomena_estuary_succession","source":"found-001-synthetic-foundry","source_revision":"sha256:745d47fa3ebd6a91ce1c9bd11181688ce4237199bbbce11e2e330dc76d78947c"}
+PASS At the minimum physical window size, B opens the catalogue with keyboard search focus
+PASS Catalogue control fits within the minimum-width popup: library.search
+PASS Catalogue control fits within the minimum-width popup: library.category
+PASS Catalogue control fits within the minimum-width popup: library.favourites
+PASS Catalogue control fits within the minimum-width popup: library.results
+PASS Catalogue control fits within the minimum-width popup: library.favourite
+PASS Catalogue control fits within the minimum-width popup: library.open
+PASS Catalogue control fits within the minimum-width popup: Label
+PASS Catalogue control fits within the minimum-width popup: Label
+PASS Keyboard search finds both estuary scenes
+FAIL Down browses a different matching result while search retains focus
+FAIL Up returns to the previous matching result
+PASS Tab reaches the category selector from search
+PASS Enter opens the category menu through keyboard input
+PASS Keyboard menu navigation commits the Fields and living-worlds category
+PASS Tab reaches the favourites-only checkbox
+PASS Space toggles an empty favourites filter into a safe disabled result
+PASS The keyboard can recover from the empty favourites filter
+PASS Tab reaches the matching result list
+PASS Tab reaches the selected result's favourite action
+PASS Space saves the selected scene as a favourite
+PASS Tab reaches Open scene
+PASS Keyboard browsing, filters and favourites do not reset or move the playing scene
+PASS Rendered capture saved: -minimum-keyboard
+PASS Enter on the keyboard-focused Open action loads the selected stable scene identity
+PASS Reopening returns keyboard focus to search
+PASS Enter cannot launch an empty keyboard query
+PASS Escape returns from the minimum-width catalogue
+PASS F1 reaches the in-app guide at minimum width
+PASS Help opens with its reading area focused for keyboard scrolling
+PASS Page Down reveals the offscreen guide content
+PASS Page Up returns to the guide's beginning
+PASS End reaches the final guide section
+PASS Home restores the start of the guide
+PASS Arrow keys provide reversible small reading steps
+PASS Tab cycles between the Close action and keyboard reading area
+PASS Rendered capture saved: -minimum-help
+PASS Escape returns from help without changing the immutable scientific source
+SCENE_BROWSER_KEYBOARD_GUI_RESULT {"checks":38,"device":"llvmpipe (LLVM 19.1.7, 256 bits)","failures":["Down browses a different matching result while search retains focus","Up returns to the previous matching result"],"input_events":146,"observations":{"help_keyboard":{"after_page_down":196,"before_scroll":0,"end_position":196,"focus_owner":"@ScrollContainer@1872:<ScrollContainer#164735490826>","scroll_focus_mode":2,"scroll_max":680.0,"scroll_page":484.0,"scrollbar_focus_mode":0},"logical_viewport":[1440.0,900.0],"physical_window":[1000,650],"popup_size":[900,620]},"passed":36,"renderer":"forward_plus","scope":"Actual keyboard search, category, favourites, result navigation and activation at 1000×650 physical window size, plus focused guide Page Up/Down, Home/End, arrows, Tab cycle and Escape.","status":"FAIL","suite":"graphical-scene-browser-keyboard"}

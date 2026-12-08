@@ -1,0 +1,26 @@
+{
+  "schema": "xenovection.artifact-reader-controls.v1",
+  "status": "PASS",
+  "control_archive_sha256": "c5c72dae195db20b03330920d8332bd6481315472925b19969b6bd79522b973d",
+  "runs": [
+    {
+      "case": "complete-retained-files",
+      "checks": 60,
+      "passed": 60,
+      "failures": []
+    },
+    {
+      "case": "one-altered-current-file",
+      "checks": 60,
+      "passed": 59,
+      "failures": [
+        {
+          "passed": false,
+          "description": "source actual current/backup bytes and receipt agree: patch_4096 attempt 2"
+        }
+      ]
+    }
+  ],
+  "executed_payload": false,
+  "scope": "Actual previously retained Linux normal-save receipt/file matrix; one byte is altered only in a disposable extracted copy. This verifies the reader accepts complete bytes and rejects disagreement with truthful-looking receipts. It is not a Windows or new simulation result."
+}

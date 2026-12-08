@@ -1,0 +1,32 @@
+{
+  "schema": "xenovection.pointer-cancel-adverse-context.v1",
+  "source_sha": "d8d3121ee43718cf8e37bf9fae913415b863872e",
+  "tree_sha": "4838a2557ed74f1719a860c7e3a3d2ba7b2176ed",
+  "application_tree_sha1": "efcb65894fbc5950bebe4fd2fc67170968710b70",
+  "product_changes": false,
+  "exit_code": 1,
+  "checks": 10,
+  "passed": 8,
+  "input_events": 15,
+  "scope": "Focused real Godot event dispatch on Linux software Vulkan, LMB paint plus RMB fly then Escape; positive control opens Browse. No hypothetical late callbacks or injected focus notifications.",
+  "command": "env XDG_DATA_HOME=/tmp/xeno-pointer-cancel-user python3 tools/run_graphical.py --icd /tmp/xeno-render-tools/mesa/usr/share/vulkan/icd.d/lvp_icd.json --library-path /tmp/xeno-render-tools/mesa/usr/lib/x86_64-linux-gnu --timeout 90 -- --path app --audio-driver Dummy --rendering-method forward_plus --rendering-driver vulkan --disable-vsync --script /tmp/xeno-pointer-cancel-probe.gd -- --preset=phenomena.vortex_lattice --tier=0 --output-prefix=/tmp/xeno-pointer-cancel",
+  "artifacts": {
+    "probe.gd": {
+      "bytes": 5843,
+      "sha256": "7d66e008e89ae40283c54c28bbee9e87e407587dc872b7f6b1d24348f88c6386"
+    },
+    "native.json": {
+      "bytes": 4061,
+      "sha256": "a9c7749d924daca2812c211cc23da60cf7a37d7ce55572b7b716f5ceaa58d4c2"
+    },
+    "native.log": {
+      "bytes": 4475,
+      "sha256": "78805c39ce658dcb2fe29e36e27af6ca0db75742ef17b2667b3e6be468343226"
+    }
+  },
+  "source_files": {
+    "app/main.gd": "732ec538967a5d897d1ba50f062457b81e85c3c80228a6ce89fa855316047883",
+    "app/interaction/exploration_camera.gd": "7368d3036704d9ee16d8c80e2715202a9230cd582bb7c451ce834bfe991ac9c8",
+    "app/phenomena/runtime.gd": "9c9e7b43587042ad5dfc6438b569855dd8f50f5c5926278c43bff17197392c11"
+  }
+}

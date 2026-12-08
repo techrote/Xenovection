@@ -1,0 +1,68 @@
+extends SceneTree
+const Main = preload("res://main.gd")
+var out := OS.get_environment("XENO_MEMORY_OUTPUT")
+var records: Array = []
+var stream: FileAccess
+
+func _initialize() -> void:
+	_run.call_deferred()
+
+func _record(app, phase: String) -> void:
+	var row := {"unix_time": Time.get_unix_time_from_system(), "phase": phase,
+		"nodes": int(Performance.get_monitor(Performance.OBJECT_NODE_COUNT)),
+		"objects": int(Performance.get_monitor(Performance.OBJECT_COUNT)),
+		"orphans": int(Performance.get_monitor(Performance.OBJECT_ORPHAN_NODE_COUNT)),
+		"static_bytes": int(Performance.get_monitor(Performance.MEMORY_STATIC)),
+		"source_edges": app.dataset.edges.size() if is_instance_valid(app) else 0}
+	records.append(row)
+	stream.store_line(JSON.stringify(row)); stream.flush()
+	print("ALLOCATOR_SMALL_PHASE ", JSON.stringify(row))
+
+func _run() -> void:
+	stream = FileAccess.open(out.path_join("phases.jsonl"), FileAccess.WRITE)
+	root.size = Vector2i(800, 600)
+	root.content_scale_size = Vector2i(800, 600)
+	var app := Main.new()
+	root.add_child(app)
+	app.set_process(false); app.ecology.set_process(false)
+	app.bus.paused = true
+	var specimen := FileAccess.get_sha256("res://data/synthetic_foundry.json")
+	app.apply_preset(4)
+	app.bus.paused = true
+	app.ui.clean_view = true; app.ui.root.hide()
+	app._frame_canvas(); app._process(0.0)
+	for frame in range(12):
+		await process_frame
+		await RenderingServer.frame_post_draw
+	var picture := root.get_texture().get_image()
+	var dimensions := [picture.get_width(), picture.get_height()]
+	var image_error := picture.save_png(out.path_join("scientific.png"))
+	var renderer := RenderingServer.get_current_rendering_method()
+	var device := RenderingServer.get_video_adapter_name()
+	_record(app, "scientific_loaded")
+	var unchanged := specimen == FileAccess.get_sha256("res://data/synthetic_foundry.json")
+	app.free()
+	await create_timer(10.0).timeout
+	_record(null, "after_free_quiescent")
+	var request := FileAccess.open(out.path_join("allocator-trim.request"), FileAccess.WRITE)
+	request.store_string("Process-only observation after Main release and ten seconds quiescence\n")
+	request.close()
+	var acknowledged := false
+	for attempt in range(100):
+		if FileAccess.file_exists(out.path_join("allocator-result.json")):
+			acknowledged = true; break
+		await create_timer(0.1).timeout
+	await create_timer(2.0).timeout
+	_record(null, "after_allocator_observation")
+	var result := {"schema": "xenovection.small-allocator-control.v1",
+		"status": "COMPLETE" if unchanged and acknowledged and image_error == OK else "INCOMPLETE",
+		"mode": OS.get_environment("XENO_MEMORY_MODE"), "records": records,
+		"specimen_unchanged": unchanged, "allocator_acknowledged": acknowledged,
+		"image_write_error": image_error, "image_dimensions": dimensions,
+		"requested_window": [800, 600], "actual_window": [root.size.x, root.size.y],
+		"renderer": renderer, "device": device,
+		"scope": "One native Scientific scene, Main release and ten seconds quiescence, then a process-only allocator snapshot or trim. Fresh cache/user directories. This is not the earlier full catalogue/Stress workload, a throughput measurement, or a production allocator policy."}
+	var file := FileAccess.open(out.path_join("control.json"), FileAccess.WRITE)
+	file.store_string(JSON.stringify(result, "\t")); file.close(); stream.close()
+	print("ALLOCATOR_SMALL_RESULT ", JSON.stringify(result))
+	quit(0 if result.status == "COMPLETE" else 1)

@@ -1,0 +1,45 @@
+{
+    "schema":  "xenovection.owner-profile.v1",
+    "status":  "FAIL",
+    "suite":  "Integrated",
+    "started_utc":  "2026-12-08T04:01:42.0086082Z",
+    "output_directory":  "D:\\a\\Xenovection\\Xenovection\\build\\windows-evidence\\owner-profile-contracts\\package with spaces\\owner-integrated\\run-20261208T040142008Z-25472d04",
+    "expected_jobs":  1,
+    "scope":  "Independent evolving scene workloads; this suite does not isolate one rendering cost.",
+    "physical_gpu_qualification":  "Inspect the recorded device; this runner cannot establish owner visual acceptance or physical GPU provenance",
+    "jobs":  [
+                 {
+                     "name":  "matter-orchestra",
+                     "status":  "FAIL",
+                     "arguments":  [
+                                       "--rendering-method",
+                                       "forward_plus",
+                                       "--rendering-driver",
+                                       "vulkan",
+                                       "--disable-vsync",
+                                       "--log-file",
+                                       "D:\\a\\Xenovection\\Xenovection\\build\\windows-evidence\\owner-profile-contracts\\package with spaces\\owner-integrated\\run-20261208T040142008Z-25472d04\\matter-orchestra-engine.log",
+                                       "--",
+                                       "--preset=composition.matter_orchestra",
+                                       "--warmup=120",
+                                       "--profile-frames=600",
+                                       "--profile=D:\\a\\Xenovection\\Xenovection\\build\\windows-evidence\\owner-profile-contracts\\package with spaces\\owner-integrated\\run-20261208T040142008Z-25472d04\\matter-orchestra.json"
+                                   ],
+                     "engine_log":  "matter-orchestra-engine.log",
+                     "process":  {
+                                     "exit_code":  0,
+                                     "timeout":  false,
+                                     "engine_error":  false,
+                                     "elapsed_seconds":  0.1,
+                                     "stdout":  "fixture",
+                                     "stderr":  "fixture"
+                                 }
+                 }
+             ],
+    "error":  "The term \u0027Get-FileHash\u0027 is not recognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a path was included, verify that the path is correct and try again.",
+    "build":  {
+                  "source_sha":  "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                  "tree_sha":  "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+              },
+    "finished_utc":  "2026-12-08T04:01:42.0216160Z"
+}

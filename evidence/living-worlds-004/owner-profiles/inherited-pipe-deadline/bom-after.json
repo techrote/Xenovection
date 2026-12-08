@@ -1,0 +1,81 @@
+{
+  "powershell": "7.5.2",
+  "observations": [
+    {
+      "encoding": "utf-16-le",
+      "result": {
+        "exit_code": 0,
+        "timeout": false,
+        "engine_error": true,
+        "process_exited": true,
+        "stdout_complete": true,
+        "stderr_complete": true,
+        "pipes_complete": true,
+        "stream_errors": [],
+        "tree_termination_attempted": false,
+        "descendant_cleanup_verified": false,
+        "termination_error": null,
+        "elapsed_seconds": 0.081,
+        "stdout": "utf-16-le-stdout.log",
+        "stderr": "utf-16-le-stderr.log"
+      }
+    },
+    {
+      "encoding": "utf-16-be",
+      "result": {
+        "exit_code": 0,
+        "timeout": false,
+        "engine_error": true,
+        "process_exited": true,
+        "stdout_complete": true,
+        "stderr_complete": true,
+        "pipes_complete": true,
+        "stream_errors": [],
+        "tree_termination_attempted": false,
+        "descendant_cleanup_verified": false,
+        "termination_error": null,
+        "elapsed_seconds": 0.023,
+        "stdout": "utf-16-be-stdout.log",
+        "stderr": "utf-16-be-stderr.log"
+      }
+    },
+    {
+      "encoding": "utf-32-le",
+      "result": {
+        "exit_code": 0,
+        "timeout": false,
+        "engine_error": true,
+        "process_exited": true,
+        "stdout_complete": true,
+        "stderr_complete": true,
+        "pipes_complete": true,
+        "stream_errors": [],
+        "tree_termination_attempted": false,
+        "descendant_cleanup_verified": false,
+        "termination_error": null,
+        "elapsed_seconds": 0.023,
+        "stdout": "utf-32-le-stdout.log",
+        "stderr": "utf-32-le-stderr.log"
+      }
+    },
+    {
+      "encoding": "utf-32-be",
+      "result": {
+        "exit_code": 0,
+        "timeout": false,
+        "engine_error": true,
+        "process_exited": true,
+        "stdout_complete": true,
+        "stderr_complete": true,
+        "pipes_complete": true,
+        "stream_errors": [],
+        "tree_termination_attempted": false,
+        "descendant_cleanup_verified": false,
+        "termination_error": null,
+        "elapsed_seconds": 0.064,
+        "stdout": "utf-32-be-stdout.log",
+        "stderr": "utf-32-be-stderr.log"
+      }
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.305 - Forward+ - Using Device #0: Unknown - llvmpipe (LLVM 19.1.7, 256 bits)
+
+PASS Living habitat fixture configures through the public domain API
+PASS Authored material remains the default habitat view
+PASS Inherited living recipes retain their original unfeathered material boundary
+PASS New profiles feather only the persistent terrain, leaving organism canopies unchanged
+PASS Habitat mode 0 reaches the persistent terrain shader
+PASS Habitat mode 1 reaches the persistent terrain shader
+PASS Habitat mode 2 reaches the persistent terrain shader
+PASS Habitat mode 3 reaches the persistent terrain shader
+PASS Habitat mode 4 reaches the persistent terrain shader
+PASS Habitat inspection changes neither numerical history nor the authored recipe
+PASS Switching diagnostics reuses the existing mesh material and state texture without uploads
+PASS Out-of-range habitat requests clamp to the finite channel catalogue
+PASS Negative habitat requests restore authored materials
+PASS A new scene clears the session-local diagnostic view
+PASS Habitat graphical witness runs actual native Forward+ rendering
+PASS Retained native habitat capture: material-before.png
+PASS Retained native habitat capture: material-edge-feather.png
+PASS Terrain edge feather changes the visible boundary while retaining exact interior pixels
+PASS Retained native habitat capture: material-edge-returned.png
+PASS Disabling terrain feather recovers the exact inherited material image
+PASS Retained native habitat capture: habitat-1-before.png
+PASS Retained native habitat capture: habitat-1-edge-feather.png
+PASS Artistic boundary feather cannot hide any literal diagnostic cell, channel 1
+PASS Retained native habitat capture: habitat-2-before.png
+PASS Retained native habitat capture: habitat-2-edge-feather.png
+PASS Artistic boundary feather cannot hide any literal diagnostic cell, channel 2
+PASS Retained native habitat capture: habitat-3-before.png
+PASS Retained native habitat capture: habitat-3-edge-feather.png
+PASS Artistic boundary feather cannot hide any literal diagnostic cell, channel 3
+PASS Retained native habitat capture: habitat-4-before.png
+PASS Retained native habitat capture: habitat-4-edge-feather.png
+PASS Artistic boundary feather cannot hide any literal diagnostic cell, channel 4
+PASS Retained native habitat capture: material-returned.png
+PASS Returning from every diagnostic channel preserves the exact frozen authored material image
+PASS All native diagnostic channel changes preserve the numerical digest
+PASS Retained native habitat capture: resource-without-artistic-film.png
+PASS Actual resource overlay remains visible and identical when artistic film amount is zero
+PASS Retained native habitat capture: resource-with-optical-mix.png
+PASS Artistic optical response cannot recolour the diagnostic scalar scale
+PASS Retained native habitat capture: habitat-1-resource-change.png
+PASS Changing resource alters only the resource overlay, channel 1
+PASS Retained native habitat capture: habitat-2-resource-change.png
+PASS Changing resource alters only the resource overlay, channel 2
+PASS Retained native habitat capture: habitat-3-resource-change.png
+PASS Changing resource alters only the resource overlay, channel 3
+PASS Retained native habitat capture: habitat-4-resource-change.png
+PASS Changing resource alters only the resource overlay, channel 4
+PASS Retained native habitat capture: scars-before-cut.png
+PASS A real authoring cut is accepted by the numerical living domain
+PASS Retained native habitat capture: scars-after-cut.png
+PASS A spatial cut appears locally in the real scar overlay without painting distant habitat
+PASS Habitat inspection and interventions preserve the immutable source specimen
+LIVING_HABITAT_RESULT {"checks":52,"failures":[],"graphical_qualification":true,"graphics":{"device":"llvmpipe (LLVM 19.1.7, 256 bits)","driver":"vulkan","resolution":[800,600],"resource_responses":[{"changed":45974,"maximum":1.0313725322485,"mean_channel_error":0.0280679243989082},{"changed":0,"maximum":0.0,"mean_channel_error":0.0},{"changed":0,"maximum":0.0,"mean_channel_error":0.0},{"changed":0,"maximum":0.0,"mean_channel_error":0.0}],"scar_outside_mean_error":0.0,"scar_response":{"changed":23668,"maximum":1.37254905700684,"mean_channel_error":0.0052275274425745},"scope":"Native scalar-channel causality and presentation isolation; synthetic artistic ecology","terrain_core_max_error":0.0,"terrain_edge_response":{"changed":35819,"maximum":0.498039226979017,"mean_channel_error":0.00497503551076839}}}

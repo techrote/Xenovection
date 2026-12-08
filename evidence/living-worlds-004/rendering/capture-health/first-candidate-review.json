@@ -1,0 +1,249 @@
+{
+  "schema": "xenovection.capture-health-review.v1",
+  "first_candidate_status": "FAIL",
+  "run_id": 47971189215,
+  "artifact_id": 16132800547,
+  "outer_archive_sha256": "c422248f42fe0c3e2662bbf1d9ffedaac64b258d71533fd7ebb9be4237d0ae6a",
+  "outer_archive_bytes": 88687628,
+  "original_audit_captures": 182,
+  "original_audit_failures": [
+    "Capture is black, empty or effectively uniform: phenomena-compositing-witness/pressure_garden-foreground-control.png",
+    "Capture is black, empty or effectively uniform: phenomena-compositing-witness/pressure_garden-foreground-phenomena.png",
+    "Capture is black, empty or effectively uniform: phenomena-compositing-witness/spectral_reefs-foreground-control.png",
+    "Capture is black, empty or effectively uniform: phenomena-compositing-witness/spectral_reefs-foreground-phenomena.png"
+  ],
+  "artifact_replay_captures": 186,
+  "artifact_replay_failures": [
+    "Capture is black, empty or effectively uniform: phenomena-compositing-witness/pressure_garden-foreground-control.png",
+    "Capture is black, empty or effectively uniform: phenomena-compositing-witness/pressure_garden-foreground-phenomena.png",
+    "Capture is black, empty or effectively uniform: phenomena-compositing-witness/spectral_reefs-foreground-control.png",
+    "Capture is black, empty or effectively uniform: phenomena-compositing-witness/spectral_reefs-foreground-phenomena.png"
+  ],
+  "original_capture_file_pixel_hashes_and_statuses_unchanged": true,
+  "additional_artifact_images": [
+    "phenomena-preview-0.png",
+    "phenomena-preview-1.png",
+    "phenomena-preview-2.png",
+    "phenomena-preview-3.png"
+  ],
+  "artifact_entries": [
+    {
+      "path": "windows-evidence/capture-health.json",
+      "zip_timestamp": [
+        2026,
+        12,
+        8,
+        3,
+        35,
+        50
+      ],
+      "bytes": 186802
+    },
+    {
+      "path": "windows-evidence/phenomena-preview-0.png",
+      "zip_timestamp": [
+        2026,
+        12,
+        8,
+        3,
+        35,
+        50
+      ],
+      "bytes": 549575
+    },
+    {
+      "path": "windows-evidence/phenomena-preview-1.png",
+      "zip_timestamp": [
+        2026,
+        12,
+        8,
+        3,
+        35,
+        50
+      ],
+      "bytes": 713442
+    },
+    {
+      "path": "windows-evidence/phenomena-preview-2.png",
+      "zip_timestamp": [
+        2026,
+        12,
+        8,
+        3,
+        35,
+        52
+      ],
+      "bytes": 492756
+    },
+    {
+      "path": "windows-evidence/phenomena-preview-3.png",
+      "zip_timestamp": [
+        2026,
+        12,
+        8,
+        3,
+        35,
+        52
+      ],
+      "bytes": 216356
+    }
+  ],
+  "extra_image_provenance": "The evaluator workflow runs Prepare native capture contact sheets with if: always() after qualification; tools/preview_phenomena_captures.ps1 creates these four names before upload. They were not added during review.",
+  "controls": [
+    {
+      "bright_samples": 40750,
+      "central_scene_lit_fraction": 1.0,
+      "central_scene_samples": 11178,
+      "dimensions": [
+        1000,
+        650
+      ],
+      "file": "phenomena-compositing-witness/pressure_garden-foreground-control.png",
+      "lit_fraction": 1.0,
+      "luminance_lit_fraction": 1.0,
+      "luminance_max": 0.198008626699448,
+      "luminance_mean": 0.198008626699448,
+      "luminance_min": 0.198008626699448,
+      "luminance_stddev": 0.0,
+      "maximum_channel_range": 0.0,
+      "pixel_sha256": "519eba2f97b5148b7b85a100fda56286fa46b72713b103b81796eff61eecf5d2",
+      "rgb_max": [
+        0.725490212440491,
+        0.0588235296308994,
+        0.0235294122248888
+      ],
+      "rgb_mean": [
+        0.725142538547516,
+        0.0588362663984299,
+        0.0235432777553797
+      ],
+      "rgb_min": [
+        0.725490212440491,
+        0.0588235296308994,
+        0.0235294122248888
+      ],
+      "samples": 40750,
+      "sha256": "c52e5dd21ec9af102d93c7c88fa9feaa559f85eb3431e65f7990cbb569cf9c3a",
+      "status": "FAIL",
+      "stride": 4
+    },
+    {
+      "bright_samples": 40750,
+      "central_scene_lit_fraction": 1.0,
+      "central_scene_samples": 11178,
+      "dimensions": [
+        1000,
+        650
+      ],
+      "file": "phenomena-compositing-witness/pressure_garden-foreground-phenomena.png",
+      "lit_fraction": 1.0,
+      "luminance_lit_fraction": 1.0,
+      "luminance_max": 0.198008626699448,
+      "luminance_mean": 0.198008626699448,
+      "luminance_min": 0.198008626699448,
+      "luminance_stddev": 0.0,
+      "maximum_channel_range": 0.0,
+      "pixel_sha256": "519eba2f97b5148b7b85a100fda56286fa46b72713b103b81796eff61eecf5d2",
+      "rgb_max": [
+        0.725490212440491,
+        0.0588235296308994,
+        0.0235294122248888
+      ],
+      "rgb_mean": [
+        0.725142538547516,
+        0.0588362663984299,
+        0.0235432777553797
+      ],
+      "rgb_min": [
+        0.725490212440491,
+        0.0588235296308994,
+        0.0235294122248888
+      ],
+      "samples": 40750,
+      "sha256": "c52e5dd21ec9af102d93c7c88fa9feaa559f85eb3431e65f7990cbb569cf9c3a",
+      "status": "FAIL",
+      "stride": 4
+    },
+    {
+      "bright_samples": 40750,
+      "central_scene_lit_fraction": 1.0,
+      "central_scene_samples": 11178,
+      "dimensions": [
+        1000,
+        650
+      ],
+      "file": "phenomena-compositing-witness/spectral_reefs-foreground-control.png",
+      "lit_fraction": 1.0,
+      "luminance_lit_fraction": 1.0,
+      "luminance_max": 0.198008626699448,
+      "luminance_mean": 0.198008626699448,
+      "luminance_min": 0.198008626699448,
+      "luminance_stddev": 0.0,
+      "maximum_channel_range": 0.0,
+      "pixel_sha256": "519eba2f97b5148b7b85a100fda56286fa46b72713b103b81796eff61eecf5d2",
+      "rgb_max": [
+        0.725490212440491,
+        0.0588235296308994,
+        0.0235294122248888
+      ],
+      "rgb_mean": [
+        0.725142538547516,
+        0.0588362663984299,
+        0.0235432777553797
+      ],
+      "rgb_min": [
+        0.725490212440491,
+        0.0588235296308994,
+        0.0235294122248888
+      ],
+      "samples": 40750,
+      "sha256": "c52e5dd21ec9af102d93c7c88fa9feaa559f85eb3431e65f7990cbb569cf9c3a",
+      "status": "FAIL",
+      "stride": 4
+    },
+    {
+      "bright_samples": 40750,
+      "central_scene_lit_fraction": 1.0,
+      "central_scene_samples": 11178,
+      "dimensions": [
+        1000,
+        650
+      ],
+      "file": "phenomena-compositing-witness/spectral_reefs-foreground-phenomena.png",
+      "lit_fraction": 1.0,
+      "luminance_lit_fraction": 1.0,
+      "luminance_max": 0.198008626699448,
+      "luminance_mean": 0.198008626699448,
+      "luminance_min": 0.198008626699448,
+      "luminance_stddev": 0.0,
+      "maximum_channel_range": 0.0,
+      "pixel_sha256": "519eba2f97b5148b7b85a100fda56286fa46b72713b103b81796eff61eecf5d2",
+      "rgb_max": [
+        0.725490212440491,
+        0.0588235296308994,
+        0.0235294122248888
+      ],
+      "rgb_mean": [
+        0.725142538547516,
+        0.0588362663984299,
+        0.0235432777553797
+      ],
+      "rgb_min": [
+        0.725490212440491,
+        0.0588235296308994,
+        0.0235294122248888
+      ],
+      "samples": 40750,
+      "sha256": "c52e5dd21ec9af102d93c7c88fa9feaa559f85eb3431e65f7990cbb569cf9c3a",
+      "status": "FAIL",
+      "stride": 4
+    }
+  ],
+  "opaque_rgb8_every_pixel": [
+    185,
+    15,
+    6
+  ],
+  "native_local_controls_match_first_windows_png_bytes": true,
+  "scope": "Forensic review and unchanged default-policy replay. This is not a rerun or retrospective PASS of the first Windows qualification."
+}

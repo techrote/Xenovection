@@ -1,0 +1,18 @@
+{
+  "schema": "xenovection.integration-evidence.v1",
+  "scope": "Native catalogue input and independent numerical/archive verification; exact successor Windows qualification is separate",
+  "catalogue_source_head": "8d29eac",
+  "catalogue_ui_commit": "f1f05b8",
+  "engine": "4.7.2.stable.official.ed1daf0bf",
+  "native_renderer": "Forward+ / llvmpipe LLVM19.1.7 software Vulkan",
+  "checks": 30,
+  "input_events": 126,
+  "predecessor_run": "https://github.com/techrote/Xenovection/actions/runs/47436067406",
+  "predecessor_source": "2797cd50aedac390d70367c62e477795d587cc51",
+  "files": {
+    "historical-source-exactness.json": "4dd39cbac575dcbc0eb4ddf8e50d7df76267951a0bac253f6d3a1fcff12ad11a",
+    "native-scene-browser.json": "03c11e65ec35dfaae9327ac8bf4b7576ba241d30c176a7baf5cb4fedbabf6880",
+    "predecessor-independent-archive.json": "fbd281ff1a7cef100de59122f0f60f0ff0cd36394b7e4637be841930704b9afe",
+    "scene-catalogue.png": "913d88a6f4fa994a198aba3e9f952b0a2ad4dfa9ae702d49d3bd02c5781fa310"
+  }
+}

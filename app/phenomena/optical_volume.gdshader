@@ -1,5 +1,6 @@
 shader_type spatial;
 render_mode unshaded, cull_front, depth_draw_never, blend_mix, shadows_disabled, fog_disabled;
+#include "res://phenomena/nodal_grid.gdshaderinc"
 // One bounded analytic volume: 16/28/40 samples, front-to-back transmittance,
 // opaque-depth clipping. No multi-hit transparent transport or screen copy.
 uniform sampler2D depth_texture : hint_depth_texture, repeat_disable, filter_nearest;
@@ -100,7 +101,7 @@ void fragment() {
 		// Skip work known to have precisely zero density, including in reference mode.
 		vec3 envelope_point = p / extent;
 		if (dot(envelope_point, envelope_point) >= 1.0) { continue; }
-		vec2 uv = p.xy / (extent.xy * 2.0) + vec2(0.5);
+		vec2 uv = xeno_nodal_grid_uv(p.xy / (extent.xy * 2.0) + vec2(0.5), textureSize(history_map, 0));
 		vec4 field = texture(field_map, uv);
 		float memory = texture(history_map, uv).r;
 		float alpha = 1.0 - exp(-bounded_density(p, field, memory) * ds * 0.42);

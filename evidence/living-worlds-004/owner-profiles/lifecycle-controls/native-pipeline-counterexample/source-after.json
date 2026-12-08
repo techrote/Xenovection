@@ -1,0 +1,9 @@
+{
+  "source_checkpoint": "8c280332993a978bb6761ae634b069cac01958a8",
+  "checked_at_utc": "2026-12-08T03:49:21.718974+00:00",
+  "current_commit_at_verification": "b179d60dc46f55f636e0a9da5fd04c788a684dc4",
+  "runtime_file_count": 115,
+  "runtime_files_unchanged": true,
+  "changed_paths": [],
+  "note": "The intervening capture-audit commits change tests/evidence only; all recorded app bytes remain equal."
+}

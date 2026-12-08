@@ -1,0 +1,308 @@
+{
+  "engine": "4.7.2.stable.official.ed1daf0bf",
+  "before_source_commit": "80f3bea4f581154b26ed2dbbfa797e3f9ac97855",
+  "after_source_commit": "2807a78912769eb7b8df85783a1935ea55ba3691",
+  "after_main_blob": "058815a17763490c7582db8721664d6627def26d",
+  "test_commit": "638f49dc6864efd9567e6db64b3a2a4bb54b80cf",
+  "test_sha256": "6bd825538c95017ed9de69886709062fb918da0b3e953aaa411ea5b795f6f9c0",
+  "command": "godot --headless --path app --script ../tests/test_scene_clock_bounds.gd",
+  "scope": "Actual Main scene persistence across the old 86,400-second limit and the existing live +/-1e9 clock saturation. Public seek/advance and initialized boundary fixtures accelerate the cases; no hours-long soak, throughput or graphical claim.",
+  "issue": "The live clock accepted times that Main successfully saved but scene validation refused on recall. At 8x rate the old +/-86,400 saved-clock limit could be crossed just after three hours.",
+  "change": "One shared existing live time limit now governs bus saturation, scene validation and Main recall. No change to live equations, seek/rate behavior or scene schema.",
+  "before": {
+    "checks": 46,
+    "failures": [
+      "Every supported live time validates after actual JSON save: forward",
+      "Real Main recalls its own supported clock state: forward",
+      "Recall preserves all five exact clock times, rates and pauses: forward",
+      "Every supported live time validates after actual JSON save: maximum",
+      "Real Main recalls its own supported clock state: maximum",
+      "Recall preserves all five exact clock times, rates and pauses: maximum",
+      "Every supported live time validates after actual JSON save: reverse",
+      "Real Main recalls its own supported clock state: reverse",
+      "Recall preserves all five exact clock times, rates and pauses: reverse",
+      "Every supported live time validates after actual JSON save: minimum",
+      "Real Main recalls its own supported clock state: minimum",
+      "Recall preserves all five exact clock times, rates and pauses: minimum"
+    ],
+    "receipts": [
+      {
+        "case": "forward",
+        "clock_state_preserved": false,
+        "recall_ok": false,
+        "saved_times": {
+          "displacement": {
+            "paused": false,
+            "rate": 8.0,
+            "time": 86402.0
+          },
+          "filament": {
+            "paused": false,
+            "rate": 8.0,
+            "time": 86402.0
+          },
+          "normal": {
+            "paused": false,
+            "rate": 8.0,
+            "time": 86402.0
+          },
+          "palette": {
+            "paused": false,
+            "rate": 8.0,
+            "time": 86402.0
+          },
+          "sky": {
+            "paused": false,
+            "rate": 8.0,
+            "time": 86402.0
+          }
+        }
+      },
+      {
+        "case": "maximum",
+        "clock_state_preserved": false,
+        "recall_ok": false,
+        "saved_times": {
+          "displacement": {
+            "paused": false,
+            "rate": 8.0,
+            "time": 1000000000.0
+          },
+          "filament": {
+            "paused": false,
+            "rate": 8.0,
+            "time": 1000000000.0
+          },
+          "normal": {
+            "paused": false,
+            "rate": 8.0,
+            "time": 1000000000.0
+          },
+          "palette": {
+            "paused": false,
+            "rate": 8.0,
+            "time": 1000000000.0
+          },
+          "sky": {
+            "paused": false,
+            "rate": 8.0,
+            "time": 1000000000.0
+          }
+        }
+      },
+      {
+        "case": "reverse",
+        "clock_state_preserved": false,
+        "recall_ok": false,
+        "saved_times": {
+          "displacement": {
+            "paused": false,
+            "rate": -8.0,
+            "time": -86402.0
+          },
+          "filament": {
+            "paused": false,
+            "rate": -8.0,
+            "time": -86402.0
+          },
+          "normal": {
+            "paused": false,
+            "rate": -8.0,
+            "time": -86402.0
+          },
+          "palette": {
+            "paused": false,
+            "rate": -8.0,
+            "time": -86402.0
+          },
+          "sky": {
+            "paused": false,
+            "rate": -8.0,
+            "time": -86402.0
+          }
+        }
+      },
+      {
+        "case": "minimum",
+        "clock_state_preserved": false,
+        "recall_ok": false,
+        "saved_times": {
+          "displacement": {
+            "paused": false,
+            "rate": -8.0,
+            "time": -1000000000.0
+          },
+          "filament": {
+            "paused": false,
+            "rate": -8.0,
+            "time": -1000000000.0
+          },
+          "normal": {
+            "paused": false,
+            "rate": -8.0,
+            "time": -1000000000.0
+          },
+          "palette": {
+            "paused": false,
+            "rate": -8.0,
+            "time": -1000000000.0
+          },
+          "sky": {
+            "paused": false,
+            "rate": -8.0,
+            "time": -1000000000.0
+          }
+        }
+      }
+    ],
+    "scope": "Actual Main JSON save/recall and atomic invalid-time rejection; accelerated boundary fixtures, not a duration soak or throughput claim."
+  },
+  "after": {
+    "checks": 46,
+    "failures": [],
+    "receipts": [
+      {
+        "case": "forward",
+        "clock_state_preserved": true,
+        "recall_ok": true,
+        "saved_times": {
+          "displacement": {
+            "paused": false,
+            "rate": 8.0,
+            "time": 86402.0
+          },
+          "filament": {
+            "paused": false,
+            "rate": 8.0,
+            "time": 86402.0
+          },
+          "normal": {
+            "paused": false,
+            "rate": 8.0,
+            "time": 86402.0
+          },
+          "palette": {
+            "paused": false,
+            "rate": 8.0,
+            "time": 86402.0
+          },
+          "sky": {
+            "paused": false,
+            "rate": 8.0,
+            "time": 86402.0
+          }
+        }
+      },
+      {
+        "case": "maximum",
+        "clock_state_preserved": true,
+        "recall_ok": true,
+        "saved_times": {
+          "displacement": {
+            "paused": false,
+            "rate": 8.0,
+            "time": 1000000000.0
+          },
+          "filament": {
+            "paused": false,
+            "rate": 8.0,
+            "time": 1000000000.0
+          },
+          "normal": {
+            "paused": false,
+            "rate": 8.0,
+            "time": 1000000000.0
+          },
+          "palette": {
+            "paused": false,
+            "rate": 8.0,
+            "time": 1000000000.0
+          },
+          "sky": {
+            "paused": false,
+            "rate": 8.0,
+            "time": 1000000000.0
+          }
+        }
+      },
+      {
+        "case": "reverse",
+        "clock_state_preserved": true,
+        "recall_ok": true,
+        "saved_times": {
+          "displacement": {
+            "paused": false,
+            "rate": -8.0,
+            "time": -86402.0
+          },
+          "filament": {
+            "paused": false,
+            "rate": -8.0,
+            "time": -86402.0
+          },
+          "normal": {
+            "paused": false,
+            "rate": -8.0,
+            "time": -86402.0
+          },
+          "palette": {
+            "paused": false,
+            "rate": -8.0,
+            "time": -86402.0
+          },
+          "sky": {
+            "paused": false,
+            "rate": -8.0,
+            "time": -86402.0
+          }
+        }
+      },
+      {
+        "case": "minimum",
+        "clock_state_preserved": true,
+        "recall_ok": true,
+        "saved_times": {
+          "displacement": {
+            "paused": false,
+            "rate": -8.0,
+            "time": -1000000000.0
+          },
+          "filament": {
+            "paused": false,
+            "rate": -8.0,
+            "time": -1000000000.0
+          },
+          "normal": {
+            "paused": false,
+            "rate": -8.0,
+            "time": -1000000000.0
+          },
+          "palette": {
+            "paused": false,
+            "rate": -8.0,
+            "time": -1000000000.0
+          },
+          "sky": {
+            "paused": false,
+            "rate": -8.0,
+            "time": -1000000000.0
+          }
+        }
+      }
+    ],
+    "scope": "Actual Main JSON save/recall and atomic invalid-time rejection; accelerated boundary fixtures, not a duration soak or throughput claim."
+  },
+  "additional_core_suite": {
+    "checks": 71,
+    "failed": 0,
+    "scope": "Existing source-selection-modulation-camera core regression after bus/validator constant change"
+  },
+  "validation_scope": [
+    "All five actual saved clock times/rates/pause flags remain exact on accepted recall.",
+    "Forward/reverse old-limit crossings and both live saturation bounds round-trip.",
+    "Finite out-of-bound, huge finite and wrong-type files reject before bus, camera or selection mutation.",
+    "Nonfinite direct validation inputs are refused.",
+    "Scientific source identity remains unchanged through accepted recall."
+  ],
+  "execution_note": "After run used parent 15a7190 plus its one-line Main WIP; the identical Main blob was subsequently committed in after_source_commit and verified before this receipt was saved."
+}

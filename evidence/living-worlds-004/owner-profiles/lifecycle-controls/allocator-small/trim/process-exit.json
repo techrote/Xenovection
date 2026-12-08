@@ -1,0 +1,11 @@
+{
+  "schema": "xenovection.small-allocator-process.v1",
+  "exit_code": 0,
+  "termination_reason": null,
+  "elapsed_seconds": 23.302815355000348,
+  "samples": 221,
+  "peak_rss_kB": 717444,
+  "mode": "trim",
+  "preload_sha256": "9d4a1febc33e019930bfb7174cad037df406ed88d61ac0bc5756dc569b43a1c5",
+  "cache_scope": "Fresh per-run XDG_DATA_HOME, XDG_CACHE_HOME and MESA_SHADER_CACHE_DIR requested; no shared-cache or production policy change"
+}

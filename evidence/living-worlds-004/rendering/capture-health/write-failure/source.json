@@ -1,0 +1,8 @@
+{
+  "base_commit": "40b646b0b298086b8e6dd568b7c45a669130cb2f",
+  "verified_file_sha256": "8478d31920cb42423b32ae8c3b76d272ae65a6958b8e3566eb5ce22c4de5b13e",
+  "audit_script_sha256": "3999e2299eb6b91a59577dc42bd6d3218243804bb546a73e9f3146eb085134d4",
+  "regression_script_sha256": "4619d198e2d364cc31480908e709d6a3a6ce61dafec555773c2088d4b3a3cb8c",
+  "observed_at_utc": "2026-12-08T03:56:45.472279+00:00",
+  "scope": "Only audit receipt emission changed. Exact existing VerifiedFile helper and all image acceptance conditions are unchanged."
+}

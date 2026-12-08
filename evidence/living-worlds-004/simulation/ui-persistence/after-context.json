@@ -1,0 +1,32 @@
+{
+  "source_sha": "25140922c48eadcb0297c42e4ae96dc8701a7fcb",
+  "tree": "3d1da6ab792b3049b5612ce23a5a8366222fc9a8",
+  "engine": "4.7.2.stable.official.ed1daf0bf",
+  "files": {
+    "app/main.gd": "30191ee986378c52d582ee2838d5446d93a3a52821afd1f7ceeaec77a7368a9e",
+    "app/ui/scene_browser.gd": "f36a3f39a4a157e34b9bdaf2ed20c8c84e647974da734790a1df0a3fb60338e4",
+    "app/convergence/scene_library.gd": "10c5d1b66907959587babad3062c3bb7e564c52ca8d2c5bfd7f0aed3e07e3bf1",
+    "app/ecology/workspace.gd": "17f2ee499c7cd32a7d9829eb9a8f7075f8023e8a87d668003e84294d2dbe5e41",
+    "app/ecology/world.gd": "d090c6bbf18819d686e937cb252101ccc30f5e4aaa7cb60fdec622b0cb28fda4",
+    "app/ecology/snapshot.gd": "f892dab35fe7943ef6751ae4642114951eddcb94bd7d4364ded6b44f37c6a2bf",
+    "app/convergence/composition_store.gd": "5b9e0221e36007cb74b44dae0ba2136aaf0180da3f014fe9541d705e42bc167c",
+    "app/core/verified_file.gd": "8478d31920cb42423b32ae8c3b76d272ae65a6958b8e3566eb5ce22c4de5b13e",
+    "app/diagnostics/frame_recorder.gd": "d79a69e125dd7362f708d44c710e874c33be8962bd9c8adc6ce97f8fa23c3f06",
+    "tests/test_ecology.gd": "c72f9ee9d673540179018ea4def5554d5c33fb02d96ed2e1d2995b215fe8980c",
+    "tests/test_convergence_ecology.gd": "62135efc6444153d599fe499b351b8ddcac2c2337d2cea7c821766c71f8130e8"
+  },
+  "source_worktree_status": "",
+  "probe_sha256": "492f93f5826d63ab8269a84738e45d293ae0d9c946280f7f428f2be7416828c2",
+  "execution": "XDG_DATA_HOME=/tmp/xeno-persistence-ui-review/xdg/after-bound /usr/local/bin/godot --headless --path /workspace/scratch/2db1e5637e44/xeno-persistence-review/app --script /tmp/xeno-persistence-ui-review/ui_persistence_review.gd --log-file /tmp/xeno-persistence-ui-review/after-bound.log -- --review-source=25140922c48eadcb0297c42e4ae96dc8701a7fcb",
+  "scope": "Actual Main production button signals and state reads; Linux headless. No native input, rendering, performance, soak, disk-full, or cross-platform claim.",
+  "returncodes": {
+    "ui_persistence": 0,
+    "ecology": 0,
+    "convergence_ecology": 0
+  },
+  "diagnostic_scan": {
+    "after.log": [],
+    "ecology.log": [],
+    "convergence-ecology.log": []
+  }
+}

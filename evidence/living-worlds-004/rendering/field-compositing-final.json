@@ -1,0 +1,35 @@
+{
+	"adverse_order_response": {
+		"changed": 135126,
+		"maximum": 0.533333338797092,
+		"mean_channel_error": 0.00293422630376135,
+		"pixels": 650000
+	},
+	"device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+	"renderer": "forward_plus",
+	"resolution": [
+		1000,
+		650
+	],
+	"round_trips": [
+		{
+			"changed": 0,
+			"maximum": 0.0,
+			"mean_channel_error": 0.0,
+			"pixels": 650000
+		},
+		{
+			"changed": 0,
+			"maximum": 0.0,
+			"mean_channel_error": 0.0,
+			"pixels": 650000
+		},
+		{
+			"changed": 0,
+			"maximum": 0.0,
+			"mean_channel_error": 0.0,
+			"pixels": 650000
+		}
+	],
+	"scope": "Native transparent compositing and visibility stability; not a throughput benchmark"
+}

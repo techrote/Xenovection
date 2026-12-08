@@ -1,0 +1,27 @@
+{
+  "schema": "xenovection.campaign-pipe-review.v1",
+  "source_sha256": "be8f0cebbbbeddc41488196fa7549728d917661f6c6f19b55283b1c25b11adc2",
+  "powershell": "7.5.2",
+  "timeout_seconds": 1,
+  "leaf_lifetime_seconds": 3,
+  "returned_seconds": 3.1094974,
+  "function_threw": false,
+  "error": null,
+  "steps": [
+    {
+      "name": "bounded-inherited-pipe-control",
+      "status": "PASS",
+      "executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "arguments": [
+        "/tmp/xeno-campaign-pipe-review/engine.py",
+        "wrapper"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 3.076,
+      "timeout": false,
+      "engine_error_detected": false,
+      "log": "bounded-inherited-pipe-control.log"
+    }
+  ],
+  "scope": "Actual Invoke-Checked AST body from frozen source; bounded Python wrapper/leaf only. No Godot, native Windows or numerical execution."
+}

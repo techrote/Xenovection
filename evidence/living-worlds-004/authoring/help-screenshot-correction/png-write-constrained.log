@@ -1,0 +1,12 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS PNG buffer encoding exceeds the fault limit without mutating its source image
+PASS Encoded screenshot buffer decodes to every original pixel
+PASS Production screenshot writer starts with a complete existing PNG
+PASS Constrained screenshot write reports failure and preserves the complete prior PNG: 0
+PASS Constrained screenshot write reports failure and preserves the complete prior PNG: 1
+PASS Missing-directory screenshot refuses without touching the previous output
+PASS Empty image refuses before replacing an existing screenshot
+PASS Missing image refuses before replacing an existing screenshot
+PASS Both successful and refused screenshot writes clean staging files
+SCREENSHOT_WRITE_RESULT {"checks":9,"failures":[],"native_control":{"bytes":4096,"complete":false,"error":20,"ok_with_incomplete_bytes":false},"png_bytes":12445,"scope":"Actual PNG buffer decode and production verified writer; native direct-write negative control is reported separately.","status":"PASS","suite":"screenshot-write-contract","write_limit_expected":true,"writes":[{"attempt":0,"bytes":92,"error":13,"preserved_prior":true},{"attempt":1,"bytes":92,"error":13,"preserved_prior":true}]}

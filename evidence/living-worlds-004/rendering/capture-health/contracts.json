@@ -1,0 +1,290 @@
+{
+	"cases": [
+		{
+			"actual_status": "PASS",
+			"captures_checked": 1,
+			"case": "ordinary healthy image",
+			"expected_pass": true,
+			"failures": []
+		},
+		{
+			"actual_status": "FAIL",
+			"captures_checked": 1,
+			"case": "ordinary black remains rejected",
+			"expected_pass": false,
+			"failures": [
+				"Capture is black, empty or effectively uniform: frame.png"
+			]
+		},
+		{
+			"actual_status": "FAIL",
+			"captures_checked": 1,
+			"case": "ordinary all-red remains rejected",
+			"expected_pass": false,
+			"failures": [
+				"Capture is black, empty or effectively uniform: frame.png"
+			]
+		},
+		{
+			"actual_status": "FAIL",
+			"captures_checked": 40,
+			"case": "uniform controls require explicit option",
+			"expected_pass": false,
+			"failures": [
+				"Capture is black, empty or effectively uniform: phenomena-compositing-witness/pressure_garden-foreground-control.png",
+				"Capture is black, empty or effectively uniform: phenomena-compositing-witness/pressure_garden-foreground-phenomena.png",
+				"Capture is black, empty or effectively uniform: phenomena-compositing-witness/spectral_reefs-foreground-control.png",
+				"Capture is black, empty or effectively uniform: phenomena-compositing-witness/spectral_reefs-foreground-phenomena.png"
+			]
+		},
+		{
+			"actual_status": "PASS",
+			"captures_checked": 40,
+			"case": "complete source-bound opaque controls",
+			"expected_pass": true,
+			"failures": []
+		},
+		{
+			"actual_status": "FAIL",
+			"captures_checked": 40,
+			"case": "missing witness receipt",
+			"expected_pass": false,
+			"failures": [
+				"Opaque compositing expectation: Missing or malformed compositing witness receipt"
+			]
+		},
+		{
+			"actual_status": "FAIL",
+			"captures_checked": 40,
+			"case": "malformed witness receipt",
+			"expected_pass": false,
+			"failures": [
+				"Opaque compositing expectation: Missing or malformed compositing witness receipt"
+			]
+		},
+		{
+			"actual_status": "FAIL",
+			"captures_checked": 40,
+			"case": "missing independent build identity",
+			"expected_pass": false,
+			"failures": [
+				"Opaque compositing expectation: Opaque controls require an independently supplied committed source/tree identity"
+			]
+		},
+		{
+			"actual_status": "FAIL",
+			"captures_checked": 40,
+			"case": "wrong source revision",
+			"expected_pass": false,
+			"failures": [
+				"Opaque compositing expectation: Compositing witness source/tree identity does not match the executing build"
+			]
+		},
+		{
+			"actual_status": "FAIL",
+			"captures_checked": 40,
+			"case": "wrong source tree",
+			"expected_pass": false,
+			"failures": [
+				"Opaque compositing expectation: Compositing witness source/tree identity does not match the executing build"
+			]
+		},
+		{
+			"actual_status": "FAIL",
+			"captures_checked": 40,
+			"case": "failed native witness",
+			"expected_pass": false,
+			"failures": [
+				"Opaque compositing expectation: Compositing witness is incomplete, failed, non-native or has unexpected dimensions"
+			]
+		},
+		{
+			"actual_status": "FAIL",
+			"captures_checked": 40,
+			"case": "headless witness",
+			"expected_pass": false,
+			"failures": [
+				"Opaque compositing expectation: Compositing witness is incomplete, failed, non-native or has unexpected dimensions"
+			]
+		},
+		{
+			"actual_status": "FAIL",
+			"captures_checked": 40,
+			"case": "malformed check count",
+			"expected_pass": false,
+			"failures": [
+				"Opaque compositing expectation: Compositing witness is incomplete, failed, non-native or has unexpected dimensions"
+			]
+		},
+		{
+			"actual_status": "FAIL",
+			"captures_checked": 40,
+			"case": "malformed visibility count",
+			"expected_pass": false,
+			"failures": [
+				"Opaque compositing expectation: Compositing visibility relation failed: pressure_garden/terrain"
+			]
+		},
+		{
+			"actual_status": "FAIL",
+			"captures_checked": 40,
+			"case": "wrong file hash",
+			"expected_pass": false,
+			"failures": [
+				"Opaque compositing expectation: Compositing capture dimensions or hashes disagree: pressure_garden-foreground-control.png"
+			]
+		},
+		{
+			"actual_status": "FAIL",
+			"captures_checked": 40,
+			"case": "wrong pixel hash",
+			"expected_pass": false,
+			"failures": [
+				"Opaque compositing expectation: Compositing capture dimensions or hashes disagree: pressure_garden-foreground-control.png"
+			]
+		},
+		{
+			"actual_status": "FAIL",
+			"captures_checked": 40,
+			"case": "unequal pair with refreshed hashes",
+			"expected_pass": false,
+			"failures": [
+				"Opaque compositing expectation: Opaque foreground pair does not have exact matching pixels: pressure_garden"
+			]
+		},
+		{
+			"actual_status": "FAIL",
+			"captures_checked": 40,
+			"case": "black pair with matching hashes",
+			"expected_pass": false,
+			"failures": [
+				"Opaque compositing expectation: Opaque foreground is outside its expected fully opaque red range: pressure_garden-foreground-control.png",
+				"Opaque compositing expectation: Opaque foreground is outside its expected fully opaque red range: pressure_garden-foreground-phenomena.png"
+			]
+		},
+		{
+			"actual_status": "FAIL",
+			"captures_checked": 40,
+			"case": "wrong red with matching hashes",
+			"expected_pass": false,
+			"failures": [
+				"Opaque compositing expectation: Opaque foreground is outside its expected fully opaque red range: pressure_garden-foreground-control.png",
+				"Opaque compositing expectation: Opaque foreground is outside its expected fully opaque red range: pressure_garden-foreground-phenomena.png"
+			]
+		},
+		{
+			"actual_status": "FAIL",
+			"captures_checked": 40,
+			"case": "one off-stride corrupt pixel in matching pair",
+			"expected_pass": false,
+			"failures": [
+				"Opaque compositing expectation: Opaque foreground is outside its expected fully opaque red range: pressure_garden-foreground-control.png",
+				"Opaque compositing expectation: Opaque foreground is outside its expected fully opaque red range: pressure_garden-foreground-phenomena.png"
+			]
+		},
+		{
+			"actual_status": "FAIL",
+			"captures_checked": 40,
+			"case": "one transparent pixel in matching pair",
+			"expected_pass": false,
+			"failures": [
+				"Opaque compositing expectation: Opaque foreground is outside its expected fully opaque red range: pressure_garden-foreground-control.png",
+				"Opaque compositing expectation: Opaque foreground is outside its expected fully opaque red range: pressure_garden-foreground-phenomena.png"
+			]
+		},
+		{
+			"actual_status": "FAIL",
+			"captures_checked": 39,
+			"case": "missing expected opaque control",
+			"expected_pass": false,
+			"failures": [
+				"Opaque compositing expectation: Compositing capture directory is incomplete or contains undeclared images",
+				"Opaque compositing expectation: Expected compositing capture or manifest entry is missing: pressure_garden-foreground-control.png",
+				"Opaque compositing expectation: Opaque foreground pair does not have exact matching pixels: pressure_garden",
+				"Opaque compositing expectation: Opaque foreground is outside its expected fully opaque red range: pressure_garden-foreground-control.png"
+			]
+		},
+		{
+			"actual_status": "FAIL",
+			"captures_checked": 40,
+			"case": "uniform unoccluded baseline and final",
+			"expected_pass": false,
+			"failures": [
+				"Capture is black, empty or effectively uniform: phenomena-compositing-witness/pressure_garden-baseline.png",
+				"Capture is black, empty or effectively uniform: phenomena-compositing-witness/pressure_garden-final.png",
+				"Opaque compositing expectation: Unoccluded compositing control is not a healthy nonuniform image: pressure_garden-baseline.png",
+				"Opaque compositing expectation: Unoccluded compositing control is not a healthy nonuniform image: pressure_garden-final.png"
+			]
+		},
+		{
+			"actual_status": "FAIL",
+			"captures_checked": 40,
+			"case": "unoccluded restoration mismatch",
+			"expected_pass": false,
+			"failures": [
+				"Opaque compositing expectation: Unoccluded baseline/final pixels do not match: pressure_garden"
+			]
+		},
+		{
+			"actual_status": "FAIL",
+			"captures_checked": 39,
+			"case": "missing expected unoccluded control",
+			"expected_pass": false,
+			"failures": [
+				"Opaque compositing expectation: Compositing capture directory is incomplete or contains undeclared images",
+				"Opaque compositing expectation: Expected compositing capture or manifest entry is missing: spectral_reefs-reverse-camera.png"
+			]
+		},
+		{
+			"actual_status": "FAIL",
+			"captures_checked": 40,
+			"case": "failed foreground relation",
+			"expected_pass": false,
+			"failures": [
+				"Opaque compositing expectation: Compositing scene did not complete its required state/depth checks: pressure_garden"
+			]
+		},
+		{
+			"actual_status": "FAIL",
+			"captures_checked": 40,
+			"case": "incomplete visibility relations",
+			"expected_pass": false,
+			"failures": [
+				"Opaque compositing expectation: Compositing visibility controls are incomplete: spectral_reefs"
+			]
+		},
+		{
+			"actual_status": "FAIL",
+			"captures_checked": 40,
+			"case": "wrong foreground dimensions",
+			"expected_pass": false,
+			"failures": [
+				"Opaque compositing expectation: Compositing capture dimensions or hashes disagree: pressure_garden-foreground-phenomena.png",
+				"Opaque compositing expectation: Compositing capture dimensions or hashes disagree: pressure_garden-foreground-control.png",
+				"Opaque compositing expectation: Opaque foreground is outside its expected fully opaque red range: pressure_garden-foreground-control.png",
+				"Opaque compositing expectation: Opaque foreground is outside its expected fully opaque red range: pressure_garden-foreground-phenomena.png"
+			]
+		},
+		{
+			"actual_status": "FAIL",
+			"captures_checked": 41,
+			"case": "same-name control outside exact witness path",
+			"expected_pass": false,
+			"failures": [
+				"Capture is black, empty or effectively uniform: pressure_garden-foreground-control.png"
+			]
+		},
+		{
+			"actual_status": "PASS",
+			"captures_checked": 40,
+			"case": "valid fixture recovers after adverse cases",
+			"expected_pass": true,
+			"failures": []
+		}
+	],
+	"checks": 31,
+	"failures": [],
+	"graphical_qualification": false,
+	"schema": "xenovection.capture-audit-contracts.v1",
+	"scope": "Production image audit with generated PNG and synthetic metadata controls; not a native rendering witness"
+}

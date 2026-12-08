@@ -1,0 +1,170 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS Authored initial disturbance is accepted
+PASS Authored initial stroke begins
+PASS Portable tape starts from deterministic authored initial conditions
+PASS Duplicate record requests do not destroy an active recording
+PASS Recorded source intervention changes living state
+PASS Recorded stroke starts
+PASS Recorded stroke extension retains its identity
+PASS Recording stops with final numerical digests
+PASS Tape counts ten real ticks and three accepted intervention samples
+PASS Recorded tape passes strict portable validation: 
+PASS Timeline saves to a caller-chosen path
+PASS Exported JSON reads and validates independently: 
+PASS JSON tier is normalized back to the live integer type
+PASS Loading a valid tape stores it without changing numerical state
+PASS A fresh runtime can replay an imported timeline
+PASS Fresh-runtime JSON round trip reproduces all three digests
+PASS Replay restores final authored identities, tier, isolation and closed pointer state
+PASS A completed imported take can replay again
+PASS Runtime authoring, reset, undo and domain settings cannot alter active replay
+PASS Import and recording refuse to replace an active replay
+PASS Cancellation returns promptly with a labelled partial state
+PASS Cancel preserves both the original tape and the actual partial result
+PASS A cancelled tape can restart from its recorded beginning
+PASS Cancellation does not corrupt later reconstruction
+PASS Atomic rejection of incompatible schema: xenovection.living-world-timeline.v1
+PASS Atomic rejection of incompatible model: unknown
+PASS Atomic rejection of incompatible engine: 0.0.0
+PASS Atomic rejection of incompatible recipe_hash: 0000000000000000000000000000000000000000000000000000000000000000
+PASS Atomic rejection of incompatible seed: 1
+PASS Atomic rejection of incompatible truncated: true
+PASS Atomic rejection of incompatible ticks: 11
+PASS Atomic rejection of incompatible ticks: 1.5
+PASS Unknown top-level fields cannot enter a portable tape
+PASS Final authored history must equal reconstructed event history
+PASS Malformed numerical digests are refused: []
+PASS Malformed numerical digests are refused: ["bad", "bad", "bad"]
+PASS Malformed numerical digests are refused: [1, 2, 3]
+PASS Malformed numerical digests are refused: ["xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx", "0000000000000000000000000000000000000000000000000000000000000000", "0000000000000000000000000000000000000000000000000000000000000000"]
+PASS Only known structured events can be imported: <null>
+PASS Only known structured events can be imported: 4
+PASS Only known structured events can be imported: []
+PASS Only known structured events can be imported: { "kind": "execute", "script": "res://main.gd" }
+PASS Nonfinite, out-of-range or wrongly typed macro is refused: nan
+PASS Nonfinite, out-of-range or wrongly typed macro is refused: inf
+PASS Nonfinite, out-of-range or wrongly typed macro is refused: -1.0
+PASS Nonfinite, out-of-range or wrongly typed macro is refused: 3.0
+PASS Nonfinite, out-of-range or wrongly typed macro is refused: 1.0
+PASS Nonfinite, out-of-range or wrongly typed macro is refused: true
+PASS Missing effective macro is refused before mutation
+PASS Invalid domain time deltas are refused: [0.1]
+PASS Invalid domain time deltas are refused: [-0.1, 0.0, 0.0]
+PASS Invalid domain time deltas are refused: [1.0, 0.0, 0.0]
+PASS Invalid domain time deltas are refused: [nan, 0.0, 0.0]
+PASS Invalid domain time deltas are refused: ["0.0", 0.0, 0.0]
+PASS A frozen domain cannot receive a positive delta
+PASS Partial enable maps are refused
+PASS Out-of-order authored identities are refused
+PASS Malformed stroke extension rejects atomically: [0.0, 0.0, 1.0]
+PASS Malformed stroke extension rejects atomically: [0.0, 7.0, 0.0]
+PASS Malformed stroke extension rejects atomically: ["x", 0, 0]
+PASS Malformed stroke extension rejects atomically: 3
+PASS Malformed stroke extension rejects atomically: {  }
+PASS Malformed stroke extension rejects atomically: <null>
+PASS Stroke extension cannot change tools silently
+PASS Over-budget event tapes are rejected before walking event data
+PASS Malformed, nonfinite or contradictory exact sidecar is rejected: 
+PASS Malformed, nonfinite or contradictory exact sidecar is rejected: xyz
+PASS Malformed, nonfinite or contradictory exact sidecar is rejected: -33333333333e33f000000000000f03f
+PASS Malformed, nonfinite or contradictory exact sidecar is rejected: 333333333333e33f000000000000f03f
+PASS Malformed, nonfinite or contradictory exact sidecar is rejected: 000000000000f87f000000000000f03f
+PASS Malformed, nonfinite or contradictory exact sidecar is rejected: 0000000000000000000000000000f03f
+PASS A well-formed altered expected digest is evaluated by real replay
+PASS Numerical disagreement is reported rather than labelled a match
+PASS The valid take remains loadable after an adverse replay result
+PASS The full event and stroke budgets fit the advertised file envelope
+PASS A maximum 20,000-event, 2,048-sample authored envelope validates without quadratic prefix copies: 
+PASS Initial atomic file save succeeds
+PASS Replacing a timeline preserves the previous exact file as a backup
+PASS Malformed JSON refuses without scene or tape mutation
+PASS File size is checked before JSON allocation
+PASS Missing file reports a read failure
+PASS Failed writes return a useful error
+PASS Three eligible living ticks prepare bounded audio blocks
+PASS Ineligible living time stops PCM and clears stale event baseline: global
+PASS Ineligible living time stops PCM and clears stale event baseline: clock_pause
+PASS Ineligible living time stops PCM and clears stale event baseline: clock_zero
+PASS Ineligible living time stops PCM and clears stale event baseline: clock_reverse
+PASS Ineligible living time stops PCM and clears stale event baseline: frozen
+PASS Ineligible living time stops PCM and clears stale event baseline: disabled
+PASS Ineligible living time stops PCM and clears stale event baseline: force
+PASS Eligible resume starts a fresh bounded audio queue
+PASS Field-only inherited scenes can record without ecological audio
+PASS Field-only tape validates absent living-domain digest and deltas
+PASS Inherited field-only scene reconstructs both present domains
+PASS Terminal controls validate with 0 prior ticks: vortex_lattice
+PASS Terminal tier, freeze, enable, isolation and tool state restore without a following tick: vortex_lattice
+PASS Terminal controls validate with 2 prior ticks: vortex_lattice
+PASS Terminal tier, freeze, enable, isolation and tool state restore without a following tick: vortex_lattice
+PASS Terminal controls validate with 0 prior ticks: estuary_succession
+PASS Terminal tier, freeze, enable, isolation and tool state restore without a following tick: estuary_succession
+PASS Terminal controls validate with 2 prior ticks: estuary_succession
+PASS Terminal tier, freeze, enable, isolation and tool state restore without a following tick: estuary_succession
+PASS Terminal controls validate with 0 prior ticks: colony_front
+PASS Terminal tier, freeze, enable, isolation and tool state restore without a following tick: colony_front
+PASS Terminal controls validate with 2 prior ticks: colony_front
+PASS Terminal tier, freeze, enable, isolation and tool state restore without a following tick: colony_front
+PASS All random binary64 inputs survive an actual file round trip: vortex_lattice
+PASS Random clocks, macros and intervention strength reconstruct exact continuation state: vortex_lattice
+PASS Equal future input continues identically after file replay: vortex_lattice
+PASS All random binary64 inputs survive an actual file round trip: atmospheric_river
+PASS Random clocks, macros and intervention strength reconstruct exact continuation state: atmospheric_river
+PASS Equal future input continues identically after file replay: atmospheric_river
+PASS All random binary64 inputs survive an actual file round trip: pressure_garden
+PASS Random clocks, macros and intervention strength reconstruct exact continuation state: pressure_garden
+PASS Equal future input continues identically after file replay: pressure_garden
+PASS All random binary64 inputs survive an actual file round trip: dendritic_tide
+PASS Random clocks, macros and intervention strength reconstruct exact continuation state: dendritic_tide
+PASS Equal future input continues identically after file replay: dendritic_tide
+PASS All random binary64 inputs survive an actual file round trip: glass_mycelium
+PASS Random clocks, macros and intervention strength reconstruct exact continuation state: glass_mycelium
+PASS Equal future input continues identically after file replay: glass_mycelium
+PASS All random binary64 inputs survive an actual file round trip: signal_prairie
+PASS Random clocks, macros and intervention strength reconstruct exact continuation state: signal_prairie
+PASS Equal future input continues identically after file replay: signal_prairie
+PASS All random binary64 inputs survive an actual file round trip: colony_front
+PASS Random clocks, macros and intervention strength reconstruct exact continuation state: colony_front
+PASS Equal future input continues identically after file replay: colony_front
+PASS All random binary64 inputs survive an actual file round trip: spectral_reef
+PASS Random clocks, macros and intervention strength reconstruct exact continuation state: spectral_reef
+PASS Equal future input continues identically after file replay: spectral_reef
+PASS All random binary64 inputs survive an actual file round trip: optical_bloom
+PASS Random clocks, macros and intervention strength reconstruct exact continuation state: optical_bloom
+PASS Equal future input continues identically after file replay: optical_bloom
+PASS All random binary64 inputs survive an actual file round trip: fog_skeleton
+PASS Random clocks, macros and intervention strength reconstruct exact continuation state: fog_skeleton
+PASS Equal future input continues identically after file replay: fog_skeleton
+PASS All random binary64 inputs survive an actual file round trip: defect_loom
+PASS Random clocks, macros and intervention strength reconstruct exact continuation state: defect_loom
+PASS Equal future input continues identically after file replay: defect_loom
+PASS All random binary64 inputs survive an actual file round trip: luminous_estuary
+PASS Random clocks, macros and intervention strength reconstruct exact continuation state: luminous_estuary
+PASS Equal future input continues identically after file replay: luminous_estuary
+PASS All random binary64 inputs survive an actual file round trip: estuary_succession
+PASS Random clocks, macros and intervention strength reconstruct exact continuation state: estuary_succession
+PASS Equal future input continues identically after file replay: estuary_succession
+PASS All random binary64 inputs survive an actual file round trip: membrane_cathedral
+PASS Random clocks, macros and intervention strength reconstruct exact continuation state: membrane_cathedral
+PASS Equal future input continues identically after file replay: membrane_cathedral
+PASS All random binary64 inputs survive an actual file round trip: spectral_reefs
+PASS Random clocks, macros and intervention strength reconstruct exact continuation state: spectral_reefs
+PASS Equal future input continues identically after file replay: spectral_reefs
+PASS All random binary64 inputs survive an actual file round trip: dormant_basin
+PASS Random clocks, macros and intervention strength reconstruct exact continuation state: dormant_basin
+PASS Equal future input continues identically after file replay: dormant_basin
+PASS All random binary64 inputs survive an actual file round trip: vortex_orchard
+PASS Random clocks, macros and intervention strength reconstruct exact continuation state: vortex_orchard
+PASS Equal future input continues identically after file replay: vortex_orchard
+PASS All random binary64 inputs survive an actual file round trip: breathing_expanse
+PASS Random clocks, macros and intervention strength reconstruct exact continuation state: breathing_expanse
+PASS Equal future input continues identically after file replay: breathing_expanse
+PASS All random binary64 inputs survive an actual file round trip: lantern_marsh
+PASS Random clocks, macros and intervention strength reconstruct exact continuation state: lantern_marsh
+PASS Equal future input continues identically after file replay: lantern_marsh
+PASS All random binary64 inputs survive an actual file round trip: scar_archipelago
+PASS Random clocks, macros and intervention strength reconstruct exact continuation state: scar_archipelago
+PASS Equal future input continues identically after file replay: scar_archipelago
+PASS Independent decimal-only control reproduces the engine's binary64 JSON loss
+PHENOMENA_TIMELINE_RESULT {"checks":167,"failures":[],"passed":167,"receipts":[{"case":"portable-roundtrip","digests":["ace0a5cdbbd53762b28c77d88dcefd0bf4fe86f190424db2036cf22744ea17c2","e2f9c2c74ec3d9841ccb9a0f41b8fd925549f957ed6627c8d3c4e9f313d59029","8b90293deb34e553b644cd208e969f54fc72af8b4867b2f1ce7b844b1a828262"],"events":13,"file_bytes":9012,"replay_batches":5,"ticks":10},{"bytes":11851902,"case":"maximum-format-only","events":20000,"scope":"Validation cost witness; synthetic final digest is not executed or claimed as matching.","stroke_samples":2048,"validation_usec":1234603},{"case":"all-scenes-binary64-file-roundtrip","decimal_only_mismatches":559,"exact_sidecar_mismatches":0,"scalars":4000,"scenes":[{"batches":5,"id":"vortex_lattice","result":"match","scalars":200},{"batches":5,"id":"atmospheric_river","result":"match","scalars":200},{"batches":12,"id":"pressure_garden","result":"match","scalars":200},{"batches":11,"id":"dendritic_tide","result":"match","scalars":200},{"batches":9,"id":"glass_mycelium","result":"match","scalars":200},{"batches":8,"id":"signal_prairie","result":"match","scalars":200},{"batches":9,"id":"colony_front","result":"match","scalars":200},{"batches":9,"id":"spectral_reef","result":"match","scalars":200},{"batches":7,"id":"optical_bloom","result":"match","scalars":200},{"batches":5,"id":"fog_skeleton","result":"match","scalars":200},{"batches":5,"id":"defect_loom","result":"match","scalars":200},{"batches":10,"id":"luminous_estuary","result":"match","scalars":200},{"batches":9,"id":"estuary_succession","result":"match","scalars":200},{"batches":9,"id":"membrane_cathedral","result":"match","scalars":200},{"batches":9,"id":"spectral_reefs","result":"match","scalars":200},{"batches":7,"id":"dormant_basin","result":"match","scalars":200},{"batches":10,"id":"vortex_orchard","result":"match","scalars":200},{"batches":11,"id":"breathing_expanse","result":"match","scalars":200},{"batches":11,"id":"lantern_marsh","result":"match","scalars":200},{"batches":8,"id":"scar_archipelago","result":"match","scalars":200}]}],"scope":"Actual Godot JSON/file validation, independent runtime numerical reconstruction and audio lifecycle. Device playback and cross-engine identity are not claimed."}

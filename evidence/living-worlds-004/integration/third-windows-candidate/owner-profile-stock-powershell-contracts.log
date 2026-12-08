@@ -1,0 +1,160 @@
+PASS This-PC retains its workload count
+Profiling hybrid
+Observed image 1920x1080 in window 1920x1080; 3D scale 1; VSync Disabled; contract fixture
+Retain this run, including partial receipts and logs: D:\a\Xenovection\Xenovection\build\windows-evidence\owner-profile-contracts\package with spaces\owner-performance\run-20261208T042614915Z-e178d049
+PASS This-PC accepts complete checked receipts for each job
+PASS Ecosystem retains its workload count
+Profiling ecosystem
+Observed image 1920x1080 in window 1920x1080; 3D scale 1; VSync Disabled; contract fixture
+Retain this run, including partial receipts and logs: D:\a\Xenovection\Xenovection\build\windows-evidence\owner-profile-contracts\package with spaces\owner-ecosystem\run-20261208T042615165Z-18746f33
+PASS Ecosystem accepts complete checked receipts for each job
+PASS Integrated retains its workload count
+Profiling matter-orchestra
+Observed image 1920x1080 in window 1920x1080; 3D scale 1; VSync Disabled; contract fixture
+Retain this run, including partial receipts and logs: D:\a\Xenovection\Xenovection\build\windows-evidence\owner-profile-contracts\package with spaces\owner-integrated\run-20261208T042615193Z-f8addc9c
+PASS Integrated accepts complete checked receipts for each job
+PASS Phenomena retains its workload count
+Profiling luminous_estuary-tier1
+Observed image 1920x1080 in window 1920x1080; 3D scale 1; VSync Disabled; contract fixture
+Profiling fog_skeleton-tier0
+Observed image 1920x1080 in window 1920x1080; 3D scale 1; VSync Disabled; contract fixture
+Profiling fog_skeleton-tier1
+Observed image 1920x1080 in window 1920x1080; 3D scale 1; VSync Disabled; contract fixture
+Profiling fog_skeleton-tier2
+Observed image 1920x1080 in window 1920x1080; 3D scale 1; VSync Disabled; contract fixture
+Retain this run, including partial receipts and logs: D:\a\Xenovection\Xenovection\build\windows-evidence\owner-profile-contracts\package with spaces\owner-phenomena\run-20261208T042615215Z-1172f3ab
+PASS Phenomena accepts complete checked receipts for each job
+PASS Volumes retains its workload count
+Profiling disabled
+Observed image 1920x1080 in window 1920x1080; 3D scale 1; VSync Disabled; contract fixture
+Profiling fixed16
+Observed image 1920x1080 in window 1920x1080; 3D scale 1; VSync Disabled; contract fixture
+Profiling fixed28
+Observed image 1920x1080 in window 1920x1080; 3D scale 1; VSync Disabled; contract fixture
+Profiling fixed40
+Observed image 1920x1080 in window 1920x1080; 3D scale 1; VSync Disabled; contract fixture
+Profiling adaptive28
+Observed image 1920x1080 in window 1920x1080; 3D scale 1; VSync Disabled; contract fixture
+Retain this run, including partial receipts and logs: D:\a\Xenovection\Xenovection\build\windows-evidence\owner-profile-contracts\package with spaces\owner-volume-comparison\run-20261208T042615286Z-39dc234a
+PASS Volumes accepts complete checked receipts for each job
+PASS The five original volume variants retain their order and budgets
+PASS Frozen volume field tier, prewarm ticks, clean view and sample lengths are unchanged
+PASS Ecology retains its wall-clock preset and 600-frame request
+Profiling hybrid
+Observed image 1920x1080 in window 1920x1080; 3D scale 1; VSync Disabled; contract fixture
+Retain this run, including partial receipts and logs: D:\a\Xenovection\Xenovection\build\windows-evidence\owner-profile-contracts\package with spaces\owner-performance\run-20261208T042615432Z-42a31f49
+Profiling hybrid
+Profiling failed: The process produced no receipt in this run directory
+Retain this run, including partial receipts and logs: D:\a\Xenovection\Xenovection\build\windows-evidence\owner-profile-contracts\package with spaces\owner-performance\run-20261208T042615458Z-b1f4ea37
+PASS A new run cannot accept a valid receipt left by the preceding run
+PASS A failed rerun preserves the earlier receipt bytes
+PASS Missing output leaves an explicit failed status receipt
+Profiling hybrid
+Profiling failed: Process failed (exit 7, timeout=False, engine_error=False)
+Retain this run, including partial receipts and logs: D:\a\Xenovection\Xenovection\build\windows-evidence\owner-profile-contracts\package with spaces\owner-performance\run-20261208T042615581Z-36267fc1
+PASS Incomplete or invalid owner run fails honestly: nonzero
+Profiling hybrid
+Profiling failed: Process failed (exit 0, timeout=True, engine_error=False)
+Retain this run, including partial receipts and logs: D:\a\Xenovection\Xenovection\build\windows-evidence\owner-profile-contracts\package with spaces\owner-performance\run-20261208T042615654Z-d4f016a0
+PASS Incomplete or invalid owner run fails honestly: timeout
+Profiling hybrid
+Profiling failed: Process failed (exit 0, timeout=False, engine_error=True)
+Retain this run, including partial receipts and logs: D:\a\Xenovection\Xenovection\build\windows-evidence\owner-profile-contracts\package with spaces\owner-performance\run-20261208T042615666Z-2f9fdb02
+PASS Incomplete or invalid owner run fails honestly: engine-error
+Profiling hybrid
+Profiling failed: Invalid object passed in, ':' or '}' expected. (6): {not complete
+Retain this run, including partial receipts and logs: D:\a\Xenovection\Xenovection\build\windows-evidence\owner-profile-contracts\package with spaces\owner-performance\run-20261208T042615678Z-68a81c34
+PASS Incomplete or invalid owner run fails honestly: malformed
+Profiling hybrid
+Profiling failed: The process produced no engine log in this run
+Retain this run, including partial receipts and logs: D:\a\Xenovection\Xenovection\build\windows-evidence\owner-profile-contracts\package with spaces\owner-performance\run-20261208T042615759Z-8ba61aae
+PASS Incomplete or invalid owner run fails honestly: missing-log
+Profiling hybrid
+Profiling failed: Receipt source/tree identity differs from BUILD.json
+Retain this run, including partial receipts and logs: D:\a\Xenovection\Xenovection\build\windows-evidence\owner-profile-contracts\package with spaces\owner-performance\run-20261208T042615771Z-603dc335
+PASS Incomplete or invalid owner run fails honestly: wrong-build
+Profiling hybrid
+Profiling failed: The receipt does not contain the expected 600 measured frames
+Retain this run, including partial receipts and logs: D:\a\Xenovection\Xenovection\build\windows-evidence\owner-profile-contracts\package with spaces\owner-performance\run-20261208T042615785Z-15985df2
+PASS Incomplete or invalid owner run fails honestly: short
+Profiling hybrid
+Profiling failed: The receipt does not describe a native Vulkan Forward+ device
+Retain this run, including partial receipts and logs: D:\a\Xenovection\Xenovection\build\windows-evidence\owner-profile-contracts\package with spaces\owner-performance\run-20261208T042615799Z-5ead60ed
+PASS Incomplete or invalid owner run fails honestly: headless
+Profiling hybrid
+Profiling failed: The receipt does not describe a native Vulkan Forward+ device
+Retain this run, including partial receipts and logs: D:\a\Xenovection\Xenovection\build\windows-evidence\owner-profile-contracts\package with spaces\owner-performance\run-20261208T042615813Z-527bd6f2
+PASS Incomplete or invalid owner run fails honestly: fallback
+Profiling hybrid
+Profiling failed: The receipt lacks directly observed output, render scale or effective VSync
+Retain this run, including partial receipts and logs: D:\a\Xenovection\Xenovection\build\windows-evidence\owner-profile-contracts\package with spaces\owner-performance\run-20261208T042615827Z-22b0fbb8
+PASS Incomplete or invalid owner run fails honestly: no-readback
+Profiling hybrid
+Profiling failed: Presentation conditions changed within or after the measured frame window
+Retain this run, including partial receipts and logs: D:\a\Xenovection\Xenovection\build\windows-evidence\owner-profile-contracts\package with spaces\owner-performance\run-20261208T042615839Z-c80a0483
+PASS Incomplete or invalid owner run fails honestly: mixed
+Profiling hybrid
+Profiling failed: Presentation conditions changed within or after the measured frame window
+Retain this run, including partial receipts and logs: D:\a\Xenovection\Xenovection\build\windows-evidence\owner-profile-contracts\package with spaces\owner-performance\run-20261208T042615853Z-73aa9d4e
+PASS Incomplete or invalid owner run fails honestly: late-change
+Profiling disabled
+Profiling failed: Preset or immutable source check differs from the requested workload
+Retain this run, including partial receipts and logs: D:\a\Xenovection\Xenovection\build\windows-evidence\owner-profile-contracts\package with spaces\owner-volume-comparison\run-20261208T042615866Z-9f69cf45
+PASS A mismatched volume job stops the comparison and retains partial evidence: wrong-preset
+Profiling disabled
+Profiling failed: The phenomena field tier differs from the requested workload
+Retain this run, including partial receipts and logs: D:\a\Xenovection\Xenovection\build\windows-evidence\owner-profile-contracts\package with spaces\owner-volume-comparison\run-20261208T042615882Z-556e6d87
+PASS A mismatched volume job stops the comparison and retains partial evidence: wrong-tier
+Profiling disabled
+Profiling failed: The frozen volume workload or active optical variant differs from the request
+Retain this run, including partial receipts and logs: D:\a\Xenovection\Xenovection\build\windows-evidence\owner-profile-contracts\package with spaces\owner-volume-comparison\run-20261208T042615898Z-b2f2035f
+PASS A mismatched volume job stops the comparison and retains partial evidence: wrong-volume
+Profiling disabled
+Observed image 1920x1080 in window 1920x1080; 3D scale 1; VSync Disabled; contract fixture
+Profiling fixed16
+Profiling failed: Frozen field, optical history or camera state changed between volume variants
+Retain this run, including partial receipts and logs: D:\a\Xenovection\Xenovection\build\windows-evidence\owner-profile-contracts\package with spaces\owner-volume-comparison\run-20261208T042615913Z-85e1ad33
+PASS A mismatched volume job stops the comparison and retains partial evidence: state-drift
+Profiling disabled
+Observed image 1920x1080 in window 1920x1080; 3D scale 1; VSync Disabled; contract fixture
+Profiling fixed16
+Profiling failed: Actual device, output dimensions, VSync, render scale or antialiasing changed between jobs; receipts are not a matched comparison
+Retain this run, including partial receipts and logs: D:\a\Xenovection\Xenovection\build\windows-evidence\owner-profile-contracts\package with spaces\owner-volume-comparison\run-20261208T042615945Z-afc3d6cb
+PASS A mismatched volume job stops the comparison and retains partial evidence: size-drift
+Profiling disabled
+Observed image 1920x1080 in window 1920x1080; 3D scale 1; VSync Disabled; contract fixture
+Profiling fixed16
+Profiling failed: Actual device, output dimensions, VSync, render scale or antialiasing changed between jobs; receipts are not a matched comparison
+Retain this run, including partial receipts and logs: D:\a\Xenovection\Xenovection\build\windows-evidence\owner-profile-contracts\package with spaces\owner-volume-comparison\run-20261208T042615981Z-28ce3dc2
+PASS A mismatched volume job stops the comparison and retains partial evidence: scale-drift
+Profiling disabled
+Observed image 1920x1080 in window 1920x1080; 3D scale 1; VSync Disabled; contract fixture
+Profiling fixed16
+Profiling failed: Actual device, output dimensions, VSync, render scale or antialiasing changed between jobs; receipts are not a matched comparison
+Retain this run, including partial receipts and logs: D:\a\Xenovection\Xenovection\build\windows-evidence\owner-profile-contracts\package with spaces\owner-volume-comparison\run-20261208T042616024Z-1ca4e187
+PASS A mismatched volume job stops the comparison and retains partial evidence: vsync-drift
+Profiling ecosystem
+Profiling failed: The ecology receipt describes a different workload
+Retain this run, including partial receipts and logs: D:\a\Xenovection\Xenovection\build\windows-evidence\owner-profile-contracts\package with spaces\owner-ecosystem\run-20261208T042616060Z-22963f69
+PASS Ecology validates its own receipt schema and selected preset
+Profiling disabled
+Observed image 1600x900 in window 1600x900; 3D scale 1; VSync Enabled; contract fixture
+Profiling fixed16
+Observed image 1600x900 in window 1600x900; 3D scale 1; VSync Enabled; contract fixture
+Profiling fixed28
+Observed image 1600x900 in window 1600x900; 3D scale 1; VSync Enabled; contract fixture
+Profiling fixed40
+Observed image 1600x900 in window 1600x900; 3D scale 1; VSync Enabled; contract fixture
+Profiling adaptive28
+Observed image 1600x900 in window 1600x900; 3D scale 1; VSync Enabled; contract fixture
+Retain this run, including partial receipts and logs: D:\a\Xenovection\Xenovection\build\windows-evidence\owner-profile-contracts\package with spaces\owner-volume-comparison\run-20261208T042616080Z-d270005f
+PASS Consistent driver/display fallback is reported as observed, never mislabeled as requested settings
+PASS A real successful child is observed as successful
+PASS Process arguments preserve spaces, quotes, ampersands and a trailing backslash
+PASS Actual stdout and stderr are retained separately
+PASS A nonzero child exit survives the process wrapper
+PASS Engine errors fail even when the child exits zero
+PASS A timed-out child is terminated and explicitly marked
+PASS Separate engine logs participate in failure detection
+OWNER_PROFILE_CONTRACTS {"schema":"xenovection.owner-profile-contracts.v1","checks":44,"failures":[],"powershell":"5.1.26100.33822","platform":"Microsoft Windows NT 10.0.26100.0","scope":"Runner failure/freshness/condition contracts with synthetic measurement fixtures and real child process I/O; no GPU throughput claim"}
+

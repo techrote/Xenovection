@@ -1,0 +1,69 @@
+{
+  "engine": "4.7.2.stable.official.ed1daf0bf",
+  "source_commit": "15d94ea27c327e487cf3dcfe54d95c41d790e25a",
+  "scope": "Independent read-only integration review. The source tree had only unrelated packaging/documentation changes. Not a throughput, GPU, device-playback or final cumulative qualification claim.",
+  "command": "godot --headless --path app --script ../evidence/living-worlds-004/simulation/integrated_state_review.gd",
+  "script_sha256": "b36d920a991cb4aa2e8468ce1d661eb59579cbdcb99993492a37739e04e45d52",
+  "log_sha256": "1e3cbf35d9325a1eeb60569b12d183046b0c9172810b34a2cf58f2e2269ddf6f",
+  "review": {
+    "checks": 218,
+    "failures": [],
+    "scope": "Read-only integration review; interleaved ownership/invalidation, numerical/audio independence, replay enable/freeze/isolation/cancel/resume. No performance or device-playback claims.",
+    "source_head": "15d94ea27c327e487cf3dcfe54d95c41d790e25a"
+  },
+  "recycling": {
+    "checks": 203,
+    "failures": [],
+    "ledger": {
+      "deposit_decay": 147.130360584706,
+      "flux_steps": 0,
+      "max_resource_error": 0.0,
+      "max_signal_error": 0.0,
+      "recycle_accepted": 51.5037324982768,
+      "recycle_potential": 102.991252409297,
+      "recycle_rejected": 51.4876103666677,
+      "recycle_roundoff": 9.04556436656044e-05,
+      "recycle_roundoff_abs": 0.000202454633829094,
+      "resource_error_abs": 0.0,
+      "resource_moved": 0.0,
+      "season": 0.0,
+      "signal_error_abs": 0.0,
+      "signal_moved": 0.0
+    },
+    "receipts": [
+      {
+        "actual_resource_delta": 1.28759331245692,
+        "reported_accepted_delta": 1.28759331245692,
+        "trial": 0
+      },
+      {
+        "actual_resource_delta": 1.28759331245692,
+        "reported_accepted_delta": 1.28759331245692,
+        "trial": 1
+      },
+      {
+        "actual_resource_delta": 1.28759331245692,
+        "reported_accepted_delta": 1.28759331245692,
+        "trial": 2
+      },
+      {
+        "actual_resource_delta": 1.28759331245692,
+        "reported_accepted_delta": 1.28759331245692,
+        "trial": 3
+      }
+    ],
+    "schema": "xenovection.recycling-accounting.v1"
+  },
+  "findings": [
+    "No cross-instance source-cache or transport scratch sharing was found; independent instances matched untouched donors or fresh stateless transport exactly.",
+    "No invalidation defect was found for nested edits, source removal/replacement/reordering, caller-owned candidate mutation, supply changes, resets or rejected reset.",
+    "Audio-enabled versus silent execution and isolated versus visible living publication retained identical causal state.",
+    "Replay remained silent, retained its original tape after cancellation, and reconstructed the exact recorded enable/freeze/intervention history.",
+    "Cancellation preserves the partial enable/freeze state. An ordinary step remains silent while living is disabled or frozen; explicit unfreeze/enable resumes a fresh PCM queue.",
+    "The existing recycling inventory suite passed 203 checks with explicit signed and absolute Float32 writeback accounting."
+  ],
+  "limitations": [
+    "Headless audio assertions inspect PCM ownership and counters, not an audio device.",
+    "Replay batching can vary the number of loop assertions; the recorded check count describes this execution."
+  ]
+}

@@ -1,0 +1,128 @@
+{
+  "schema": "xenovection.third-candidate-artifact-review.v1",
+  "reviewed_at_utc": "2026-12-08T04:30:30.917287+00:00",
+  "status": "FAIL",
+  "source_sha": "d8d3121ee43718cf8e37bf9fae913415b863872e",
+  "tree_sha": "4838a2557ed74f1719a860c7e3a3d2ba7b2176ed",
+  "local_byte_reference_commit": "d8d3121ee43718cf8e37bf9fae913415b863872e",
+  "checks": 201,
+  "passed": 192,
+  "failures": [
+    {
+      "passed": false,
+      "description": "Windows campaign identifies the exact requested source"
+    },
+    {
+      "passed": false,
+      "description": "Completed campaign identifies the exact requested tree"
+    },
+    {
+      "passed": false,
+      "description": "Whole Windows campaign actually passed; historical failures are never relabelled"
+    },
+    {
+      "passed": false,
+      "description": "Retained stage log agrees with success: graphical-capture-health"
+    },
+    {
+      "passed": false,
+      "description": "All required numerical/save/new-environment stages actually ran",
+      "missing": [
+        "extracted-authored-save-contracts",
+        "extracted-graphical-help_screenshot",
+        "extracted-owner-this-pc-profile",
+        "extracted-test_screenshot_write",
+        "owner-powershell-environment-contracts",
+        "owner-profile-launcher-contracts",
+        "owner-profile-stock-powershell-contracts",
+        "screenshot-write-contracts",
+        "source-authored-save-contracts"
+      ]
+    },
+    {
+      "passed": false,
+      "description": "Archive custody could not complete",
+      "error": "Missing evaluator files: Profile-Owner.ps1"
+    },
+    {
+      "passed": false,
+      "description": "source authored-save receipts could not complete",
+      "error": "[Errno 2] No such file or directory: '/workspace/scratch/2db1e5637e44/Xenovection/build/living-worlds-004/first-candidate-unpacked/windows-evidence/source-authored-save-contracts/authored-save-limits.json'"
+    },
+    {
+      "passed": false,
+      "description": "extracted authored-save receipts could not complete",
+      "error": "[Errno 2] No such file or directory: '/workspace/scratch/2db1e5637e44/Xenovection/build/living-worlds-004/first-candidate-unpacked/windows-evidence/extracted-authored-save-contracts/authored-save-limits.json'"
+    },
+    {
+      "passed": false,
+      "description": "Owner and screenshot receipts could not complete",
+      "error": "[Errno 2] No such file or directory: '/workspace/scratch/2db1e5637e44/Xenovection/build/living-worlds-004/first-candidate-unpacked/windows-evidence/owner-powershell-environment/powershell-environment-contracts.json'"
+    }
+  ],
+  "observations": {
+    "campaign": {
+      "reported_status": "FAIL",
+      "stages": 177,
+      "passing_stages": 176,
+      "failed_stages": [
+        "graphical-capture-health"
+      ],
+      "failure": "graphical-capture-health failed (exit 1; timeout=False; engine_error=False). See D:\\a\\Xenovection\\Xenovection\\build\\windows-evidence\\graphical-capture-health.log",
+      "scope": "Native Windows executable, Vulkan Forward+ with pinned Mesa software rendering"
+    },
+    "downloaded_evaluator_archive": {
+      "name": "Xenovection-LIVING-WORLDS-RENAISSANCE-004-Windows-fffcda35b549.zip",
+      "bytes": 39523376,
+      "sha256": "dd229644fbdff797afd61201dd7a102582e738060b9822c91909b92698439f1c"
+    },
+    "numerical": {
+      "binary64_values": 11568,
+      "expected_binary_sha256": "5cbc5684277b613767ca84a7214428a913aab5cdc8969f061591fb6835104629",
+      "fixed_fixture_sha256": "71e2f03fde847bf8fde75e47d4a590f536ae342a7f74169913b7f921b431d9c7",
+      "comparisons": {
+        "source": {
+          "comparison": "MATCH",
+          "actual_digests": [
+            "f7b8777f81f8fe6f222cc1b9a5d8025c906d086b3eada6dc49faa1da0bb89fe0",
+            "5c824485ed7119781f3d724b21fe38c949b4705c17435f4ecb7522ba9a47ddb0",
+            "f6b805d089f2cc871da87a660b0c298f5f965531f0a8f1fff6e37b67b00f7972"
+          ],
+          "expected_digests": [
+            "f7b8777f81f8fe6f222cc1b9a5d8025c906d086b3eada6dc49faa1da0bb89fe0",
+            "5c824485ed7119781f3d724b21fe38c949b4705c17435f4ecb7522ba9a47ddb0",
+            "f6b805d089f2cc871da87a660b0c298f5f965531f0a8f1fff6e37b67b00f7972"
+          ],
+          "equal_domains": [
+            true,
+            true,
+            true
+          ]
+        },
+        "extracted": {
+          "comparison": "MATCH",
+          "actual_digests": [
+            "f7b8777f81f8fe6f222cc1b9a5d8025c906d086b3eada6dc49faa1da0bb89fe0",
+            "5c824485ed7119781f3d724b21fe38c949b4705c17435f4ecb7522ba9a47ddb0",
+            "f6b805d089f2cc871da87a660b0c298f5f965531f0a8f1fff6e37b67b00f7972"
+          ],
+          "expected_digests": [
+            "f7b8777f81f8fe6f222cc1b9a5d8025c906d086b3eada6dc49faa1da0bb89fe0",
+            "5c824485ed7119781f3d724b21fe38c949b4705c17435f4ecb7522ba9a47ddb0",
+            "f6b805d089f2cc871da87a660b0c298f5f965531f0a8f1fff6e37b67b00f7972"
+          ],
+          "equal_domains": [
+            true,
+            true,
+            true
+          ]
+        }
+      },
+      "scope": "Cross-platform MATCH is observed separately from compatibility; a genuine MISMATCH is not hidden or promoted to MATCH."
+    }
+  },
+  "executed_payload": false,
+  "physical_owner_acceptance": false,
+  "scope": "Read-only inspection of actual downloaded bytes and recorded execution. The candidate archive verifier runs from trusted local source; no packaged code or simulation is run. Recorded Windows results do not imply physical owner hardware/audio acceptance.",
+  "negative_control": "The real first failed Windows artifact is intentionally presented as the third source. Rejection is expected; this is not a result for the still-running third campaign."
+}

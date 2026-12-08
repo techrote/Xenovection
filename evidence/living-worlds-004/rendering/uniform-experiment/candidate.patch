@@ -1,0 +1,44 @@
+diff --git a/app/phenomena/field_common.gdshaderinc b/app/phenomena/field_common.gdshaderinc
+index 61dddac..49603ca 100644
+--- a/app/phenomena/field_common.gdshaderinc
++++ b/app/phenomena/field_common.gdshaderinc
+@@ -20,19 +20,17 @@ uniform vec4 field_tint : source_color = vec4(0.28,0.82,0.91,1.0);
+ uniform int source_count = 0;
+ uniform vec4 sources[8];
+ uniform float source_ages[8];
++uniform vec3 vortex_centers[4];
++uniform vec2 pressure_centers[3];
+ 
+ vec3 vortex_center(int i) {
+-	float angle = float(i) * PI * 0.5 + field_time * 0.13 + seed_phase * 0.12;
+-	float separation = 2.15 + 1.05 * sin(field_time * 0.19 + seed_phase);
+-	return vec3(cos(angle) * separation, sin(angle) * separation * 0.69,
+-		0.65 * sin(angle * 2.0 + field_time * 0.11));
++	return vortex_centers[i];
+ }
+ 
+ float pressure_at(vec3 p) {
+ 	float pressure = 0.0;
+ 	for (int i=0; i<3; i++) {
+-		float a = float(i) * TAU / 3.0 + field_time * (0.13 + float(i) * 0.025) + seed_phase;
+-		vec2 center = vec2(cos(a) * 3.3, sin(a) * 2.1);
++		vec2 center = pressure_centers[i];
+ 		float radius = length(p.xy-center);
+ 		pressure += cos(radius * (1.15 + tension*1.8) - field_time*0.62 + float(i)) * exp(-radius*0.2)*0.43;
+ 	}
+diff --git a/app/phenomena/field_dynamics.gd b/app/phenomena/field_dynamics.gd
+index d9e3b60..3b47b4b 100644
+--- a/app/phenomena/field_dynamics.gd
++++ b/app/phenomena/field_dynamics.gd
+@@ -172,6 +172,11 @@ func advance(delta: float, values: Dictionary = {}) -> void:
+ 			impulses.pop_front()
+ 	_send("field_time", elapsed)
+ 	_send("transport_time", transport_time)
++	_refresh_sample_cache()
++	# These are shared by every vertex as well as every numerical grid sample.
++	# Upload bounded snapshots so the uniform cache cannot alias mutable arrays.
++	_send("vortex_centers", _vortex_centers.duplicate())
++	_send("pressure_centers", _pressure_centers.duplicate())
+ 	for name in DEFAULTS: _send(name, parameters[name])
+ 	_sync_impulses()
+ 	advance_usec = Time.get_ticks_usec() - begin

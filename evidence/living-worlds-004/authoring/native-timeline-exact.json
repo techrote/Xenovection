@@ -1,0 +1,22 @@
+{
+	"checks": 30,
+	"device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+	"failures": [],
+	"input_events": 64,
+	"passed": 30,
+	"platform": "Linux",
+	"renderer": "forward_plus",
+	"scope": "Native pointer controls and keyboard file entry with explicit dialog-field focus; software Vulkan, no physical owner acceptance.",
+	"source_revision": "sha256:745d47fa3ebd6a91ce1c9bd11181688ce4237199bbbce11e2e330dc76d78947c",
+	"status": "PASS",
+	"suite": "graphical-timeline-authoring",
+	"timeline": {
+		"cursor": 247,
+		"error": "",
+		"events": 247,
+		"path": "/tmp/xeno-authoring-gui-timeline-exact-10-timeline.json",
+		"recorded_ticks": 246,
+		"state": "match",
+		"ticks": 246
+	}
+}

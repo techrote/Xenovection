@@ -1,0 +1,59 @@
+extends SceneTree
+const Main = preload("res://main.gd")
+var folder := "/tmp/xeno-terrain-feather"
+func _initialize() -> void:
+	_run.call_deferred()
+func _capture(name: String) -> void:
+	for i in range(5):
+		await process_frame
+		await RenderingServer.frame_post_draw
+	root.get_texture().get_image().save_png(folder.path_join(name + ".png"))
+func _run() -> void:
+	DirAccess.make_dir_recursive_absolute(folder)
+	root.size = Vector2i(1280, 800)
+	root.content_scale_size = Vector2i(1280, 800)
+	var app := Main.new()
+	root.add_child(app)
+	app.set_process(false)
+	var sources := {}
+	for path in ["res://main.gd", "res://phenomena/runtime.gd", "res://phenomena/living_landscape.gd", "res://phenomena/living_membrane.gdshader", "res://phenomena/scenes.gd", "res://phenomena/field_dynamics.gd", "res://phenomena/field_common.gdshaderinc"]:
+		sources[path] = FileAccess.get_sha256(path)
+	var report: Array = []
+	for name in ["estuary_succession", "spectral_reefs", "breathing_expanse", "scar_archipelago"]:
+		for i in range(app.presets.size()):
+			if app.presets[i].id == "phenomena_" + name:
+				app.apply_preset(i)
+				break
+		app.bus.paused = false
+		for i in range(2700): app._process(1.0 / 30.0)
+		app.bus.paused = true
+		app.ui.clean_view = true
+		app.ui.root.hide()
+		app._frame_canvas()
+		app._process(0.0)
+		var living = app.phenomena.living
+		var numerical: String = living.state_digest()
+		var authored: Dictionary = living.authored_snapshot()
+		living._film_material.set_shader_parameter("terrain_edge_feather", 0.0)
+		await _capture(name + "-before")
+		living._terrain.hide()
+		await _capture(name + "-without-terrain")
+		living._terrain.show()
+		living._film_material.set_shader_parameter("terrain_edge_feather", 0.035)
+		await _capture(name + "-feather")
+		living._film_material.set_shader_parameter("terrain_edge_feather", 0.0)
+		await _capture(name + "-returned")
+		if name == "spectral_reefs":
+			living.set_habitat_view(3)
+			await _capture(name + "-diagnostic-before")
+			living._film_material.set_shader_parameter("terrain_edge_feather", 0.035)
+			await _capture(name + "-diagnostic-feather")
+			living.set_habitat_view(0)
+		report.append({"name": name, "metrics": app.phenomena.metrics(), "camera": Main._encode(app.camera.get_pose()), "numerical_unchanged": numerical == living.state_digest(), "recipe_unchanged": authored == living.authored_snapshot()})
+		print("CAPTURED ", name)
+	var unchanged := true
+	for path in sources: unchanged = unchanged and sources[path] == FileAccess.get_sha256(path)
+	var file := FileAccess.open(folder.path_join("receipt.json"), FileAccess.WRITE)
+	file.store_string(JSON.stringify({"device":RenderingServer.get_video_adapter_name(),"renderer":RenderingServer.get_current_rendering_method(),"frames":report,"source_sha256":sources,"sources_unchanged":unchanged},"\t"))
+	app.free()
+	quit()

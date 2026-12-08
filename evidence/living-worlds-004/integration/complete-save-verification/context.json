@@ -1,0 +1,31 @@
+{
+  "schema": "xenovection.complete-save-review.v1",
+  "baseline_public_commit": "dbd298b0b4d7664c510fc618e513c783e7694959",
+  "fix_commit_local": "a72b807",
+  "checked_commit_local": "12edcc74a0d6a117e7005db1004cdad2336bbb4b",
+  "engine": "4.7.2.stable.official.ed1daf0bf",
+  "source_sha256": {
+    "app/main.gd": "30191ee986378c52d582ee2838d5446d93a3a52821afd1f7ceeaec77a7368a9e",
+    "app/core/verified_file.gd": "8478d31920cb42423b32ae8c3b76d272ae65a6958b8e3566eb5ce22c4de5b13e",
+    "app/core/source_model.gd": "7f1c1ce5143c30e878904a07aa83ddc77be8850183425f88e6bc8bb21ea9fbc8",
+    "app/core/sample_replay.gd": "96dd3a461795b08da7de31ce7af0bc5b065c0e9d1c16382f586a955bfab7f065",
+    "app/diagnostics/frame_recorder.gd": "d79a69e125dd7362f708d44c710e874c33be8962bd9c8adc6ce97f8fa23c3f06",
+    "app/core/synth_graph.gd": "12aae3ad01bf103a91e5bd8bb09c74d59ee46dbb8f576a8eb32cc05888706021",
+    "app/convergence/composition_store.gd": "5b9e0221e36007cb74b44dae0ba2136aaf0180da3f014fe9541d705e42bc167c",
+    "app/phenomena/timeline_store.gd": "4e2792b0400418be9946f37cf1e3df0da0a6ef175f04fe001085ab28bbf47203",
+    "tests/test_verified_exports.gd": "b4143bf9240a2b2fad696b684bbc6993d49b14e25bf610682197ebb4c1c6791c",
+    "tests/test_export_write_limit.py": "9a3c038125b84f0c3cd24ffa4b391bba888c39c99de7db988b1f43ccce7a7672"
+  },
+  "normal_export_checks": 43,
+  "constrained_export_checks": 27,
+  "focused_regressions": [
+    "composition",
+    "Synth",
+    "timeline",
+    "scene library",
+    "edit feedback",
+    "replay controls",
+    "verification status"
+  ],
+  "scope": "Real per-child POSIX 4096-byte file-size limit. The exploratory Main helper fixture uses a large valid JSON dictionary; the permanent export suite uses an actual source selection with exact IDs. The initial larger authored-save fixtures reported errors, while an independent smaller-document matrix reproduced a separate buffered false-success defect. Prior malformed output parse errors are intentional adverse evidence, not passing qualification logs. No power-loss or multi-file transactional claim."
+}

@@ -1,0 +1,70 @@
+{
+  "schema": "xenovection.owner-profile-contracts.v1",
+  "checks": 71,
+  "failures": [],
+  "powershell": "7.5.2",
+  "platform": "Unix 6.18.64.0",
+  "inherited_pipe_observations": [
+    {
+      "mode": "stdout-only",
+      "result": {
+        "exit_code": 0,
+        "timeout": true,
+        "engine_error": false,
+        "process_exited": true,
+        "stdout_complete": false,
+        "stderr_complete": true,
+        "pipes_complete": false,
+        "stream_errors": [],
+        "tree_termination_attempted": false,
+        "descendant_cleanup_verified": false,
+        "termination_error": null,
+        "elapsed_seconds": 1.104,
+        "stdout": "pipe-stdout-only-stdout.log",
+        "stderr": "pipe-stdout-only-stderr.log"
+      },
+      "returned_seconds": 1.1042587
+    },
+    {
+      "mode": "stderr-only",
+      "result": {
+        "exit_code": 0,
+        "timeout": true,
+        "engine_error": false,
+        "process_exited": true,
+        "stdout_complete": true,
+        "stderr_complete": false,
+        "pipes_complete": false,
+        "stream_errors": [],
+        "tree_termination_attempted": false,
+        "descendant_cleanup_verified": false,
+        "termination_error": null,
+        "elapsed_seconds": 1.112,
+        "stdout": "pipe-stderr-only-stdout.log",
+        "stderr": "pipe-stderr-only-stderr.log"
+      },
+      "returned_seconds": 1.1123939
+    },
+    {
+      "mode": "late-wrapper",
+      "result": {
+        "exit_code": 0,
+        "timeout": true,
+        "engine_error": false,
+        "process_exited": true,
+        "stdout_complete": false,
+        "stderr_complete": false,
+        "pipes_complete": false,
+        "stream_errors": [],
+        "tree_termination_attempted": false,
+        "descendant_cleanup_verified": false,
+        "termination_error": null,
+        "elapsed_seconds": 1.108,
+        "stdout": "pipe-late-wrapper-stdout.log",
+        "stderr": "pipe-late-wrapper-stderr.log"
+      },
+      "returned_seconds": 1.1082472
+    }
+  ],
+  "scope": "Runner failure/freshness/condition contracts with synthetic measurement fixtures and real child process I/O; no GPU throughput claim"
+}

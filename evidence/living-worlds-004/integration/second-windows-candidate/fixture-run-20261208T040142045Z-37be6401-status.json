@@ -1,0 +1,53 @@
+{
+    "schema":  "xenovection.owner-profile.v1",
+    "status":  "FAIL",
+    "suite":  "Volumes",
+    "started_utc":  "2026-12-08T04:01:42.0472224Z",
+    "output_directory":  "D:\\a\\Xenovection\\Xenovection\\build\\windows-evidence\\owner-profile-contracts\\package with spaces\\owner-volume-comparison\\run-20261208T040142045Z-37be6401",
+    "expected_jobs":  5,
+    "scope":  "Frozen shared field/optical state; volume enablement and ray budget variants. Effective settings must match.",
+    "physical_gpu_qualification":  "Inspect the recorded device; this runner cannot establish owner visual acceptance or physical GPU provenance",
+    "jobs":  [
+                 {
+                     "name":  "disabled",
+                     "status":  "FAIL",
+                     "arguments":  [
+                                       "--rendering-method",
+                                       "forward_plus",
+                                       "--rendering-driver",
+                                       "vulkan",
+                                       "--disable-vsync",
+                                       "--log-file",
+                                       "D:\\a\\Xenovection\\Xenovection\\build\\windows-evidence\\owner-profile-contracts\\package with spaces\\owner-volume-comparison\\run-20261208T040142045Z-37be6401\\disabled-engine.log",
+                                       "--resolution",
+                                       "1920x1080",
+                                       "--",
+                                       "--preset=phenomena.fog_skeleton",
+                                       "--clean",
+                                       "--tier=1",
+                                       "--volume-tier=0",
+                                       "--phenomena-prewarm=120",
+                                       "--hold-phenomena",
+                                       "--warmup=120",
+                                       "--profile-frames=600",
+                                       "--no-volume",
+                                       "--profile=D:\\a\\Xenovection\\Xenovection\\build\\windows-evidence\\owner-profile-contracts\\package with spaces\\owner-volume-comparison\\run-20261208T040142045Z-37be6401\\disabled.json"
+                                   ],
+                     "engine_log":  "disabled-engine.log",
+                     "process":  {
+                                     "exit_code":  0,
+                                     "timeout":  false,
+                                     "engine_error":  false,
+                                     "elapsed_seconds":  0.1,
+                                     "stdout":  "fixture",
+                                     "stderr":  "fixture"
+                                 }
+                 }
+             ],
+    "error":  "The term \u0027Get-FileHash\u0027 is not recognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a path was included, verify that the path is correct and try again.",
+    "build":  {
+                  "source_sha":  "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                  "tree_sha":  "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+              },
+    "finished_utc":  "2026-12-08T04:01:42.0727513Z"
+}

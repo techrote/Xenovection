@@ -1,0 +1,25 @@
+{
+  "checks": 11,
+  "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+  "failures": [],
+  "input_events": 26,
+  "observations": {
+    "empty_undo": {
+      "history_entries": 0,
+      "toast": "Authored gesture edited; evolution restarted from initial conditions",
+      "world_changed": false
+    },
+    "partial_samples": 8,
+    "record_reset_callback_usec": 1614563,
+    "recorded_ticks": 26,
+    "samples": 2048,
+    "stop_callback_usec": 9224
+  },
+  "passed": 11,
+  "platform": "Linux",
+  "renderer": "forward_plus",
+  "scope": "Native Record/reset, Stop, Replay and Cancel controls for a genuine maximum initial history. Replay deliberately cancelled without a verification claim; callback timings are descriptive, no GPU or hard-latency guarantee. Empty-undo toast is an independent usability observation.",
+  "source_revision": "sha256:745d47fa3ebd6a91ce1c9bd11181688ce4237199bbbce11e2e330dc76d78947c",
+  "status": "PASS",
+  "suite": "graphical-maximum-record-reset"
+}

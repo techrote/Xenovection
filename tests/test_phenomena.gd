@@ -107,7 +107,9 @@ func _run() -> void:
 	var timeline_expected := digest()
 	check(app.phenomena.stop_timeline() and app.phenomena.timeline_data.events.size() == 19, "Timeline contains sixteen ticks and three accepted samples")
 	check(app.phenomena.replay_timeline(), "Same-recipe numerical timeline replay starts")
-	for batch in range(10):
+	# A loaded machine may spend its per-frame CPU budget on one event. The
+	# numerical outcome is invariant; a fixed four-event batch is not required.
+	for batch in range(app.phenomena.timeline_data.events.size() + 1):
 		if app.phenomena.present_timeline(): break
 	check(app.phenomena.timeline_result == "match" and digest() == timeline_expected, "Timed interventions and macro inputs reproduce all three numerical digests")
 	check(app.phenomena.gestures.size() == 2 and app.phenomena.authored_point_count() == 3, "Timeline restores final authored stroke identities")

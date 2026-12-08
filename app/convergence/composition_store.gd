@@ -1,6 +1,7 @@
 extends RefCounted
 ## V2 stores authored state and initial ecology, never transient simulation
 ## histories. Validation/migration happens before the application mutates state.
+const VerifiedFile = preload("res://core/verified_file.gd")
 const SCHEMA := "xenovection.scene.v2"
 const MAX_BYTES := 4 * 1024 * 1024
 const Catalogue = preload("res://convergence/composition_catalogue.gd")
@@ -120,33 +121,10 @@ static func read(path: String):
 
 
 static func write(path: String, scene: Dictionary) -> bool:
-	# Same temporary-file/previous-save discipline as qualified patch saves,
-	# with the wider bounded scene envelope.
-	var encoded := JSON.stringify(scene, "\t", false, true)
-	if encoded.to_utf8_buffer().size() > MAX_BYTES:
+	var encoded := JSON.stringify(scene, "\t", false, true).to_utf8_buffer()
+	if encoded.size() > MAX_BYTES:
 		return false
-	var temporary := path + ".tmp"
-	var file := FileAccess.open(temporary, FileAccess.WRITE)
-	if file == null:
-		return false
-	file.store_string(encoded)
-	file.flush()
-	var error := file.get_error()
-	file.close()
-	if error != OK:
-		return false
-	var absolute := ProjectSettings.globalize_path(path)
-	var backup := absolute + ".bak"
-	if FileAccess.file_exists(absolute):
-		if FileAccess.file_exists(backup) and DirAccess.remove_absolute(backup) != OK:
-			return false
-		if DirAccess.rename_absolute(absolute, backup) != OK:
-			return false
-	if DirAccess.rename_absolute(ProjectSettings.globalize_path(temporary), absolute) != OK:
-		if FileAccess.file_exists(backup):
-			DirAccess.rename_absolute(backup, absolute)
-		return false
-	return true
+	return VerifiedFile.write(path, encoded, true) == OK
 
 
 static func _fail(message: String) -> Dictionary:

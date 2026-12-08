@@ -1,0 +1,11 @@
+param([string]$Helper, [string]$Output)
+. $Helper -FunctionsOnly
+[System.IO.Directory]::CreateDirectory($Output) | Out-Null
+$Observations = @()
+foreach ($Encoding in @('utf-16-le','utf-16-be','utf-32-le','utf-32-be')) {
+    $Prefix = Join-Path $Output $Encoding
+    $Result = Invoke-OwnerProcess -Executable '/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python' -Arguments @('/tmp/xeno-owner-bom/byte-child.py',$Encoding) -WorkingDirectory $Output -LogPrefix $Prefix -EngineLog ($Prefix+'-engine.log') -TimeoutSeconds 3
+    $Observations += [pscustomobject]@{encoding=$Encoding;result=$Result}
+}
+Write-OwnerJson (Join-Path $Output 'observations.json') @{powershell=$PSVersionTable.PSVersion.ToString();observations=$Observations}
+$Observations | ConvertTo-Json -Depth 8

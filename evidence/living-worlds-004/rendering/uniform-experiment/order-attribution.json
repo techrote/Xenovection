@@ -1,0 +1,14 @@
+[
+  {
+    "comparison": "initial_equals_explicit_surface_before_lines",
+    "observed_sha256": "797e0c0a336cc8d56a947f0766537bb987ebfdccaee8a52743deb2451703b315",
+    "explicit_control_sha256": "797e0c0a336cc8d56a947f0766537bb987ebfdccaee8a52743deb2451703b315",
+    "identical_png": true
+  },
+  {
+    "comparison": "adverse_equals_explicit_surface_after_lines",
+    "observed_sha256": "4d7ceee0ba548d745cc7c794f51581199f7fb03762030105936639532b40e32c",
+    "explicit_control_sha256": "4d7ceee0ba548d745cc7c794f51581199f7fb03762030105936639532b40e32c",
+    "identical_png": true
+  }
+]

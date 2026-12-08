@@ -1,0 +1,58 @@
+extends SceneTree
+const Main = preload("res://main.gd")
+const Composition = preload("res://convergence/composition_store.gd")
+const Graph = preload("res://core/synth_graph.gd")
+const Timeline = preload("res://phenomena/timeline_store.gd")
+var directory := ""
+
+func _initialize() -> void:
+	for arg in OS.get_cmdline_user_args():
+		if arg.begins_with("--save-output="): directory = arg.trim_prefix("--save-output=")
+	_run.call_deferred()
+
+func _run() -> void:
+	var preparation := OS.get_cmdline_user_args().has("--prepare")
+	DirAccess.make_dir_recursive_absolute(directory)
+	var prepared: Array = []
+	if preparation:
+		var app = Main.new()
+		root.add_child(app)
+		app.set_process(false)
+		app.ecology.set_process(false)
+		app.apply_preset(app.Catalogue.index_of(app.presets, "phenomena.estuary_succession"))
+		app.save_scene(directory.path_join("composition.json"))
+		var valid_composition: bool = app.load_scene(directory.path_join("composition.json"))
+		var valid_patch: bool = Graph.write_patch(directory.path_join("patch.json"), app.synth.snapshot(app.bus))
+		var valid_timeline: bool = app.phenomena.begin_timeline()
+		for tick in range(8): app.phenomena.step({}, app.bus, true)
+		valid_timeline = app.phenomena.stop_timeline() and valid_timeline
+		valid_timeline = app.phenomena.export_timeline(directory.path_join("timeline.json")) and valid_timeline
+		prepared = [valid_composition, valid_patch, valid_timeline]
+		app.free()
+	var receipts: Array = []
+	for name in ["composition", "patch", "timeline"]:
+		var path: String = directory.path_join(name + ".json")
+		var before := FileAccess.get_file_as_bytes(path)
+		var original: Variant = JSON.parse_string(before.get_string_from_utf8())
+		var row := {"name": name, "before_bytes": before.size(), "before_json_valid": original is Dictionary,
+			"before_sha256": FileAccess.get_sha256(path)}
+		if not preparation:
+			var attempts: Array = []
+			for attempt in range(2):
+				var result: Variant
+				match name:
+					"composition": result = Composition.write(path, original)
+					"patch": result = Graph.write_patch(path, original)
+					"timeline": result = Timeline.write(path, original)
+				var actual := FileAccess.get_file_as_bytes(path)
+				var backup := FileAccess.get_file_as_bytes(path + ".bak") if FileAccess.file_exists(path + ".bak") else PackedByteArray()
+				attempts.append({"attempt": attempt + 1, "result": result,
+					"current_bytes": actual.size(), "current_json_valid": JSON.parse_string(actual.get_string_from_utf8()) is Dictionary,
+					"current_matches_previous": actual == before, "backup_bytes": backup.size(),
+					"backup_matches_previous": backup == before})
+			row.attempts = attempts
+		receipts.append(row)
+	print("AUTHORED_SAVE_FAULT_REVIEW_RESULT ", JSON.stringify({"preparation": preparation,
+		"prepared_valid": prepared, "receipts": receipts,
+		"scope": "Genuine Main composition roundtrip, live Synth patch and eight-tick numerical timeline are written normally first. A separate child process then receives a 4096-byte file-size limit and attempts each unchanged production save twice."}))
+	quit()

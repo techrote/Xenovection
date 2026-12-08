@@ -1,0 +1,159 @@
+PASS This-PC retains its workload count
+Profiling hybrid
+Observed image 1920x1080 in window 1920x1080; 3D scale 1; VSync Disabled; contract fixture
+Retain this run, including partial receipts and logs: /workspace/scratch/2db1e5637e44/Xenovection/build/living-worlds-004/phase-three-owner-contracts/package with spaces/owner-performance/run-20261208T032324646Z-0c09b1dc
+PASS This-PC accepts complete checked receipts for each job
+PASS Ecosystem retains its workload count
+Profiling ecosystem
+Observed image 1920x1080 in window 1920x1080; 3D scale 1; VSync Disabled; contract fixture
+Retain this run, including partial receipts and logs: /workspace/scratch/2db1e5637e44/Xenovection/build/living-worlds-004/phase-three-owner-contracts/package with spaces/owner-ecosystem/run-20261208T032324910Z-3c616f41
+PASS Ecosystem accepts complete checked receipts for each job
+PASS Integrated retains its workload count
+Profiling matter-orchestra
+Observed image 1920x1080 in window 1920x1080; 3D scale 1; VSync Disabled; contract fixture
+Retain this run, including partial receipts and logs: /workspace/scratch/2db1e5637e44/Xenovection/build/living-worlds-004/phase-three-owner-contracts/package with spaces/owner-integrated/run-20261208T032324940Z-f49b0734
+PASS Integrated accepts complete checked receipts for each job
+PASS Phenomena retains its workload count
+Profiling luminous_estuary-tier1
+Observed image 1920x1080 in window 1920x1080; 3D scale 1; VSync Disabled; contract fixture
+Profiling fog_skeleton-tier0
+Observed image 1920x1080 in window 1920x1080; 3D scale 1; VSync Disabled; contract fixture
+Profiling fog_skeleton-tier1
+Observed image 1920x1080 in window 1920x1080; 3D scale 1; VSync Disabled; contract fixture
+Profiling fog_skeleton-tier2
+Observed image 1920x1080 in window 1920x1080; 3D scale 1; VSync Disabled; contract fixture
+Retain this run, including partial receipts and logs: /workspace/scratch/2db1e5637e44/Xenovection/build/living-worlds-004/phase-three-owner-contracts/package with spaces/owner-phenomena/run-20261208T032324967Z-f8b960eb
+PASS Phenomena accepts complete checked receipts for each job
+PASS Volumes retains its workload count
+Profiling disabled
+Observed image 1920x1080 in window 1920x1080; 3D scale 1; VSync Disabled; contract fixture
+Profiling fixed16
+Observed image 1920x1080 in window 1920x1080; 3D scale 1; VSync Disabled; contract fixture
+Profiling fixed28
+Observed image 1920x1080 in window 1920x1080; 3D scale 1; VSync Disabled; contract fixture
+Profiling fixed40
+Observed image 1920x1080 in window 1920x1080; 3D scale 1; VSync Disabled; contract fixture
+Profiling adaptive28
+Observed image 1920x1080 in window 1920x1080; 3D scale 1; VSync Disabled; contract fixture
+Retain this run, including partial receipts and logs: /workspace/scratch/2db1e5637e44/Xenovection/build/living-worlds-004/phase-three-owner-contracts/package with spaces/owner-volume-comparison/run-20261208T032325032Z-56f7b97e
+PASS Volumes accepts complete checked receipts for each job
+PASS The five original volume variants retain their order and budgets
+PASS Frozen volume field tier, prewarm ticks, clean view and sample lengths are unchanged
+PASS Ecology retains its wall-clock preset and 600-frame request
+Profiling hybrid
+Observed image 1920x1080 in window 1920x1080; 3D scale 1; VSync Disabled; contract fixture
+Retain this run, including partial receipts and logs: /workspace/scratch/2db1e5637e44/Xenovection/build/living-worlds-004/phase-three-owner-contracts/package with spaces/owner-performance/run-20261208T032325214Z-b6d865c6
+Profiling hybrid
+Profiling failed: The process produced no receipt in this run directory
+Retain this run, including partial receipts and logs: /workspace/scratch/2db1e5637e44/Xenovection/build/living-worlds-004/phase-three-owner-contracts/package with spaces/owner-performance/run-20261208T032325243Z-acdb6746
+PASS A new run cannot accept a valid receipt left by the preceding run
+PASS A failed rerun preserves the earlier receipt bytes
+PASS Missing output leaves an explicit failed status receipt
+Profiling hybrid
+Profiling failed: Process failed (exit 7, timeout=False, engine_error=False)
+Retain this run, including partial receipts and logs: /workspace/scratch/2db1e5637e44/Xenovection/build/living-worlds-004/phase-three-owner-contracts/package with spaces/owner-performance/run-20261208T032325326Z-3ea52703
+PASS Incomplete or invalid owner run fails honestly: nonzero
+Profiling hybrid
+Profiling failed: Process failed (exit 0, timeout=True, engine_error=False)
+Retain this run, including partial receipts and logs: /workspace/scratch/2db1e5637e44/Xenovection/build/living-worlds-004/phase-three-owner-contracts/package with spaces/owner-performance/run-20261208T032325342Z-95275f79
+PASS Incomplete or invalid owner run fails honestly: timeout
+Profiling hybrid
+Profiling failed: Process failed (exit 0, timeout=False, engine_error=True)
+Retain this run, including partial receipts and logs: /workspace/scratch/2db1e5637e44/Xenovection/build/living-worlds-004/phase-three-owner-contracts/package with spaces/owner-performance/run-20261208T032325350Z-7b2e487d
+PASS Incomplete or invalid owner run fails honestly: engine-error
+Profiling hybrid
+Profiling failed: Conversion from JSON failed with error: Invalid character after parsing property name. Expected ':' but got: c. Path '', line 1, position 5.
+Retain this run, including partial receipts and logs: /workspace/scratch/2db1e5637e44/Xenovection/build/living-worlds-004/phase-three-owner-contracts/package with spaces/owner-performance/run-20261208T032325360Z-7bcb3039
+PASS Incomplete or invalid owner run fails honestly: malformed
+Profiling hybrid
+Profiling failed: The process produced no engine log in this run
+Retain this run, including partial receipts and logs: /workspace/scratch/2db1e5637e44/Xenovection/build/living-worlds-004/phase-three-owner-contracts/package with spaces/owner-performance/run-20261208T032325389Z-835fe356
+PASS Incomplete or invalid owner run fails honestly: missing-log
+Profiling hybrid
+Profiling failed: Receipt source/tree identity differs from BUILD.json
+Retain this run, including partial receipts and logs: /workspace/scratch/2db1e5637e44/Xenovection/build/living-worlds-004/phase-three-owner-contracts/package with spaces/owner-performance/run-20261208T032325398Z-efb1739e
+PASS Incomplete or invalid owner run fails honestly: wrong-build
+Profiling hybrid
+Profiling failed: The receipt does not contain the expected 600 measured frames
+Retain this run, including partial receipts and logs: /workspace/scratch/2db1e5637e44/Xenovection/build/living-worlds-004/phase-three-owner-contracts/package with spaces/owner-performance/run-20261208T032325411Z-2ea2ee4e
+PASS Incomplete or invalid owner run fails honestly: short
+Profiling hybrid
+Profiling failed: The receipt does not describe a native Vulkan Forward+ device
+Retain this run, including partial receipts and logs: /workspace/scratch/2db1e5637e44/Xenovection/build/living-worlds-004/phase-three-owner-contracts/package with spaces/owner-performance/run-20261208T032325426Z-d10546a9
+PASS Incomplete or invalid owner run fails honestly: headless
+Profiling hybrid
+Profiling failed: The receipt does not describe a native Vulkan Forward+ device
+Retain this run, including partial receipts and logs: /workspace/scratch/2db1e5637e44/Xenovection/build/living-worlds-004/phase-three-owner-contracts/package with spaces/owner-performance/run-20261208T032325447Z-d93e743e
+PASS Incomplete or invalid owner run fails honestly: fallback
+Profiling hybrid
+Profiling failed: The receipt lacks directly observed output, render scale or effective VSync
+Retain this run, including partial receipts and logs: /workspace/scratch/2db1e5637e44/Xenovection/build/living-worlds-004/phase-three-owner-contracts/package with spaces/owner-performance/run-20261208T032325456Z-aaff3583
+PASS Incomplete or invalid owner run fails honestly: no-readback
+Profiling hybrid
+Profiling failed: Presentation conditions changed within or after the measured frame window
+Retain this run, including partial receipts and logs: /workspace/scratch/2db1e5637e44/Xenovection/build/living-worlds-004/phase-three-owner-contracts/package with spaces/owner-performance/run-20261208T032325471Z-88550369
+PASS Incomplete or invalid owner run fails honestly: mixed
+Profiling hybrid
+Profiling failed: Presentation conditions changed within or after the measured frame window
+Retain this run, including partial receipts and logs: /workspace/scratch/2db1e5637e44/Xenovection/build/living-worlds-004/phase-three-owner-contracts/package with spaces/owner-performance/run-20261208T032325495Z-2c0fb0d0
+PASS Incomplete or invalid owner run fails honestly: late-change
+Profiling disabled
+Profiling failed: Preset or immutable source check differs from the requested workload
+Retain this run, including partial receipts and logs: /workspace/scratch/2db1e5637e44/Xenovection/build/living-worlds-004/phase-three-owner-contracts/package with spaces/owner-volume-comparison/run-20261208T032325506Z-ecbffa56
+PASS A mismatched volume job stops the comparison and retains partial evidence: wrong-preset
+Profiling disabled
+Profiling failed: The phenomena field tier differs from the requested workload
+Retain this run, including partial receipts and logs: /workspace/scratch/2db1e5637e44/Xenovection/build/living-worlds-004/phase-three-owner-contracts/package with spaces/owner-volume-comparison/run-20261208T032325529Z-7f761008
+PASS A mismatched volume job stops the comparison and retains partial evidence: wrong-tier
+Profiling disabled
+Profiling failed: The frozen volume workload or active optical variant differs from the request
+Retain this run, including partial receipts and logs: /workspace/scratch/2db1e5637e44/Xenovection/build/living-worlds-004/phase-three-owner-contracts/package with spaces/owner-volume-comparison/run-20261208T032325550Z-16b8a262
+PASS A mismatched volume job stops the comparison and retains partial evidence: wrong-volume
+Profiling disabled
+Observed image 1920x1080 in window 1920x1080; 3D scale 1; VSync Disabled; contract fixture
+Profiling fixed16
+Profiling failed: Frozen field, optical history or camera state changed between volume variants
+Retain this run, including partial receipts and logs: /workspace/scratch/2db1e5637e44/Xenovection/build/living-worlds-004/phase-three-owner-contracts/package with spaces/owner-volume-comparison/run-20261208T032325565Z-c34c7bcb
+PASS A mismatched volume job stops the comparison and retains partial evidence: state-drift
+Profiling disabled
+Observed image 1920x1080 in window 1920x1080; 3D scale 1; VSync Disabled; contract fixture
+Profiling fixed16
+Profiling failed: Actual device, output dimensions, VSync, render scale or antialiasing changed between jobs; receipts are not a matched comparison
+Retain this run, including partial receipts and logs: /workspace/scratch/2db1e5637e44/Xenovection/build/living-worlds-004/phase-three-owner-contracts/package with spaces/owner-volume-comparison/run-20261208T032325592Z-9a8352c6
+PASS A mismatched volume job stops the comparison and retains partial evidence: size-drift
+Profiling disabled
+Observed image 1920x1080 in window 1920x1080; 3D scale 1; VSync Disabled; contract fixture
+Profiling fixed16
+Profiling failed: Actual device, output dimensions, VSync, render scale or antialiasing changed between jobs; receipts are not a matched comparison
+Retain this run, including partial receipts and logs: /workspace/scratch/2db1e5637e44/Xenovection/build/living-worlds-004/phase-three-owner-contracts/package with spaces/owner-volume-comparison/run-20261208T032325620Z-b202a650
+PASS A mismatched volume job stops the comparison and retains partial evidence: scale-drift
+Profiling disabled
+Observed image 1920x1080 in window 1920x1080; 3D scale 1; VSync Disabled; contract fixture
+Profiling fixed16
+Profiling failed: Actual device, output dimensions, VSync, render scale or antialiasing changed between jobs; receipts are not a matched comparison
+Retain this run, including partial receipts and logs: /workspace/scratch/2db1e5637e44/Xenovection/build/living-worlds-004/phase-three-owner-contracts/package with spaces/owner-volume-comparison/run-20261208T032325650Z-c78f9901
+PASS A mismatched volume job stops the comparison and retains partial evidence: vsync-drift
+Profiling ecosystem
+Profiling failed: The ecology receipt describes a different workload
+Retain this run, including partial receipts and logs: /workspace/scratch/2db1e5637e44/Xenovection/build/living-worlds-004/phase-three-owner-contracts/package with spaces/owner-ecosystem/run-20261208T032325688Z-c97fa4ce
+PASS Ecology validates its own receipt schema and selected preset
+Profiling disabled
+Observed image 1600x900 in window 1600x900; 3D scale 1; VSync Enabled; contract fixture
+Profiling fixed16
+Observed image 1600x900 in window 1600x900; 3D scale 1; VSync Enabled; contract fixture
+Profiling fixed28
+Observed image 1600x900 in window 1600x900; 3D scale 1; VSync Enabled; contract fixture
+Profiling fixed40
+Observed image 1600x900 in window 1600x900; 3D scale 1; VSync Enabled; contract fixture
+Profiling adaptive28
+Observed image 1600x900 in window 1600x900; 3D scale 1; VSync Enabled; contract fixture
+Retain this run, including partial receipts and logs: /workspace/scratch/2db1e5637e44/Xenovection/build/living-worlds-004/phase-three-owner-contracts/package with spaces/owner-volume-comparison/run-20261208T032325709Z-b1b66575
+PASS Consistent driver/display fallback is reported as observed, never mislabeled as requested settings
+PASS A real successful child is observed as successful
+PASS Process arguments preserve spaces, quotes, ampersands and a trailing backslash
+PASS Actual stdout and stderr are retained separately
+PASS A nonzero child exit survives the process wrapper
+PASS Engine errors fail even when the child exits zero
+PASS A timed-out child is terminated and explicitly marked
+PASS Separate engine logs participate in failure detection
+OWNER_PROFILE_CONTRACTS {"schema":"xenovection.owner-profile-contracts.v1","checks":44,"failures":[],"powershell":"7.5.2","platform":"Unix 6.18.64.0","scope":"Runner failure/freshness/condition contracts with synthetic measurement fixtures and real child process I/O; no GPU throughput claim"}

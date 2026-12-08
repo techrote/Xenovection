@@ -1,0 +1,38 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS Functional verification fixture is a genuine take recorded on this platform
+XENOVECTION_ECOLOGY_READY Mycelial Atlas
+XENOVECTION_READY {"build":{"source_sha":"working-tree","status":"Draft/HOLD"},"edges":11520,"nodes":288,"preset":"phenomena_vortex_lattice","source":"found-001-synthetic-foundry","source_revision":"sha256:745d47fa3ebd6a91ce1c9bd11181688ce4237199bbbce11e2e330dc76d78947c"}
+PASS The local genuine reference loads through the public file boundary
+PASS Ordinary Replay reconstructs and verifies the retained original take
+PASS Verified UI reports the recorded tick count and holds its end state paused
+PASS Paused frames and presentation-only inspection preserve the verified numerical state
+PASS Rejected interventions do not discard a genuine numerical match
+PASS Actual Main Step advances the live tick count without changing the recorded count
+PASS Main Step changes the live state and clears its current verification claim
+PASS Main Step shows changed-world status while retaining the recorded tick count
+PASS Main Step retains the exact original tape for export and replay
+PASS A continued world can still export its retained take
+PASS Export after continued evolution contains the original verified numerical input tape
+PASS Ordinary Replay reconstructs and verifies the retained original take
+PASS Verified UI reports the recorded tick count and holds its end state paused
+PASS Ordinary Main transport resume advances the live world
+PASS Normal transport resume changes the live state and clears its current verification claim
+PASS Normal transport resume shows changed-world status while retaining the recorded tick count
+PASS Normal transport resume retains the exact original tape for export and replay
+PASS Ordinary Replay reconstructs and verifies the retained original take
+PASS Verified UI reports the recorded tick count and holds its end state paused
+PASS Actual Main viewport authoring route accepts a new disturbance
+PASS A new intervention can change a verified world without advancing its clock
+PASS Accepted viewport intervention changes the live state and clears its current verification claim
+PASS Accepted viewport intervention shows changed-world status while retaining the recorded tick count
+PASS Accepted viewport intervention retains the exact original tape for export and replay
+PASS Ordinary Replay reconstructs and verifies the retained original take
+PASS Verified UI reports the recorded tick count and holds its end state paused
+PASS Legacy public intervention entry accepts an edit after verification
+PASS Legacy intervention changes the live state and clears its current verification claim
+PASS Legacy intervention shows changed-world status while retaining the recorded tick count
+PASS Legacy intervention retains the exact original tape for export and replay
+PASS Ordinary Replay reconstructs and verifies the retained original take
+PASS Verified UI reports the recorded tick count and holds its end state paused
+TIMELINE_VERIFICATION_RESULT {"checks":33,"failures":[],"passed":33,"scope":"Actual Main Step, transport resume and viewport authoring routing, retained file contents, visible status and Replay recovery; numerical algorithms and tape format unchanged."}

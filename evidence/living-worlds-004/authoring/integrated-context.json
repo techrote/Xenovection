@@ -1,0 +1,30 @@
+{
+  "app_tree_sha1": "13008cc11bea70b3487dbc4f18ed7d1c9fc38880",
+  "parent_app_equivalent_commit": "15d94ea27c327e487cf3dcfe54d95c41d790e25a",
+  "engine": "4.7.2.stable.official.ed1daf0bf",
+  "platform": "Linux x86_64",
+  "receipts": [
+    {
+      "file": "native-timeline-integrated.json",
+      "screenshot": "native-timeline-integrated.png",
+      "source_commit": "58254b95f50ec6dd676ca0c6a9385a8da4a5c1eb",
+      "command": "python3 tools/run_graphical.py --icd /tmp/xeno-render-tools/mesa/usr/share/vulkan/icd.d/lvp_icd.json --library-path /tmp/xeno-render-tools/mesa/usr/lib/x86_64-linux-gnu --timeout 240 -- --path app --audio-driver Dummy --rendering-method forward_plus --rendering-driver vulkan --disable-vsync --script ../tests/gui_timeline_probe.gd -- --preset=phenomena.estuary_succession --tier=0 --output-prefix=/tmp/xeno-authoring-gui-timeline-integrated",
+      "outcome": "30/30 native authoring checks, 64 dispatched input events, 245 ticks, all three verified numerical signatures match after JSON file import.",
+      "context": "Includes exact sidecar, initial reconstruction batching, hidden living publication, numerical caches/recycling correction, parent shared-control guards, and rendering integration. Mesa llvmpipe software Vulkan; no owner-GPU performance claim."
+    },
+    {
+      "file": "binary64-integrated.json",
+      "source_commit": "064125c2fbd0f1d10f39803019bcd5eec3d6ecd6",
+      "command": "godot --headless --path app --script ../tests/test_phenomena_timeline.gd",
+      "outcome": "167/167 checks, 20 exact file roundtrips plus equal future evolution, 4000 scalars, 559 decimal-only mismatches, zero sidecar mismatches.",
+      "context": "Maximum-format timing is descriptive shared-host validation cost; its synthetic numerical digest was not executed."
+    },
+    {
+      "file": "portable-reference-linux.json",
+      "source_commit": "064125c2fbd0f1d10f39803019bcd5eec3d6ecd6",
+      "command": "godot --headless --path app --script ../tests/test_timeline_cross_platform.gd -- --output-prefix=/tmp/xeno-authoring-cross-platform-linux",
+      "outcome": "10/10 compatibility/lifecycle checks; fixed Linux-origin reference comparison MATCH in all three domains.",
+      "context": "Executed from identical prepared source bytes immediately before the source commit. This is the origin-platform control, not Windows evidence. Cross-platform MATCH or MISMATCH must be reported separately."
+    }
+  ]
+}

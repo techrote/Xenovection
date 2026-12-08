@@ -1,0 +1,54 @@
+PASS exit-0: launcher closes inherited pipes within its cleanup bound
+FAIL exit-0: truthful exit status
+FAIL exit-0: dummy engine starts on its display
+PASS exit-0: observed engine, Xorg and descendant PIDs are gone and reaped
+PASS exit-0: no heartbeat advances after the launcher exits
+PASS exit-7: launcher closes inherited pipes within its cleanup bound
+FAIL exit-7: truthful exit status
+FAIL exit-7: dummy engine starts on its display
+PASS exit-7: observed engine, Xorg and descendant PIDs are gone and reaped
+PASS exit-7: no heartbeat advances after the launcher exits
+PASS direct-timeout: launcher closes inherited pipes within its cleanup bound
+FAIL direct-timeout: truthful exit status
+FAIL direct-timeout: dummy engine starts on its display
+PASS direct-timeout: observed engine, Xorg and descendant PIDs are gone and reaped
+PASS direct-timeout: no heartbeat advances after the launcher exits
+PASS private-timeout: launcher closes inherited pipes within its cleanup bound
+FAIL private-timeout: truthful exit status
+FAIL private-timeout: dummy engine starts on its display
+PASS private-timeout: observed engine, Xorg and descendant PIDs are gone and reaped
+PASS private-timeout: no heartbeat advances after the launcher exits
+FAIL private-timeout: leaf actually starts in a private session
+PASS nested-timeout: launcher closes inherited pipes within its cleanup bound
+FAIL nested-timeout: truthful exit status
+FAIL nested-timeout: dummy engine starts on its display
+PASS nested-timeout: observed engine, Xorg and descendant PIDs are gone and reaped
+PASS nested-timeout: no heartbeat advances after the launcher exits
+FAIL nested-timeout: leaf actually starts in a private session
+FAIL nested-timeout: intermediate detached branch exists
+PASS resistant-timeout: launcher closes inherited pipes within its cleanup bound
+FAIL resistant-timeout: truthful exit status
+FAIL resistant-timeout: dummy engine starts on its display
+PASS resistant-timeout: observed engine, Xorg and descendant PIDs are gone and reaped
+PASS resistant-timeout: no heartbeat advances after the launcher exits
+FAIL resistant-timeout: leaf actually starts in a private session
+PASS exit-with-child: launcher closes inherited pipes within its cleanup bound
+FAIL exit-with-child: truthful exit status
+FAIL exit-with-child: dummy engine starts on its display
+PASS exit-with-child: observed engine, Xorg and descendant PIDs are gone and reaped
+PASS exit-with-child: no heartbeat advances after the launcher exits
+FAIL exit-with-child: leaf actually starts in a private session
+PASS interrupt: launcher closes inherited pipes within its cleanup bound
+FAIL interrupt: truthful exit status
+FAIL interrupt: dummy engine starts on its display
+PASS interrupt: observed engine, Xorg and descendant PIDs are gone and reaped
+PASS interrupt: no heartbeat advances after the launcher exits
+FAIL interrupt: leaf actually starts in a private session
+PASS terminate: launcher closes inherited pipes within its cleanup bound
+FAIL terminate: truthful exit status
+FAIL terminate: dummy engine starts on its display
+PASS terminate: observed engine, Xorg and descendant PIDs are gone and reaped
+PASS terminate: no heartbeat advances after the launcher exits
+FAIL terminate: leaf actually starts in a private session
+PASS Unrelated sibling using the same Python fixture remains running through every cleanup
+GRAPHICAL_LIFETIME_CONTRACTS {"schema": "xenovection.graphical-lifetime-contracts.v1", "checks": 53, "failures": ["exit-0: truthful exit status", "exit-0: dummy engine starts on its display", "exit-7: truthful exit status", "exit-7: dummy engine starts on its display", "direct-timeout: truthful exit status", "direct-timeout: dummy engine starts on its display", "private-timeout: truthful exit status", "private-timeout: dummy engine starts on its display", "private-timeout: leaf actually starts in a private session", "nested-timeout: truthful exit status", "nested-timeout: dummy engine starts on its display", "nested-timeout: leaf actually starts in a private session", "nested-timeout: intermediate detached branch exists", "resistant-timeout: truthful exit status", "resistant-timeout: dummy engine starts on its display", "resistant-timeout: leaf actually starts in a private session", "exit-with-child: truthful exit status", "exit-with-child: dummy engine starts on its display", "exit-with-child: leaf actually starts in a private session", "interrupt: truthful exit status", "interrupt: dummy engine starts on its display", "interrupt: leaf actually starts in a private session", "terminate: truthful exit status", "terminate: dummy engine starts on its display", "terminate: leaf actually starts in a private session"], "skipped": [], "cases": [{"case": "exit-0", "exit_code": 1, "expected_exit": 0, "elapsed_seconds": 0.03368815999965591, "outer_timeout": false, "stdout": "", "stderr": "Graphical launcher requires Linux /proc child supervision\n", "observed_processes": [], "remaining_processes": [], "continuing_heartbeats": []}, {"case": "exit-7", "exit_code": 1, "expected_exit": 7, "elapsed_seconds": 0.032294915999955265, "outer_timeout": false, "stdout": "", "stderr": "Graphical launcher requires Linux /proc child supervision\n", "observed_processes": [], "remaining_processes": [], "continuing_heartbeats": []}, {"case": "direct-timeout", "exit_code": 1, "expected_exit": 124, "elapsed_seconds": 0.036598557999241166, "outer_timeout": false, "stdout": "", "stderr": "Graphical launcher requires Linux /proc child supervision\n", "observed_processes": [], "remaining_processes": [], "continuing_heartbeats": []}, {"case": "private-timeout", "exit_code": 1, "expected_exit": 124, "elapsed_seconds": 0.03169947599963052, "outer_timeout": false, "stdout": "", "stderr": "Graphical launcher requires Linux /proc child supervision\n", "observed_processes": [], "remaining_processes": [], "continuing_heartbeats": []}, {"case": "nested-timeout", "exit_code": 1, "expected_exit": 124, "elapsed_seconds": 0.03153136800028733, "outer_timeout": false, "stdout": "", "stderr": "Graphical launcher requires Linux /proc child supervision\n", "observed_processes": [], "remaining_processes": [], "continuing_heartbeats": []}, {"case": "resistant-timeout", "exit_code": 1, "expected_exit": 124, "elapsed_seconds": 0.06634125600066909, "outer_timeout": false, "stdout": "", "stderr": "Graphical launcher requires Linux /proc child supervision\n", "observed_processes": [], "remaining_processes": [], "continuing_heartbeats": []}, {"case": "exit-with-child", "exit_code": 1, "expected_exit": 0, "elapsed_seconds": 0.034868495000409894, "outer_timeout": false, "stdout": "", "stderr": "Graphical launcher requires Linux /proc child supervision\n", "observed_processes": [], "remaining_processes": [], "continuing_heartbeats": []}, {"case": "interrupt", "exit_code": 1, "expected_exit": 130, "elapsed_seconds": 0.0411714319998282, "outer_timeout": false, "stdout": "", "stderr": "Graphical launcher requires Linux /proc child supervision\n", "observed_processes": [], "remaining_processes": [], "continuing_heartbeats": []}, {"case": "terminate", "exit_code": 1, "expected_exit": 143, "elapsed_seconds": 0.04170815799989214, "outer_timeout": false, "stdout": "", "stderr": "Graphical launcher requires Linux /proc child supervision\n", "observed_processes": [], "remaining_processes": [], "continuing_heartbeats": []}], "launcher_sha256": "4fc05bc14ddda5d175d0c8e3ae5de2665cb1d7869a4c0789189e8e7079855d5f", "graphical_application_run": false, "scope": "Real Xorg plus bounded dummy processes; process ownership and cleanup only, with no Godot or Vulkan workload"}

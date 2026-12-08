@@ -1,0 +1,24 @@
+{
+	"checks": 34,
+	"device": "llvmpipe (LLVM 23.1.6, 256 bits)",
+	"failures": [],
+	"input_events": 95,
+	"passed": 34,
+	"platform": "Windows",
+	"renderer": "forward_plus",
+	"scope": "Native pointer controls and keyboard file entry with explicit dialog-field focus; software Vulkan, no physical owner acceptance.",
+	"source_revision": "sha256:745d47fa3ebd6a91ce1c9bd11181688ce4237199bbbce11e2e330dc76d78947c",
+	"status": "PASS",
+	"suite": "graphical-timeline-authoring",
+	"timeline": {
+		"cursor": 172,
+		"error": "",
+		"events": 172,
+		"initial_cursor": 0,
+		"initial_total": 0,
+		"path": "D:\\a\\Xenovection\\Xenovection\\build\\windows-evidence\\gui-timeline-6860-timeline.json",
+		"recorded_ticks": 171,
+		"state": "match",
+		"ticks": 171
+	}
+}

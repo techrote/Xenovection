@@ -1,0 +1,10 @@
+{
+    "schema":  "xenovection.owner-profile-contracts.v1",
+    "checks":  44,
+    "failures":  [
+
+                 ],
+    "powershell":  "5.1.26100.33822",
+    "platform":  "Microsoft Windows NT 10.0.26100.0",
+    "scope":  "Runner failure/freshness/condition contracts with synthetic measurement fixtures and real child process I/O; no GPU throughput claim"
+}

@@ -1,0 +1,65 @@
+{
+  "schema": "xenovection.retained-windows-failure.v1",
+  "source_sha": "287868fa40e9d316786301b00ba9c5feedf8b818",
+  "source_tree": "202e5a54a5e682e15517072ea42d20caa1668c96",
+  "workflow_run_id": 47983212265,
+  "job_id": 147197259988,
+  "workflow_url": "https://github.com/techrote/Xenovection/actions/runs/47983212265",
+  "status": "FAIL",
+  "passed_stages": 2,
+  "failed_stage": "owner-profile-stock-powershell-contracts",
+  "remaining_stages": "Not executed",
+  "artifact_id": 16133179376,
+  "outer_zip_bytes": 32794,
+  "outer_zip_sha256": "292e24a4f575104e309169c8a7bc073796b24c9c41954e62ec7af54b4a5160f7",
+  "package_produced": false,
+  "observed_error": "The term 'Get-FileHash' is not recognized as the name of a cmdlet, function, script file, or operable program.",
+  "interpretation": "All five valid suite fixture runs reached receipt hashing, then failed under the invoked stock Windows PowerShell process. This record is the observed failure; diagnosis and fix are recorded separately. No extracted-native or whole-campaign result is claimed.",
+  "retained_files": [
+    {
+      "path": "qualification.json",
+      "sha256": "748f0ebd59755a263bf30ec2f939b9b601d5b17c4a051e37431972e681dab263",
+      "bytes": 2540
+    },
+    {
+      "path": "owner-profile-stock-powershell-contracts.log",
+      "sha256": "fb92d920f1ca6188c360958409716dc51dfc89cafbe9c7d24d83c6e63d9bcbbf",
+      "bytes": 3984
+    },
+    {
+      "path": "owner-profile-launcher-contracts.log",
+      "sha256": "76ca58227615ded1aa90ea655b571517a4fb9a781a6e474d84f2a11a99dccd3a",
+      "bytes": 108
+    },
+    {
+      "path": "fixture-run-20261208T040141986Z-d954becc-status.json",
+      "sha256": "d1a1e52d07f7a8cee12b75aa655d5157677d3b16041b44db9a31e9fbd8e6caf2",
+      "bytes": 2780
+    },
+    {
+      "path": "fixture-run-20261208T040142008Z-25472d04-status.json",
+      "sha256": "b97fa3f1a87bae10b8a02b459f44ef6c5d40c171828d7940ad37de067e9bd128",
+      "bytes": 2892
+    },
+    {
+      "path": "fixture-run-20261208T040141739Z-ce8ea852-status.json",
+      "sha256": "e1be58b21d978c1d213eb4cfbd0f9ee6647790a0c4bd8b3fdd4dfbd8b0607e19",
+      "bytes": 2830
+    },
+    {
+      "path": "fixture-run-20261208T040142080Z-1cf4942c-status.json",
+      "sha256": "ecceaca62dfe778e06d36d0902e96045bc7044fcb351d04ae58dff0e6d2818f9",
+      "bytes": 2830
+    },
+    {
+      "path": "fixture-run-20261208T040142027Z-3166fc54-status.json",
+      "sha256": "40ee3308626615738db40bf674ad7b79272201bff6e3e62796ca5ab00868b887",
+      "bytes": 2962
+    },
+    {
+      "path": "fixture-run-20261208T040142045Z-37be6401-status.json",
+      "sha256": "68d91ea17e2e472f61406ec6455952a54d244a04ab3677a91f9ad4521077ef99",
+      "bytes": 3348
+    }
+  ]
+}

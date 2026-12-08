@@ -1,0 +1,16 @@
+{
+  "schema": "xenovection.owner-stream-deadline-evidence.v1",
+  "original_code_commit": "d8d3121ee43718cf8e37bf9fae913415b863872e",
+  "original_helper_sha256": "561e5e3b84abecc45a4ade3833408293464c561775a5312e97beebb81c446501",
+  "deadline_code_commit": "b7627c602c1b61678f35675f2e30d7725bcc5904",
+  "bom_correction_commit": "6171534da37bdecfcb4db337a23da54b0520c532",
+  "final_helper_sha256": "3361fcd30d34a9cab21f2be1031cf3582e998a6247fd946bbc9e409cdb15fc78",
+  "final_contract_test_sha256": "03db172957df22f830e567aef29d26b18e2041fca6febafc006ec0a7143bc90c",
+  "unchanged_workload_function_sha256": "6e6706a722ac1693a7f6d891fa8bbe947d7c908e7005028c2ed73059e0f620c3",
+  "checks": 71,
+  "failures": [],
+  "powershell": "7.5.2",
+  "native_windows_powershell_qualification": false,
+  "scope": "Production process I/O helper with bounded real child processes and synthetic profile receipts. No GPU throughput claim; actual stock Windows PowerShell 5.1 remains required by the next full Windows campaign.",
+  "primary_api": "https://learn.microsoft.com/en-us/dotnet/api/system.io.stream.readasync?view=netframework-4.8.1"
+}

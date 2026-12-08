@@ -1,0 +1,15 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS One observed presentation setting describes the measured sample
+PASS A setting changed after the latest sample is not mislabeled as that sample's presentation
+PASS A rolling window spanning two render scales retains both conditions
+PASS Expired presentation segments leave the bounded timing window with its retained condition
+PASS Reset clears timing and presentation histories together
+PASS A complete receipt is written and independently readable
+PASS Replacing an existing receipt succeeds through the same staged write path
+PASS A missing destination directory returns an error and creates no purported receipt
+PASS A failed replacement preserves the existing destination and reports its error
+PASS Failed saves cannot modify an earlier complete performance receipt
+PASS Completed and failed save attempts leave no staging receipt behind
+PASS Headless receipts explicitly withhold native presentation and image claims
+FRAME_RECORDER_RESULT {"checks":12,"failures":[],"graphical_qualification":false,"observations":[],"scope":"Receipt I/O and direct presentation-setting contracts; test sample values are not a throughput benchmark"}

@@ -1,0 +1,24 @@
+{
+  "schema": "xenovection.owner-inherited-pipe-observation.v1",
+  "powershell": "7.5.2",
+  "requested_timeout_seconds": 1,
+  "bounded_descendant_seconds": 5,
+  "result": {
+    "exit_code": 0,
+    "timeout": true,
+    "engine_error": false,
+    "process_exited": true,
+    "stdout_complete": false,
+    "stderr_complete": false,
+    "pipes_complete": false,
+    "stream_errors": [],
+    "tree_termination_attempted": false,
+    "descendant_cleanup_verified": false,
+    "termination_error": null,
+    "elapsed_seconds": 1.14,
+    "stdout": "wrapper-stdout.log",
+    "stderr": "wrapper-stderr.log"
+  },
+  "source_sha": "b7627c602c1b61678f35675f2e30d7725bcc5904",
+  "scope": "Production Invoke-OwnerProcess with a zero-exit Python wrapper and a bounded private-session descendant inheriting output pipes. Linux PS7 only; no Godot, Windows qualification or GPU workload."
+}

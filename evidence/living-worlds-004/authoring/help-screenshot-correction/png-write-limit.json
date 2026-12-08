@@ -1,0 +1,70 @@
+{
+  "schema": "xenovection.screenshot-write-limit.v1",
+  "status": "PASS",
+  "checks": 18,
+  "runs": [
+    {
+      "checks": 9,
+      "failures": [],
+      "native_control": {
+        "bytes": 12445,
+        "complete": true,
+        "error": 0,
+        "ok_with_incomplete_bytes": false
+      },
+      "png_bytes": 12445,
+      "scope": "Actual PNG buffer decode and production verified writer; native direct-write negative control is reported separately.",
+      "status": "PASS",
+      "suite": "screenshot-write-contract",
+      "write_limit_expected": false,
+      "writes": [
+        {
+          "attempt": 0,
+          "bytes": 12445,
+          "error": 0,
+          "preserved_prior": false
+        },
+        {
+          "attempt": 1,
+          "bytes": 12445,
+          "error": 0,
+          "preserved_prior": false
+        }
+      ],
+      "limit_bytes": 0,
+      "exit_code": 0
+    },
+    {
+      "checks": 9,
+      "failures": [],
+      "native_control": {
+        "bytes": 4096,
+        "complete": false,
+        "error": 20,
+        "ok_with_incomplete_bytes": false
+      },
+      "png_bytes": 12445,
+      "scope": "Actual PNG buffer decode and production verified writer; native direct-write negative control is reported separately.",
+      "status": "PASS",
+      "suite": "screenshot-write-contract",
+      "write_limit_expected": true,
+      "writes": [
+        {
+          "attempt": 0,
+          "bytes": 92,
+          "error": 13,
+          "preserved_prior": true
+        },
+        {
+          "attempt": 1,
+          "bytes": 92,
+          "error": 13,
+          "preserved_prior": true
+        }
+      ],
+      "limit_bytes": 4096,
+      "exit_code": 0
+    }
+  ],
+  "scope": "Real PNG bytes, ordinary writes and POSIX child-process file-size fault; no host-wide limit or physical disk claim."
+}

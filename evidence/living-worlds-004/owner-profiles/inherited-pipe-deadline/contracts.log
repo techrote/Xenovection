@@ -1,0 +1,192 @@
+PASS This-PC retains its workload count
+Profiling hybrid
+Observed image 1920x1080 in window 1920x1080; 3D scale 1; VSync Disabled; contract fixture
+Retain this run, including partial receipts and logs: /tmp/xeno-owner-stream-contracts-bom/package with spaces/owner-performance/run-20261208T044221920Z-20755948
+PASS This-PC accepts complete checked receipts for each job
+PASS Ecosystem retains its workload count
+Profiling ecosystem
+Observed image 1920x1080 in window 1920x1080; 3D scale 1; VSync Disabled; contract fixture
+Retain this run, including partial receipts and logs: /tmp/xeno-owner-stream-contracts-bom/package with spaces/owner-ecosystem/run-20261208T044222034Z-084966d3
+PASS Ecosystem accepts complete checked receipts for each job
+PASS Integrated retains its workload count
+Profiling matter-orchestra
+Observed image 1920x1080 in window 1920x1080; 3D scale 1; VSync Disabled; contract fixture
+Retain this run, including partial receipts and logs: /tmp/xeno-owner-stream-contracts-bom/package with spaces/owner-integrated/run-20261208T044222046Z-4ebb625d
+PASS Integrated accepts complete checked receipts for each job
+PASS Phenomena retains its workload count
+Profiling luminous_estuary-tier1
+Observed image 1920x1080 in window 1920x1080; 3D scale 1; VSync Disabled; contract fixture
+Profiling fog_skeleton-tier0
+Observed image 1920x1080 in window 1920x1080; 3D scale 1; VSync Disabled; contract fixture
+Profiling fog_skeleton-tier1
+Observed image 1920x1080 in window 1920x1080; 3D scale 1; VSync Disabled; contract fixture
+Profiling fog_skeleton-tier2
+Observed image 1920x1080 in window 1920x1080; 3D scale 1; VSync Disabled; contract fixture
+Retain this run, including partial receipts and logs: /tmp/xeno-owner-stream-contracts-bom/package with spaces/owner-phenomena/run-20261208T044222059Z-96268b50
+PASS Phenomena accepts complete checked receipts for each job
+PASS Volumes retains its workload count
+Profiling disabled
+Observed image 1920x1080 in window 1920x1080; 3D scale 1; VSync Disabled; contract fixture
+Profiling fixed16
+Observed image 1920x1080 in window 1920x1080; 3D scale 1; VSync Disabled; contract fixture
+Profiling fixed28
+Observed image 1920x1080 in window 1920x1080; 3D scale 1; VSync Disabled; contract fixture
+Profiling fixed40
+Observed image 1920x1080 in window 1920x1080; 3D scale 1; VSync Disabled; contract fixture
+Profiling adaptive28
+Observed image 1920x1080 in window 1920x1080; 3D scale 1; VSync Disabled; contract fixture
+Retain this run, including partial receipts and logs: /tmp/xeno-owner-stream-contracts-bom/package with spaces/owner-volume-comparison/run-20261208T044222084Z-96dd6351
+PASS Volumes accepts complete checked receipts for each job
+PASS The five original volume variants retain their order and budgets
+PASS Frozen volume field tier, prewarm ticks, clean view and sample lengths are unchanged
+PASS Ecology retains its wall-clock preset and 600-frame request
+Profiling hybrid
+Observed image 1920x1080 in window 1920x1080; 3D scale 1; VSync Disabled; contract fixture
+Retain this run, including partial receipts and logs: /tmp/xeno-owner-stream-contracts-bom/package with spaces/owner-performance/run-20261208T044222143Z-f2329811
+Profiling hybrid
+Profiling failed: The process produced no receipt in this run directory
+Retain this run, including partial receipts and logs: /tmp/xeno-owner-stream-contracts-bom/package with spaces/owner-performance/run-20261208T044222153Z-0170e295
+PASS A new run cannot accept a valid receipt left by the preceding run
+PASS A failed rerun preserves the earlier receipt bytes
+PASS Missing output leaves an explicit failed status receipt
+Profiling hybrid
+Profiling failed: Process failed (exit 7, timeout=False, engine_error=False, pipes_complete=True)
+Retain this run, including partial receipts and logs: /tmp/xeno-owner-stream-contracts-bom/package with spaces/owner-performance/run-20261208T044222176Z-2f83b824
+PASS Incomplete or invalid owner run fails honestly: nonzero
+Profiling hybrid
+Profiling failed: Process failed (exit 0, timeout=True, engine_error=False, pipes_complete=True)
+Retain this run, including partial receipts and logs: /tmp/xeno-owner-stream-contracts-bom/package with spaces/owner-performance/run-20261208T044222183Z-9fd3e1ca
+PASS Incomplete or invalid owner run fails honestly: timeout
+Profiling hybrid
+Profiling failed: Process failed (exit 0, timeout=False, engine_error=True, pipes_complete=True)
+Retain this run, including partial receipts and logs: /tmp/xeno-owner-stream-contracts-bom/package with spaces/owner-performance/run-20261208T044222188Z-47cc66e0
+PASS Incomplete or invalid owner run fails honestly: engine-error
+Profiling hybrid
+Profiling failed: Conversion from JSON failed with error: Invalid character after parsing property name. Expected ':' but got: c. Path '', line 1, position 5.
+Retain this run, including partial receipts and logs: /tmp/xeno-owner-stream-contracts-bom/package with spaces/owner-performance/run-20261208T044222196Z-4c7fe8f1
+PASS Incomplete or invalid owner run fails honestly: malformed
+Profiling hybrid
+Profiling failed: The process produced no engine log in this run
+Retain this run, including partial receipts and logs: /tmp/xeno-owner-stream-contracts-bom/package with spaces/owner-performance/run-20261208T044222205Z-0bfd5441
+PASS Incomplete or invalid owner run fails honestly: missing-log
+Profiling hybrid
+Profiling failed: Receipt source/tree identity differs from BUILD.json
+Retain this run, including partial receipts and logs: /tmp/xeno-owner-stream-contracts-bom/package with spaces/owner-performance/run-20261208T044222211Z-88dd20cf
+PASS Incomplete or invalid owner run fails honestly: wrong-build
+Profiling hybrid
+Profiling failed: The receipt does not contain the expected 600 measured frames
+Retain this run, including partial receipts and logs: /tmp/xeno-owner-stream-contracts-bom/package with spaces/owner-performance/run-20261208T044222221Z-489ec6c4
+PASS Incomplete or invalid owner run fails honestly: short
+Profiling hybrid
+Profiling failed: The receipt does not describe a native Vulkan Forward+ device
+Retain this run, including partial receipts and logs: /tmp/xeno-owner-stream-contracts-bom/package with spaces/owner-performance/run-20261208T044222229Z-4094acce
+PASS Incomplete or invalid owner run fails honestly: headless
+Profiling hybrid
+Profiling failed: The receipt does not describe a native Vulkan Forward+ device
+Retain this run, including partial receipts and logs: /tmp/xeno-owner-stream-contracts-bom/package with spaces/owner-performance/run-20261208T044222237Z-453ab52b
+PASS Incomplete or invalid owner run fails honestly: fallback
+Profiling hybrid
+Profiling failed: The receipt lacks directly observed output, render scale or effective VSync
+Retain this run, including partial receipts and logs: /tmp/xeno-owner-stream-contracts-bom/package with spaces/owner-performance/run-20261208T044222245Z-b18eca22
+PASS Incomplete or invalid owner run fails honestly: no-readback
+Profiling hybrid
+Profiling failed: Presentation conditions changed within or after the measured frame window
+Retain this run, including partial receipts and logs: /tmp/xeno-owner-stream-contracts-bom/package with spaces/owner-performance/run-20261208T044222251Z-2e3aa60f
+PASS Incomplete or invalid owner run fails honestly: mixed
+Profiling hybrid
+Profiling failed: Presentation conditions changed within or after the measured frame window
+Retain this run, including partial receipts and logs: /tmp/xeno-owner-stream-contracts-bom/package with spaces/owner-performance/run-20261208T044222257Z-c4f9ecb5
+PASS Incomplete or invalid owner run fails honestly: late-change
+Profiling hybrid
+Profiling failed: Process failed (exit 0, timeout=False, engine_error=False, pipes_complete=True)
+Retain this run, including partial receipts and logs: /tmp/xeno-owner-stream-contracts-bom/package with spaces/owner-performance/run-20261208T044222263Z-8f7bb540
+PASS Incomplete or invalid owner run fails honestly: incomplete-process
+Profiling hybrid
+Profiling failed: Process failed (exit 0, timeout=False, engine_error=False, pipes_complete=False)
+Retain this run, including partial receipts and logs: /tmp/xeno-owner-stream-contracts-bom/package with spaces/owner-performance/run-20261208T044222267Z-e637d697
+PASS Incomplete or invalid owner run fails honestly: open-pipe
+Profiling disabled
+Profiling failed: Preset or immutable source check differs from the requested workload
+Retain this run, including partial receipts and logs: /tmp/xeno-owner-stream-contracts-bom/package with spaces/owner-volume-comparison/run-20261208T044222271Z-1327648e
+PASS A mismatched volume job stops the comparison and retains partial evidence: wrong-preset
+Profiling disabled
+Profiling failed: The phenomena field tier differs from the requested workload
+Retain this run, including partial receipts and logs: /tmp/xeno-owner-stream-contracts-bom/package with spaces/owner-volume-comparison/run-20261208T044222280Z-86f846c3
+PASS A mismatched volume job stops the comparison and retains partial evidence: wrong-tier
+Profiling disabled
+Profiling failed: The frozen volume workload or active optical variant differs from the request
+Retain this run, including partial receipts and logs: /tmp/xeno-owner-stream-contracts-bom/package with spaces/owner-volume-comparison/run-20261208T044222289Z-9faac06e
+PASS A mismatched volume job stops the comparison and retains partial evidence: wrong-volume
+Profiling disabled
+Observed image 1920x1080 in window 1920x1080; 3D scale 1; VSync Disabled; contract fixture
+Profiling fixed16
+Profiling failed: Frozen field, optical history or camera state changed between volume variants
+Retain this run, including partial receipts and logs: /tmp/xeno-owner-stream-contracts-bom/package with spaces/owner-volume-comparison/run-20261208T044222298Z-cb848d6c
+PASS A mismatched volume job stops the comparison and retains partial evidence: state-drift
+Profiling disabled
+Observed image 1920x1080 in window 1920x1080; 3D scale 1; VSync Disabled; contract fixture
+Profiling fixed16
+Profiling failed: Actual device, output dimensions, VSync, render scale or antialiasing changed between jobs; receipts are not a matched comparison
+Retain this run, including partial receipts and logs: /tmp/xeno-owner-stream-contracts-bom/package with spaces/owner-volume-comparison/run-20261208T044222310Z-6642d20c
+PASS A mismatched volume job stops the comparison and retains partial evidence: size-drift
+Profiling disabled
+Observed image 1920x1080 in window 1920x1080; 3D scale 1; VSync Disabled; contract fixture
+Profiling fixed16
+Profiling failed: Actual device, output dimensions, VSync, render scale or antialiasing changed between jobs; receipts are not a matched comparison
+Retain this run, including partial receipts and logs: /tmp/xeno-owner-stream-contracts-bom/package with spaces/owner-volume-comparison/run-20261208T044222323Z-12a95cb7
+PASS A mismatched volume job stops the comparison and retains partial evidence: scale-drift
+Profiling disabled
+Observed image 1920x1080 in window 1920x1080; 3D scale 1; VSync Disabled; contract fixture
+Profiling fixed16
+Profiling failed: Actual device, output dimensions, VSync, render scale or antialiasing changed between jobs; receipts are not a matched comparison
+Retain this run, including partial receipts and logs: /tmp/xeno-owner-stream-contracts-bom/package with spaces/owner-volume-comparison/run-20261208T044222334Z-c97c337d
+PASS A mismatched volume job stops the comparison and retains partial evidence: vsync-drift
+Profiling ecosystem
+Profiling failed: The ecology receipt describes a different workload
+Retain this run, including partial receipts and logs: /tmp/xeno-owner-stream-contracts-bom/package with spaces/owner-ecosystem/run-20261208T044222348Z-2c61b2aa
+PASS Ecology validates its own receipt schema and selected preset
+Profiling disabled
+Observed image 1600x900 in window 1600x900; 3D scale 1; VSync Enabled; contract fixture
+Profiling fixed16
+Observed image 1600x900 in window 1600x900; 3D scale 1; VSync Enabled; contract fixture
+Profiling fixed28
+Observed image 1600x900 in window 1600x900; 3D scale 1; VSync Enabled; contract fixture
+Profiling fixed40
+Observed image 1600x900 in window 1600x900; 3D scale 1; VSync Enabled; contract fixture
+Profiling adaptive28
+Observed image 1600x900 in window 1600x900; 3D scale 1; VSync Enabled; contract fixture
+Retain this run, including partial receipts and logs: /tmp/xeno-owner-stream-contracts-bom/package with spaces/owner-volume-comparison/run-20261208T044222354Z-717cce4f
+PASS Consistent driver/display fallback is reported as observed, never mislabeled as requested settings
+PASS A real successful child is observed as successful
+PASS Process arguments preserve spaces, quotes, ampersands and a trailing backslash
+PASS Actual stdout and stderr are retained separately
+PASS A nonzero child exit survives the process wrapper
+PASS Engine errors fail even when the child exits zero
+PASS A timed-out child is terminated and explicitly marked
+PASS Separate engine logs participate in failure detection
+PASS A zero-exit wrapper with inherited output misses the total deadline: stdout-only
+PASS Incomplete pipe drain returns within the bounded cleanup interval: stdout-only
+PASS Available unterminated output is retained on deadline failure: stdout-only
+PASS An exited wrapper triggers no PID-tree kill or unsupported cleanup claim: stdout-only
+PASS A zero-exit wrapper with inherited output misses the total deadline: stderr-only
+PASS Incomplete pipe drain returns within the bounded cleanup interval: stderr-only
+PASS Available unterminated output is retained on deadline failure: stderr-only
+PASS An exited wrapper triggers no PID-tree kill or unsupported cleanup claim: stderr-only
+PASS A zero-exit wrapper with inherited output misses the total deadline: late-wrapper
+PASS Incomplete pipe drain returns within the bounded cleanup interval: late-wrapper
+PASS Available unterminated output is retained on deadline failure: late-wrapper
+PASS An exited wrapper triggers no PID-tree kill or unsupported cleanup claim: late-wrapper
+PASS Concurrent incremental draining completes output larger than native pipe buffers
+PASS Large stdout and stderr retain exact bytes and split Unicode tails
+PASS Closed pipes cannot make a still-running process count as complete
+PASS BOM-encoded child diagnostics retain their failure meaning: utf-8
+PASS BOM decoding preserves the exact retained output bytes: utf-8
+PASS BOM-encoded child diagnostics retain their failure meaning: utf-16-le
+PASS BOM decoding preserves the exact retained output bytes: utf-16-le
+PASS BOM-encoded child diagnostics retain their failure meaning: utf-16-be
+PASS BOM decoding preserves the exact retained output bytes: utf-16-be
+PASS BOM-encoded child diagnostics retain their failure meaning: utf-32-le
+PASS BOM decoding preserves the exact retained output bytes: utf-32-le
+PASS BOM-encoded child diagnostics retain their failure meaning: utf-32-be
+PASS BOM decoding preserves the exact retained output bytes: utf-32-be
+OWNER_PROFILE_CONTRACTS {"schema":"xenovection.owner-profile-contracts.v1","checks":71,"failures":[],"powershell":"7.5.2","platform":"Unix 6.18.64.0","inherited_pipe_observations":[{"mode":"stdout-only","result":{"exit_code":0,"timeout":true,"engine_error":false,"process_exited":true,"stdout_complete":false,"stderr_complete":true,"pipes_complete":false,"stream_errors":[],"tree_termination_attempted":false,"descendant_cleanup_verified":false,"termination_error":null,"elapsed_seconds":1.104,"stdout":"pipe-stdout-only-stdout.log","stderr":"pipe-stdout-only-stderr.log"},"returned_seconds":1.1042587},{"mode":"stderr-only","result":{"exit_code":0,"timeout":true,"engine_error":false,"process_exited":true,"stdout_complete":true,"stderr_complete":false,"pipes_complete":false,"stream_errors":[],"tree_termination_attempted":false,"descendant_cleanup_verified":false,"termination_error":null,"elapsed_seconds":1.112,"stdout":"pipe-stderr-only-stdout.log","stderr":"pipe-stderr-only-stderr.log"},"returned_seconds":1.1123939},{"mode":"late-wrapper","result":{"exit_code":0,"timeout":true,"engine_error":false,"process_exited":true,"stdout_complete":false,"stderr_complete":false,"pipes_complete":false,"stream_errors":[],"tree_termination_attempted":false,"descendant_cleanup_verified":false,"termination_error":null,"elapsed_seconds":1.108,"stdout":"pipe-late-wrapper-stdout.log","stderr":"pipe-late-wrapper-stderr.log"},"returned_seconds":1.1082472}],"scope":"Runner failure/freshness/condition contracts with synthetic measurement fixtures and real child process I/O; no GPU throughput claim"}

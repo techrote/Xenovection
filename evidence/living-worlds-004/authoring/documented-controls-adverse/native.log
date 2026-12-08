@@ -1,0 +1,20 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.305 - Forward+ - Using Device #0: Unknown - llvmpipe (LLVM 19.1.7, 256 bits)
+
+XENOVECTION_ECOLOGY_READY Mycelial Atlas
+XENOVECTION_READY {"build":{"source_sha":"working-tree","status":"Draft/HOLD"},"edges":11520,"nodes":288,"preset":"phenomena_vortex_lattice","source":"found-001-synthetic-foundry","source_revision":"sha256:745d47fa3ebd6a91ce1c9bd11181688ce4237199bbbce11e2e330dc76d78947c"}
+XENOVECTION_CAPTURE user://capture-1796702780.png result=0
+PASS Actual F12 writes a native screenshot and displays its basename
+PASS Only the isolated audit user directory is moved for the save-failure control
+ERROR: Can't save PNG at path: 'user://capture-1796702781.png'.
+   at: save_image (drivers/png/resource_saver_png.cpp:56)
+   GDScript backtrace (most recent call first):
+       [0] _capture (res://main.gd:1296)
+XENOVECTION_CAPTURE user://capture-1796702781.png result=7
+PASS The isolated audit directory is restored after the failed screenshot
+PASS F1 opens the same guide in planar Ecology
+PASS Rendered capture saved: -planar-help
+PASS Actual planar F8 leaves the instrument panel unavailable
+PASS Actual planar F5 writes ecology configuration, not the advertised composition file
+PASS Escape returns to the instrument where F8 opens its normal panel
+DOCUMENTED_CONTROLS_AUDIT_RESULT {"checks":8,"device":"llvmpipe (LLVM 19.1.7, 256 bits)","failures":[],"input_events":16,"observations":{"planar_help":{"mentions_composition_save":true,"mentions_f12":true,"mentions_f8":true,"mentions_planar_scope":false},"planar_save":{"composition_exists":false,"ecology_configuration_exists":true,"message":"Initial configuration saved; not live state","workspace":"planar"},"screenshot_failure":{"files_after_restore":["capture-1796702780.png"],"message_after":"Saved capture-1796702780.png","message_before":"Saved capture-1796702780.png","scope":"Actual F12 under an intentionally absent parent directory; failure result is retained in the engine log.","unchanged_success_toast":true},"screenshot_success":{"actual_directory":"/tmp/xeno-doc-controls-user/godot/app_userdata/Xenovection","files":["capture-1796702780.png"],"message":"Saved capture-1796702780.png","shows_directory":false}},"renderer":"forward_plus","scope":"Read-only native observations of existing Help scope and screenshot feedback; no application correction or package acceptance claim.","source":"40b646b0b298086b8e6dd568b7c45a669130cb2f","status":"OBSERVED","suite":"native-documented-controls-audit"}

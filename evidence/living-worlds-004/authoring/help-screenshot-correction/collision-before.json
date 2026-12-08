@@ -1,0 +1,44 @@
+{
+	"actual_window": [
+		1000,
+		650
+	],
+	"checks": 17,
+	"device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+	"failures": [
+		"Two immediate F12 requests retain two distinct default screenshot files"
+	],
+	"input_events": 24,
+	"observations": {
+		"planar": {
+			"configuration_exists": true,
+			"guide": "[b]Explore planar Ecology[/b]\nThis workspace shows the artificial-life simulation on its numerical plane. Choose a preset and seed in the Ecology panel. Select Inspect, Plant, Resource source, Resource sink, Excite or Inhibit, then click the canvas. The family selector chooses the kind of organism to plant.\n[color=#66e0d4]B[/color] opens the scene catalogue. [color=#66e0d4]F1[/color] opens this guide.\n\n[b]Pause and restart[/b]\n[color=#66e0d4]Space[/color] pauses or resumes ecology. Step advances one numerical tick. [color=#66e0d4]R[/color] restarts the current authored ecology configuration with the displayed seed, retaining its placed plants, resource sources and parameters. Choose a preset to start a different configuration.\n\n[b]Keep your configuration[/b]\n[color=#66e0d4]F5 / F6[/color] save and recall ecosystem-configuration.json: the authored ecology configuration, not its elapsed simulation history. These planar shortcuts do not save the instrument's camera or complete synthesis graph. Return to the instrument to save or recall a full composition there.\n[color=#66e0d4]F10[/color] writes ecosystem-observations.json with the bounded observation trace and measured frame counters.\n\n[b]Return to the instrument[/b]\n[color=#66e0d4]Tab[/color] hides or shows the Ecology panel. [color=#66e0d4]Esc[/color] first reveals a hidden panel; when the panel is visible, Esc returns to the 3D instrument.\nThe instrument's [color=#66e0d4]F8[/color] Phenomena panel and [color=#66e0d4]F12[/color] screenshot shortcut are inactive in this planar workspace. Return to the instrument to use them. Its 3D camera shortcuts also belong to that workspace.\n",
+			"message": "Initial configuration saved; not live state"
+		},
+		"screenshot_failure": {
+			"message_after": "Screenshot not saved · Failed · /tmp/xeno-screenshot-collision-before-user/godot/app_userdata/Xenovection/screenshot-destination-directory",
+			"message_before": "Saved screenshot · /tmp/xeno-screenshot-collision-before-user/godot/app_userdata/Xenovection/capture-1796703358.png",
+			"scope": "Actual Main capture to a directory-occupied destination; native F12 itself is exercised above."
+		},
+		"screenshot_success": {
+			"directory": "/tmp/xeno-screenshot-collision-before-user/godot/app_userdata/Xenovection",
+			"files": [
+				"capture-1796703358.png"
+			],
+			"message": "Saved screenshot · /tmp/xeno-screenshot-collision-before-user/godot/app_userdata/Xenovection/capture-1796703358.png",
+			"pixels": [
+				1000,
+				625
+			]
+		}
+	},
+	"passed": 16,
+	"renderer": "forward_plus",
+	"requested_window": [
+		1000,
+		650
+	],
+	"scope": "Native key dispatch, actual screenshot encoding/write feedback and planar/instrument Help. Portable directory-conflict failure, software-device evidence only.",
+	"status": "FAIL",
+	"suite": "native-help-screenshot"
+}

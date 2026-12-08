@@ -1,0 +1,46 @@
+{
+  "schema": "xenovection.pointer-cancel-correction-context.v1",
+  "before_source_sha": "d8d3121ee43718cf8e37bf9fae913415b863872e",
+  "before_tree_sha": "4838a2557ed74f1719a860c7e3a3d2ba7b2176ed",
+  "before_application_tree_sha1": "efcb65894fbc5950bebe4fd2fc67170968710b70",
+  "after_source_sha": "e37861ff3a4fcbc20d03e11b8ae6edd80d78f499",
+  "after_tree_sha": "e9d837c106c1d7cf8c068944d126259a41f7ab01",
+  "after_application_tree_sha1": "9270efed7a89d8e95915b519ced79be0ef987f4f",
+  "after_probe": "tests/gui_pointer_cancel_probe.gd",
+  "after_probe_sha256": "4cb58e141610905719a8727958897d2a6bed53508f542231fc2a84f60a2dc07b",
+  "engine": "4.7.2.stable.official.ed1daf0bf",
+  "platform": "Linux llvmpipe LLVM19.1.7 software Vulkan Forward+, Dummy audio",
+  "run_source_note": "Native runs executed the working files before their respective commits; the unchanged after application and probe contents were committed as after_source_sha. Before used the frozen d8d3121 application plus the retained new before-probe.gd. The only subsequent test change records after-motion state before delayed releases and adds a separate after-release field; checked behavior and count remain47.",
+  "before_exit_code": 1,
+  "after_exit_code": 0,
+  "before_checks": 47,
+  "before_passed": 39,
+  "after_checks": 47,
+  "after_passed": 47,
+  "input_events_each": 75,
+  "focus_scope": "The application/window focus-out cases deliberately propagate the corresponding Godot notifications. They do not exercise an operating-system alt-tab sequence. Pointer and modal/key actions use actual Input.parse_input_event dispatch.",
+  "artifacts": {
+    "before.json": {
+      "bytes": 10465,
+      "sha256": "365a3192b5d0992249866e1c18006adc24668dc2ee62e836206cbab88e462853"
+    },
+    "before.log": {
+      "bytes": 12691,
+      "sha256": "8e785a2bf181955a5b15ab4f036e50687690d209e45c5cdabe21ea6d862cbae3"
+    },
+    "before-probe.gd": {
+      "bytes": 9640,
+      "sha256": "d76a6693cd3ba4b8cfd1f1a26d00d3cad0a867be62d55bc4f8c64078687ca4d6"
+    },
+    "after.json": {
+      "bytes": 12570,
+      "sha256": "6128b283dd293c02a82cf8f5a799a834841184c5c0841c4d76917d273751e12a"
+    },
+    "after.log": {
+      "bytes": 14164,
+      "sha256": "cf119108fb2d2232188ef608f5336ea26822d517d512533e1c1f5ae522d3bfd6"
+    }
+  },
+  "before_command": "env XDG_DATA_HOME=/tmp/xeno-pointer-cancel-before-user python3 tools/run_graphical.py --icd /tmp/xeno-render-tools/mesa/usr/share/vulkan/icd.d/lvp_icd.json --library-path /tmp/xeno-render-tools/mesa/usr/lib/x86_64-linux-gnu --timeout 180 -- --path app --audio-driver Dummy --rendering-method forward_plus --rendering-driver vulkan --disable-vsync --script ../tests/gui_pointer_cancel_probe.gd -- --preset=phenomena.vortex_lattice --tier=0 --output-prefix=/tmp/xeno-pointer-cancel-before",
+  "after_command": "env XDG_DATA_HOME=/tmp/xeno-pointer-cancel-fixed-user python3 tools/run_graphical.py --icd /tmp/xeno-render-tools/mesa/usr/share/vulkan/icd.d/lvp_icd.json --library-path /tmp/xeno-render-tools/mesa/usr/lib/x86_64-linux-gnu --timeout 180 -- --path app --audio-driver Dummy --rendering-method forward_plus --rendering-driver vulkan --disable-vsync --script ../tests/gui_pointer_cancel_probe.gd -- --preset=phenomena.vortex_lattice --tier=0 --output-prefix=/tmp/xeno-pointer-cancel-fixed"
+}

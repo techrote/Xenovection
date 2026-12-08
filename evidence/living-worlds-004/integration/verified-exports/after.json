@@ -1,0 +1,11 @@
+{
+  "scope": "Same production export and per-process4096-byte file-write limit as the before witness, now using verified sibling replacement.",
+  "exit": 0,
+  "before_bytes": 106,
+  "after_bytes": 106,
+  "previous_file_preserved": true,
+  "resulting_json_valid": true,
+  "leftover_staging": 0,
+  "before_sha256": "3435f3dd385abe4b3dd071a49d2ab6f66cbf36aa0c20ad71622047bc0cd132f8",
+  "after_sha256": "3435f3dd385abe4b3dd071a49d2ab6f66cbf36aa0c20ad71622047bc0cd132f8"
+}

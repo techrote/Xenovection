@@ -1,0 +1,18 @@
+func export_json(path: String) -> Error:
+	var value := _dataset.duplicate(true)
+	for node in value.nodes:
+		var p: Vector3 = node.position
+		node.position = [p.x, p.y, p.z]
+		# Decimal JSON parsers can round a binary64 value by one ULP. Preserve the
+		# exact coefficient bits alongside ordinary readable numeric fields.
+		node.value_f64_le = _encode_exact(float(node.value))
+	for edge in value.edges:
+		edge.weight_f64_le = _encode_exact(float(edge.weight))
+		edge.erase("a")
+		edge.erase("b")
+	var file := FileAccess.open(path, FileAccess.WRITE)
+	if file == null:
+		return FileAccess.get_open_error()
+	file.store_string(JSON.stringify(value, "", true, true))
+	return OK
+

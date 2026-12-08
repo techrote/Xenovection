@@ -1,0 +1,5 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+XENOVECTION_ECOLOGY_READY Mycelial Atlas
+XENOVECTION_READY {"build":{"source_sha":"working-tree","status":"Draft/HOLD"},"edges":11520,"nodes":288,"preset":"hybrid","source":"found-001-synthetic-foundry","source_revision":"sha256:745d47fa3ebd6a91ce1c9bd11181688ce4237199bbbce11e2e330dc76d78947c"}
+IMPORT_MATTER_REVIEW_RESULT {"after":{"busy":true,"clock":0.0,"instrument_ticks":0,"particle_steps":60,"particle_time":1.0,"positions":"d29d1f8ca09715bb916f7f7b58d22e995ed749e7aa2b4ae9e7cfb2ec4043aeec"},"before":{"clock":0.0,"instrument_ticks":0,"particle_steps":0,"particle_time":0.0,"positions":"7c3f7aec486b8e08e0c8b3c127a2dbe4f0048f7ba7c2438eef7ab3bb7933f6a4"},"cancelled":{"busy":false,"particle_steps":60,"particle_time":1.0,"paused":false},"entry":{"busy":true,"cancel_visible_in_tree":true,"matter_active":true,"paused":false},"scope":"Actual Main and production import callback, 60 accelerated 1/60-second updates. No frame-rate or wall-time claim."}

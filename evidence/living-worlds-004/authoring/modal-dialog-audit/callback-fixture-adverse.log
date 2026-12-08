@@ -1,0 +1,19 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+XENOVECTION_ECOLOGY_READY Mycelial Atlas
+XENOVECTION_READY {"build":{"source_sha":"working-tree","status":"Draft/HOLD"},"edges":11520,"nodes":288,"preset":"phenomena_estuary_succession","source":"found-001-synthetic-foundry","source_revision":"sha256:745d47fa3ebd6a91ce1c9bd11181688ce4237199bbbce11e2e330dc76d78947c"}
+FAIL Status fixture installs an actual editable blank patch
+PASS Status fixture begins a genuine take
+PASS Status fixture seals eight recorded ticks
+PASS Successful timeline callback publishes only the path actually written
+PASS Failed timeline save retains the previous file/path and reports failure
+PASS Timeline save success and failure do not mutate the world or tape
+PASS Composition callback reports success after writing the chosen document
+PASS Failed composition save reports failure and retains previous bytes/world
+PASS Synth callback reports the actual saved basename
+PASS Failed patch save reports refusal without changing graph or world
+PASS Missing composition callback keeps every current-world signature
+PASS Missing Synth callback reports retained current patch and preserves all state
+PASS Missing source callback refuses before changing source/world
+PASS Missing timeline finishes its managed check with failure and retained world/tape/path
+DIALOG_STATUS_AUDIT_RESULT {"checks":14,"failures":["Status fixture installs an actual editable blank patch"],"observations":[{"case":"timeline-save-failure","error":"Could not save complete timeline: File not found","message":"Timeline not saved · Could not save complete timeline: File not found","path_after":"/tmp/xeno-dialog-audit-user/godot/app_userdata/Xenovection/dialog-status-audit/take.json","previous_path":"/tmp/xeno-dialog-audit-user/godot/app_userdata/Xenovection/dialog-status-audit/take.json"},{"case":"artificial-post-cancel-file-selected","dialog_visible":false,"file_written":true,"message":"Saved numerical timeline · user://dialog-status-audit/injected-after-cancel.json","scope":"Explicit signal fault injection only; no native FileDialog race is asserted."},{"case":"artificial-old-export-after-scene-change","error":"","file_written":false,"message":"Timeline not saved · ","scope":"Direct late-callback injection after public apply_preset; modal keyboard did not produce such a scene change.","world_retained":true}],"passed":13,"scope":"Actual Main/panel save and import callback results with isolated files. Late signals are explicitly artificial observations, not evidence of native callbacks after cancellation.","source":"40b646b0b298086b8e6dd568b7c45a669130cb2f","status":"FAIL","suite":"dialog-status-callback-audit"}

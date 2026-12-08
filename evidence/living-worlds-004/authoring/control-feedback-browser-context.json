@@ -1,0 +1,157 @@
+{
+  "artifacts": [
+    {
+      "path": "edit-feedback-main.json",
+      "sha256": "1aa7c907ae8fed3abdb44aaa78a5d715fecd98ceae332fa7cc7972049aeeaf22"
+    },
+    {
+      "path": "edit-feedback-main.log",
+      "sha256": "e756dfb6e3934574b54b008ebcaea51ed5cfd41b2e8a006f77b3805ae261b644"
+    },
+    {
+      "path": "edit-feedback-native-context.json",
+      "sha256": "c73f59f801aef3d66bd919ac290c94090a899672ea98de37d60f4a0cce933e64"
+    },
+    {
+      "path": "edit-feedback-verification.json",
+      "sha256": "efe5ad1b61850e90154d7041e6e470bcbbdd0bec3c3fab47d61fb35364ba7c1b"
+    },
+    {
+      "path": "edit-feedback-verification.log",
+      "sha256": "394409e1d0db256e7de7961803a4f797cc416b6d312930742aa3a6f403e941e3"
+    },
+    {
+      "path": "native-browser-end-assumption-minimum-help.png",
+      "sha256": "bfe487e7d5a227ad60c0a7eb583784e18584a25a597b0452cfa7a2f67b604adf"
+    },
+    {
+      "path": "native-browser-end-assumption-minimum-keyboard.png",
+      "sha256": "74f73a9ed3c1e28ab4bc4c9c27149e45aebfb70ef568b5dc505a5d00992d6cf6"
+    },
+    {
+      "path": "native-browser-end-assumption.json",
+      "sha256": "eee41f6f1afe3931872d9ab8a88ef6511c6cbef762cc68ec2aaf7d198fef4903"
+    },
+    {
+      "path": "native-browser-end-assumption.log",
+      "sha256": "22e4ade840e1b7cb82d49b0d88bb592343ce07088a09f4e41ecd34e6d2f23898"
+    },
+    {
+      "path": "native-browser-keyboard-final-minimum-help.png",
+      "sha256": "e150cf09d2361474b543f6ded71a6f1c052925fcf6bd4d68f16096a46b5099d9"
+    },
+    {
+      "path": "native-browser-keyboard-final-minimum-keyboard.png",
+      "sha256": "c283cf4e93f43cef1ba3d55f86aee21e1ff303f1138188e09861e05b3c73f834"
+    },
+    {
+      "path": "native-browser-keyboard-final.json",
+      "sha256": "3afb304c4c586b1d6e04b394484dbc7def7799287dda0992d0f50082fed2d4c6"
+    },
+    {
+      "path": "native-browser-keyboard-final.log",
+      "sha256": "897cc2890cdaa239a197ca77354d78d7ec987af41df31797791278aab4b21167"
+    },
+    {
+      "path": "native-help-focus-adverse-context.json",
+      "sha256": "6f3d45708510a9f94dce1289fed5072bc20dfde266f543a708046969bca86c72"
+    },
+    {
+      "path": "native-help-focus-adverse.json",
+      "sha256": "463009c4f9a7074ff8df0c5e260da8778ad5a5e69926f9aef9a0659110066e8f"
+    },
+    {
+      "path": "native-help-focus-adverse.log",
+      "sha256": "8697b6d53ec37873fe043c44e839d0c0029feb4ba8903e3e8ec6e937fb52b4ba"
+    },
+    {
+      "path": "native-help-focus-adverse.png",
+      "sha256": "c0cb50833c20d2e02582b730ac60e67dfc7bd452f1b86723af520b254adc784e"
+    },
+    {
+      "path": "native-help-wrapping-adverse.json",
+      "sha256": "05a0fd5ad397d31cabd0d04318fd11054aebe29384363adf956d972b55efef54"
+    },
+    {
+      "path": "native-help-wrapping-adverse.log",
+      "sha256": "caca5aa312b0ca8440ca4bb6125efa73292e5fb30854d890457df63223dcaadc"
+    },
+    {
+      "path": "native-help-wrapping-adverse.png",
+      "sha256": "9e04835538888bf042ed63bca4ea044e72a590d29911f1d0101f98dccc0f7dc3"
+    },
+    {
+      "path": "native-terminal-status-cancelled.png",
+      "sha256": "367ccf3a71e31c3ff5df931d773d4665b3c5d1b0e89d82aba72efc895f90dce3"
+    },
+    {
+      "path": "native-terminal-status-unverified.png",
+      "sha256": "6b6e3337a1003c97620ac622ebe4edfbae0167fcda0036a14c675000b6f6b924"
+    },
+    {
+      "path": "native-terminal-status-verified.png",
+      "sha256": "186d6cc9831c5377e22e912663c9e1efe5af7ba9ff0e90916480d6e80ff65546"
+    },
+    {
+      "path": "native-terminal-status.json",
+      "sha256": "fcb66b24f0bfc4124e4c2e20907caa5c6106dbac9c7369c92d2ac5c08985a88e"
+    },
+    {
+      "path": "native-terminal-status.log",
+      "sha256": "b47e6e73dd8de0d31c7a8a219f6c32a64e83dab370b210fbed720956800d485b"
+    }
+  ],
+  "engine": "4.7.2.stable.official.ed1daf0bf",
+  "final_application_tree": "7456858ba8f4ccf8df1f1a509e71c2946d40c558",
+  "final_observations": "Page Down and End reach 196; Page Up and Home return 0. Arrows scroll reversibly, Tab cycles between reading and Close, and Escape preserves source identity. All three terminal-status screenshots and both final minimum-width screenshots were visually inspected.",
+  "final_source": "fa8c785ed883584c21dbf5a39d8a50514fcba305",
+  "native_environment": "Hosted Xorg, Mesa llvmpipe LLVM 19.1.7, Forward+ Vulkan, Dummy audio; no physical owner acceptance or GPU performance claim.",
+  "native_runner": "python3 tools/run_graphical.py --icd /tmp/xeno-render-tools/mesa/usr/share/vulkan/icd.d/lvp_icd.json --library-path /tmp/xeno-render-tools/mesa/usr/lib/x86_64-linux-gnu --timeout 180 -- --path app --audio-driver Dummy --rendering-method forward_plus --rendering-driver vulkan --disable-vsync --script ../tests/<script> -- --preset=phenomena.<scene> --tier=0 --output-prefix=<prefix>",
+  "native_scripts": {
+    "gui_scene_browser_keyboard_probe.gd": "vortex_lattice",
+    "gui_timeline_status_probe.gd": "estuary_succession"
+  },
+  "qualification": {
+    "final_native_browser_and_help": {
+      "checks": 38,
+      "failures": 0,
+      "input_events": 146,
+      "logical_viewport": [
+        1440,
+        900
+      ],
+      "physical_window": [
+        1000,
+        650
+      ]
+    },
+    "main_edit_feedback": {
+      "checks": 18,
+      "failures": 0
+    },
+    "native_terminal_status": {
+      "checks": 15,
+      "failures": 0,
+      "input_events": 24
+    },
+    "terminal_verification": {
+      "checks": 41,
+      "failures": 0
+    }
+  },
+  "retained_adverse_observations": [
+    "Original catalogue test passed 30/31 because its unsupported End-menu assumption left All scenes selected. Down-arrow navigation corrected that test assumption; the application category picker was not changed.",
+    "Eight Tab/Page Down pairs focused only Close. Both scroll controls had focus_mode 0; scroll remained 0 despite max 680/page 516. This established the original keyboard-access defect.",
+    "The first focus correction introduced a wrapping key hint. Its initial zero-width layout expanded the PopupPanel, producing 35/38 native checks and a visibly oversized guide. The final short hint is unwrapped; the measured correction passed 38/38."
+  ],
+  "scope": "Authoring action feedback, explicit capacity recovery, completed/cancelled replay status, actual native keyboard catalogue/guide input and bounded popup layout. No numerical model, input tape format or scientific source change.",
+  "source_chain": {
+    "edit_feedback": "14f3b92",
+    "final_bounded_hint": "fa8c785",
+    "integrated_help_text_origin": "16219d4",
+    "intermediate_help_focus_and_wrapping_hint": "ebcacfd",
+    "native_category_arrow_and_full_focus_cycle": "e6ba9d1",
+    "native_terminal_status": "79ee3f2",
+    "parent_completion_status": "152e3a7"
+  }
+}

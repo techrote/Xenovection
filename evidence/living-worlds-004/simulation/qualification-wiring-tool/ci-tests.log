@@ -1,0 +1,13 @@
+test_colliding_staging_filename_is_rejected (__main__.QualificationWiring.test_colliding_staging_filename_is_rejected) ... ok
+test_current_frozen_scope_is_coherent (__main__.QualificationWiring.test_current_frozen_scope_is_coherent) ... ok
+test_missing_external_driver_bootstrap_is_rejected (__main__.QualificationWiring.test_missing_external_driver_bootstrap_is_rejected) ... ok
+test_missing_extracted_contract_is_rejected (__main__.QualificationWiring.test_missing_extracted_contract_is_rejected) ... ok
+test_missing_preflight_contract_is_rejected (__main__.QualificationWiring.test_missing_preflight_contract_is_rejected) ... ok
+test_missing_relative_probe_helper_is_rejected (__main__.QualificationWiring.test_missing_relative_probe_helper_is_rejected) ... ok
+test_removed_new_archive_custody_entry_is_rejected (__main__.QualificationWiring.test_removed_new_archive_custody_entry_is_rejected) ... ok
+test_unsupported_dynamic_dispatch_fails_closed (__main__.QualificationWiring.test_unsupported_dynamic_dispatch_fails_closed) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.296s
+
+OK

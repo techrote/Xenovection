@@ -14,7 +14,13 @@ var positions := PackedVector3Array()
 var builds := 0
 var particle_uploads := 0
 var fixed_steps := 0
+# Retained whole-step counter covers admitted catch-up only. Fractional time
+# rejected before admission is tracked separately in the seconds ledger.
 var dropped_steps := 0
+var requested_seconds := 0.0
+var admitted_seconds := 0.0
+var admission_rejected_seconds := 0.0
+var catchup_discarded_seconds := 0.0
 var field_usec := 0
 var particle_time := 0.0
 var accumulator := 0.0
@@ -114,6 +120,10 @@ func reset_particles(seed_value: int) -> void:
 	accumulator = 0.0
 	fixed_steps = 0
 	dropped_steps = 0
+	requested_seconds = 0.0
+	admitted_seconds = 0.0
+	admission_rejected_seconds = 0.0
+	catchup_discarded_seconds = 0.0
 	_upload_particles()
 
 func _upload_particles() -> void:
@@ -162,7 +172,11 @@ func update(p: Dictionary, clocks: Dictionary, delta: float, advancing: bool, sh
 	if not dots.visible or not advancing or not is_finite(delta) or delta <= 0.0:
 		return
 	var start := Time.get_ticks_usec()
-	accumulator += minf(delta, 0.25)
+	var admitted := minf(delta, 0.25)
+	requested_seconds += delta
+	admitted_seconds += admitted
+	admission_rejected_seconds += delta - admitted
+	accumulator += admitted
 	var cfg := field_config(p)
 	var steps := 0
 	while accumulator + 1.0e-9 >= Field.FIXED_STEP and steps < 4:
@@ -173,8 +187,10 @@ func update(p: Dictionary, clocks: Dictionary, delta: float, advancing: bool, sh
 		steps += 1
 		fixed_steps += 1
 	if accumulator >= Field.FIXED_STEP:
+		var before_discard := accumulator
 		dropped_steps += int(accumulator / Field.FIXED_STEP)
 		accumulator = fposmod(accumulator, Field.FIXED_STEP)
+		catchup_discarded_seconds += before_discard - accumulator
 	if steps > 0: _upload_particles()
 	field_usec = Time.get_ticks_usec() - start
 
@@ -183,10 +199,19 @@ func _send(name: String, value: Variant) -> void:
 
 func metrics() -> Dictionary:
 	var shown := is_visible_in_tree()
+	var simulated_seconds := float(fixed_steps) * Field.FIXED_STEP
+	var discarded_seconds := admission_rejected_seconds + catchup_discarded_seconds
 	return {"visible": shown, "mode": built_mode, "strips": rows, "vertices": vertex_count,
 		"triangles": triangle_count, "geometry_builds": builds, "particle_uploads": particle_uploads,
 		"particles": positions.size() if dots.visible else 0, "fixed_steps": fixed_steps,
 		"dropped_steps": dropped_steps, "field_update_usec": field_usec,
+		"particle_time_accounting": {"requested_seconds": requested_seconds,
+			"admitted_seconds": admitted_seconds, "admission_rejected_seconds": admission_rejected_seconds,
+			"catchup_discarded_seconds": catchup_discarded_seconds, "discarded_seconds": discarded_seconds,
+			"simulated_seconds": simulated_seconds, "pending_seconds": accumulator,
+			"balance_error_seconds": requested_seconds - simulated_seconds - accumulator - discarded_seconds,
+			"scope": "Positive particle-domain seconds after clock-rate scaling; hidden, paused, reversed and invalid updates do not request time.",
+			"dropped_steps_scope": "Whole steps discarded from admitted catch-up; admission rejection is reported in seconds."},
 		"geometry_upload_count": builds, "geometry_upload_bytes_estimate": geometry_upload_bytes,
 		"particle_upload_bytes_estimate": particle_upload_bytes,
 		"material_uniform_writes": material_updates, "optical_uniform_writes": optical_updates,

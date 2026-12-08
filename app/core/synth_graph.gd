@@ -1,6 +1,7 @@
 extends RefCounted
 ## SYNTH-002: bounded fixed-step source graph, feeding the accepted typed bus.
 ## No renderer ownership, data writes, or geometry allocation.
+const VerifiedFile = preload("res://core/verified_file.gd")
 const SCHEMA := "xenovection.patch.v1"
 const TARGET_SCHEMA := "xenovection.target.v1"
 const PREFIX := "synth/"
@@ -439,29 +440,7 @@ static func read_patch(path: String):
 
 
 static func write_patch(path: String, data: Dictionary) -> bool:
-	var encoded := JSON.stringify(data, "\t", false, true)
-	if encoded.to_utf8_buffer().size() > MAX_BYTES:
+	var encoded := JSON.stringify(data, "\t", false, true).to_utf8_buffer()
+	if encoded.size() > MAX_BYTES:
 		return false
-	# Preserve a valid previous save until the new file is fully written.
-	var temporary := path + ".tmp"
-	var file := FileAccess.open(temporary, FileAccess.WRITE)
-	if file == null:
-		return false
-	file.store_string(encoded)
-	file.flush()
-	var error := file.get_error()
-	file.close()
-	if error != OK:
-		return false
-	var absolute := ProjectSettings.globalize_path(path)
-	var backup := absolute + ".bak"
-	if FileAccess.file_exists(absolute):
-		if FileAccess.file_exists(backup) and DirAccess.remove_absolute(backup) != OK:
-			return false
-		if DirAccess.rename_absolute(absolute, backup) != OK:
-			return false
-	if DirAccess.rename_absolute(ProjectSettings.globalize_path(temporary), absolute) != OK:
-		if FileAccess.file_exists(backup):
-			DirAccess.rename_absolute(backup, absolute)
-		return false
-	return true
+	return VerifiedFile.write(path, encoded, true) == OK

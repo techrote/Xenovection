@@ -522,6 +522,7 @@ func _remove_route() -> void:
 
 
 func _solo() -> void:
+	if host.replay_controls_locked(): return
 	if not host.synth.route_by_id.has(route_id):
 		return
 	host.synth.solo_id = "" if host.synth.solo_id == route_id else route_id
@@ -542,6 +543,10 @@ func refresh() -> void:
 
 
 func _set_manual(id: String, number: float) -> void:
+	if host.replay_controls_locked():
+		if manual_controls.has(id):
+			manual_controls[id].set_value_no_signal(float(host.synth.nodes.get(id, {}).get("value", 0.0)))
+		return
 	if host.synth.set_manual(id, number) and manual_controls.has(id):
 		manual_controls[id].set_value_no_signal(number)
 
@@ -577,7 +582,8 @@ func _build_performance(data: Dictionary) -> void:
 			slider.value_changed.connect(func(number: float): _set_manual(id, number))
 		elif n.kind == "envelope":
 			var id: String = n.id
-			_button(perform_controls, "Trigger · " + id, func(): host.synth.trigger(id))
+			_button(perform_controls, "Trigger · " + id, func():
+				if not host.replay_controls_locked(): host.synth.trigger(id))
 	var xy_title := _label(perform_controls, "XY PERFORMANCE SURFACE", true)
 	_label(perform_controls, "X → manual source")
 	var x := _option(perform_controls)
@@ -593,6 +599,11 @@ func _build_performance(data: Dictionary) -> void:
 	perform_controls.move_child(pad, 1)
 	pad.active = not data.xy[0].is_empty() or not data.xy[1].is_empty()
 	pad.gesture.connect(func(xx: float, yy: float):
+		if host.replay_controls_locked():
+			pad.dragging = false
+			var axes: Array = host.synth.patch.get("xy", ["", ""])
+			pad.set_point(Vector2(float(host.synth.nodes.get(axes[0], {}).get("value", 0.0)), float(host.synth.nodes.get(axes[1], {}).get("value", 0.0))))
+			return
 		if not host.synth.patch.is_empty():
 			_set_manual(host.synth.patch.xy[0], xx)
 			_set_manual(host.synth.patch.xy[1], yy)
@@ -626,11 +637,13 @@ func _build_performance(data: Dictionary) -> void:
 		row.add_child(pause)
 		var clock_id: String = clock
 		speed.value_changed.connect(func(number: float):
-			host.bus.set_clock(clock_id, {"rate": number})
+			host.set_clock(clock_id, {"rate": number})
+			speed.set_value_no_signal(float(host.bus.clocks[clock_id].rate))
 			host.ui.sync_clocks(host.bus.clocks)
 		)
 		pause.toggled.connect(func(active: bool):
-			host.bus.set_clock(clock_id, {"paused": active})
+			host.set_clock(clock_id, {"paused": active})
+			pause.set_pressed_no_signal(bool(host.bus.clocks[clock_id].paused))
 			host.ui.sync_clocks(host.bus.clocks)
 		)
 	_label(perform_controls, "Beat clock follows filament rate/pause × BPM. Stateful modules do not run backward through history.")

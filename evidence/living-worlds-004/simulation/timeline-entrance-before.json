@@ -1,0 +1,36 @@
+{
+  "source_commit": "7638b81bf69df292bb0240086d6f27f3b0f6d3b8",
+  "engine": "4.7.2.stable.official.ed1daf0bf",
+  "command": "godot --headless --path app --script ../evidence/living-worlds-004/simulation/timeline_entrance_review.gd",
+  "result": {
+    "bytes": 14760126,
+    "error": "",
+    "events": 20000,
+    "export_usec": 301296,
+    "replay_entry_usec": 1530631,
+    "replay_events_applied_at_entry": 0,
+    "replay_initial_applied_at_entry": 0,
+    "replaying": true,
+    "saved": true,
+    "scope": "Public Runtime entry operations on a valid maximum-shape synthetic tape, whose numerical trajectory was not executed. Headless shared-host synchronous duration, not device FPS or verified replay evidence.",
+    "stop_usec": 453253,
+    "stopped": true
+  },
+  "finding": "The public in-memory Replay entry performs full validation synchronously before the already-bounded initial/event reconstruction. This observed maximum-shape call blocked the caller for 1.531 seconds while applying no initial samples or events.",
+  "fixture": "The standard maximum-envelope helper supplies 20,000 ordered events. Runtime stop seals this synthetic shape with its actual current digest but the corresponding numerical events have intentionally not been executed. The shape passes validation, but no numerical replay/verification is asserted.",
+  "limits": [
+    "Single observed synchronous-duration probe on a shared headless host, not a stable benchmark distribution or physical-device claim.",
+    "Stop/seal and export durations are retained alongside replay preparation; no fix or speedup is claimed in this before receipt.",
+    "The caller copies fixture data before starting each measured operation. Measurements include the actual public Runtime operation, including its internal validation/copies/configuration.",
+    "Replay is immediately cancelled before any initial sample/event; full-event execution is not part of this receipt."
+  ],
+  "sha256": {
+    "app/phenomena/runtime.gd": "2fec40642e75ffd44adff9e4276e701c85063f6ed21daee55f15bf73382016bf",
+    "app/phenomena/timeline_store.gd": "3c6f6c8e3924367add82f03fc6ca206a67c2dcca890e9da72ddd6108d3fb7588",
+    "app/phenomena/timeline_import_job.gd": "1d0d15022a20278d1e7ffb09089ffc12816b675112b5d82a563099a1a7ed133a",
+    "tests/timeline_fixture_support.gd": "41abf24724f5c2ae6dd9a9e0b5d92df2546db3fa9c7b19d86e11436627c3e3c6",
+    "tests/fixtures/living-worlds-004-linux.json": "71e2f03fde847bf8fde75e47d4a590f536ae342a7f74169913b7f921b431d9c7",
+    "evidence/living-worlds-004/simulation/timeline_entrance_review.gd": "be712df29d197fefe81a0582a1dccb2fe99a830e816d06c22c80ae52eb5158c0",
+    "evidence/living-worlds-004/simulation/timeline-entrance-before.txt": "4f6b8ecbc057900d5a6ab01a9d571ec636cb44828543d0fa3dba6e5ad4d6d75a"
+  }
+}

@@ -1,0 +1,7 @@
+import os,sys,time
+from pathlib import Path
+out=Path(sys.argv[1])
+(out/'child.pid').write_text(str(os.getpid()))
+for index in range(200):
+    (out/'heartbeat.txt').write_text(str(index))
+    time.sleep(0.05)

@@ -1,0 +1,36 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+SOURCE_HEX_REVIEW {"hex":"000000000000e03f","result":{"edges":0,"nodes":1,"ok":true,"revision":"sha256:b603d5ff07c7e119cc75a17ea591f9014129a23ea873e107f32ca0f3c131951b"},"valid_hex_number":true,"value":0.5}
+Unicode parsing error, some characters were replaced with � (U+FFFD): Unexpected NUL character
+ERROR: Invalid hexadecimal character "+" at index �.
+   at: hex_decode (core/string/ustring.cpp:1680)
+   GDScript backtrace (most recent call first):
+       [0] _decode_exact (res://core/source_model.gd:470)
+       [1] _validate_and_set (res://core/source_model.gd:144)
+       [2] set_validated (res://core/source_model.gd:111)
+       [3] _initialize (res://../build/living-worlds-004/probe_source_hex.gd:6)
+ERROR: Condition "p_offset < 0 || p_offset > (int64_t(size) - 8)" is true. Returning: 0
+   at: func_PackedByteArray_decode_double (core/variant/variant_call.cpp:920)
+   GDScript backtrace (most recent call first):
+       [0] _decode_exact (res://core/source_model.gd:470)
+       [1] _validate_and_set (res://core/source_model.gd:144)
+       [2] set_validated (res://core/source_model.gd:111)
+       [3] _initialize (res://../build/living-worlds-004/probe_source_hex.gd:6)
+SOURCE_HEX_REVIEW {"hex":"+000000000000000","result":{"edges":0,"nodes":1,"ok":true,"revision":"sha256:0ddd566779c44087f1f3e292d600108a05de866bf98976f9c1d80cb33d887d63"},"valid_hex_number":true,"value":0.0}
+Unicode parsing error, some characters were replaced with � (U+FFFD): Unexpected NUL character
+ERROR: Invalid hexadecimal character "-" at index �.
+   at: hex_decode (core/string/ustring.cpp:1680)
+   GDScript backtrace (most recent call first):
+       [0] _decode_exact (res://core/source_model.gd:470)
+       [1] _validate_and_set (res://core/source_model.gd:144)
+       [2] set_validated (res://core/source_model.gd:111)
+       [3] _initialize (res://../build/living-worlds-004/probe_source_hex.gd:6)
+ERROR: Condition "p_offset < 0 || p_offset > (int64_t(size) - 8)" is true. Returning: 0
+   at: func_PackedByteArray_decode_double (core/variant/variant_call.cpp:920)
+   GDScript backtrace (most recent call first):
+       [0] _decode_exact (res://core/source_model.gd:470)
+       [1] _validate_and_set (res://core/source_model.gd:144)
+       [2] set_validated (res://core/source_model.gd:111)
+       [3] _initialize (res://../build/living-worlds-004/probe_source_hex.gd:6)
+SOURCE_HEX_REVIEW {"hex":"-000000000000000","result":{"edges":0,"nodes":1,"ok":true,"revision":"sha256:0ddd566779c44087f1f3e292d600108a05de866bf98976f9c1d80cb33d887d63"},"valid_hex_number":true,"value":0.0}
+SOURCE_HEX_REVIEW {"hex":"000000000000000g","result":{"error":"Node n has invalid scalar value","ok":false},"valid_hex_number":false,"value":0.0}

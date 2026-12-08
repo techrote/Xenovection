@@ -1,0 +1,17 @@
+{
+	"build": {
+		"source_sha": "working-tree",
+		"status": "Draft/HOLD"
+	},
+	"checks": 30,
+	"device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+	"failures": [],
+	"input_events": 126,
+	"logical_viewport": [
+		1440.0,
+		900.0
+	],
+	"renderer": "forward_plus",
+	"status": "PASS",
+	"suite": "graphical-scene-browser"
+}

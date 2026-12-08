@@ -431,8 +431,10 @@ func _load() -> void:
 	if file == null or file.get_length() > 65536:
 		message.text = "Configuration unreadable or exceeds 64 KiB"
 		return
-	var parsed = JSON.parse_string(file.get_as_text())
-	if not parsed is Dictionary or not world.reset(parsed):
+	var parser := JSON.new()
+	var parse_error := parser.parse(file.get_as_text())
+	file.close()
+	if parse_error != OK or not parser.data is Dictionary or not world.reset(parser.data):
 		message.text = "Invalid configuration; current ecology preserved"
 		return
 	_after_reset()

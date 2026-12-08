@@ -1,0 +1,3 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+INTEGRATED_STATE_REVIEW_RESULT {"checks":218,"failures":[],"scope":"Read-only integration review; interleaved ownership/invalidation, numerical/audio independence, replay enable/freeze/isolation/cancel/resume. No performance or device-playback claims.","source_head":"15d94ea27c327e487cf3dcfe54d95c41d790e25a"}

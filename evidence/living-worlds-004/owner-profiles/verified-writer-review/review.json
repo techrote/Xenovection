@@ -1,0 +1,8 @@
+{
+  "before_revision": "1cb011390ae27601505617cb99d9875c8721cf98",
+  "after_revision": "aac14a2fd0875e2d68735a8aaf1d854ddda68332",
+  "case": "255-byte filename accepted by native file API",
+  "before": "Verified replacement returns ERR_FILE_CANT_OPEN; previous bytes preserved",
+  "after": "Verified replacement returns OK; replacement bytes correct",
+  "scope": "Independent path-regression reproduction. Other source/sample export and write-limit gates belong to the parent integration."
+}

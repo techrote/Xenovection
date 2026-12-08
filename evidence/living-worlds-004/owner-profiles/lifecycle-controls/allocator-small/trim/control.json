@@ -1,0 +1,52 @@
+{
+	"actual_window": [
+		800,
+		600
+	],
+	"allocator_acknowledged": true,
+	"device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+	"image_dimensions": [
+		800,
+		600
+	],
+	"image_write_error": 0,
+	"mode": "trim",
+	"records": [
+		{
+			"nodes": 2077,
+			"objects": 6781,
+			"orphans": 0,
+			"phase": "scientific_loaded",
+			"source_edges": 11520,
+			"static_bytes": 157872475,
+			"unix_time": 1796705801.12044
+		},
+		{
+			"nodes": 1,
+			"objects": 1574,
+			"orphans": 0,
+			"phase": "after_free_quiescent",
+			"source_edges": 0,
+			"static_bytes": 96377721,
+			"unix_time": 1796705813.10237
+		},
+		{
+			"nodes": 1,
+			"objects": 1575,
+			"orphans": 0,
+			"phase": "after_allocator_observation",
+			"source_edges": 0,
+			"static_bytes": 96379841,
+			"unix_time": 1796705815.21008
+		}
+	],
+	"renderer": "forward_plus",
+	"requested_window": [
+		800,
+		600
+	],
+	"schema": "xenovection.small-allocator-control.v1",
+	"scope": "One native Scientific scene, Main release and ten seconds quiescence, then a process-only allocator snapshot or trim. Fresh cache/user directories. This is not the earlier full catalogue/Stress workload, a throughput measurement, or a production allocator policy.",
+	"specimen_unchanged": true,
+	"status": "COMPLETE"
+}

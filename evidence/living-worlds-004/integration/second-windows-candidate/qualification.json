@@ -1,0 +1,64 @@
+{
+  "schema": "xenovection.windows-qualification.v1",
+  "status": "FAIL",
+  "platform": "Microsoft Windows 10.0.26100",
+  "physical_gpu_qualified": false,
+  "scope": "Native Windows executable, Vulkan Forward+ with pinned Mesa software rendering",
+  "vsync_requested": "Disabled; any driver fallback is recorded per scene from the engine log",
+  "profile_scope": "Retained per-suite workloads plus 90 measured frames for integrated views after 60 warm-up frames; screenshots precede measurement; full 36000-frame structural soak is separate",
+  "owner_titan_rtx_qualification": "Pending owner hardware execution and visual acceptance",
+  "steps": [
+    {
+      "name": "prepare-runtime",
+      "status": "PASS",
+      "executable": "python",
+      "arguments": [
+        "D:\\a\\Xenovection\\Xenovection\\tools\\prepare_runtime.py",
+        "--runtime",
+        "D:\\a\\Xenovection\\Xenovection\\.runtime",
+        "--evidence",
+        "D:\\a\\Xenovection\\Xenovection\\build\\windows-evidence"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 37.44,
+      "timeout": false,
+      "engine_error_detected": false,
+      "log": "prepare-runtime.log"
+    },
+    {
+      "name": "owner-profile-launcher-contracts",
+      "status": "PASS",
+      "executable": "python",
+      "arguments": [
+        "D:\\a\\Xenovection\\Xenovection\\tests\\test_owner_profile_packaging.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.202,
+      "timeout": false,
+      "engine_error_detected": false,
+      "log": "owner-profile-launcher-contracts.log"
+    },
+    {
+      "name": "owner-profile-stock-powershell-contracts",
+      "status": "FAIL",
+      "executable": "powershell.exe",
+      "arguments": [
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "D:\\a\\Xenovection\\Xenovection\\tests\\test_owner_profiles.ps1",
+        "-OutputDirectory",
+        "D:\\a\\Xenovection\\Xenovection\\build\\windows-evidence\\owner-profile-contracts"
+      ],
+      "exit_code": 1,
+      "elapsed_seconds": 3.255,
+      "timeout": false,
+      "engine_error_detected": false,
+      "log": "owner-profile-stock-powershell-contracts.log"
+    }
+  ],
+  "scenes": [],
+  "source_sha": "287868fa40e9d316786301b00ba9c5feedf8b818",
+  "failure": "owner-profile-stock-powershell-contracts failed (exit 1; timeout=False; engine_error=False). See D:\\a\\Xenovection\\Xenovection\\build\\windows-evidence\\owner-profile-stock-powershell-contracts.log"
+}

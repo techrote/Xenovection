@@ -1,0 +1,22 @@
+{
+  "source": "f9a319f939d6e8584a8374672735aa0d96512363",
+  "scope": "Real isolated Xorg plus direct Python child exiting 7; no Godot, renderer workload or numerical simulation",
+  "cases": [
+    {
+      "inherited_sigchld_ignored": false,
+      "expected_exit": 7,
+      "actual_exit": 7,
+      "elapsed_seconds": 0.15638721400137,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "inherited_sigchld_ignored": true,
+      "expected_exit": 7,
+      "actual_exit": 0,
+      "elapsed_seconds": 0.1636382369997591,
+      "stdout": "",
+      "stderr": ""
+    }
+  ]
+}

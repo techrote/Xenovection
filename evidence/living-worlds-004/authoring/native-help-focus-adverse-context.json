@@ -1,0 +1,6 @@
+{
+  "application_source": "79ee3f2",
+  "command": "tools/run_graphical.py ... --script ../tests/gui_scene_browser_keyboard_probe.gd -- --preset=phenomena.vortex_lattice --tier=0 --output-prefix=/tmp/xeno-native-browser-keyboard-cycle",
+  "scope": "Browser keyboard assertions 31/31 pass with Down-arrow category navigation. Separate guide observation traverses eight Tab/Page Down pairs: each focuses Close, both scroll controls have focus_mode 0, and scroll remains 0 although max 680/page 516 leave offscreen content. This is a pre-correction accessibility witness, not a passing guide accessibility claim.",
+  "source": "e6ba9d1"
+}

@@ -1,0 +1,1 @@
+{"status": "PASS", "counts": {"ordinary_source_contracts": 43, "ordinary_extracted_contracts": 43, "package_preflight": 44, "all_extracted_dispatches": 64, "bootstrap_allowlist": 64, "staged_sources": 72, "required_custody": 46, "required_by_dispatch": 45, "external_drivers": 1, "renderer_local": 2, "legacy_custody_exceptions": 18}, "errors": []}

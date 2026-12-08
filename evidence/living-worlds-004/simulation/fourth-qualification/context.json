@@ -1,0 +1,15 @@
+{
+  "source_sha": "f8716fdd3359ad7c4e848e69ff1cf3e06884cbe4",
+  "tree_sha": "76b4addf498dd785d175b2c6724a6210e20bff57",
+  "app_tree_sha": "be97b9099c10bc01b0212f501c6b6f28e3f1987a",
+  "run_id": 47989480411,
+  "artifact_received": false,
+  "reader_schema": "xenovection.candidate-artifact-review.v2",
+  "reader_sha256": "3fce3a8b321b2f6d22d5799910c7479f0b96d1bfd0a9a5b3a0dbbac059c3f7c2",
+  "scope": "Evidence-only audit preparation after publication. Reader controls and actual local static wiring checks; no new application, numerical or Windows execution.",
+  "commands": [
+    "python3 evidence/living-worlds-004/simulation/fourth-qualification/check_candidate_requirements.py --checkout <repository> --output <reader-controls.json>",
+    "python3 evidence/living-worlds-004/simulation/third-qualification/check_review_controls.py --checkout <repository> --source-sha d8d3121ee43718cf8e37bf9fae913415b863872e --tree-sha 4838a2557ed74f1719a860c7e3a3d2ba7b2176ed --output <third-reader-compatibility.json>",
+    "python3 evidence/living-worlds-004/simulation/third-qualification/review_artifact.py --checkout <repository> --source-sha f8716fdd3359ad7c4e848e69ff1cf3e06884cbe4 --tree-sha 76b4addf498dd785d175b2c6724a6210e20bff57 --artifact-directory <unpacked-outer-artifact> --outer-archive <download.zip> --output <actual-artifact-review.json>"
+  ]
+}

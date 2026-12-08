@@ -1,0 +1,68 @@
+{
+  "schema": "xenovection.profile-cli-contracts.v1",
+  "status": "PASS",
+  "checks": 11,
+  "assertions": [
+    {
+      "description": "A successful production profile exits zero",
+      "status": "PASS"
+    },
+    {
+      "description": "The success marker identifies the file actually written",
+      "status": "PASS"
+    },
+    {
+      "description": "Successful profiling exits without engine errors or leaked resources",
+      "status": "PASS"
+    },
+    {
+      "description": "The production caller creates a readable receipt at a path containing spaces",
+      "status": "PASS"
+    },
+    {
+      "description": "The recorded window contains exactly the requested post-warmup frames",
+      "status": "PASS"
+    },
+    {
+      "description": "Production profiling retains the scientific source",
+      "status": "PASS"
+    },
+    {
+      "description": "Headless command semantics make no native image or presentation claim",
+      "status": "PASS"
+    },
+    {
+      "description": "An unwritable production profile exits nonzero",
+      "status": "PASS"
+    },
+    {
+      "description": "The failed production write reports its path and explicit failure marker",
+      "status": "PASS"
+    },
+    {
+      "description": "A failed write cannot advertise a saved performance receipt",
+      "status": "PASS"
+    },
+    {
+      "description": "The failed destination contains no purported completed receipt",
+      "status": "PASS"
+    }
+  ],
+  "processes": [
+    {
+      "case": "successful-write",
+      "exit_code": 0,
+      "log": "successful-write.log",
+      "log_sha256": "675dcd43147cae5c3f2ecdba7609e5999b866cee32f4d98c9bd4bf117a85e787"
+    },
+    {
+      "case": "refused-write",
+      "exit_code": 1,
+      "log": "refused-write.log",
+      "log_sha256": "650f2ebcbf1fef1ac3e95261b8751fe954668177df169fe478c11b3dc002b6cd"
+    }
+  ],
+  "execution": "source editor",
+  "expected_source": null,
+  "scope": "Actual application profile command, process exit and file I/O. Headless samples are not a graphics or throughput benchmark."
+}

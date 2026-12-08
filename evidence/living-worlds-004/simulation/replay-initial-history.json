@@ -1,0 +1,36 @@
+{
+  "engine": "4.7.2.stable.official.ed1daf0bf",
+  "scope": "Independent review of maximum initial-history replay; final integration SHA/Windows qualification remains separate",
+  "before_commit": "6671803687654bca2b353c7c64d5b0ab5247dd39",
+  "before": {
+    "imported": true,
+    "initial_samples": 2048,
+    "instance_uploads": 2049,
+    "replay_started": true,
+    "scope": "Well-formed adversarial tape setup; final digest intentionally not claimed matching",
+    "setup_usec": 6063292,
+    "texture_uploads": 2049,
+    "validated": true
+  },
+  "after_status": "Authoring worktree execution; identical runtime was subsequently committed as after_source_commit and clean status checked. Test source is independently committed in 0b4bef2; final cumulative qualification remains separate.",
+  "test_sha256": "7b4f5774a5ba7cfe6528536af44f794b04bb7752baaecde5b3acf967eaac2cc5",
+  "after_source_commit": "f70368d4a31f4d8ee0546fc61acebc10b3b8bde6",
+  "after": {
+    "checks": 1167,
+    "failures": [],
+    "receipts": [
+      {
+        "cancelled_at_initial_sample": 26,
+        "case": "maximum-initial-history",
+        "entry_usec": 148339,
+        "initial_samples": 2048,
+        "max_call_usec": 50432,
+        "max_work_per_call": 4,
+        "recorded_events": 2,
+        "replay_calls": 566,
+        "scope": "CPU time is observed; one sample is indivisible and a hard wall-time guarantee is not claimed"
+      }
+    ],
+    "schema": "xenovection.timeline-setup.v1"
+  }
+}

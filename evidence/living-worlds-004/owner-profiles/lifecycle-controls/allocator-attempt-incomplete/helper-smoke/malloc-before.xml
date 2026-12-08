@@ -1,0 +1,30 @@
+<malloc version="1">
+<heap nr="0">
+<sizes>
+</sizes>
+<total type="fast" count="0" size="0"/>
+<total type="rest" count="1" size="134208"/>
+<system type="current" size="135168"/>
+<system type="max" size="135168"/>
+<aspace type="total" size="135168"/>
+<aspace type="mprotect" size="135168"/>
+</heap>
+<heap nr="1">
+<sizes>
+</sizes>
+<total type="fast" count="0" size="0"/>
+<total type="rest" count="1" size="127664"/>
+<system type="current" size="135168"/>
+<system type="max" size="135168"/>
+<aspace type="total" size="135168"/>
+<aspace type="mprotect" size="135168"/>
+<aspace type="subheaps" size="1"/>
+</heap>
+<total type="fast" count="0" size="0"/>
+<total type="rest" count="2" size="261872"/>
+<total type="mmap" count="0" size="0"/>
+<system type="current" size="270336"/>
+<system type="max" size="270336"/>
+<aspace type="total" size="270336"/>
+<aspace type="mprotect" size="270336"/>
+</malloc>

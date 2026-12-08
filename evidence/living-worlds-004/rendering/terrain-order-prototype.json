@@ -1,0 +1,44 @@
+[
+  {
+    "a": "before",
+    "b": "returned",
+    "max_channel_error": 0.0,
+    "mean_channel_error": 0.0,
+    "changed": 0
+  },
+  {
+    "a": "before",
+    "b": "after-reinsertion",
+    "max_channel_error": 0.0,
+    "mean_channel_error": 0.0,
+    "changed": 0
+  },
+  {
+    "a": "before",
+    "b": "optics-returned",
+    "max_channel_error": 0.0,
+    "mean_channel_error": 0.0,
+    "changed": 0
+  },
+  {
+    "a": "before",
+    "b": "living-returned",
+    "max_channel_error": 0.0,
+    "mean_channel_error": 0.0,
+    "changed": 0
+  },
+  {
+    "a": "before",
+    "b": "feather",
+    "max_channel_error": 0.788235294117647,
+    "mean_channel_error": 0.008931072559232025,
+    "changed": 50795
+  },
+  {
+    "a": "default-order",
+    "b": "before",
+    "max_channel_error": 0.11764705882352941,
+    "mean_channel_error": 0.0008589435253267973,
+    "changed": 130950
+  }
+]

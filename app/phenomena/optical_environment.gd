@@ -1,6 +1,7 @@
 extends Node3D
 ## XY landscape / Z-depth optical matter with a bounded advected deposition grid.
 ## Negative time reverses analytic phase and freezes irreversible history.
+const RenderOrder = preload("res://phenomena/render_order.gd")
 const FilmShader = preload("res://phenomena/optical_film.gdshader")
 const VolumeShader = preload("res://phenomena/optical_volume.gdshader")
 const GRID := 24
@@ -57,9 +58,10 @@ func _ensure_resources() -> void:
 	field_texture = ImageTexture.create_from_image(field_image)
 	film_material = ShaderMaterial.new()
 	film_material.shader = FilmShader
+	film_material.render_priority = RenderOrder.OPTICAL_FILM
 	volume_material = ShaderMaterial.new()
 	volume_material.shader = VolumeShader
-	volume_material.render_priority = -10
+	volume_material.render_priority = RenderOrder.ATMOSPHERE
 	for material in [film_material, volume_material]:
 		material.set_shader_parameter("history_map", history_texture)
 		material.set_shader_parameter("field_map", field_texture)
@@ -70,6 +72,7 @@ func _ensure_resources() -> void:
 		surface.mesh = mesh
 		surface.material_override = film_material
 		surface.custom_aabb = AABB(Vector3(-9.0, -7.0, -5.0), Vector3(18.0, 14.0, 10.0))
+		surface.sorting_offset = float(layer) * RenderOrder.INSTANCE_TIE_OFFSET
 		surface.set_instance_shader_parameter("layer_index", float(layer))
 		surface.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		add_child(surface)
@@ -114,9 +117,18 @@ func configure(config: Dictionary) -> void:
 	configuration = config.duplicate(true)
 	tier = clampi(int(config.get("tier", 1)), 0, 2)
 	visible = bool(config.get("enabled", true))
-	_send(film_material, _film_cache, "form", clampi(int(config.get("form", 0)), 0, 2))
+	var form := clampi(int(config.get("form", 0)), 0, 2)
+	var span := clampf(float(config.get("span", 1.0)), 0.3, 1.3)
+	_send(film_material, _film_cache, "form", form)
 	_send(film_material, _film_cache, "opacity", clampf(float(config.get("opacity", 0.34)), 0.0, 0.65))
-	_send(film_material, _film_cache, "span", clampf(float(config.get("span", 1.0)), 0.3, 1.3))
+	_send(film_material, _film_cache, "span", span)
+	# The shared shader offsets each layer in Z without moving its node. Reflect
+	# that offset in the transparent sorting center while retaining the entire
+	# original conservative bounds; no mesh or shared material is duplicated.
+	var layer_offset: float = [0.24, 0.31, 0.27][form] * span
+	for layer in range(films.size()):
+		films[layer].custom_aabb = AABB(Vector3(-9.0, -7.0, -5.0),
+			Vector3(18.0, 14.0, 10.0 + 2.0 * layer_offset * float(layer)))
 	_send(volume_material, _volume_cache, "mode", clampi(int(config.get("volume_mode", 0)), 0, 2))
 	_send(volume_material, _volume_cache, "extent", EXTENT)
 	var tint := Vector3(0.25, 0.78, 0.95)

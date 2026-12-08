@@ -1,5 +1,7 @@
 # Direct spatial interaction and procedural authoring
 
+This is a founding design target, not an inventory of implemented controls. For the current application, use the [owner guide](../packaging/START-HERE.txt), F1 in the active workspace and the [bounded numerical timeline contract](phenomena/TIMELINES.md). Features below such as bookmarks, minimaps, lasso selection and clip output remain design proposals unless a current implementation record explicitly identifies them.
+
 **Goal:** videogame-level immediacy and affordances, not a conventional dashboard around a 3D graph.
 
 ## Navigation

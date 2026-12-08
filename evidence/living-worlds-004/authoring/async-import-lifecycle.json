@@ -1,0 +1,24 @@
+{
+  "checks": 31,
+  "failures": [],
+  "passed": 31,
+  "receipts": [
+    {
+      "bytes": 14760126,
+      "cancel_usec": 7,
+      "case": "managed-maximum-file",
+      "events": 20000,
+      "request_usec": 1537,
+      "scope": "Cancellation is immediate ownership release; shutdown waits for the one bounded worker. No hard real-time claim.",
+      "shutdown_join_usec": 1804705
+    },
+    {
+      "case": "production-panel",
+      "maximum_request_usec": 1191,
+      "reference_frames": 19,
+      "result": "match",
+      "worker_validation_usec": 3018
+    }
+  ],
+  "scope": "Actual file/worker/cancellation ownership plus production panel callback. Maximum synthetic envelope is validated but its expected numerical digest is not claimed as executed."
+}

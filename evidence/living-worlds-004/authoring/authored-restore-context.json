@@ -1,0 +1,53 @@
+{
+  "actual_observations": {
+    "adverse_record_reset_usec": 5305419,
+    "adverse_texture_and_instance_uploads": 2049,
+    "corrected_record_reset_usec": 1324987,
+    "corrected_texture_and_instance_uploads": 2,
+    "maximum_samples": 2048,
+    "maximum_strokes": 64,
+    "remaining_limit": "Maximum numerical reconstruction remains synchronous and uncancellable while this bounded call runs. Timings are descriptive on a shared host, not a hard-latency or matched hardware performance guarantee."
+  },
+  "adverse_source": "af403e6 (application tree identical to d9d4044)",
+  "artifacts": [
+    {
+      "path": "authored-restore-adverse.log",
+      "sha256": "90a2ba1646f2d5a5d4fa3784e02ce31b9b007b375f5b0c9aa7e1e83102d2629f"
+    },
+    {
+      "path": "authored-restore-adverse.json",
+      "sha256": "8899b87802689cb7e59c4a97a86a7467a848abf4c2c238465d939d4a10dc6cb9"
+    },
+    {
+      "path": "authored-restore-publication.log",
+      "sha256": "9ae3975476d700aa99ac84f83c57dc84b86affa7ecd02e0495d754b3ca514861"
+    },
+    {
+      "path": "authored-restore-publication.json",
+      "sha256": "c153dbb31b4d41972165f0a4c784e4a033af6d30ad216fadbcf15760f877bbf7"
+    },
+    {
+      "path": "authored-restore-strokes.log",
+      "sha256": "79854fcc8913213853056af6b9f2ba7fd8f66a096fca006eb6669e885ff45b5d"
+    },
+    {
+      "path": "authored-restore-strokes.json",
+      "sha256": "5a6749e90470bac6c6af86267f6be6c05313a25748aacd7c898ac3274e002702"
+    },
+    {
+      "path": "authored-restore-adverse-probe.gd",
+      "sha256": "4f921eb04c08324cd5a9eca6dbbf7ab315cc2107ae8cb921204200f47638552c"
+    }
+  ],
+  "commands": [
+    "godot --headless --path app --audio-driver Dummy --script /tmp/xeno-record-reset-envelope-probe.gd",
+    "godot --headless --path app --audio-driver Dummy --script ../tests/test_authored_restore_publication.gd",
+    "godot --headless --path app --audio-driver Dummy --script ../tests/test_phenomena_strokes.gd"
+  ],
+  "corrected_application_tree": "55d153362ef679d632b05941825b0a49ad9cf1e5",
+  "corrected_source": "c7717a25eaadfa7d92cd6f3bfa51d861f3ed2015",
+  "engine": "4.7.2.stable.official.ed1daf0bf",
+  "platform": "Linux x86_64, headless with Dummy audio",
+  "proof": "22 checks compare exact continuation, state-image bytes and every active MultiMesh transform/custom value to per-sample publication, plus future ticks, mixed/legacy operations, hidden reveal and field-only behavior. Existing stroke/undo/redo/recall regression passes 112 checks.",
+  "scope": "Synchronous authored reconstruction publication only; ordered numerical interventions, model, tape format and incremental Replay are unchanged."
+}

@@ -1,0 +1,250 @@
+{
+  "schema": "xenovection.small-allocator-comparison.v1",
+  "source": {
+    "source_sha": "f8716fdd3359ad7c4e848e69ff1cf3e06884cbe4",
+    "tree_sha": "76b4addf498dd785d175b2c6724a6210e20bff57",
+    "clean_before": true,
+    "files": {
+      "app/main.gd": "732ec538967a5d897d1ba50f062457b81e85c3c80228a6ce89fa855316047883",
+      "app/interaction/exploration_camera.gd": "2bba002dea417487e784dbd3a1feb3b1f8ab0e2f423d53f405e82fc93317eab0",
+      "app/data/synthetic_foundry.json": "745d47fa3ebd6a91ce1c9bd11181688ce4237199bbbce11e2e330dc76d78947c",
+      "tools/run_graphical.py": "44baad30abcc85ea5b6477de91e5651885198d278a921205105be519204a0014"
+    },
+    "diagnostic_files": {
+      "monitor.py": "1e4471ed517b6b843c57b40045d87624294f47a307a0ab2c0f0927b1e948e979",
+      "allocator_probe.c": "a942c0f8cfb8e574a50e722c7c2762de2c3f9a996a502ee7dddd6f74fed1385e",
+      "observe.gd": "6cc257f6205c2746d7101873c02ff1463a614fc9d169f5a619912f35f7eb060b",
+      "allocator_probe.so": "9d4a1febc33e019930bfb7174cad037df406ed88d61ac0bc5756dc569b43a1c5"
+    },
+    "scope": "Two separate native one-Scientific-scene process observations, no-op then trim. Lower explicit memory budget; no stress or full-catalogue claim."
+  },
+  "runs": {
+    "observe": {
+      "process": {
+        "schema": "xenovection.small-allocator-process.v1",
+        "exit_code": 0,
+        "termination_reason": null,
+        "elapsed_seconds": 24.007560338000985,
+        "samples": 229,
+        "peak_rss_kB": 719024,
+        "mode": "observe",
+        "preload_sha256": "9d4a1febc33e019930bfb7174cad037df406ed88d61ac0bc5756dc569b43a1c5",
+        "cache_scope": "Fresh per-run XDG_DATA_HOME, XDG_CACHE_HOME and MESA_SHADER_CACHE_DIR requested; no shared-cache or production policy change"
+      },
+      "control": {
+        "actual_window": [
+          800,
+          600
+        ],
+        "allocator_acknowledged": true,
+        "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+        "image_dimensions": [
+          800,
+          600
+        ],
+        "image_write_error": 0,
+        "mode": "observe",
+        "records": [
+          {
+            "nodes": 2077,
+            "objects": 6781,
+            "orphans": 0,
+            "phase": "scientific_loaded",
+            "source_edges": 11520,
+            "static_bytes": 157872387,
+            "unix_time": 1796705764.31992
+          },
+          {
+            "nodes": 1,
+            "objects": 1574,
+            "orphans": 0,
+            "phase": "after_free_quiescent",
+            "source_edges": 0,
+            "static_bytes": 96377633,
+            "unix_time": 1796705774.2694
+          },
+          {
+            "nodes": 1,
+            "objects": 1575,
+            "orphans": 0,
+            "phase": "after_allocator_observation",
+            "source_edges": 0,
+            "static_bytes": 96379785,
+            "unix_time": 1796705776.37524
+          }
+        ],
+        "renderer": "forward_plus",
+        "requested_window": [
+          800,
+          600
+        ],
+        "schema": "xenovection.small-allocator-control.v1",
+        "scope": "One native Scientific scene, Main release and ten seconds quiescence, then a process-only allocator snapshot or trim. Fresh cache/user directories. This is not the earlier full catalogue/Stress workload, a throughput measurement, or a production allocator policy.",
+        "specimen_unchanged": true,
+        "status": "COMPLETE"
+      },
+      "allocator": {
+        "schema": "xenovection.allocator-diagnostic.v1",
+        "intervention": "Process-only matched snapshot/trim diagnostic after Main release; trim_return -1 denotes the no-op control; never installed in production",
+        "started_unix": 1796705774.2995894,
+        "finished_unix": 1796705774.2995913,
+        "trim_return": -1,
+        "before": {
+          "arena_bytes": 623763456,
+          "used_arena_bytes": 449776880,
+          "free_arena_bytes": 173986576,
+          "mmap_bytes": 17530880,
+          "mmap_regions": 10,
+          "free_chunks": 45939,
+          "fastbin_free_bytes": 10544,
+          "top_releasable_bytes": 135088
+        },
+        "after": {
+          "arena_bytes": 623763456,
+          "used_arena_bytes": 449775056,
+          "free_arena_bytes": 173988400,
+          "mmap_bytes": 17530880,
+          "mmap_regions": 10,
+          "free_chunks": 45948,
+          "fastbin_free_bytes": 10384,
+          "top_releasable_bytes": 135088
+        }
+      },
+      "rss_before": {
+        "count": 10,
+        "median_kB": 712404.0,
+        "min_kB": 712404,
+        "max_kB": 712428
+      },
+      "rss_after": {
+        "count": 10,
+        "median_kB": 712416.0,
+        "min_kB": 712416,
+        "max_kB": 712420
+      },
+      "rss_median_change_kB": 12.0,
+      "image_sha256": "ab47294d8cb0e0ce03475ce70bf060a35d0a00b52f93196976bcee421ac8203b"
+    },
+    "trim": {
+      "process": {
+        "schema": "xenovection.small-allocator-process.v1",
+        "exit_code": 0,
+        "termination_reason": null,
+        "elapsed_seconds": 23.302815355000348,
+        "samples": 221,
+        "peak_rss_kB": 717444,
+        "mode": "trim",
+        "preload_sha256": "9d4a1febc33e019930bfb7174cad037df406ed88d61ac0bc5756dc569b43a1c5",
+        "cache_scope": "Fresh per-run XDG_DATA_HOME, XDG_CACHE_HOME and MESA_SHADER_CACHE_DIR requested; no shared-cache or production policy change"
+      },
+      "control": {
+        "actual_window": [
+          800,
+          600
+        ],
+        "allocator_acknowledged": true,
+        "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+        "image_dimensions": [
+          800,
+          600
+        ],
+        "image_write_error": 0,
+        "mode": "trim",
+        "records": [
+          {
+            "nodes": 2077,
+            "objects": 6781,
+            "orphans": 0,
+            "phase": "scientific_loaded",
+            "source_edges": 11520,
+            "static_bytes": 157872475,
+            "unix_time": 1796705801.12044
+          },
+          {
+            "nodes": 1,
+            "objects": 1574,
+            "orphans": 0,
+            "phase": "after_free_quiescent",
+            "source_edges": 0,
+            "static_bytes": 96377721,
+            "unix_time": 1796705813.10237
+          },
+          {
+            "nodes": 1,
+            "objects": 1575,
+            "orphans": 0,
+            "phase": "after_allocator_observation",
+            "source_edges": 0,
+            "static_bytes": 96379841,
+            "unix_time": 1796705815.21008
+          }
+        ],
+        "renderer": "forward_plus",
+        "requested_window": [
+          800,
+          600
+        ],
+        "schema": "xenovection.small-allocator-control.v1",
+        "scope": "One native Scientific scene, Main release and ten seconds quiescence, then a process-only allocator snapshot or trim. Fresh cache/user directories. This is not the earlier full catalogue/Stress workload, a throughput measurement, or a production allocator policy.",
+        "specimen_unchanged": true,
+        "status": "COMPLETE"
+      },
+      "allocator": {
+        "schema": "xenovection.allocator-diagnostic.v1",
+        "intervention": "Process-only matched snapshot/trim diagnostic after Main release; trim_return -1 denotes the no-op control; never installed in production",
+        "started_unix": 1796705813.1229115,
+        "finished_unix": 1796705813.1352704,
+        "trim_return": 1,
+        "before": {
+          "arena_bytes": 623337472,
+          "used_arena_bytes": 450469952,
+          "free_arena_bytes": 172867520,
+          "mmap_bytes": 17530880,
+          "mmap_regions": 10,
+          "free_chunks": 46217,
+          "fastbin_free_bytes": 12144,
+          "top_releasable_bytes": 131312
+        },
+        "after": {
+          "arena_bytes": 623206400,
+          "used_arena_bytes": 450470320,
+          "free_arena_bytes": 172736080,
+          "mmap_bytes": 17530880,
+          "mmap_regions": 10,
+          "free_chunks": 46268,
+          "fastbin_free_bytes": 160,
+          "top_releasable_bytes": 240
+        }
+      },
+      "rss_before": {
+        "count": 10,
+        "median_kB": 710884.0,
+        "min_kB": 710884,
+        "max_kB": 710976
+      },
+      "rss_after": {
+        "count": 10,
+        "median_kB": 592124.0,
+        "min_kB": 592124,
+        "max_kB": 592124
+      },
+      "rss_median_change_kB": -118760.0,
+      "image_sha256": "ab47294d8cb0e0ce03475ce70bf060a35d0a00b52f93196976bcee421ac8203b"
+    }
+  },
+  "window_definition": "Before: [allocator start minus 1s, allocator start). After: [allocator end plus 0.5s, allocator end plus 1.5s). Values are sampled /proc VmRSS in kB (1024 bytes). Independent sequential processes; one observation per condition.",
+  "matching_pre_intervention_images": true,
+  "source_after": {
+    "source_sha": "f8716fdd3359ad7c4e848e69ff1cf3e06884cbe4",
+    "tree_sha": "76b4addf498dd785d175b2c6724a6210e20bff57",
+    "clean": true,
+    "files": {
+      "app/main.gd": "732ec538967a5d897d1ba50f062457b81e85c3c80228a6ce89fa855316047883",
+      "app/interaction/exploration_camera.gd": "2bba002dea417487e784dbd3a1feb3b1f8ab0e2f423d53f405e82fc93317eab0",
+      "app/data/synthetic_foundry.json": "745d47fa3ebd6a91ce1c9bd11181688ce4237199bbbce11e2e330dc76d78947c",
+      "tools/run_graphical.py": "44baad30abcc85ea5b6477de91e5651885198d278a921205105be519204a0014"
+    }
+  },
+  "source_unchanged": true,
+  "scope": "Completed narrow process diagnostic on Linux llvmpipe, one paused Scientific scene only; no native Stress or full catalogue replay, no simulation advance, no allocator production change, no physical-GPU performance or diagnosis of prior resident-memory growth."
+}

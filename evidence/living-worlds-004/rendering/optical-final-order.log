@@ -1,0 +1,65 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.305 - Forward+ - Using Device #0: Unknown - llvmpipe (LLVM 19.1.7, 256 bits)
+
+PASS Seeded optical history is reproducible
+PASS Optical history is bounded to two 24 by 24 buffers
+PASS Optical layers share immutable mesh and material
+PASS Full volume has one proxy and 28 samples
+PASS Equal fixed boundaries give equal history across 30 and 60 Hz presentations
+PASS Field compression and life observations accumulate measured history
+PASS Evolution retains mesh material and texture identities
+PASS Ordinary evolution causes no topology rebuilds
+PASS Pause retains history and performs no texture upload
+PASS Reverse changes analytic phase but honestly freezes irreversible history
+PASS Direct disturbance leaves a spatially located persistent deposit
+PASS Distant optical history is not globally painted by a local gesture
+PASS Negative disturbance carves deposited optical matter
+PASS Authored disturbance count strength and coordinates are bounded
+PASS Nonfinite gestures cannot contaminate history
+PASS Nonfinite external deposition observations cannot contaminate optical history
+PASS Presentation tier cannot alter numerical deposition history
+PASS Performance and Excess use strict 16 and 40 step ceilings
+PASS Performance bounds transparent stacking to one film
+PASS Explicit tier setter clamps quality without resetting history
+PASS Explicit volume-off control preserves history and immediately removes its draw
+PASS Configuration-only volume control applies without a tier transition
+PASS Adaptive budget preserves numerical history and the reference ceiling
+PASS Adaptive mode reaches the actual volume shader
+PASS Fixed-reference control remains available without state reset
+PASS Actual spatial living deposition changes local optical matter
+PASS Optical setup does not mutate authored scene data
+PASS Optical form 0 reuses the bounded parameter mesh
+PASS Optical form 1 reuses the bounded parameter mesh
+PASS Optical form 2 reuses the bounded parameter mesh
+PASS Volume material declares explicit opaque depth and sample budget
+PASS Diagnostics declare depth sampling without claiming screen refraction
+PASS 60 simulated second soak bounds memory and expires transient sources
+PASS Soak does not rebuild or reallocate render resources
+PASS Optical graphical witness requires a real rendering driver
+PASS Nodal interpolation witness reads native HDR half-float pixels
+PASS Actual GPU nodal history samples agree with CPU interpolation inside and beyond domain boundaries
+PASS Actual GPU signed-pressure samples agree with the same CPU nodal interpolation
+PASS Legacy cell-centered lookup remains an adverse control for the corrected nodal map
+PASS Retained native optical capture: coupling-0.png
+PASS Retained native optical capture: coupling-1.png
+PASS Retained native optical capture: coupling-2.png
+PASS Retained native optical capture: coupling-3.png
+PASS Real field disturbance changes rendered atmospheric density and deposited history
+PASS Coupling-zero native negative control removes all field disturbance influence
+PASS Retained native optical capture: opaque-depth-off.png
+PASS Retained native optical capture: opaque-depth-on.png
+PASS Opaque-depth clipping preserves all 1600 foreground-object pixels
+PASS Retained native optical capture: adaptive-depth-on.png
+PASS Adaptive ray clipping preserves opaque foreground
+PASS Matched fixed/adaptive image mean channel error stays within provisional 0.035 budget
+PASS Retained native optical capture: adaptive-camera-moved.png
+PASS Retained native optical capture: adaptive-camera-returned.png
+PASS Camera motion and adaptive sampling leave state and returned view unchanged
+PASS Retained native optical capture: film-0.png
+PASS Optical film form 0 produces a substantial real rendered silhouette
+PASS Retained native optical capture: film-1.png
+PASS Optical film form 1 produces a substantial real rendered silhouette
+PASS Retained native optical capture: film-2.png
+PASS Optical film form 2 produces a substantial real rendered silhouette
+PHENOMENA_OPTICS_GRAPHICAL_RESULT {"adaptive_foreground_difference":0.0,"adaptive_mean_channel_difference":0.00000629449247000957,"adaptive_return_mean_channel_difference":0.0,"captures":12,"changed_pixels":[201995,0],"device":"llvmpipe (LLVM 19.1.7, 256 bits)","driver":"vulkan","field_difference":[75865.8761450886,0.0],"grid_sampling":{"domain_range":[-0.15,1.15],"history_max_error":0.00048668794518103,"legacy_history_max_error":0.0818610469318628,"model":"24 by 24 endpoint nodes, not cell centers","readback_format":"RGBH","samples":3233,"signed_pressure_max_error":0.00097592955079151},"opaque_foreground_difference":0.0,"scope":"Native renderer and software-device comparison; not owner GPU performance or aesthetic acceptance"}
+PHENOMENA_OPTICS_RESULT {"checks":60,"failures":[],"graphical_qualification":true,"metrics":{"adaptive_sampling":false,"depth_copy":true,"disturbances":0,"dropped_steps":0,"enabled":true,"field_samples":380160,"film":true,"fixed_steps":600,"geometry_builds":1,"grid_cells":576,"history_mean":0.758702517820999,"history_peak":0.887529886215052,"layers":1,"mesh_triangles":5120,"mesh_vertices":2665,"optics":"artistic RGB bands; analytic illumination and Snell environment direction","raymarch_steps":28,"reverse_history":"freeze","screen_copy":false,"texture_upload_bytes":8375040,"texture_uploads":1454,"tier":1,"uniform_writes":4397,"update_peak_usec":14343,"update_usec":969,"visible_in_tree":true,"volume":true,"volume_model":"bounded analytic density; opaque-depth clipping; no multi-hit transparent transport","volume_proxy_count":1}}

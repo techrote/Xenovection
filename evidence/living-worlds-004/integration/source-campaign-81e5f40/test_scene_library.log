@@ -1,0 +1,68 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS Search retains all 45 existing compositions
+PASS Unfiltered catalogue preserves identity and picker index: source.hybrid
+PASS Unfiltered catalogue preserves identity and picker index: source.filaments
+PASS Unfiltered catalogue preserves identity and picker index: source.optical
+PASS Unfiltered catalogue preserves identity and picker index: source.membrane
+PASS Unfiltered catalogue preserves identity and picker index: source.scientific
+PASS Unfiltered catalogue preserves identity and picker index: source.stress
+PASS Unfiltered catalogue preserves identity and picker index: source.flow
+PASS Unfiltered catalogue preserves identity and picker index: matter.nursery
+PASS Unfiltered catalogue preserves identity and picker index: matter.garden
+PASS Unfiltered catalogue preserves identity and picker index: matter.living
+PASS Unfiltered catalogue preserves identity and picker index: matter.films
+PASS Unfiltered catalogue preserves identity and picker index: matter.condensation
+PASS Unfiltered catalogue preserves identity and picker index: matter.ecosystem
+PASS Unfiltered catalogue preserves identity and picker index: optical.dichroic
+PASS Unfiltered catalogue preserves identity and picker index: optical.weather
+PASS Unfiltered catalogue preserves identity and picker index: optical.lens
+PASS Unfiltered catalogue preserves identity and picker index: optical.garden
+PASS Unfiltered catalogue preserves identity and picker index: optical.microfibres
+PASS Unfiltered catalogue preserves identity and picker index: optical.ecosystem
+PASS Unfiltered catalogue preserves identity and picker index: composition.spectral_vortex
+PASS Unfiltered catalogue preserves identity and picker index: composition.living_membrane
+PASS Unfiltered catalogue preserves identity and picker index: composition.excitable_garden
+PASS Unfiltered catalogue preserves identity and picker index: composition.condensation_instrument
+PASS Unfiltered catalogue preserves identity and picker index: composition.light_terrarium
+PASS Unfiltered catalogue preserves identity and picker index: composition.matter_orchestra
+PASS Unfiltered catalogue preserves identity and picker index: phenomena.vortex_lattice
+PASS Unfiltered catalogue preserves identity and picker index: phenomena.atmospheric_river
+PASS Unfiltered catalogue preserves identity and picker index: phenomena.pressure_garden
+PASS Unfiltered catalogue preserves identity and picker index: phenomena.dendritic_tide
+PASS Unfiltered catalogue preserves identity and picker index: phenomena.glass_mycelium
+PASS Unfiltered catalogue preserves identity and picker index: phenomena.signal_prairie
+PASS Unfiltered catalogue preserves identity and picker index: phenomena.colony_front
+PASS Unfiltered catalogue preserves identity and picker index: phenomena.spectral_reef
+PASS Unfiltered catalogue preserves identity and picker index: phenomena.optical_bloom
+PASS Unfiltered catalogue preserves identity and picker index: phenomena.fog_skeleton
+PASS Unfiltered catalogue preserves identity and picker index: phenomena.defect_loom
+PASS Unfiltered catalogue preserves identity and picker index: phenomena.luminous_estuary
+PASS Unfiltered catalogue preserves identity and picker index: phenomena.estuary_succession
+PASS Unfiltered catalogue preserves identity and picker index: phenomena.membrane_cathedral
+PASS Unfiltered catalogue preserves identity and picker index: phenomena.spectral_reefs
+PASS Unfiltered catalogue preserves identity and picker index: phenomena.dormant_basin
+PASS Unfiltered catalogue preserves identity and picker index: phenomena.vortex_orchard
+PASS Unfiltered catalogue preserves identity and picker index: phenomena.breathing_expanse
+PASS Unfiltered catalogue preserves identity and picker index: phenomena.lantern_marsh
+PASS Unfiltered catalogue preserves identity and picker index: phenomena.scar_archipelago
+PASS Case-insensitive AND search finds a world by name
+PASS Persistent dotted identity and underscore search resolve the same world
+PASS Capability search discovers all eight audio-capable worlds
+PASS Categories retain both legacy source scenes and all phenomenon scenes
+PASS Empty intersections never fall back to another scene
+PASS Unknown favourite cannot target a different composition
+PASS Distinct domain favourites can be authored
+PASS Favourite-only filter composes with category filtering
+PASS Bounded favourites save succeeds
+PASS Favourites round-trip by stable ID after catalogue reorder
+PASS Reordered search returns the new picker index for the original identity
+PASS Second save retains the previous favourites file
+PASS Malformed favourites reject atomically: {
+PASS Malformed favourites reject atomically: []
+PASS Malformed favourites reject atomically: {"schema":"wrong","favourites":[]}
+PASS Malformed favourites reject atomically: {"schema":"xenovection.scene-library.v1","favourites":[4]}
+PASS Oversized favourites reject before parsing or state mutation
+PASS Duplicate and removed identities are pruned without index substitution
+PASS Absent preferences do not prevent scene browsing
+SCENE_LIBRARY_RESULT {"checks":65,"failures":[]}

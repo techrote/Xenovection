@@ -1,0 +1,41 @@
+extends SceneTree
+const Main = preload("res://main.gd")
+var out := "/tmp/xeno-stress-headless"
+var stream: FileAccess
+var records: Array = []
+func _initialize() -> void:
+	_run.call_deferred()
+func _record(app, cycle: int, scene: String) -> void:
+	var row := {"unix_time":Time.get_unix_time_from_system(),"cycle":cycle,"scene":scene,"nodes":int(Performance.get_monitor(Performance.OBJECT_NODE_COUNT)),"objects":int(Performance.get_monitor(Performance.OBJECT_COUNT)),"orphans":int(Performance.get_monitor(Performance.OBJECT_ORPHAN_NODE_COUNT)),"static_bytes":int(Performance.get_monitor(Performance.MEMORY_STATIC)),"source_edges":app.dataset.edges.size() if is_instance_valid(app) else 0}
+	records.append(row)
+	stream.store_line(JSON.stringify(row))
+	stream.flush()
+	print("STRESS_CONTROL ",JSON.stringify(row))
+func _run() -> void:
+	stream = FileAccess.open(out.path_join("transitions.jsonl"),FileAccess.WRITE)
+	var app := Main.new()
+	root.add_child(app)
+	app.set_process(false)
+	app.ecology.set_process(false)
+	var source_hash := FileAccess.get_sha256("res://data/synthetic_foundry.json")
+	for cycle in range(8):
+		for index in [4,5]:
+			app.apply_preset(index)
+			app.bus.paused = false
+			app._process(1.0/30.0)
+			app.bus.paused = true
+			app.ui.clean_view = true
+			app.ui.root.hide()
+			app._frame_canvas()
+			app._process(0.0)
+			for frame in range(4): await process_frame
+			await create_timer(0.3).timeout
+			_record(app,cycle,str(app.presets[index].id))
+	var unchanged := source_hash == FileAccess.get_sha256("res://data/synthetic_foundry.json")
+	app.free()
+	await create_timer(3.0).timeout
+	_record(null,8,"after_free")
+	var receipt := {"records":records,"specimen_unchanged":unchanged,"headless":DisplayServer.get_name()=="headless","scope":"Eight Scientific/Stress source reconstruction cycles without native graphics. No driver attribution or throughput comparison."}
+	var f := FileAccess.open(out.path_join("control.json"),FileAccess.WRITE)
+	f.store_string(JSON.stringify(receipt,"\t"));f.close();stream.close()
+	quit(0 if unchanged else 1)

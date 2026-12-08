@@ -1,0 +1,19 @@
+{
+  "application_source": "79ee3f2",
+  "application_tree": "5bd401c9b8ac7a0817788afdd5e7d4c2f2742827",
+  "environment": "Godot 4.7.2 ed1daf0bf; hosted Xorg, Mesa llvmpipe Forward+ Vulkan; Dummy audio",
+  "headless_feedback_source": "14f3b92",
+  "help_text": "Exact integrated 16219d4 help text (local sync fd6ba4a)",
+  "observations": {
+    "main_edit_feedback_checks": 18,
+    "native_browser_first_checks": 31,
+    "native_browser_first_passed": 30,
+    "native_browser_test_limitation": "The original probe incorrectly expected End to select the last native category menu item. The menu remained on All scenes. This is retained as a test-design limitation, not an application category failure; corrected probe uses actual Down-arrow navigation.",
+    "native_terminal_input_events": 24,
+    "native_terminal_status_checks": 15,
+    "terminal_verification_checks": 41,
+    "visual_review": "All three terminal captures were visually inspected and show truthful verified, unverified and cancelled outcomes. Minimum-width catalogue fits visibly; guide has offscreen content and Page Down with Close focused did not scroll. The full focus cycle is evaluated separately before claiming an accessibility defect."
+  },
+  "parent_completion_fix": "152e3a7 (local alias 7a082ca)",
+  "scope": "Native control feedback and keyboard/layout observations, not physical owner acceptance or GPU performance."
+}

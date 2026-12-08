@@ -2,9 +2,12 @@
 [CmdletBinding()]
 param()
 
+$RepoRoot = Split-Path -Parent $PSScriptRoot
+# Reuse the owner helper's finite byte collector and BOM decoder. Loading
+# functions starts no owner workload; restore the harness's stricter scope.
+. (Join-Path $RepoRoot 'packaging/Profile-Owner.ps1') -FunctionsOnly
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
-$RepoRoot = Split-Path -Parent $PSScriptRoot
 $Evidence = Join-Path $RepoRoot 'build/windows-evidence'
 $Runtime = Join-Path $RepoRoot '.runtime'
 New-Item -ItemType Directory -Force -Path $Evidence | Out-Null
@@ -32,7 +35,7 @@ function Invoke-Checked {
         [Parameter(Mandatory)][string]$Name,
         [Parameter(Mandatory)][string]$Executable,
         [string[]]$Arguments = @(),
-        [int]$TimeoutSeconds = 300,
+        [ValidateRange(1, 7200)][int]$TimeoutSeconds = 300,
         [string]$EngineLog = ''
     )
     $Log = Join-Path $Evidence ($Name + '.log')
@@ -42,35 +45,100 @@ function Invoke-Checked {
     $Start.UseShellExecute = $false
     $Start.RedirectStandardOutput = $true
     $Start.RedirectStandardError = $true
+    if ([System.IO.Path]::GetFileName($Executable) -ieq 'powershell.exe') {
+        # ProcessStartInfo bypasses pwsh's native-command PSModulePath rewrite.
+        # Let stock Windows PowerShell rebuild its own compatible module path.
+        [void]$Start.Environment.Remove('PSModulePath')
+    }
     foreach ($Argument in $Arguments) { $Start.ArgumentList.Add($Argument) }
     $Process = [System.Diagnostics.Process]::new()
     $Process.StartInfo = $Start
     $Timer = [System.Diagnostics.Stopwatch]::StartNew()
+    $Streams = @()
     Write-Host "Running $Name"
-    if (-not $Process.Start()) { throw "Could not start $Name" }
-    $OutputTask = $Process.StandardOutput.ReadToEndAsync()
-    $ErrorTask = $Process.StandardError.ReadToEndAsync()
-    $Finished = $Process.WaitForExit($TimeoutSeconds * 1000)
-    if (-not $Finished) { $Process.Kill($true); $Process.WaitForExit() }
-    $OutputText = $OutputTask.GetAwaiter().GetResult() + $ErrorTask.GetAwaiter().GetResult()
-    $OutputText | Set-Content -Encoding utf8 -Path $Log
-    $InspectText = $OutputText
-    if ($EngineLog -and (Test-Path -LiteralPath $EngineLog)) {
-        $InspectText += "`n" + (Get-Content -Raw -LiteralPath $EngineLog)
+    try {
+        if (-not $Process.Start()) { throw "Could not start $Name" }
+        foreach ($Reader in @($Process.StandardOutput, $Process.StandardError)) {
+            $Stream = [pscustomobject]@{ reader = $Reader; buffer = [byte[]]::new(8192)
+                capture = [System.IO.MemoryStream]::new(); task = $null; complete = $false; error = $null }
+            $Stream.task = $Reader.BaseStream.ReadAsync($Stream.buffer, 0, $Stream.buffer.Length)
+            $Streams += $Stream
+        }
+        # A completed wrapper does not close a descendant's inherited pipes.
+        # Direct process completion and both EOFs share this one deadline.
+        $TimedOut = $false
+        while ($true) {
+            if ($Timer.Elapsed.TotalSeconds -ge $TimeoutSeconds) { $TimedOut = $true; break }
+            $Progress = Receive-OwnerAvailableOutput $Streams
+            if (@($Streams | Where-Object { $_.error }).Count -gt 0) { break }
+            if ($Process.HasExited -and $Streams[0].complete -and $Streams[1].complete) {
+                if ($Timer.Elapsed.TotalSeconds -ge $TimeoutSeconds) { $TimedOut = $true }
+                break
+            }
+            if (-not $Progress) { [System.Threading.Thread]::Sleep(10) }
+        }
+        $TreeTerminationAttempted = $false
+        $TerminationError = $null
+        if (-not $Process.HasExited) {
+            # This harness already requires PowerShell 7. Never tree-kill an
+            # exited wrapper's PID, which may no longer identify its children.
+            try {
+                if (-not $Process.HasExited) {
+                    $TreeTerminationAttempted = $true
+                    $Process.Kill($true)
+                }
+                if (-not $Process.WaitForExit(1000)) { $TerminationError = 'Direct child did not exit within bounded cleanup' }
+            }
+            catch { $TerminationError = $_.Exception.Message }
+        }
+        # Preserve bytes becoming available during cleanup, without restarting
+        # the main deadline or converting a late EOF into a successful stage.
+        $DrainUntil = $Timer.Elapsed.TotalSeconds + 0.1
+        while ($Timer.Elapsed.TotalSeconds -lt $DrainUntil) {
+            $Progress = Receive-OwnerAvailableOutput $Streams
+            if ($Streams[0].complete -and $Streams[1].complete) { break }
+            if (-not $Progress) { [System.Threading.Thread]::Sleep(5) }
+        }
+        $OutputBytes = $Streams[0].capture.ToArray()
+        $ErrorBytes = $Streams[1].capture.ToArray()
+        $StdoutLog = Join-Path $Evidence ($Name + '-stdout.log')
+        $StderrLog = Join-Path $Evidence ($Name + '-stderr.log')
+        [System.IO.File]::WriteAllBytes($StdoutLog, $OutputBytes)
+        [System.IO.File]::WriteAllBytes($StderrLog, $ErrorBytes)
+        $OutputText = (ConvertFrom-OwnerOutputBytes $OutputBytes $Streams[0].reader.CurrentEncoding) + "`n" +
+            (ConvertFrom-OwnerOutputBytes $ErrorBytes $Streams[1].reader.CurrentEncoding)
+        # Keep the established combined log for existing receipt readers while
+        # retaining exact, possibly unterminated bytes separately above.
+        [System.IO.File]::WriteAllText($Log, $OutputText, [System.Text.UTF8Encoding]::new($false))
+        $InspectText = $OutputText
+        if ($EngineLog -and (Test-Path -LiteralPath $EngineLog)) {
+            $InspectText += "`n" + [System.IO.File]::ReadAllText($EngineLog)
+        }
+        $Finished = $Process.HasExited
+        $ExitCode = $(if ($Finished) { $Process.ExitCode } else { $null })
+        $PipesComplete = $Streams[0].complete -and $Streams[1].complete
+        $StreamErrors = @($Streams | Where-Object { $_.error } | ForEach-Object { $_.error })
+        $HasEngineError = $InspectText -match '(?m)(SCRIPT ERROR:|Parse Error:|Shader compilation failed|^ERROR:|ObjectDB instances leaked|resources still in use|RIDs of type)'
+        $Passed = -not $TimedOut -and $Finished -and $PipesComplete -and $ExitCode -eq 0 -and
+            -not $HasEngineError -and $StreamErrors.Count -eq 0 -and -not $TerminationError
+        $Steps.Add([ordered]@{
+            name = $Name; status = $(if ($Passed) { 'PASS' } else { 'FAIL' })
+            executable = $Executable; arguments = $Arguments; exit_code = $ExitCode
+            elapsed_seconds = [Math]::Round($Timer.Elapsed.TotalSeconds, 3)
+            timeout = $TimedOut; engine_error_detected = $HasEngineError
+            process_exited = $Finished; stdout_complete = $Streams[0].complete; stderr_complete = $Streams[1].complete
+            pipes_complete = $PipesComplete; stream_errors = $StreamErrors
+            tree_termination_attempted = $TreeTerminationAttempted; descendant_cleanup_verified = $false
+            termination_error = $TerminationError
+            log = (Split-Path -Leaf $Log); stdout = (Split-Path -Leaf $StdoutLog); stderr = (Split-Path -Leaf $StderrLog)
+        })
+        Write-Host $OutputText
+        if (-not $Passed) { throw "$Name failed (exit $ExitCode; timeout=$TimedOut; complete=$Finished/$PipesComplete; engine_error=$HasEngineError). See $Log" }
     }
-    $ExitCode = $Process.ExitCode
-    $HasEngineError = $InspectText -match '(?m)(SCRIPT ERROR:|Parse Error:|Shader compilation failed|^ERROR:|ObjectDB instances leaked|resources still in use|RIDs of type)'
-    $Passed = $Finished -and $ExitCode -eq 0 -and -not $HasEngineError
-    $Steps.Add([ordered]@{
-        name = $Name; status = $(if ($Passed) { 'PASS' } else { 'FAIL' })
-        executable = $Executable; arguments = $Arguments; exit_code = $ExitCode
-        elapsed_seconds = [Math]::Round($Timer.Elapsed.TotalSeconds, 3)
-        timeout = -not $Finished; engine_error_detected = $HasEngineError
-        log = (Split-Path -Leaf $Log)
-    })
-    $Process.Dispose()
-    Write-Host $OutputText
-    if (-not $Passed) { throw "$Name failed (exit $ExitCode; timeout=$(-not $Finished); engine_error=$HasEngineError). See $Log" }
+    finally {
+        foreach ($Stream in $Streams) { $Stream.reader.Dispose(); $Stream.capture.Dispose() }
+        $Process.Dispose()
+    }
 }
 
 function Invoke-ExtractedScript {
@@ -137,6 +205,13 @@ try {
     if ($LASTEXITCODE -ne 0 -or $SourceSha -notmatch '^[0-9a-f]{40}$') { throw 'Cannot identify source revision' }
     $Qualification.source_sha = $SourceSha
     Write-TreeEvidence -Stage 'initial'
+    Invoke-Checked -Name 'qualification-wiring-contracts' -Executable 'python' -Arguments @(
+        (Join-Path $RepoRoot 'tools/check_qualification_wiring.py'),
+        '--output', (Join-Path $Evidence 'qualification-wiring.json')
+    )
+    Invoke-Checked -Name 'qualification-wiring-regressions' -Executable 'python' -Arguments @(
+        (Join-Path $RepoRoot 'tests/test_qualification_wiring.py')
+    )
     Invoke-Checked -Name 'prepare-runtime' -Executable 'python' -Arguments @(
         (Join-Path $RepoRoot 'tools/prepare_runtime.py'), '--runtime', $Runtime, '--evidence', $Evidence
     ) -TimeoutSeconds 1200
@@ -146,6 +221,39 @@ try {
     $env:VK_DRIVER_FILES = [string]$Tools.paths.icd
     $env:PATH = [string]$Tools.paths.mesa + ';' + $env:PATH
     $env:LP_NUM_THREADS = '4'
+    $ProcessContracts = Join-Path $Evidence 'campaign-process-contracts'
+    Invoke-Checked -Name 'campaign-process-contracts' -Executable (Join-Path $PSHOME 'pwsh.exe') -Arguments @(
+        '-NoProfile', '-File', (Join-Path $RepoRoot 'tests/test_windows_evaluator_process.ps1'),
+        '-OutputDirectory', $ProcessContracts
+    )
+    $ProcessContractReceipt = Get-Content -Raw (Join-Path $ProcessContracts 'campaign-process-contracts.json') | ConvertFrom-Json
+    if ($ProcessContractReceipt.checks -lt 56 -or $ProcessContractReceipt.failures.Count -ne 0 -or
+        -not $ProcessContractReceipt.native_windows) { throw 'Native Windows campaign process contracts incomplete' }
+    $Qualification.campaign_process_contracts = $ProcessContractReceipt
+    Invoke-Checked -Name 'owner-profile-launcher-contracts' -Executable 'python' -Arguments @(
+        (Join-Path $RepoRoot 'tests/test_owner_profile_packaging.py')
+    )
+    $OwnerEnvironment = Join-Path $Evidence 'owner-powershell-environment'
+    Invoke-Checked -Name 'owner-powershell-environment-contracts' -Executable (Join-Path $PSHOME 'pwsh.exe') -Arguments @(
+        '-NoProfile', '-File', (Join-Path $RepoRoot 'tests/test_windows_powershell_environment.ps1'),
+        '-OutputDirectory', $OwnerEnvironment
+    )
+    $OwnerEnvironmentReceipt = Get-Content -Raw (Join-Path $OwnerEnvironment 'powershell-environment-contracts.json') | ConvertFrom-Json
+    if ($OwnerEnvironmentReceipt.checks -lt 11 -or $OwnerEnvironmentReceipt.failures.Count -ne 0 -or
+        -not $OwnerEnvironmentReceipt.native_windows_powershell -or
+        -not $OwnerEnvironmentReceipt.stock_shell.powershell.StartsWith('5.1.')) {
+        throw 'Native stock PowerShell environment contracts incomplete'
+    }
+    $Qualification.owner_powershell_environment = $OwnerEnvironmentReceipt
+    $OwnerContracts = Join-Path $Evidence 'owner-profile-contracts'
+    Invoke-Checked -Name 'owner-profile-stock-powershell-contracts' -Executable 'powershell.exe' -Arguments @(
+        '-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', (Join-Path $RepoRoot 'tests/test_owner_profiles.ps1'),
+        '-OutputDirectory', $OwnerContracts
+    )
+    $OwnerContractReceipt = Get-Content -Raw (Join-Path $OwnerContracts 'owner-profile-contracts.json') | ConvertFrom-Json
+    if ($OwnerContractReceipt.checks -lt 77 -or $OwnerContractReceipt.failures.Count -ne 0 -or
+        -not $OwnerContractReceipt.powershell.StartsWith('5.1.')) { throw 'Stock Windows PowerShell owner contracts incomplete' }
+    $Qualification.owner_profile_contracts = $OwnerContractReceipt
     # The recovered historical verifier is kept unchanged, including NumPy use.
     Invoke-Checked -Name 'numerical-dependency' -Executable 'python' -Arguments @('-m', 'pip', 'install', '--disable-pip-version-check', 'numpy==2.2.6')
     Invoke-Checked -Name 'historical-numerical' -Executable 'python' -Arguments @(
@@ -184,15 +292,61 @@ try {
         'phenomena-optics-contracts' = (Join-Path $RepoRoot 'tests/test_phenomena_optics.gd')
         'phenomena-application-contracts' = (Join-Path $RepoRoot 'tests/test_phenomena.gd')
         'phenomena-strokes-contracts' = (Join-Path $RepoRoot 'tests/test_phenomena_strokes.gd')
+        'field-sampling-parity' = (Join-Path $RepoRoot 'tests/test_field_sampling.gd')
+        'conservative-flux-parity' = (Join-Path $RepoRoot 'tests/test_conservative_flux.gd')
+        'cached-world-parity' = (Join-Path $RepoRoot 'tests/test_cached_world.gd')
+        'living-recycling-accounting' = (Join-Path $RepoRoot 'tests/test_living_recycling.gd')
+        'living-hidden-publication' = (Join-Path $RepoRoot 'tests/test_living_publication.gd')
+        'field-compositing-contracts' = (Join-Path $RepoRoot 'tests/test_field_compositing.gd')
+        'replay-control-locks' = (Join-Path $RepoRoot 'tests/test_replay_controls.gd')
+        'timeline-bounded-setup' = (Join-Path $RepoRoot 'tests/test_phenomena_timeline_setup.gd')
+        'phenomena-hidden-publication' = (Join-Path $RepoRoot 'tests/test_phenomena_visibility.gd')
+        'portable-timeline-contracts' = (Join-Path $RepoRoot 'tests/test_phenomena_timeline.gd')
+        'living-habitat-contracts' = (Join-Path $RepoRoot 'tests/test_living_habitat.gd')
+        'scene-library-contracts' = (Join-Path $RepoRoot 'tests/test_scene_library.gd')
+        'scene-clock-boundary-contracts' = (Join-Path $RepoRoot 'tests/test_scene_clock_bounds.gd')
+        'particle-time-accounting' = (Join-Path $RepoRoot 'tests/test_particle_time_accounting.gd')
+        'exact-source-byte-validation' = (Join-Path $RepoRoot 'tests/test_source_exact_encoding.gd')
+        'timeline-background-import' = (Join-Path $RepoRoot 'tests/test_timeline_import.gd')
+        'performance-receipt-contracts' = (Join-Path $RepoRoot 'tests/test_frame_recorder.gd')
+        'timeline-import-world-hold' = (Join-Path $RepoRoot 'tests/test_import_world_hold.gd')
+        'timeline-verification-status' = (Join-Path $RepoRoot 'tests/test_timeline_verification.gd')
+        'verified-export-contracts' = (Join-Path $RepoRoot 'tests/test_verified_exports.gd')
+        'screenshot-write-contracts' = (Join-Path $RepoRoot 'tests/test_screenshot_write.gd')
+        'timeline-replay-preparation' = (Join-Path $RepoRoot 'tests/test_timeline_replay_check.gd')
+        'timeline-life-control-ownership' = (Join-Path $RepoRoot 'tests/test_timeline_life_controls.gd')
+        'authored-restore-publication' = (Join-Path $RepoRoot 'tests/test_authored_restore_publication.gd')
+        'phenomena-edit-feedback' = (Join-Path $RepoRoot 'tests/test_phenomena_edit_feedback.gd')
+        'capture-audit-contracts' = (Join-Path $RepoRoot 'tests/test_capture_audit.gd')
+        'phenomena-compositing-contracts' = (Join-Path $RepoRoot 'tests/test_phenomena_compositing.gd')
         'filament-contracts' = 'res://rendering/filaments/verify_filaments.gd'
         'optical-contracts' = 'res://rendering/optical/verify_optical.gd'
     }
     foreach ($Test in $Tests.GetEnumerator()) {
         Invoke-Checked -Name $Test.Key -Executable $Editor -Arguments @('--headless', '--path', (Join-Path $RepoRoot 'app'), '--script', $Test.Value)
     }
+    $SourcePlatformPrefix = Join-Path $Evidence 'source-timeline-platform'
+    Invoke-Checked -Name 'source-timeline-platform-witness' -Executable $Editor -Arguments @(
+        '--headless', '--path', (Join-Path $RepoRoot 'app'), '--script',
+        (Join-Path $RepoRoot 'tests/test_timeline_cross_platform.gd'), '--', "--output-prefix=$SourcePlatformPrefix"
+    )
+    $Qualification.timeline_platform_source = Get-Content -Raw ($SourcePlatformPrefix + '.json') | ConvertFrom-Json
+    if ($Qualification.timeline_platform_source.compatibility_status -ne 'PASS') { throw 'Source timeline platform compatibility failed' }
     Invoke-Checked -Name 'source-binary64-exactness' -Executable 'python' -Arguments @(
         (Join-Path $RepoRoot 'tests/verify_source_exact.py'), '--godot', $Editor,
         '--receipt', (Join-Path $Evidence 'source-binary64-exactness.json')
+    )
+    Invoke-Checked -Name 'source-profile-command-contracts' -Executable 'python' -Arguments @(
+        (Join-Path $RepoRoot 'tests/test_profile_cli.py'), '--engine', $Editor,
+        '--output', (Join-Path $Evidence 'source-profile-command-contracts')
+    )
+    Invoke-Checked -Name 'source-authored-save-contracts' -Executable 'python' -Arguments @(
+        (Join-Path $RepoRoot 'tests/test_authored_save_limits.py'), '--normal-only', '--engine', $Editor,
+        '--output', (Join-Path $Evidence 'source-authored-save-contracts')
+    ) -TimeoutSeconds 300
+    Invoke-Checked -Name 'capture-audit-write-contracts' -Executable 'python' -Arguments @(
+        (Join-Path $RepoRoot 'tests/test_capture_audit_write.py'), '--godot', $Editor,
+        '--receipt', (Join-Path $Evidence 'capture-audit-write-contracts.json')
     )
     Write-TreeEvidence -Stage 'after-tests'
     Invoke-Checked -Name 'package' -Executable 'python' -Arguments @(
@@ -217,7 +371,7 @@ try {
     $Payload = Join-Path $TestRoot 'Xenovection'
     $EmbeddedBuild = Get-Content -Raw (Join-Path $Payload 'BUILD.json') | ConvertFrom-Json
     if ($EmbeddedBuild.source_sha -ne $SourceSha -or $EmbeddedBuild.tree_sha -ne $SourceTree -or
-        $EmbeddedBuild.mission -ne 'LIVING-WORLDS-RENAISSANCE-003') { throw 'Extracted BUILD identity mismatch' }
+        $EmbeddedBuild.mission -ne 'LIVING-WORLDS-RENAISSANCE-004') { throw 'Extracted BUILD identity mismatch' }
     $Qualification.embedded_build = $EmbeddedBuild
     $Qualification.source_tree = $SourceTree
     $PayloadHashes = Get-Content -Raw (Join-Path $Payload 'SHA256SUMS.json') | ConvertFrom-Json -AsHashtable
@@ -259,8 +413,22 @@ try {
     )
     $Application = Join-Path $Payload 'Xenovection.exe'
     $Graphics = @('--rendering-method', 'forward_plus', '--rendering-driver', 'vulkan', '--audio-driver', 'Dummy', '--disable-vsync', '--windowed', '--resolution', '1000x650')
+    Invoke-Checked -Name 'extracted-profile-command-contracts' -Executable 'python' -Arguments @(
+        (Join-Path $RepoRoot 'tests/test_profile_cli.py'), '--application', $Application,
+        '--source-sha', $SourceSha, '--output', (Join-Path $Evidence 'extracted-profile-command-contracts')
+    )
+    Invoke-Checked -Name 'extracted-authored-save-contracts' -Executable 'python' -Arguments @(
+        (Join-Path $Payload 'qualification/test_authored_save_limits.py'), '--normal-only', '--application', $Application,
+        '--source-sha', $SourceSha, '--output', (Join-Path $Evidence 'extracted-authored-save-contracts')
+    ) -TimeoutSeconds 300
+    $Qualification.authored_save_contracts = Get-Content -Raw (Join-Path $Evidence 'extracted-authored-save-contracts/authored-save-limits.json') | ConvertFrom-Json
+    if ($Qualification.authored_save_contracts.status -ne 'PASS' -or $Qualification.authored_save_contracts.checks -lt 189) { throw 'Extracted authored-save contract receipt is incomplete' }
     $Qualification.script_custody = Get-Content -Raw (Join-Path $Payload 'qualification/SOURCE.json') | ConvertFrom-Json -AsHashtable
     foreach ($Entry in $Qualification.script_custody.Values) {
+        Assert-FileHash -Path (Join-Path $RepoRoot $Entry.source_path) -Expected $Entry.sha256
+    }
+    $Qualification.fixture_custody = Get-Content -Raw (Join-Path $Payload 'qualification/FIXTURES.json') | ConvertFrom-Json -AsHashtable
+    foreach ($Entry in $Qualification.fixture_custody.Values) {
         Assert-FileHash -Path (Join-Path $RepoRoot $Entry.source_path) -Expected $Entry.sha256
     }
     # Every core contract also runs from the independently extracted executable.
@@ -268,10 +436,22 @@ try {
     foreach ($Script in @('test_core.gd', 'test_integration.gd', 'test_matter.gd', 'test_synth.gd',
         'test_ecology.gd', 'test_compositions.gd', 'test_matter_optics.gd', 'test_convergence_ecology.gd',
         'test_convergence.gd', 'test_phenomena_fields.gd', 'test_phenomena_life.gd', 'test_phenomena_optics.gd',
-        'test_phenomena.gd', 'test_phenomena_strokes.gd', 'verify_filaments.gd', 'verify_optical.gd')) {
+        'test_phenomena.gd', 'test_phenomena_strokes.gd', 'test_field_sampling.gd', 'test_conservative_flux.gd',
+        'test_cached_world.gd', 'test_living_recycling.gd', 'test_living_publication.gd', 'test_field_compositing.gd', 'test_replay_controls.gd', 'test_phenomena_timeline_setup.gd', 'test_phenomena_visibility.gd', 'test_phenomena_timeline.gd', 'test_living_habitat.gd',
+        'test_scene_library.gd', 'test_scene_clock_bounds.gd', 'test_phenomena_compositing.gd',
+        'test_particle_time_accounting.gd', 'test_source_exact_encoding.gd', 'test_timeline_import.gd', 'test_frame_recorder.gd', 'test_import_world_hold.gd',
+        'test_timeline_verification.gd', 'test_verified_exports.gd', 'test_screenshot_write.gd',
+        'test_timeline_replay_check.gd', 'test_timeline_life_controls.gd', 'test_authored_restore_publication.gd', 'test_phenomena_edit_feedback.gd', 'test_capture_audit.gd',
+        'verify_filaments.gd', 'verify_optical.gd')) {
         $ScriptTimeout = $(if ($Script -eq 'test_core.gd') { 60 } else { 600 })
         Invoke-ExtractedScript -Name ('extracted-' + $Script.Replace('.gd', '')) -ScriptName $Script -TimeoutSeconds $ScriptTimeout
     }
+    $ExtractedPlatformPrefix = Join-Path $Evidence 'extracted-timeline-platform'
+    Invoke-ExtractedScript -Name 'extracted-timeline-platform-witness' -ScriptName 'test_timeline_cross_platform.gd' -UserArguments @(
+        "--output-prefix=$ExtractedPlatformPrefix"
+    )
+    $Qualification.timeline_platform_extracted = Get-Content -Raw ($ExtractedPlatformPrefix + '.json') | ConvertFrom-Json
+    if ($Qualification.timeline_platform_extracted.compatibility_status -ne 'PASS') { throw 'Extracted timeline platform compatibility failed' }
     Invoke-ExtractedScript -Name 'extracted-full-resource-soak' -ScriptName 'test_soak.gd' -UserArguments @(
         "--receipt=$(Join-Path $Evidence 'extracted-soak.json')"
     ) -TimeoutSeconds 900
@@ -296,17 +476,52 @@ try {
     Assert-FileHash -Path (Join-Path $Payload 'data/synthetic_foundry.json') -Expected $EmbeddedBuild.specimen_sha256
     # New material/interaction gates run first so a meaningful new shader or
     # authoring failure is diagnosed before the expensive scene populations.
-    foreach ($Probe in @('phenomena', 'material', 'spatial_ecology', 'convergence')) {
+    $ProbeMinimumChecks = @{ timeline_status = 12; timeline_record_reset = 11; help_screenshot = 17; pointer_cancel = 47 }
+    foreach ($Probe in @('scene_browser', 'scene_browser_keyboard', 'help_screenshot', 'pointer_cancel', 'timeline', 'timeline_import', 'timeline_replay_check', 'timeline_status', 'timeline_record_reset', 'phenomena', 'material', 'spatial_ecology', 'convergence')) {
         $ProbePrefix = Join-Path $Evidence ('gui-' + $Probe)
         $ProbeLog = $ProbePrefix + '-engine.log'
         Invoke-ExtractedScript -Name ('extracted-graphical-' + $Probe) -ScriptName ('gui_' + $Probe + '_probe.gd') -EngineArguments (
             $Graphics + @('--log-file', $ProbeLog)
         ) -UserArguments @("--output-prefix=$ProbePrefix") -TimeoutSeconds 600 -EngineLog $ProbeLog
         $ProbeReceipt = Get-Content -Raw ($ProbePrefix + '.json') | ConvertFrom-Json
-        if ($ProbeReceipt.status -ne 'PASS' -or $ProbeReceipt.checks -lt 15) {
+        $MinimumChecks = $(if ($ProbeMinimumChecks.ContainsKey($Probe)) { $ProbeMinimumChecks[$Probe] } else { 15 })
+        if ($ProbeReceipt.status -ne 'PASS' -or $ProbeReceipt.checks -lt $MinimumChecks) {
             throw "Incomplete graphical interoperability receipt: $Probe"
         }
     }
+    $HabitatWitness = Join-Path $Evidence 'living-habitat-witness'
+    $HabitatLog = Join-Path $Evidence 'living-habitat-witness-engine.log'
+    Invoke-ExtractedScript -Name 'extracted-living-habitat-graphics' -ScriptName 'test_living_habitat.gd' -EngineArguments (
+        $Graphics + @('--log-file', $HabitatLog)
+    ) -UserArguments @('--habitat-graphics', "--habitat-capture-dir=$HabitatWitness") -TimeoutSeconds 600 -EngineLog $HabitatLog
+    $HabitatReceipt = Get-Content -Raw (Join-Path $HabitatWitness 'habitat-graphics.json') | ConvertFrom-Json
+    if ($HabitatReceipt.driver -ne 'vulkan' -or $HabitatReceipt.resource_responses.Count -ne 4 -or
+        $HabitatReceipt.scar_response.changed -le 250 -or $HabitatReceipt.scar_outside_mean_error -ge 0.0001) {
+        throw 'Living habitat graphical witness incomplete'
+    }
+    $Qualification.living_habitat_witness = $HabitatReceipt
+    $CompositingWitness = Join-Path $Evidence 'field-compositing-witness'
+    $CompositingLog = Join-Path $Evidence 'field-compositing-witness-engine.log'
+    Invoke-ExtractedScript -Name 'extracted-field-compositing-graphics' -ScriptName 'test_field_compositing.gd' -EngineArguments (
+        $Graphics + @('--log-file', $CompositingLog)
+    ) -UserArguments @('--field-compositing-graphics', "--field-compositing-output=$CompositingWitness") -TimeoutSeconds 600 -EngineLog $CompositingLog
+    $CompositingReceipt = Get-Content -Raw (Join-Path $CompositingWitness 'field-compositing.json') | ConvertFrom-Json
+    if ($CompositingReceipt.renderer -ne 'forward_plus' -or $CompositingReceipt.round_trips.Count -ne 3 -or
+        $CompositingReceipt.adverse_order_response.changed -le 1000) {
+        throw 'Pressure surface compositing witness incomplete'
+    }
+    $Qualification.field_compositing_witness = $CompositingReceipt
+    $LayerWitness = Join-Path $Evidence 'phenomena-compositing-witness'
+    $LayerLog = Join-Path $Evidence 'phenomena-compositing-witness-engine.log'
+    Invoke-ExtractedScript -Name 'extracted-phenomena-compositing-graphics' -ScriptName 'test_phenomena_compositing.gd' -EngineArguments (
+        $Graphics + @('--log-file', $LayerLog)
+    ) -UserArguments @('--compositing-graphics', "--compositing-output=$LayerWitness") -TimeoutSeconds 600 -EngineLog $LayerLog
+    $LayerReceipt = Get-Content -Raw (Join-Path $LayerWitness 'phenomena-compositing.json') | ConvertFrom-Json
+    if (-not $LayerReceipt.graphical_qualification -or $LayerReceipt.renderer -ne 'forward_plus' -or
+        $LayerReceipt.scenes.Count -ne 2 -or $LayerReceipt.checks -lt 84 -or $LayerReceipt.failures.Count -ne 0) {
+        throw 'Full phenomenon compositing witness incomplete'
+    }
+    $Qualification.phenomena_compositing_witness = $LayerReceipt
     $OpticalWitness = Join-Path $Evidence 'phenomena-optical-witness'
     $OpticalWitnessLog = Join-Path $Evidence 'phenomena-optical-witness-engine.log'
     Invoke-ExtractedScript -Name 'extracted-phenomena-optical-coupling' -ScriptName 'test_phenomena_optics.gd' -EngineArguments (
@@ -322,6 +537,42 @@ try {
         throw 'Extracted optical field-coupling/depth witness failed'
     }
     $Qualification.phenomena_optical_witness = $OpticalReceipt
+    $RecorderWitness = Join-Path $Evidence 'frame-recorder-witness'
+    $RecorderLog = Join-Path $Evidence 'frame-recorder-witness-engine.log'
+    Invoke-ExtractedScript -Name 'extracted-performance-presentation-graphics' -ScriptName 'test_frame_recorder.gd' -EngineArguments (
+        $Graphics + @('--log-file', $RecorderLog)
+    ) -UserArguments @('--recorder-graphics', "--recorder-output=$RecorderWitness") -TimeoutSeconds 300 -EngineLog $RecorderLog
+    $RecorderReceipt = Get-Content -Raw (Join-Path $RecorderWitness 'frame-recorder-contracts.json') | ConvertFrom-Json
+    if (-not $RecorderReceipt.graphical_qualification -or $RecorderReceipt.checks -lt 21 -or
+        $RecorderReceipt.failures.Count -ne 0 -or $RecorderReceipt.observations.Count -ne 2) {
+        throw 'Performance presentation witness incomplete'
+    }
+    $Qualification.performance_presentation_witness = $RecorderReceipt
+    # Exercise the actual new owner console/PowerShell path with its original
+    # 600-frame workload. Hosted Windows has no usable audio endpoint, so this
+    # invocation explicitly selects Dummy; normal owner launch defaults remain.
+    # The source archive remains unchanged; these files are
+    # created only inside the disposable extracted test copy and retained below.
+    $OwnerNativeRoot = Join-Path $Payload 'owner-performance'
+    try {
+        Invoke-Checked -Name 'extracted-owner-this-pc-profile' -Executable 'powershell.exe' -Arguments @(
+            '-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', (Join-Path $Payload 'Profile-Owner.ps1'),
+            '-Suite', 'This-PC', '-TimeoutSeconds', '900', '-DummyAudio'
+        ) -TimeoutSeconds 960
+    }
+    finally {
+        if (Test-Path -LiteralPath $OwnerNativeRoot) {
+            Copy-Item -LiteralPath $OwnerNativeRoot -Destination (Join-Path $Evidence 'owner-native-this-pc') -Recurse -Force
+        }
+    }
+    $OwnerNativeRuns = @(Get-ChildItem -LiteralPath $OwnerNativeRoot -Directory -Filter 'run-*')
+    if ($OwnerNativeRuns.Count -ne 1) { throw 'Owner native qualification did not create exactly one fresh run' }
+    $OwnerNativeReceipt = Get-Content -Raw (Join-Path $OwnerNativeRuns[0].FullName 'status.json') | ConvertFrom-Json
+    if ($OwnerNativeReceipt.status -ne 'PASS' -or $OwnerNativeReceipt.jobs.Count -ne 1 -or
+        $OwnerNativeReceipt.jobs[0].measurement.samples -ne 600 -or
+        -not $OwnerNativeReceipt.dummy_audio_requested -or $OwnerNativeReceipt.audio_driver_requested -ne 'Dummy' -or
+        $OwnerNativeReceipt.build.source_sha -ne $SourceSha) { throw 'Owner native production profile incomplete' }
+    $Qualification.owner_native_profile = $OwnerNativeReceipt
     $FieldPrefix = Join-Path $Evidence 'phenomena-field-response'
     $FieldLog = Join-Path $Evidence 'phenomena-field-response-engine.log'
     Invoke-ExtractedScript -Name 'extracted-phenomena-field-response' -ScriptName 'test_phenomena_fields.gd' -EngineArguments (
@@ -737,7 +988,7 @@ try {
         scope = 'Equal frozen state and ceiling on the same hosted software device; quality witness separate'
     }
     Invoke-ExtractedScript -Name 'graphical-capture-health' -ScriptName 'verify_captures.gd' -UserArguments @(
-        "--capture-directory=$Evidence",
+        '--opaque-compositing-controls', "--capture-directory=$Evidence",
         "--output=$(Join-Path $Evidence 'capture-health.json')"
     ) -TimeoutSeconds 180
     $Qualification.capture_health = Get-Content -Raw (Join-Path $Evidence 'capture-health.json') | ConvertFrom-Json

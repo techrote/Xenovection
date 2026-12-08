@@ -1,0 +1,141 @@
+{
+  "schema": "xenovection.help-screenshot-correction-context.v1",
+  "engine": "4.7.2.stable.official.ed1daf0bf",
+  "platform": "Linux software Vulkan, llvmpipe LLVM 19.1.7; Dummy audio",
+  "png_write_limit": {
+    "source_sha": "46943081d491ff8e6d1daa8ff1b12e8e67bb75c4",
+    "application_tree_sha1": "c10ef1dcb0785c7f67dc9ca84ba3afcfb63bca0b",
+    "probe": "tests/test_screenshot_write.gd",
+    "probe_sha256": "488d4d5c2736767b2344d1ba324c7b9fa64c4e008fdebf849567b6e0ab5b09a6"
+  },
+  "png_write_limit_source_note": "Run before commit with the production PNG helper and PNG tests identical to 4694308. Later changes affect default names, native probe and an unrelated keyboard starting-selection assumption.",
+  "png_write_limit_driver_sha256": "f3546a5541ad48dba1c2845a820230ca1f5889fc452bd47c8498ffed051134f5",
+  "png_write_limit_reproduction": "python3 tests/test_screenshot_write_limit.py --engine /usr/local/bin/godot --output /tmp/xeno-screenshot-write-limit",
+  "png_write_final": {
+    "source_sha": "1a985e23e3858155ef62d66d60c5980fe408c2ad",
+    "application_tree_sha1": "c98f99515430bc7921e36d4b2fef21d578095200",
+    "probe": "tests/test_screenshot_write.gd",
+    "probe_sha256": "488d4d5c2736767b2344d1ba324c7b9fa64c4e008fdebf849567b6e0ab5b09a6"
+  },
+  "collision_before": {
+    "application_source_sha": "46943081d491ff8e6d1daa8ff1b12e8e67bb75c4",
+    "application_tree_sha1": "c10ef1dcb0785c7f67dc9ca84ba3afcfb63bca0b",
+    "probe_source_sha": "1a985e23e3858155ef62d66d60c5980fe408c2ad",
+    "probe_sha256": "56863ef163bcb7aadafac6f67fe23d2ece8ca57cb5ea8b5f815ca3a46b390c92",
+    "scope": "Updated actual two-key burst probe against the pre-uniqueness application. The only failed assertion is distinct default output names."
+  },
+  "native_final": {
+    "source_sha": "1a985e23e3858155ef62d66d60c5980fe408c2ad",
+    "application_tree_sha1": "c98f99515430bc7921e36d4b2fef21d578095200",
+    "probe": "tests/gui_help_screenshot_probe.gd",
+    "probe_sha256": "56863ef163bcb7aadafac6f67fe23d2ece8ca57cb5ea8b5f815ca3a46b390c92"
+  },
+  "keyboard_initial_selection_adverse": {
+    "source_sha": "1a985e23e3858155ef62d66d60c5980fe408c2ad",
+    "application_tree_sha1": "c98f99515430bc7921e36d4b2fef21d578095200",
+    "probe": "tests/gui_scene_browser_keyboard_probe.gd",
+    "probe_sha256": "74aff96ef7038c5363be33e040ab2046861e743cc0c11a146d1183251ab0fc4a"
+  },
+  "keyboard_final": {
+    "source_sha": "0571bf423e258e846b366b49329b9375ff96e7f8",
+    "application_tree_sha1": "c98f99515430bc7921e36d4b2fef21d578095200",
+    "probe": "tests/gui_scene_browser_keyboard_probe.gd",
+    "probe_sha256": "e1dea5bfd9110a0bd9ac094d08922b313ec4ab6674713692c9e0870a1b67c091"
+  },
+  "visually_reviewed": [
+    "planar-help.png",
+    "screenshot-failure-feedback.png",
+    "instrument-help.png",
+    "catalogue-keyboard.png"
+  ],
+  "dimension_scope": "Requested and reported actual Window.size are 1000x650. Each retained image is measured independently below. The keyboard receipt reports logical viewport 1440x900. These dimensions are not assumed equal.",
+  "qualification_scope": "Local source observations on the exact commits recorded here, not a claim about a later integrated or extracted Windows candidate, physical GPU performance, or all possible write faults.",
+  "artifacts": {
+    "catalogue-keyboard.png": {
+      "bytes": 159985,
+      "sha256": "07c9bf930a372a990b64dc51ab66000f3a517dfe1a68b7bbdfbc92f8ea8c3d32",
+      "image_pixels": [
+        1000,
+        625
+      ]
+    },
+    "collision-before.json": {
+      "bytes": 3139,
+      "sha256": "0f04e79c63050b66a72e075c0d73a39dd2f0a267721843984045ee30ed090bdc"
+    },
+    "collision-before.log": {
+      "bytes": 4832,
+      "sha256": "348a1a15f17a86330a3eef5881f2fba836eaae0bb252e779e90eb80c2ddf83c2"
+    },
+    "instrument-help.png": {
+      "bytes": 288004,
+      "sha256": "02ba6b77817afe18cb4fa4c53ad3ee1c02389f92a05ec88a9adb3a2e91aaaa7c",
+      "image_pixels": [
+        1000,
+        625
+      ]
+    },
+    "keyboard-final.json": {
+      "bytes": 844,
+      "sha256": "017d741ddbc14c0c13ff460790a835b37328a88ec9bed02bc407a6207408b82f"
+    },
+    "keyboard-final.log": {
+      "bytes": 3541,
+      "sha256": "69665cc5f06efdf2dee8d9ce9ed7951eb1ca0bc164f2dbfe934dc575b5d66a30"
+    },
+    "keyboard-initial-selection-adverse.json": {
+      "bytes": 966,
+      "sha256": "8aeac18b818ceaa278cfb063993a6da99b528717ca8244ed610bc1831645fa2b"
+    },
+    "keyboard-initial-selection-adverse.log": {
+      "bytes": 3655,
+      "sha256": "aa6ce305f0af78ff69a8e0523e2ec6b76c6e0c0797ded3aede4d66dc73823864"
+    },
+    "native-final.json": {
+      "bytes": 3111,
+      "sha256": "241655e959f3672afd5369c92b0c62e9aadbe91545da9756f43e268591b92fcf"
+    },
+    "native-final.log": {
+      "bytes": 4820,
+      "sha256": "e70b729646f0369d75a526ad734357c2409d086333dbafd04e5cb265478e36f7"
+    },
+    "planar-help.png": {
+      "bytes": 201715,
+      "sha256": "6f300932b48da29009d7f1408c3b1ccadeab645c9ecc2c834efea7163aaebb8f",
+      "image_pixels": [
+        1000,
+        625
+      ]
+    },
+    "png-write-constrained.log": {
+      "bytes": 1250,
+      "sha256": "51679b79648af88a8e8335903fd92b15274349ec33b247d5d00620846692dfd6"
+    },
+    "png-write-final.json": {
+      "bytes": 632,
+      "sha256": "8ac3755f7187b0ae774f1f56c7d38985fadb487667b766c64fbd78744cbab51b"
+    },
+    "png-write-final.log": {
+      "bytes": 1218,
+      "sha256": "03f4c96663129cfc22c321e878a6b2ac30f5576367001d534a75ad36eaaf4840"
+    },
+    "png-write-limit.json": {
+      "bytes": 1825,
+      "sha256": "4cb1ce779a6eb8fb8be893bea83386ab4088b1fff6cb99d072ffb04ce53500dd"
+    },
+    "png-write-normal.log": {
+      "bytes": 1218,
+      "sha256": "03f4c96663129cfc22c321e878a6b2ac30f5576367001d534a75ad36eaaf4840"
+    },
+    "screenshot-failure-feedback.png": {
+      "bytes": 514425,
+      "sha256": "d6c68968563878495acefc55bae4655cecacbad1d757dcd6a1b4723778436707",
+      "image_pixels": [
+        1000,
+        625
+      ]
+    }
+  },
+  "native_reproduction_command": "env XDG_DATA_HOME=/tmp/xeno-help-screenshot-final-user python3 tools/run_graphical.py --icd /tmp/xeno-render-tools/mesa/usr/share/vulkan/icd.d/lvp_icd.json --library-path /tmp/xeno-render-tools/mesa/usr/lib/x86_64-linux-gnu --timeout 120 -- --path app --audio-driver Dummy --rendering-method forward_plus --rendering-driver vulkan --disable-vsync --script ../tests/gui_help_screenshot_probe.gd -- --preset=phenomena.vortex_lattice --tier=0 --output-prefix=/tmp/xeno-help-screenshot-final",
+  "keyboard_reproduction_command": "env XDG_DATA_HOME=/tmp/xeno-help-keyboard-final-user python3 tools/run_graphical.py --icd /tmp/xeno-render-tools/mesa/usr/share/vulkan/icd.d/lvp_icd.json --library-path /tmp/xeno-render-tools/mesa/usr/lib/x86_64-linux-gnu --timeout 120 -- --path app --audio-driver Dummy --rendering-method forward_plus --rendering-driver vulkan --disable-vsync --script ../tests/gui_scene_browser_keyboard_probe.gd -- --preset=phenomena.estuary_succession --tier=0 --output-prefix=/tmp/xeno-help-keyboard-final"
+}

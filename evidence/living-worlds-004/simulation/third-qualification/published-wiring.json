@@ -1,0 +1,160 @@
+{
+  "schema": "xenovection.third-qualification-wiring-review.v1",
+  "source_sha": "d8d3121ee43718cf8e37bf9fae913415b863872e",
+  "source_tree": "4838a2557ed74f1719a860c7e3a3d2ba7b2176ed",
+  "checks": 31,
+  "passed": 31,
+  "assertions": [
+    {
+      "passed": true,
+      "description": "Source is one exact committed revision"
+    },
+    {
+      "passed": true,
+      "description": "Every ordinary source contract is also dispatched from the extracted application"
+    },
+    {
+      "passed": true,
+      "description": "Extracted contracts are explicitly allowlisted"
+    },
+    {
+      "passed": true,
+      "description": "Every allowlisted script has staged source"
+    },
+    {
+      "passed": true,
+      "description": "Staged GDScript basenames do not collide"
+    },
+    {
+      "passed": true,
+      "description": "PNG writer contract participates in source loop"
+    },
+    {
+      "passed": true,
+      "description": "PNG writer contract participates in extracted loop"
+    },
+    {
+      "passed": true,
+      "description": "PNG writer contract participates in bootstrap"
+    },
+    {
+      "passed": true,
+      "description": "PNG writer contract participates in staging"
+    },
+    {
+      "passed": true,
+      "description": "PNG writer contract participates in independent custody requirement"
+    },
+    {
+      "passed": true,
+      "description": "PNG contract participates in ordinary package preflight"
+    },
+    {
+      "passed": true,
+      "description": "Native Help/F12 probe participates in bootstrap"
+    },
+    {
+      "passed": true,
+      "description": "Native Help/F12 probe participates in staging"
+    },
+    {
+      "passed": true,
+      "description": "Native Help/F12 probe participates in independent custody requirement"
+    },
+    {
+      "passed": true,
+      "description": "Native probe inherited helper is staged under its unchanged relative name"
+    },
+    {
+      "passed": true,
+      "description": "Native graphical loop explicitly requires the 17-check Help/F12 receipt"
+    },
+    {
+      "passed": true,
+      "description": "Native Help/F12 minimum includes its 15 direct checks and two inherited capture checks"
+    },
+    {
+      "passed": true,
+      "description": "Release dispatch requires the exact selected script and observes a startup marker"
+    },
+    {
+      "passed": true,
+      "description": "Owner environment regression executes the production launcher extracted by the PowerShell AST"
+    },
+    {
+      "passed": true,
+      "description": "Evaluator correction removes only stock-shell child module inheritance"
+    },
+    {
+      "passed": true,
+      "description": "Windows gate requires 11 checks and actual stock 5.1 rather than the Linux observer"
+    },
+    {
+      "passed": true,
+      "description": "Environment receipt binds launcher bytes and preserves unrelated launch conditions"
+    },
+    {
+      "passed": true,
+      "description": "Generated owner CMD wrappers limit module clearing to their local environment"
+    },
+    {
+      "passed": true,
+      "description": "Generated CMD control is native Windows-only and requires stock 5.1"
+    },
+    {
+      "passed": true,
+      "description": "Existing owner failure contracts and real 600-frame extracted path remain required"
+    },
+    {
+      "passed": true,
+      "description": "Authored-save external driver and embedded helper retain mandatory custody"
+    },
+    {
+      "passed": true,
+      "description": "Extracted authored-save driver retains exact source identification and its 189-check gate"
+    },
+    {
+      "passed": true,
+      "description": "Fixed Linux-origin numerical fixture remains byte-identical to its provenance"
+    },
+    {
+      "passed": true,
+      "description": "Protected numerical donor remains byte-identical to the starting head"
+    },
+    {
+      "passed": true,
+      "description": "Current record retains the failed second candidate and does not pre-qualify the corrected native launch"
+    },
+    {
+      "passed": true,
+      "description": "README scopes F8 to the instrument and separates planar persistence controls"
+    }
+  ],
+  "ordinary_source_contracts": 43,
+  "ordinary_extracted_contracts": 43,
+  "bootstrap_allowlist": 64,
+  "staged_gdscript_count": 72,
+  "source_sha256": {
+    "tools/windows_evaluator.ps1": "d03bf83f0df3b2ed6dfed2cbaa79fc5a1e620d662739967b2b58404847076444",
+    "tools/package_evaluator.py": "b542bee4a4a563d2c5dff87914c92f3f9603fdb38d194bd688cc4162c474aae2",
+    "app/qualification_bootstrap.gd": "5a394cc2587c0d9a9ea114253fb7638a09a22c9d1d6ab28da75ab96848f50dcb",
+    "tools/verify_phenomena_package.py": "eab8372d14940bf22f10790215d7b3bf4fb0a26c1d1c2f2796cef7f27f8119c1",
+    "tests/gui_help_screenshot_probe.gd": "56863ef163bcb7aadafac6f67fe23d2ece8ca57cb5ea8b5f815ca3a46b390c92",
+    "tests/test_screenshot_write.gd": "488d4d5c2736767b2344d1ba324c7b9fa64c4e008fdebf849567b6e0ab5b09a6",
+    "tests/test_screenshot_write_limit.py": "f3546a5541ad48dba1c2845a820230ca1f5889fc452bd47c8498ffed051134f5",
+    "tests/gui_scene_browser_keyboard_probe.gd": "1dd562e3a4d13e6d56da09449bbf6019b2f62e4bf23a0653ed38e59ed715a886",
+    "tests/test_windows_powershell_environment.ps1": "d20ceaf39083e15c99fece48d06b9ea498b4401c0d3813dc6bc863ff98761319",
+    "tests/test_owner_profile_packaging.py": "a0590b25579f48646b83c2fab8bb68d96c869e218724804e004e4e4bb8f2c984",
+    "tests/fixtures/living-worlds-004-linux.origin.json": "3db18b2682bc5960b6f3b5a7025a6527a5f55dcc79d7d8cf6f717ec80855ba19",
+    "tests/fixtures/living-worlds-004-linux.json": "71e2f03fde847bf8fde75e47d4a590f536ae342a7f74169913b7f921b431d9c7",
+    "app/ecology/world.gd": "d090c6bbf18819d686e937cb252101ccc30f5e4aaa7cb60fdec622b0cb28fda4",
+    "README.md": "7b482a411e886f6c89df743b72f13aba05d51f3cd50a09653159242f563d39e7",
+    "packaging/START-HERE.txt": "695238a4e8488ce7e4835e2583536d2283a287b461c0973e64ae8c8c80a1bdb1",
+    "docs/phenomena/LIVING-WORLDS-004.md": "04cf95e9376766a26cef9bbc5fc575f1c7bf4e9cbdf17969c3240361f1e6f981",
+    "evidence/living-worlds-004/owner-profiles/powershell-module-path/README.md": "75419ca4ab95825d092677beb96426d96afe6c8d79c95254a7751601d45f3645",
+    ".github/workflows/evaluator.yml": "320922c847700945fcf3ea7a069518f03f9000378a1a7188b73d2e75cfc35aec"
+  },
+  "scope": "Read-only exact-commit source/structure review, including manual reading. No Windows result, engine rerun, native performance or owner acceptance claim.",
+  "finding": "At 51c49a4 the two new screenshot scripts were missing only from REQUIRED_QUALIFICATION; root corrected that independent custody list in 1b61af1.",
+  "keyboard_followup": "3f38ca0 sends a real Up key to normalize the preserved selected result row before testing Down; it does not alter text selection or product behavior."
+}

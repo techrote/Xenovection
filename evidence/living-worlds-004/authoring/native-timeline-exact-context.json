@@ -1,0 +1,9 @@
+{
+  "receipt": "native-timeline-exact.json",
+  "source_commit": "09d84f9b0afac735aafcaa93aa866a75ca57eff3",
+  "source_note": "Authoring exact correction a08f205 plus cherry-picked parent scene-browser/replay-guard commit f1f05b8; predecessor simulation, before later integration optimizations.",
+  "command": "python3 tools/run_graphical.py --icd /tmp/xeno-render-tools/mesa/usr/share/vulkan/icd.d/lvp_icd.json --library-path /tmp/xeno-render-tools/mesa/usr/lib/x86_64-linux-gnu --timeout 240 -- --path app --audio-driver Dummy --rendering-method forward_plus --rendering-driver vulkan --disable-vsync --script ../tests/gui_timeline_probe.gd -- --preset=phenomena.estuary_succession --tier=0 --output-prefix=/tmp/xeno-authoring-gui-timeline-exact",
+  "renderer": "Godot 4.7.2 native Vulkan Forward+; Mesa llvmpipe LLVM19.1.7 software device",
+  "outcome": "30/30 checks;64 dispatched input events;247 recorded events including246 numerical ticks; allthree strengthened state digests match after file import.",
+  "timing_scope": "Functional input/serialization witness only; concurrent software rendering, no owner-GPU or comparative performance claim."
+}

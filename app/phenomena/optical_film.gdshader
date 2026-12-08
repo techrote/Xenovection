@@ -1,6 +1,7 @@
 shader_type spatial;
 render_mode unshaded, cull_disabled, depth_draw_never, blend_mix, shadows_disabled, fog_disabled;
 #include "res://rendering/optical/spectral_math.gdshaderinc"
+#include "res://phenomena/nodal_grid.gdshaderinc"
 // Artistic RGB-band film; bounded history changes actual thickness and shape.
 uniform sampler2D history_map : filter_linear, repeat_disable;
 uniform sampler2D field_map : filter_linear, repeat_disable;
@@ -33,7 +34,7 @@ vec3 film_position(vec2 uv) {
 		q = vec2(cos(a), sin(a) * 0.78) * radius;
 		fold = sin(a * 5.0 + slow) * uv.y * (0.2 + tension * 0.65);
 	}
-	vec2 state_uv = q * span / vec2(14.0, 9.0) + vec2(0.5);
+	vec2 state_uv = xeno_nodal_grid_uv(q * span / vec2(14.0, 9.0) + vec2(0.5), textureSize(history_map, 0));
 	float pressure = texture(field_map, state_uv).b * coupling;
 	float history = texture(history_map, state_uv).r;
 	if (form == 0) {
@@ -62,7 +63,7 @@ void vertex() {
 	VERTEX = p;
 	local_position = p;
 	world_position = (MODEL_MATRIX * vec4(p, 1.0)).xyz;
-	vec2 state_uv = p.xy / vec2(14.0, 9.0) + vec2(0.5);
+	vec2 state_uv = xeno_nodal_grid_uv(p.xy / vec2(14.0, 9.0) + vec2(0.5), textureSize(history_map, 0));
 	deposited = texture(history_map, state_uv).r;
 	stress = texture(field_map, state_uv).b * coupling;
 }

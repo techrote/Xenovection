@@ -1,0 +1,25 @@
+{
+	"checks": 30,
+	"device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+	"failures": [
+		"Imported native take reconstructs matching field, living and optical digests",
+		"Completed replay stays paused and re-enables authoring with visible verification"
+	],
+	"input_events": 64,
+	"passed": 28,
+	"platform": "Linux",
+	"renderer": "forward_plus",
+	"scope": "Native pointer controls and keyboard file entry with explicit dialog-field focus; software Vulkan, no physical owner acceptance.",
+	"source_revision": "sha256:745d47fa3ebd6a91ce1c9bd11181688ce4237199bbbce11e2e330dc76d78947c",
+	"status": "FAIL",
+	"suite": "graphical-timeline-authoring",
+	"timeline": {
+		"cursor": 255,
+		"error": "Replayed numerical state differs from the recorded digests; this take is not verified on this build.",
+		"events": 255,
+		"path": "/tmp/xeno-authoring-gui-timeline-11-timeline.json",
+		"recorded_ticks": 254,
+		"state": "digest mismatch",
+		"ticks": 254
+	}
+}

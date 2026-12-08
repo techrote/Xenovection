@@ -11,6 +11,19 @@ const ALLOWED_SCRIPTS := [
 	"gui_synth_probe.gd", "gui_input_probe.gd", "gui_ecology_probe.gd", "verify_captures.gd",
 	"test_phenomena_fields.gd", "test_phenomena_life.gd", "test_phenomena_optics.gd",
 	"test_phenomena.gd", "test_phenomena_strokes.gd", "gui_phenomena_probe.gd", "soak_phenomena.gd",
+	"test_field_sampling.gd", "test_conservative_flux.gd", "test_cached_world.gd",
+	"test_living_recycling.gd", "test_living_publication.gd", "test_field_compositing.gd",
+	"test_replay_controls.gd", "test_phenomena_timeline_setup.gd", "test_phenomena_visibility.gd",
+	"test_phenomena_timeline.gd", "test_living_habitat.gd", "test_scene_library.gd",
+	"gui_scene_browser_probe.gd", "gui_timeline_probe.gd",
+	"test_timeline_cross_platform.gd", "test_scene_clock_bounds.gd", "test_phenomena_compositing.gd",
+	"test_particle_time_accounting.gd", "test_source_exact_encoding.gd", "test_timeline_import.gd", "gui_timeline_import_probe.gd",
+	"test_frame_recorder.gd",
+	"test_import_world_hold.gd",
+	"test_timeline_verification.gd", "test_verified_exports.gd", "test_authored_save_limits.gd", "test_capture_audit.gd",
+	"test_screenshot_write.gd", "gui_help_screenshot_probe.gd", "gui_pointer_cancel_probe.gd",
+	"test_timeline_replay_check.gd", "gui_timeline_replay_check_probe.gd", "test_timeline_life_controls.gd", "test_authored_restore_publication.gd",
+	"test_phenomena_edit_feedback.gd", "gui_timeline_status_probe.gd", "gui_timeline_record_reset_probe.gd", "gui_scene_browser_keyboard_probe.gd",
 ]
 
 func _ready() -> void:

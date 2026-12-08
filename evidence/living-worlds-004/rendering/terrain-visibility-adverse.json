@@ -1,0 +1,38 @@
+{
+  "source_unchanged": true,
+  "scenes": [
+    {
+      "name": "estuary_succession",
+      "mean_channel_error": 0.0011410603043300654,
+      "pixels_over_sum_0_01": 67889,
+      "round_trip_max_channel_error": 0.29411764705882354,
+      "numerical_unchanged": true,
+      "recipe_unchanged": true
+    },
+    {
+      "name": "spectral_reefs",
+      "mean_channel_error": 0.013048371119281043,
+      "pixels_over_sum_0_01": 178967,
+      "round_trip_max_channel_error": 0.5294117647058824,
+      "numerical_unchanged": true,
+      "recipe_unchanged": true
+    },
+    {
+      "name": "breathing_expanse",
+      "mean_channel_error": 0.0017690627553104577,
+      "pixels_over_sum_0_01": 55756,
+      "round_trip_max_channel_error": 0.5215686274509804,
+      "numerical_unchanged": true,
+      "recipe_unchanged": true
+    },
+    {
+      "name": "scar_archipelago",
+      "mean_channel_error": 0.005845473345588235,
+      "pixels_over_sum_0_01": 109845,
+      "round_trip_max_channel_error": 0.5098039215686274,
+      "numerical_unchanged": true,
+      "recipe_unchanged": true
+    }
+  ],
+  "diagnostic_exact": true
+}

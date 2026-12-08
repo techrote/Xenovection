@@ -1,0 +1,69 @@
+{
+  "source_commit": "ce79fe55c456881027be69c4b8305b839e9f99e0",
+  "source_main_commit": "233e215e94ce7469d78851921ea8c56007d768aa",
+  "engine": "4.7.2.stable.official.ed1daf0bf",
+  "command": "godot --headless --path app --script ../evidence/living-worlds-004/simulation/phenomena_rate_scope.gd",
+  "result": {
+    "receipts": [
+      {
+        "common_clock_seconds": 0.00833333333333333,
+        "field_seconds": 0.00833333333333333,
+        "living_completed_ticks": 0,
+        "living_pending_seconds": 0.00833333333333333,
+        "optical_seconds": 0.00833333333333333,
+        "requested_rate": 0.25
+      },
+      {
+        "common_clock_seconds": 0.0333333333333333,
+        "field_seconds": 0.0333333333333333,
+        "living_completed_ticks": 1,
+        "living_pending_seconds": 0.0,
+        "optical_seconds": 0.0333333333333333,
+        "requested_rate": 1.0
+      },
+      {
+        "common_clock_seconds": 0.133333333333333,
+        "field_seconds": 0.133333333333333,
+        "living_completed_ticks": 4,
+        "living_pending_seconds": 1.38777878078145e-17,
+        "optical_seconds": 0.133333333333333,
+        "requested_rate": 4.0
+      },
+      {
+        "common_clock_seconds": 0.266666666666667,
+        "field_seconds": 0.133333333333333,
+        "living_completed_ticks": 4,
+        "living_pending_seconds": 1.38777878078145e-17,
+        "optical_seconds": 0.133333333333333,
+        "requested_rate": 8.0
+      },
+      {
+        "common_clock_seconds": -0.0333333333333333,
+        "field_seconds": 0.0,
+        "living_completed_ticks": 0,
+        "living_pending_seconds": 0.0,
+        "optical_seconds": 0.0,
+        "requested_rate": -1.0
+      }
+    ],
+    "scope": "One actual Main update at 1/30 second per supported rate; existing capped policy, not a timing or throughput measurement."
+  },
+  "policy": "The common clock accepts selected rates from -8 to 8. Phenomena uses min(rate, 4) / 30 positive seconds at each completed 30 Hz boundary; zero and negative rates freeze its irreversible histories. The cap predates this continuation and is not changed.",
+  "mapping": {
+    "field": "filament",
+    "living": "displacement",
+    "optical": "normal"
+  },
+  "limitations": [
+    "One accelerated application update per rate. No wall-clock soak, rendering or throughput measurement.",
+    "Living advances whole fixed steps and retains fractional pending time; the slow-rate row correctly shows zero completed ticks and positive remainder.",
+    "Common clock/synthesis rates and Phenomena domain history rates have distinct scopes; this witness documents the existing policy."
+  ],
+  "sha256": {
+    "app/main.gd": "6542fd6e24ffb47197c98d374321df2f1f32dc4e24e2b3b3750129bb5bee41d7",
+    "app/phenomena/runtime.gd": "2fec40642e75ffd44adff9e4276e701c85063f6ed21daee55f15bf73382016bf",
+    "app/core/modulation_bus.gd": "b8473d742cf27e14aa8b440b26b058902a23510cc187047a8606486bdd28f660",
+    "evidence/living-worlds-004/simulation/phenomena_rate_scope.gd": "f4db8fef8e4c2bd6f7ec7530dafdc52b6a2b7779070b2640321645a49f914a36",
+    "evidence/living-worlds-004/simulation/phenomena-rate-scope.txt": "c612291f887840a022407b7de20b500825a9ba620949d14ba9330a6c707d6172"
+  }
+}

@@ -1,0 +1,133 @@
+{
+  "checks": 2862,
+  "failures": [],
+  "histories": [
+    {
+      "cache": {
+        "builds": 12,
+        "grid_payload_bytes": 16384,
+        "scope": "Exact source footprints and neighbours; no time-varying simulation values",
+        "source_cells": 117,
+        "source_payload_bytes": 1404
+      },
+      "digest": "440ddb55d88f722269d7ec5e04731fd8fa8c873df1fb7bf04fe08e5612b610c0",
+      "mode": 0
+    },
+    {
+      "cache": {
+        "builds": 12,
+        "grid_payload_bytes": 16384,
+        "scope": "Exact source footprints and neighbours; no time-varying simulation values",
+        "source_cells": 117,
+        "source_payload_bytes": 1404
+      },
+      "digest": "c3bbe4e48bedfb6ab52982bdc231f2711f3204c7133b09f72f217f14949fd15c",
+      "mode": 1
+    },
+    {
+      "cache": {
+        "builds": 12,
+        "grid_payload_bytes": 16384,
+        "scope": "Exact source footprints and neighbours; no time-varying simulation values",
+        "source_cells": 117,
+        "source_payload_bytes": 1404
+      },
+      "digest": "e1e3ff57a65d0173278138908434aa6d750aadb185eb022ada7bb45eb12e68bb",
+      "mode": 2
+    },
+    {
+      "cache": {
+        "builds": 12,
+        "grid_payload_bytes": 16384,
+        "scope": "Exact source footprints and neighbours; no time-varying simulation values",
+        "source_cells": 117,
+        "source_payload_bytes": 1404
+      },
+      "digest": "1709f9f20476865672916982a0d5fb9aa0e11d3494b5fa705ee5c68ec1671d8e",
+      "mode": 3
+    },
+    {
+      "cache": {
+        "builds": 12,
+        "grid_payload_bytes": 16384,
+        "scope": "Exact source footprints and neighbours; no time-varying simulation values",
+        "source_cells": 117,
+        "source_payload_bytes": 1404
+      },
+      "digest": "8c2d33d771070f80107413ee18a5f81674f2dcca4c9419275ab7448d6a125ec0",
+      "mode": 4
+    },
+    {
+      "cache": {
+        "builds": 12,
+        "grid_payload_bytes": 16384,
+        "scope": "Exact source footprints and neighbours; no time-varying simulation values",
+        "source_cells": 117,
+        "source_payload_bytes": 1404
+      },
+      "digest": "c3c2120d087cd9542cdfa47d3e8dcf411c432b231592316c8b23aef666080018",
+      "mode": 5
+    }
+  ],
+  "paired_field_timings": {
+    "cached_usec": [
+      501.75,
+      503.1,
+      502.3,
+      501.65,
+      508.25,
+      504.3,
+      1061.65,
+      510.15,
+      515.35,
+      512.8,
+      503.75,
+      504.25,
+      1053.8,
+      677.05,
+      1003.8,
+      1392.65,
+      568.8,
+      525.3,
+      518.5,
+      552.75,
+      1062.6,
+      507.15
+    ],
+    "reference_usec": [
+      1337.05,
+      816.85,
+      804.7,
+      778.4,
+      794.65,
+      797.35,
+      802.3,
+      1322.0,
+      826.6,
+      1335.95,
+      804.55,
+      814.9,
+      803.05,
+      1017.1,
+      857.75,
+      1164.5,
+      786.7,
+      1352.45,
+      825.5,
+      799.3,
+      800.75,
+      849.65
+    ]
+  },
+  "schema": "xenovection.cached-world.contracts.v1",
+  "scope": "Same-engine numerical identity and shared Linux CPU costs; not GPU performance",
+  "full_living_suite": {
+    "original_passed": 142,
+    "cached_passed": 142,
+    "cached_failed": 0,
+    "all_nontiming_receipts_exact": true,
+    "engine_errors": []
+  },
+  "engine": "4.7.2.stable.official.ed1daf0bf",
+  "donor_world_unchanged": true
+}

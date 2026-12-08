@@ -1,0 +1,52 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+FAIL Requested positive domain time is complete: ordinary 60Hz
+FAIL Admitted time retains the existing cap: ordinary 60Hz
+FAIL Rejected admission retains fractional seconds: ordinary 60Hz
+FAIL Catch-up ledger measures actual discarded accumulator time: ordinary 60Hz
+FAIL Total loss includes admission and catch-up: ordinary 60Hz
+FAIL Simulated and pending time match physical state: ordinary 60Hz
+FAIL Ledger declares its domain-time scope: ordinary 60Hz
+FAIL Requested positive domain time is complete: 8x at 60Hz
+FAIL Admitted time retains the existing cap: 8x at 60Hz
+FAIL Rejected admission retains fractional seconds: 8x at 60Hz
+FAIL Catch-up ledger measures actual discarded accumulator time: 8x at 60Hz
+FAIL Total loss includes admission and catch-up: 8x at 60Hz
+FAIL Simulated and pending time match physical state: 8x at 60Hz
+FAIL Ledger declares its domain-time scope: 8x at 60Hz
+FAIL Requested positive domain time is complete: 8x at 30Hz
+FAIL Admitted time retains the existing cap: 8x at 30Hz
+FAIL Rejected admission retains fractional seconds: 8x at 30Hz
+FAIL Catch-up ledger measures actual discarded accumulator time: 8x at 30Hz
+FAIL Total loss includes admission and catch-up: 8x at 30Hz
+FAIL Simulated and pending time match physical state: 8x at 30Hz
+FAIL Ledger declares its domain-time scope: 8x at 30Hz
+FAIL Requested positive domain time is complete: 8x one-second stalled frame
+FAIL Admitted time retains the existing cap: 8x one-second stalled frame
+FAIL Rejected admission retains fractional seconds: 8x one-second stalled frame
+FAIL Catch-up ledger measures actual discarded accumulator time: 8x one-second stalled frame
+FAIL Total loss includes admission and catch-up: 8x one-second stalled frame
+FAIL Simulated and pending time match physical state: 8x one-second stalled frame
+FAIL Ledger declares its domain-time scope: 8x one-second stalled frame
+FAIL Requested positive domain time is complete: repeated fractional rejection
+FAIL Admitted time retains the existing cap: repeated fractional rejection
+FAIL Rejected admission retains fractional seconds: repeated fractional rejection
+FAIL Catch-up ledger measures actual discarded accumulator time: repeated fractional rejection
+FAIL Total loss includes admission and catch-up: repeated fractional rejection
+FAIL Simulated and pending time match physical state: repeated fractional rejection
+FAIL Ledger declares its domain-time scope: repeated fractional rejection
+FAIL Requested positive domain time is complete: explicit reset
+FAIL Admitted time retains the existing cap: explicit reset
+FAIL Rejected admission retains fractional seconds: explicit reset
+FAIL Catch-up ledger measures actual discarded accumulator time: explicit reset
+FAIL Total loss includes admission and catch-up: explicit reset
+FAIL Simulated and pending time match physical state: explicit reset
+FAIL Ledger declares its domain-time scope: explicit reset
+FAIL Requested positive domain time is complete: reintegrated reset
+FAIL Admitted time retains the existing cap: reintegrated reset
+FAIL Rejected admission retains fractional seconds: reintegrated reset
+FAIL Catch-up ledger measures actual discarded accumulator time: reintegrated reset
+FAIL Total loss includes admission and catch-up: reintegrated reset
+FAIL Simulated and pending time match physical state: reintegrated reset
+FAIL Ledger declares its domain-time scope: reintegrated reset
+PARTICLE_TIME_ACCOUNTING_RESULT {"checks":453,"failures":["Requested positive domain time is complete: ordinary 60Hz","Admitted time retains the existing cap: ordinary 60Hz","Rejected admission retains fractional seconds: ordinary 60Hz","Catch-up ledger measures actual discarded accumulator time: ordinary 60Hz","Total loss includes admission and catch-up: ordinary 60Hz","Simulated and pending time match physical state: ordinary 60Hz","Ledger declares its domain-time scope: ordinary 60Hz","Requested positive domain time is complete: 8x at 60Hz","Admitted time retains the existing cap: 8x at 60Hz","Rejected admission retains fractional seconds: 8x at 60Hz","Catch-up ledger measures actual discarded accumulator time: 8x at 60Hz","Total loss includes admission and catch-up: 8x at 60Hz","Simulated and pending time match physical state: 8x at 60Hz","Ledger declares its domain-time scope: 8x at 60Hz","Requested positive domain time is complete: 8x at 30Hz","Admitted time retains the existing cap: 8x at 30Hz","Rejected admission retains fractional seconds: 8x at 30Hz","Catch-up ledger measures actual discarded accumulator time: 8x at 30Hz","Total loss includes admission and catch-up: 8x at 30Hz","Simulated and pending time match physical state: 8x at 30Hz","Ledger declares its domain-time scope: 8x at 30Hz","Requested positive domain time is complete: 8x one-second stalled frame","Admitted time retains the existing cap: 8x one-second stalled frame","Rejected admission retains fractional seconds: 8x one-second stalled frame","Catch-up ledger measures actual discarded accumulator time: 8x one-second stalled frame","Total loss includes admission and catch-up: 8x one-second stalled frame","Simulated and pending time match physical state: 8x one-second stalled frame","Ledger declares its domain-time scope: 8x one-second stalled frame","Requested positive domain time is complete: repeated fractional rejection","Admitted time retains the existing cap: repeated fractional rejection","Rejected admission retains fractional seconds: repeated fractional rejection","Catch-up ledger measures actual discarded accumulator time: repeated fractional rejection","Total loss includes admission and catch-up: repeated fractional rejection","Simulated and pending time match physical state: repeated fractional rejection","Ledger declares its domain-time scope: repeated fractional rejection","Requested positive domain time is complete: explicit reset","Admitted time retains the existing cap: explicit reset","Rejected admission retains fractional seconds: explicit reset","Catch-up ledger measures actual discarded accumulator time: explicit reset","Total loss includes admission and catch-up: explicit reset","Simulated and pending time match physical state: explicit reset","Ledger declares its domain-time scope: explicit reset","Requested positive domain time is complete: reintegrated reset","Admitted time retains the existing cap: reintegrated reset","Rejected admission retains fractional seconds: reintegrated reset","Catch-up ledger measures actual discarded accumulator time: reintegrated reset","Total loss includes admission and catch-up: reintegrated reset","Simulated and pending time match physical state: reintegrated reset","Ledger declares its domain-time scope: reintegrated reset"],"receipts":[{"accounting":{},"case":"ordinary 60Hz","expected_requested_seconds":2.0,"legacy_catchup_dropped_steps":0,"physical_steps":120},{"accounting":{},"case":"8x at 60Hz","expected_requested_seconds":16.0,"legacy_catchup_dropped_steps":480,"physical_steps":480},{"accounting":{},"case":"8x at 30Hz","expected_requested_seconds":32.0,"legacy_catchup_dropped_steps":1320,"physical_steps":480},{"accounting":{},"case":"8x one-second stalled frame","expected_requested_seconds":8.0,"legacy_catchup_dropped_steps":11,"physical_steps":4},{"accounting":{},"case":"repeated fractional rejection","expected_requested_seconds":5.1,"legacy_catchup_dropped_steps":220,"physical_steps":80},{"accounting":{},"case":"explicit reset","expected_requested_seconds":0.0,"legacy_catchup_dropped_steps":0,"physical_steps":0},{"accounting":{},"case":"reintegrated reset","expected_requested_seconds":0.0,"legacy_catchup_dropped_steps":0,"physical_steps":0}],"reference_commit":"fffcda35b5495cba3eab0f45c1eca065a35fcce9","scope":"Exact CPU particle-state differential and supplied/admitted/discarded domain-seconds accounting; accelerated frame fixtures, no throughput or GPU claim."}
