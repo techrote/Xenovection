@@ -19,6 +19,9 @@ uniform int material_style = 0; // 0 inherited, 1 glass lamellae, 2 mineral accr
 // Session-local inspection of the existing numerical texture. Zero preserves
 // authored optical materials; no separate mesh, texture, or simulation exists.
 uniform int habitat_view = 0; // 1 resource, 2 signal, 3 deposition, 4 scars
+// Optional presentation boundary for new world profiles. The inherited
+// material and every literal scalar diagnostic retain their full domain.
+uniform float terrain_edge_feather = 0.0;
 varying vec4 living_state;
 varying vec2 landscape_uv;
 varying vec3 world_point;
@@ -134,6 +137,11 @@ void fragment() {
 				n_world, CAMERA_POSITION_WORLD - world_point, deposited * 2.6 + signal * 1.7);
 			ALBEDO = shared.rgb + colour * 0.18;
 			ALPHA = shared.a;
+		}
+		if (!canopy && terrain_edge_feather > 0.0) {
+			vec2 edge_distance = min(landscape_uv, vec2(1.0) - landscape_uv);
+			float boundary = smoothstep(0.0, min(terrain_edge_feather, 0.08), min(edge_distance.x, edge_distance.y));
+			ALPHA *= boundary;
 		}
 	}
 }

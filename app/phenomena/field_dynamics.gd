@@ -4,6 +4,7 @@ extends Node3D
 ## The sampled field is an artistic analytic transport model, not a fluid solver.
 const FilamentShader = preload("res://phenomena/field_filaments.gdshader")
 const MembraneShader = preload("res://phenomena/field_membrane.gdshader")
+const RenderOrder = preload("res://phenomena/render_order.gd")
 const MAX_IMPULSES := 8
 const LIMIT := Vector3(9.0, 6.0, 5.0)
 const KINDS := ["Vortex Lattice", "Atmospheric River", "Pressure Membrane", "Defect Loom"]
@@ -52,6 +53,7 @@ func _ensure_resources() -> void:
 	lines.custom_aabb = AABB(-LIMIT * 1.5, LIMIT * 3.0)
 	line_material = ShaderMaterial.new()
 	line_material.shader = FilamentShader
+	line_material.render_priority = RenderOrder.FIELD_FILAMENT
 	lines.material_override = line_material
 	add_child(lines)
 	membrane = MeshInstance3D.new()
@@ -62,7 +64,7 @@ func _ensure_resources() -> void:
 	# Both retained meshes have the same bounds. Equal transparent sort keys can
 	# swap their blend order after hiding/showing a field. Keep the translucent
 	# pressure surface behind its fine additive filaments deterministically.
-	membrane_material.render_priority = -1
+	membrane_material.render_priority = RenderOrder.PRESSURE
 	membrane.material_override = membrane_material
 	add_child(membrane)
 	_source_positions.resize(MAX_IMPULSES)

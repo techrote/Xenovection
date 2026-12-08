@@ -5,6 +5,9 @@ const CLOCK_NAMES := ["filament", "sky", "normal", "displacement", "palette"]
 const MAX_ROUTES := 128
 const MAX_TARGETS := 256
 const MAX_SOURCES := 64
+## Live transport and composition persistence share one finite time envelope.
+## At the supported 8x rate, an ordinary three-hour session crosses 86,400.
+const MAX_CLOCK_TIME := 1.0e9
 
 var targets: Dictionary = {}
 var sources: Dictionary = {}
@@ -190,7 +193,7 @@ func advance_clocks(delta: float) -> void:
 	if not paused:
 		for name in clocks:
 			if not clocks[name].paused:
-				clocks[name].time = clampf(float(clocks[name].time) + _last_delta * float(clocks[name].rate), -1.0e9, 1.0e9)
+				clocks[name].time = clampf(float(clocks[name].time) + _last_delta * float(clocks[name].rate), -MAX_CLOCK_TIME, MAX_CLOCK_TIME)
 
 
 func evaluate(delta: float = 0.0) -> Dictionary:

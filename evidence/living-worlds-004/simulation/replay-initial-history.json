@@ -12,7 +12,10 @@
     "texture_uploads": 2049,
     "validated": true
   },
-  "after_authoring_working_tree": {
+  "after_status": "Authoring worktree execution; identical runtime was subsequently committed as after_source_commit and clean status checked. Test source is independently committed in 0b4bef2; final cumulative qualification remains separate.",
+  "test_sha256": "7b4f5774a5ba7cfe6528536af44f794b04bb7752baaecde5b3acf967eaac2cc5",
+  "after_source_commit": "f70368d4a31f4d8ee0546fc61acebc10b3b8bde6",
+  "after": {
     "checks": 1167,
     "failures": [],
     "receipts": [
@@ -29,7 +32,5 @@
       }
     ],
     "schema": "xenovection.timeline-setup.v1"
-  },
-  "after_status": "Uncommitted authoring implementation at execution; no exact published application identity claimed",
-  "test_sha256": "7b4f5774a5ba7cfe6528536af44f794b04bb7752baaecde5b3acf967eaac2cc5"
+  }
 }

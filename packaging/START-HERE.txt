@@ -1,11 +1,15 @@
-XENOVECTION — LIVING-WORLDS-RENAISSANCE-003
+XENOVECTION — LIVING-WORLDS-RENAISSANCE-004
 Draft/HOLD — owner Windows 11 / TITAN RTX evaluation pending
 
 START
 Extract the complete folder. Run Launch-Xenovection.cmd or Launch-Phenomena.cmd.
+Launch-Living-Worlds.cmd opens Luminous Estuary · Succession directly.
 No Godot editor or Python installation is required. The intended renderer is
 native Vulkan Forward+. Launch-Original-Instrument.cmd opens the inherited
 instrument. All 37 predecessor scenes remain alongside eight new living worlds.
+Press B to search all 45 scenes, filter categories or save favourites. Select a
+result to read about it; Enter or double-click opens it. F1 opens the controls
+guide. Escape closes either overlay without resetting the current scene.
 
 SEE FIRST — A 20-MINUTE OWNER TOUR
 Use the main scene picker for the two references, then F8 for the new gallery.
@@ -75,6 +79,16 @@ F5/F6 save/recall the complete authored scene, macros and camera. Recall starts
 from saved initial conditions and interventions, with a fresh undo/redo stack.
 It does not restore an elapsed simulation checkpoint. The Scenes page can
 save/open named files.
+F8 > Numerical timeline records elapsed seeded evolution. Record/reset starts
+from your authored initial conditions, Stop recording seals the tape, and
+Export timeline saves a named JSON file. Import validates a compatible file
+before changing the current scene, reconstructs its recorded numerical history
+and verifies field, living, optical and continuation state. A progress display
+and Cancel replay remain available. Completed or cancelled replay stays paused.
+The file preserves exact binary64 numerical inputs; it is bounded to 20,000
+records and 16 MiB. Truncated recordings cannot be replayed. It is tied to the
+pinned engine and model version. Camera motion, synthesis graph edits and
+audio-device output are outside this numerical replay.
 V reverses supported analytical clocks. All new phenomenon domains (Field,
 Living and Optical) freeze while their mapped clocks run backwards. Resume
 forward clocks to continue them.
@@ -98,6 +112,9 @@ reject a requested VSync mode. Volume mode returns to preset defaults on
 scene reconstruction. F10 retains the existing detailed performance receipt.
 Visit Glass Mycelium (narrow glass lamellae) and Spectral Reef (deposition-
 dependent mineral facets), then Atmospheric River and Luminous Estuary.
+In a living scene, Habitat view switches the existing surface between Material,
+Resource, Signal, Deposits and Scars. These are normalized 0–1 field views.
+Changing the view does not alter ecology; it resets on scene reconstruction.
 Visual quality and TITAN RTX performance are owner gates.
 
 COST AND OWNER EVIDENCE
@@ -145,6 +162,12 @@ Density and Growth change supply and organism activity. Memory and Decay
 change deposit persistence and the explicitly accounted recycling source.
 Use Plant, Feed and Carve as authored interventions, not natural recovery.
 A zero active population is an admissible outcome. Recalling a scene resets
-its seeded evolution, not its elapsed ecological history. There is no audio
-output in this checkpoint; the patch is a visual modulation instrument.
-See documentation/phenomena/LIVING-WORLDS-003.md for limits and test scope.
+its seeded evolution; a compatible numerical timeline can reconstruct recorded
+elapsed history. F8 > Ecological audio enables optional stereo sonification in
+these eight profiles. It is off by default. Gain is session-local; pause,
+reverse, scientific view, planar view and unsupported scenes mute playback.
+The sound responds to ecological observations without writing simulation state.
+The Synth patch remains a visual modulation instrument. This is artistic
+sonification, not a physical acoustic model or sample-exact device recording.
+See documentation/phenomena/LIVING-WORLDS-004.md and TIMELINES.md for limits
+and the exact qualification scope.

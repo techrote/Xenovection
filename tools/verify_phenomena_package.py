@@ -18,7 +18,7 @@ import unicodedata
 import zipfile
 
 SPECIMEN = "745d47fa3ebd6a91ce1c9bd11181688ce4237199bbbce11e2e330dc76d78947c"
-MISSION = "LIVING-WORLDS-RENAISSANCE-003"
+MISSION = "LIVING-WORLDS-RENAISSANCE-004"
 HEX40 = re.compile(r"[0-9a-f]{40}")
 HEX64 = re.compile(r"[0-9a-f]{64}")
 RESERVED = {"CON", "PRN", "AUX", "NUL"} | {
@@ -33,7 +33,15 @@ PHENOMENA = {"phenomena." + name for name in (
 REQUIRED_QUALIFICATION = {
     "test_phenomena_fields.gd", "test_phenomena_life.gd", "test_phenomena_optics.gd",
     "test_phenomena.gd", "test_phenomena_strokes.gd", "gui_phenomena_probe.gd",
-    "soak_phenomena.gd",
+    "soak_phenomena.gd", "test_field_sampling.gd", "test_conservative_flux.gd", "test_cached_world.gd",
+    "test_living_recycling.gd", "test_living_publication.gd", "test_field_compositing.gd",
+    "test_replay_controls.gd", "test_phenomena_timeline_setup.gd", "test_phenomena_visibility.gd",
+    "test_phenomena_timeline.gd", "test_living_habitat.gd",
+    "test_scene_library.gd", "gui_scene_browser_probe.gd", "gui_timeline_probe.gd",
+    "test_timeline_cross_platform.gd", "test_scene_clock_bounds.gd", "test_phenomena_compositing.gd",
+}
+REQUIRED_FIXTURES = {
+    "living-worlds-004-linux.json", "living-worlds-004-linux.origin.json",
 }
 
 class VerificationError(ValueError):
@@ -198,7 +206,7 @@ def verify(path: Path, source_sha: str | None, tree_sha: str | None) -> dict:
                 require("/".join(parts[:count]) not in file_names, "A file shadows an archive directory")
         required = {
             "BUILD.json", "SHA256SUMS.json", "Xenovection.exe", "Xenovection.console.exe",
-            "Xenovection.pck", "data/synthetic_foundry.json", "qualification/SOURCE.json", "samples/INDEX.json",
+            "Xenovection.pck", "data/synthetic_foundry.json", "qualification/SOURCE.json", "qualification/FIXTURES.json", "samples/INDEX.json",
         }
         require(required.issubset(entries),
                 "Missing evaluator files: " + ", ".join(sorted(required - entries.keys())))
@@ -245,6 +253,17 @@ def verify(path: Path, source_sha: str | None, tree_sha: str | None) -> dict:
                     "Invalid qualification source hash")
             if name in REQUIRED_QUALIFICATION:
                 require(identity["source_path"] == "tests/" + name, "Incorrect test source path: " + name)
+        fixtures, _ = read_json(archive, entries, "qualification/FIXTURES.json")
+        require(isinstance(fixtures, dict) and set(fixtures) == REQUIRED_FIXTURES,
+                "Qualification data fixtures do not match the declared bounded set")
+        for name, identity in fixtures.items():
+            safe_relative(name)
+            require(isinstance(identity, dict) and identity.get("source_path") == "tests/fixtures/" + name,
+                    "Incorrect qualification fixture source path: " + name)
+            payload_name = "qualification/fixtures/" + name
+            _, raw = read_json(archive, entries, payload_name)
+            require(identity.get("bytes") == len(raw) and identity.get("sha256") == manifest[payload_name],
+                    "Qualification fixture custody/hash mismatch: " + name)
         return {
             "status": "PASS", "archive": str(path.resolve()), "archive_bytes": path.stat().st_size,
             "archive_sha256": archive_digest, "build": build, "payload_files": len(manifest),
@@ -252,6 +271,7 @@ def verify(path: Path, source_sha: str | None, tree_sha: str | None) -> dict:
             "manifest_sha256": hashlib.sha256(raw_manifest).hexdigest(), "executables": executables,
             "pck": {"format": pack_format, "engine_version": [major, minor, patch]},
             "examples": examples, "qualification_custody_entries": len(custody),
+            "qualification_fixture_entries": len(fixtures),
             "required_qualification": sorted(REQUIRED_QUALIFICATION),
             "executed_payload": False, "physical_owner_acceptance": False,
             "scope": "Archive integrity and declared identity; packed scripts, rendering and owner performance are separate gates.",

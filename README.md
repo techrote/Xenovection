@@ -69,9 +69,17 @@ Xenovection is an **independent visual instrument and experimental art engine**,
 
 The implementation uses **Godot 4.7.2 / native Vulkan Forward+**. The founding architecture remains below; the integrated application is in [`app/`](app/). XenoField and PlasmaTerm informed the visual direction, while the current shaders and runtime are independent implementations.
 
-## Run FOUND-002
+## Current development candidate
 
-The Windows evaluator is built by [Windows evaluator CI](https://github.com/techrote/Xenovection/actions/workflows/evaluator.yml). Download the artifact for the source revision you want, extract its inner `Xenovection-FOUND-002-Windows-<revision>.zip`, then run **Launch-Xenovection.cmd**. The engine and local content are included. Each package carries `BUILD.json`, payload hashes and a 600-frame owner profiling launcher. See [`START-HERE.txt`](packaging/START-HERE.txt) for the short tour and controls.
+The `renaissance/living-worlds-004` branch, reviewed in [draft PR #22](https://github.com/techrote/Xenovection/pull/22), continues the cumulative [living-worlds predecessor](https://github.com/techrote/Xenovection/pull/21). Its 45 scenes include the original source instrument, procedural matter and optical studies, integrated compositions, and 20 field/living phenomena. The eight newest worlds add seasonal supply, conservative transport, finite dormancy, recycling and optional ecological audio. Their populations may flourish or become empty; survival is not forced.
+
+Press **B** for a searchable catalogue with categories and saved favourites, or **F1** for the in-app controls guide. **F8** exposes living habitat views, authored interventions, independent domain freezes, graphics controls and numerical timelines. A timeline can be exported, imported and replayed with exact binary64 inputs and verified continuation state. It does not record camera motion or audio-device output. See [the current implementation and qualification record](docs/phenomena/LIVING-WORLDS-004.md) and [timeline format and controls](docs/phenomena/TIMELINES.md).
+
+This is a **Draft/HOLD development candidate**. Accepted `main` and earlier donor branches retain their own scope. The [predecessor Windows run](https://github.com/techrote/Xenovection/actions/runs/47436067406) passed all 142 stages; that result belongs to predecessor commit `2797cd50aedac390d70367c62e477795d587cc51`, not to subsequent changes. Exact candidate qualification is tracked in the current implementation record.
+
+## Run Xenovection
+
+The Windows evaluator is built by [Windows evaluator CI](https://github.com/techrote/Xenovection/actions/workflows/evaluator.yml). Download the artifact for the source revision you want, extract its inner `Xenovection-LIVING-WORLDS-RENAISSANCE-004-Windows-<revision>.zip`, then run **Launch-Xenovection.cmd**. **Launch-Living-Worlds.cmd** opens Luminous Estuary · Succession; **Launch-Original-Instrument.cmd** opens the inherited source instrument. The engine and local content are included. Each package carries `BUILD.json`, payload hashes, source-matched qualification scripts and owner profiling launchers. See [`START-HERE.txt`](packaging/START-HERE.txt) for the tour and controls.
 
 To run from source with Godot **4.7.2**:
 
@@ -81,6 +89,8 @@ godot --path app --rendering-method forward_plus --rendering-driver vulkan
 ```
 
 **Draft/HOLD.** Hosted software Vulkan qualification and the owner's TITAN RTX qualification are separate. A headless test does not establish visual correctness or physical-GPU performance.
+
+### Inherited source presets
 
 | Preset | What to explore |
 | --- | --- |
@@ -100,7 +110,7 @@ Persistent MultiMesh buffers hold exact primary edges separately from decorative
 
 The recovered synthetic specimen has **288 nodes, 11,520 coefficients and 48 inputs**. All 11,568 stored numeric values are checked bit-for-bit against the original JSON. A proxy keeps its complete exact source membership, even when its visible ribbon sample is bounded. The inspector and exports distinguish source values, derived quantities and artistic effects. No model loading, weight surgery or undocumented external transport is implemented.
 
-The optical material uses an analytical reflected-direction field and a roughness approximation. Translucency uses alpha blending. Refraction, ray tracing and volumes remain future experiments; the founding vision below is broader than this first implementation.
+The inherited source optical material uses an analytical reflected-direction field and a roughness approximation. Translucency uses alpha blending. The phenomenon workspace adds persistent optical histories, RGB thin-film coloration and bounded fixed/adaptive volume sampling with opaque-depth clipping. These are artistic approximations; they are not calibrated spectral transport, ray tracing or a reciprocal fluid solver. The founding vision below remains broader than the implemented subset.
 
 ### Compact qualification
 
@@ -150,7 +160,8 @@ The repository began with research and design documentation. FOUND-001 was a sta
 
 ## Tracking
 
-- [Draft/HOLD PR #1](https://github.com/techrote/Xenovection/pull/1) — founding architecture and the coherent FOUND-002 implementation lineage; owner acceptance precedes merge.
+- [Merged founding PR #1](https://github.com/techrote/Xenovection/pull/1) — the accepted FOUND-002 architecture and implementation lineage.
+- [Living-worlds predecessor PR #21](https://github.com/techrote/Xenovection/pull/21) — cumulative 45-scene donor for the current isolated successor. Its own qualification is revision-specific.
 - [Programme / custody #2](https://github.com/techrote/Xenovection/issues/2) and [original Godot source recovery #3](https://github.com/techrote/Xenovection/issues/3).
 - [FOUND-002A kinetic filaments #4](https://github.com/techrote/Xenovection/issues/4), [FOUND-002B reflective/weather lab #5](https://github.com/techrote/Xenovection/issues/5), [FOUND-002C hybrid composition #6](https://github.com/techrote/Xenovection/issues/6).
 - [Modulation bus #7](https://github.com/techrote/Xenovection/issues/7) and [optional data taps #8](https://github.com/techrote/Xenovection/issues/8).

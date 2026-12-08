@@ -184,12 +184,33 @@ try {
         'phenomena-optics-contracts' = (Join-Path $RepoRoot 'tests/test_phenomena_optics.gd')
         'phenomena-application-contracts' = (Join-Path $RepoRoot 'tests/test_phenomena.gd')
         'phenomena-strokes-contracts' = (Join-Path $RepoRoot 'tests/test_phenomena_strokes.gd')
+        'field-sampling-parity' = (Join-Path $RepoRoot 'tests/test_field_sampling.gd')
+        'conservative-flux-parity' = (Join-Path $RepoRoot 'tests/test_conservative_flux.gd')
+        'cached-world-parity' = (Join-Path $RepoRoot 'tests/test_cached_world.gd')
+        'living-recycling-accounting' = (Join-Path $RepoRoot 'tests/test_living_recycling.gd')
+        'living-hidden-publication' = (Join-Path $RepoRoot 'tests/test_living_publication.gd')
+        'field-compositing-contracts' = (Join-Path $RepoRoot 'tests/test_field_compositing.gd')
+        'replay-control-locks' = (Join-Path $RepoRoot 'tests/test_replay_controls.gd')
+        'timeline-bounded-setup' = (Join-Path $RepoRoot 'tests/test_phenomena_timeline_setup.gd')
+        'phenomena-hidden-publication' = (Join-Path $RepoRoot 'tests/test_phenomena_visibility.gd')
+        'portable-timeline-contracts' = (Join-Path $RepoRoot 'tests/test_phenomena_timeline.gd')
+        'living-habitat-contracts' = (Join-Path $RepoRoot 'tests/test_living_habitat.gd')
+        'scene-library-contracts' = (Join-Path $RepoRoot 'tests/test_scene_library.gd')
+        'scene-clock-boundary-contracts' = (Join-Path $RepoRoot 'tests/test_scene_clock_bounds.gd')
+        'phenomena-compositing-contracts' = (Join-Path $RepoRoot 'tests/test_phenomena_compositing.gd')
         'filament-contracts' = 'res://rendering/filaments/verify_filaments.gd'
         'optical-contracts' = 'res://rendering/optical/verify_optical.gd'
     }
     foreach ($Test in $Tests.GetEnumerator()) {
         Invoke-Checked -Name $Test.Key -Executable $Editor -Arguments @('--headless', '--path', (Join-Path $RepoRoot 'app'), '--script', $Test.Value)
     }
+    $SourcePlatformPrefix = Join-Path $Evidence 'source-timeline-platform'
+    Invoke-Checked -Name 'source-timeline-platform-witness' -Executable $Editor -Arguments @(
+        '--headless', '--path', (Join-Path $RepoRoot 'app'), '--script',
+        (Join-Path $RepoRoot 'tests/test_timeline_cross_platform.gd'), '--', "--output-prefix=$SourcePlatformPrefix"
+    )
+    $Qualification.timeline_platform_source = Get-Content -Raw ($SourcePlatformPrefix + '.json') | ConvertFrom-Json
+    if ($Qualification.timeline_platform_source.compatibility_status -ne 'PASS') { throw 'Source timeline platform compatibility failed' }
     Invoke-Checked -Name 'source-binary64-exactness' -Executable 'python' -Arguments @(
         (Join-Path $RepoRoot 'tests/verify_source_exact.py'), '--godot', $Editor,
         '--receipt', (Join-Path $Evidence 'source-binary64-exactness.json')
@@ -217,7 +238,7 @@ try {
     $Payload = Join-Path $TestRoot 'Xenovection'
     $EmbeddedBuild = Get-Content -Raw (Join-Path $Payload 'BUILD.json') | ConvertFrom-Json
     if ($EmbeddedBuild.source_sha -ne $SourceSha -or $EmbeddedBuild.tree_sha -ne $SourceTree -or
-        $EmbeddedBuild.mission -ne 'LIVING-WORLDS-RENAISSANCE-003') { throw 'Extracted BUILD identity mismatch' }
+        $EmbeddedBuild.mission -ne 'LIVING-WORLDS-RENAISSANCE-004') { throw 'Extracted BUILD identity mismatch' }
     $Qualification.embedded_build = $EmbeddedBuild
     $Qualification.source_tree = $SourceTree
     $PayloadHashes = Get-Content -Raw (Join-Path $Payload 'SHA256SUMS.json') | ConvertFrom-Json -AsHashtable
@@ -263,15 +284,27 @@ try {
     foreach ($Entry in $Qualification.script_custody.Values) {
         Assert-FileHash -Path (Join-Path $RepoRoot $Entry.source_path) -Expected $Entry.sha256
     }
+    $Qualification.fixture_custody = Get-Content -Raw (Join-Path $Payload 'qualification/FIXTURES.json') | ConvertFrom-Json -AsHashtable
+    foreach ($Entry in $Qualification.fixture_custody.Values) {
+        Assert-FileHash -Path (Join-Path $RepoRoot $Entry.source_path) -Expected $Entry.sha256
+    }
     # Every core contract also runs from the independently extracted executable.
     # These are exact copied scripts from the committed source, not substitutes.
     foreach ($Script in @('test_core.gd', 'test_integration.gd', 'test_matter.gd', 'test_synth.gd',
         'test_ecology.gd', 'test_compositions.gd', 'test_matter_optics.gd', 'test_convergence_ecology.gd',
         'test_convergence.gd', 'test_phenomena_fields.gd', 'test_phenomena_life.gd', 'test_phenomena_optics.gd',
-        'test_phenomena.gd', 'test_phenomena_strokes.gd', 'verify_filaments.gd', 'verify_optical.gd')) {
+        'test_phenomena.gd', 'test_phenomena_strokes.gd', 'test_field_sampling.gd', 'test_conservative_flux.gd',
+        'test_cached_world.gd', 'test_living_recycling.gd', 'test_living_publication.gd', 'test_field_compositing.gd', 'test_replay_controls.gd', 'test_phenomena_timeline_setup.gd', 'test_phenomena_visibility.gd', 'test_phenomena_timeline.gd', 'test_living_habitat.gd',
+        'test_scene_library.gd', 'test_scene_clock_bounds.gd', 'test_phenomena_compositing.gd', 'verify_filaments.gd', 'verify_optical.gd')) {
         $ScriptTimeout = $(if ($Script -eq 'test_core.gd') { 60 } else { 600 })
         Invoke-ExtractedScript -Name ('extracted-' + $Script.Replace('.gd', '')) -ScriptName $Script -TimeoutSeconds $ScriptTimeout
     }
+    $ExtractedPlatformPrefix = Join-Path $Evidence 'extracted-timeline-platform'
+    Invoke-ExtractedScript -Name 'extracted-timeline-platform-witness' -ScriptName 'test_timeline_cross_platform.gd' -UserArguments @(
+        "--output-prefix=$ExtractedPlatformPrefix"
+    )
+    $Qualification.timeline_platform_extracted = Get-Content -Raw ($ExtractedPlatformPrefix + '.json') | ConvertFrom-Json
+    if ($Qualification.timeline_platform_extracted.compatibility_status -ne 'PASS') { throw 'Extracted timeline platform compatibility failed' }
     Invoke-ExtractedScript -Name 'extracted-full-resource-soak' -ScriptName 'test_soak.gd' -UserArguments @(
         "--receipt=$(Join-Path $Evidence 'extracted-soak.json')"
     ) -TimeoutSeconds 900
@@ -296,7 +329,7 @@ try {
     Assert-FileHash -Path (Join-Path $Payload 'data/synthetic_foundry.json') -Expected $EmbeddedBuild.specimen_sha256
     # New material/interaction gates run first so a meaningful new shader or
     # authoring failure is diagnosed before the expensive scene populations.
-    foreach ($Probe in @('phenomena', 'material', 'spatial_ecology', 'convergence')) {
+    foreach ($Probe in @('scene_browser', 'timeline', 'phenomena', 'material', 'spatial_ecology', 'convergence')) {
         $ProbePrefix = Join-Path $Evidence ('gui-' + $Probe)
         $ProbeLog = $ProbePrefix + '-engine.log'
         Invoke-ExtractedScript -Name ('extracted-graphical-' + $Probe) -ScriptName ('gui_' + $Probe + '_probe.gd') -EngineArguments (
@@ -307,6 +340,39 @@ try {
             throw "Incomplete graphical interoperability receipt: $Probe"
         }
     }
+    $HabitatWitness = Join-Path $Evidence 'living-habitat-witness'
+    $HabitatLog = Join-Path $Evidence 'living-habitat-witness-engine.log'
+    Invoke-ExtractedScript -Name 'extracted-living-habitat-graphics' -ScriptName 'test_living_habitat.gd' -EngineArguments (
+        $Graphics + @('--log-file', $HabitatLog)
+    ) -UserArguments @('--habitat-graphics', "--habitat-capture-dir=$HabitatWitness") -TimeoutSeconds 600 -EngineLog $HabitatLog
+    $HabitatReceipt = Get-Content -Raw (Join-Path $HabitatWitness 'habitat-graphics.json') | ConvertFrom-Json
+    if ($HabitatReceipt.driver -ne 'vulkan' -or $HabitatReceipt.resource_responses.Count -ne 4 -or
+        $HabitatReceipt.scar_response.changed -le 250 -or $HabitatReceipt.scar_outside_mean_error -ge 0.0001) {
+        throw 'Living habitat graphical witness incomplete'
+    }
+    $Qualification.living_habitat_witness = $HabitatReceipt
+    $CompositingWitness = Join-Path $Evidence 'field-compositing-witness'
+    $CompositingLog = Join-Path $Evidence 'field-compositing-witness-engine.log'
+    Invoke-ExtractedScript -Name 'extracted-field-compositing-graphics' -ScriptName 'test_field_compositing.gd' -EngineArguments (
+        $Graphics + @('--log-file', $CompositingLog)
+    ) -UserArguments @('--field-compositing-graphics', "--field-compositing-output=$CompositingWitness") -TimeoutSeconds 600 -EngineLog $CompositingLog
+    $CompositingReceipt = Get-Content -Raw (Join-Path $CompositingWitness 'field-compositing.json') | ConvertFrom-Json
+    if ($CompositingReceipt.renderer -ne 'forward_plus' -or $CompositingReceipt.round_trips.Count -ne 3 -or
+        $CompositingReceipt.adverse_order_response.changed -le 1000) {
+        throw 'Pressure surface compositing witness incomplete'
+    }
+    $Qualification.field_compositing_witness = $CompositingReceipt
+    $LayerWitness = Join-Path $Evidence 'phenomena-compositing-witness'
+    $LayerLog = Join-Path $Evidence 'phenomena-compositing-witness-engine.log'
+    Invoke-ExtractedScript -Name 'extracted-phenomena-compositing-graphics' -ScriptName 'test_phenomena_compositing.gd' -EngineArguments (
+        $Graphics + @('--log-file', $LayerLog)
+    ) -UserArguments @('--compositing-graphics', "--compositing-output=$LayerWitness") -TimeoutSeconds 600 -EngineLog $LayerLog
+    $LayerReceipt = Get-Content -Raw (Join-Path $LayerWitness 'phenomena-compositing.json') | ConvertFrom-Json
+    if (-not $LayerReceipt.graphical_qualification -or $LayerReceipt.renderer -ne 'forward_plus' -or
+        $LayerReceipt.scenes.Count -ne 2 -or $LayerReceipt.checks -lt 84 -or $LayerReceipt.failures.Count -ne 0) {
+        throw 'Full phenomenon compositing witness incomplete'
+    }
+    $Qualification.phenomena_compositing_witness = $LayerReceipt
     $OpticalWitness = Join-Path $Evidence 'phenomena-optical-witness'
     $OpticalWitnessLog = Join-Path $Evidence 'phenomena-optical-witness-engine.log'
     Invoke-ExtractedScript -Name 'extracted-phenomena-optical-coupling' -ScriptName 'test_phenomena_optics.gd' -EngineArguments (

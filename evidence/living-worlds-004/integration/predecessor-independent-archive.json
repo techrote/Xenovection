@@ -1,0 +1,81 @@
+{
+  "status": "PASS",
+  "archive": "/workspace/scratch/2db1e5637e44/Xenovection/build/living-worlds-004/Xenovection-LIVING-WORLDS-RENAISSANCE-003-Windows-2797cd50aeda.zip",
+  "archive_bytes": 39324221,
+  "archive_sha256": "622d7a9c004e5e349de502f2d079792669498814e0237cdf9a2e9427a0380b55",
+  "build": {
+    "schema": "xenovection.build.v1",
+    "source_sha": "2797cd50aedac390d70367c62e477795d587cc51",
+    "tree_sha": "465cef859b800e4cecdac91a9cd7356122b0657d",
+    "repository": "https://github.com/techrote/Xenovection",
+    "godot": "4.7.2.stable.official.ed1daf0bf",
+    "status": "Draft/HOLD",
+    "mission": "LIVING-WORLDS-RENAISSANCE-003",
+    "primary_renderer": "Vulkan Forward+",
+    "specimen_sha256": "745d47fa3ebd6a91ce1c9bd11181688ce4237199bbbce11e2e330dc76d78947c"
+  },
+  "payload_files": 126,
+  "uncompressed_bytes": 111543120,
+  "manifest_sha256": "02c23412f69ffdfa760e328fc60cb9492c2deae59e05b765e9cc0176bcb7557c",
+  "executables": {
+    "Xenovection.exe": {
+      "machine": "AMD64",
+      "optional_header": "PE32+",
+      "sections": 12,
+      "bytes": 109177856
+    },
+    "Xenovection.console.exe": {
+      "machine": "AMD64",
+      "optional_header": "PE32+",
+      "sections": 10,
+      "bytes": 100352
+    }
+  },
+  "pck": {
+    "format": 4,
+    "engine_version": [
+      4,
+      7,
+      2
+    ]
+  },
+  "examples": {
+    "scenes": 45,
+    "patches": 32,
+    "phenomena": [
+      "phenomena.atmospheric_river",
+      "phenomena.breathing_expanse",
+      "phenomena.colony_front",
+      "phenomena.defect_loom",
+      "phenomena.dendritic_tide",
+      "phenomena.dormant_basin",
+      "phenomena.estuary_succession",
+      "phenomena.fog_skeleton",
+      "phenomena.glass_mycelium",
+      "phenomena.lantern_marsh",
+      "phenomena.luminous_estuary",
+      "phenomena.membrane_cathedral",
+      "phenomena.optical_bloom",
+      "phenomena.pressure_garden",
+      "phenomena.scar_archipelago",
+      "phenomena.signal_prairie",
+      "phenomena.spectral_reef",
+      "phenomena.spectral_reefs",
+      "phenomena.vortex_lattice",
+      "phenomena.vortex_orchard"
+    ]
+  },
+  "qualification_custody_entries": 27,
+  "required_qualification": [
+    "gui_phenomena_probe.gd",
+    "soak_phenomena.gd",
+    "test_phenomena.gd",
+    "test_phenomena_fields.gd",
+    "test_phenomena_life.gd",
+    "test_phenomena_optics.gd",
+    "test_phenomena_strokes.gd"
+  ],
+  "executed_payload": false,
+  "physical_owner_acceptance": false,
+  "scope": "Archive integrity and declared identity; packed scripts, rendering and owner performance are separate gates."
+}

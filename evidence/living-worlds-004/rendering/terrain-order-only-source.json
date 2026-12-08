@@ -1,0 +1,233 @@
+{
+	"device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+	"frames": [
+		{
+			"camera": {
+				"distance": 16.0,
+				"fov": 48.0,
+				"pitch": 0.28,
+				"pivot": {
+					"_type": "v3",
+					"value": [
+						0.0,
+						0.0,
+						0.0
+					]
+				},
+				"position": {
+					"_type": "v3",
+					"value": [
+						-5.27270078659058,
+						4.42169046401978,
+						14.4446277618408
+					]
+				},
+				"yaw": -0.35
+			},
+			"metrics": {
+				"active": true,
+				"audio": {
+					"available": true,
+					"blocks": 0,
+					"device_skips": 0,
+					"dropped": 0,
+					"enabled": false,
+					"playing": false,
+					"queued": 0
+				},
+				"authored_points": 0,
+				"field": {
+					"advance_cpu_usec": 20,
+					"depth_copy": false,
+					"disturbances": 0,
+					"disturbances_total": 0,
+					"draw_calls_estimate": 2,
+					"elapsed": 89.9999999999975,
+					"geometry_builds": 1,
+					"geometry_upload_bytes_estimate": 479636,
+					"kind": 2,
+					"line_count": 48,
+					"materials": 2,
+					"model": "bounded artistic analytic weather; not numerical fluid transport",
+					"name": "Pressure Membrane",
+					"persistent_meshes": 2,
+					"sample_cache_builds": 2700,
+					"sample_cache_centers": 7,
+					"screen_copy": false,
+					"segments": 96,
+					"state_digest": "55514f776db960df9844989bb698c2462c382a80c85d17e1df229189927ee1c7",
+					"tier": 1,
+					"transport_time": 115.373983174814,
+					"triangles": 17408,
+					"uniform_writes": 21648,
+					"vertices": 13537,
+					"visible": true
+				},
+				"gestures": 0,
+				"history_scope": "Authored gestures restart on recall/undo. Irreversible histories freeze under reverse.",
+				"id": "spectral_reefs",
+				"living": {
+					"authored_operations": 0,
+					"canopies": 180,
+					"depth_copy": false,
+					"draw_passes": 4,
+					"dropped_steps": 0,
+					"geometry_builds": 3,
+					"grid_cells": 1024,
+					"habitat_feedback": true,
+					"habitat_view": 0,
+					"instance_capacity": 4480,
+					"instance_custom_writes": 3640534,
+					"instance_transform_writes": 1774406,
+					"instance_uploads": 901,
+					"last_step_usec": 12704,
+					"last_upload_usec": 12493,
+					"material_style": 2,
+					"mode": "colony_front",
+					"numerical_ticks": 2790,
+					"observation": {
+						"deposition": 0.729720743184771,
+						"excitation": 0.0,
+						"growth": 1.0,
+						"resource": 0.382200853944411
+					},
+					"peak_step_usec": 57187,
+					"procedural": true,
+					"propagules": 128,
+					"propagules_created": 174,
+					"propagules_germinated": 46,
+					"propagules_lost": 0,
+					"recovery_enabled": true,
+					"reverse": "stateful living history freezes; authored reset is supported",
+					"screen_copy": false,
+					"segments": 4096,
+					"state_texture_bytes": 16384,
+					"stems": 180,
+					"texture_uploads": 901,
+					"tier": 1,
+					"transport_steps": 450,
+					"upload_bytes": 158182016,
+					"world": {
+						"births": 268,
+						"consumed": 3878.10219826508,
+						"deaths": 124,
+						"energy_mean": 0.925465900621354,
+						"events": 2150,
+						"excited_count": 0,
+						"family_counts": {
+							"0": 41,
+							"1": 94,
+							"2": 45
+						},
+						"field_us": 1417,
+						"growth_us": 176,
+						"lineages": 33,
+						"population": 180,
+						"queries": 2913,
+						"resource_mean": 0.382200853944411,
+						"segments": 2778,
+						"signal_mean": 0.440226268248807,
+						"step_us": 6825,
+						"synchrony": 0.429333919949002,
+						"tick": 2790
+					},
+					"world_ledger": {
+						"deposit_decay": 3978.30623009591,
+						"flux_steps": 450,
+						"max_resource_error": 0.00000131689012050629,
+						"max_signal_error": 0.00000123493373394012,
+						"recycle_accepted": 2764.7781822406,
+						"recycle_potential": 2784.81436108342,
+						"recycle_rejected": 20.0361788398863,
+						"resource_error_abs": 0.000137774644656474,
+						"resource_moved": 5005.10640046853,
+						"season": 0.917824880605464,
+						"signal_error_abs": 0.000121745590199396,
+						"signal_moved": 3368.8220409745
+					},
+					"world_profile": "reef"
+				},
+				"optical": {
+					"adaptive_sampling": true,
+					"depth_copy": true,
+					"disturbances": 0,
+					"dropped_steps": 0,
+					"enabled": true,
+					"field_samples": 518400,
+					"film": false,
+					"fixed_steps": 900,
+					"geometry_builds": 1,
+					"grid_cells": 576,
+					"history_mean": 0.996646495908952,
+					"history_peak": 1.0,
+					"layers": 0,
+					"mesh_triangles": 5120,
+					"mesh_vertices": 2665,
+					"optics": "artistic RGB bands; analytic illumination and Snell environment direction",
+					"raymarch_steps": 28,
+					"reverse_history": "freeze",
+					"screen_copy": false,
+					"texture_upload_bytes": 10379520,
+					"texture_uploads": 1802,
+					"tier": 1,
+					"uniform_writes": 16344,
+					"update_peak_usec": 24313,
+					"update_usec": 5375,
+					"visible_in_tree": true,
+					"volume": true,
+					"volume_model": "bounded analytic density; opaque-depth clipping; no multi-hit transparent transport",
+					"volume_proxy_count": 1
+				},
+				"provenance": "Synthetic fields; donor ecology with explicit weather/deposition adapter; artistic optical mapping.",
+				"reverse_freezes_history": false,
+				"schema": "xenovection.phenomena.v1",
+				"step_cpu": {
+					"field": {
+						"max_usec": 269,
+						"p50_usec": 34,
+						"p95_usec": 62,
+						"p99_usec": 203,
+						"samples": 240
+					},
+					"living": {
+						"max_usec": 52547,
+						"p50_usec": 7142,
+						"p95_usec": 26618,
+						"p99_usec": 32957,
+						"samples": 240
+					},
+					"optical": {
+						"max_usec": 11136,
+						"p50_usec": 53,
+						"p95_usec": 7103,
+						"p99_usec": 9315,
+						"samples": 240
+					}
+				},
+				"stroke_active": false,
+				"ticks": 2700,
+				"tier": 1,
+				"timeline": {
+					"cursor": 0,
+					"events": 0,
+					"state": "none"
+				},
+				"visible": true
+			},
+			"name": "spectral_reefs",
+			"numerical_unchanged": true,
+			"recipe_unchanged": true
+		}
+	],
+	"renderer": "forward_plus",
+	"source_sha256": {
+		"res://main.gd": "407706a552609a09310e7c2729a98cfa7e9073a8bc69af8aa9391e1f3c93ee78",
+		"res://phenomena/field_common.gdshaderinc": "a4c52c5928871abc12dd6c558829f33bf1e74193da0b42e77194b15312f9cd44",
+		"res://phenomena/field_dynamics.gd": "5c60ca8f1f0099a348f87314d3fc703c4f7cf97288fdef4e7e92c346b56e1350",
+		"res://phenomena/living_landscape.gd": "a9a3941d670f72e6d0ea9bb06bdc74335b07dbc84d146b0d61206b8eb4977d68",
+		"res://phenomena/living_membrane.gdshader": "d8b51fddeab85552fdccbe386c16b7a33241622ab67e5425b71379dbd4e78161",
+		"res://phenomena/runtime.gd": "182301ad5a683b4e018938eb510db8121343eedee0cfbc4ed8c916b4bf5d3169",
+		"res://phenomena/scenes.gd": "ee18aff018988090ad88d6cd33c6c2f849caf5ce641fbf1b6b309f700d38358a"
+	},
+	"sources_unchanged": true
+}

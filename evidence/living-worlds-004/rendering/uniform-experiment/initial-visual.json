@@ -1,0 +1,51 @@
+{
+	"device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+	"renderer": "forward_plus",
+	"resolution": [
+		1000,
+		650
+	],
+	"scenes": [
+		{
+			"image_error": {
+				"changed": 387,
+				"maximum": 0.450980395078659,
+				"mean_channel_error": 0.0000145982907853352,
+				"pixels": 650000
+			},
+			"kind": 0,
+			"timings": {}
+		},
+		{
+			"image_error": {
+				"changed": 3,
+				"maximum": 0.0666666924953461,
+				"mean_channel_error": 0.000000064353958154336,
+				"pixels": 650000
+			},
+			"kind": 1,
+			"timings": {}
+		},
+		{
+			"image_error": {
+				"changed": 9,
+				"maximum": 0.0666666626930237,
+				"mean_channel_error": 0.000000641528421487564,
+				"pixels": 650000
+			},
+			"kind": 2,
+			"timings": {}
+		},
+		{
+			"image_error": {
+				"changed": 1,
+				"maximum": 0.0901960730552673,
+				"mean_channel_error": 0.0000000703871250152588,
+				"pixels": 650000
+			},
+			"kind": 3,
+			"timings": {}
+		}
+	],
+	"scope": "Matched analytical field geometry; software-device timings are not owner-GPU performance"
+}

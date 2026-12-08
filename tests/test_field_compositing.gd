@@ -75,12 +75,13 @@ func _graphics(field) -> Dictionary:
 		check(difference.maximum == 0.0,
 			"Pressure filaments retain exact pixels after visibility round trip %d" % cycle)
 	# An explicit adverse control reproduces the formerly unstable sort order.
-	field.membrane_material.render_priority = 1
+	var original_priority: int = field.membrane_material.render_priority
+	field.membrane_material.render_priority = field.line_material.render_priority + 1
 	var adverse := await _capture("pressure-adverse-surface-on-top.png")
 	var ordering_response := _difference(original, adverse)
 	check(ordering_response.changed > 1000 and ordering_response.mean_channel_error > 0.001,
 		"The adverse surface-on-top control measurably obscures fine pressure filaments")
-	field.membrane_material.render_priority = -1
+	field.membrane_material.render_priority = original_priority
 	var returned := await _capture("pressure-restored.png")
 	check(_difference(original, returned).maximum == 0.0,
 		"Restoring the governed blend order recovers the exact native image")

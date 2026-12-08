@@ -488,6 +488,11 @@ func _refresh_visibility() -> void:
 	for i in range(DOMAINS.size()):
 		if is_instance_valid(nodes[i]):
 			nodes[i].visible = active and enabled[DOMAINS[i]] and (not isolated or selected == DOMAINS[i])
+			if DOMAINS[i] == "living":
+				# Numerical stepping temporarily sets node.visible=true even for
+				# hidden domains. Publication uses this independent presentation
+				# decision, retaining causal observations and flushing on reveal.
+				living.set_presentation_enabled(nodes[i].visible)
 
 func set_tier(value: int) -> void:
 	if timeline_replaying: return

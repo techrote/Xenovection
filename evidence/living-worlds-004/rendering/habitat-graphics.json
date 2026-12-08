@@ -1,0 +1,43 @@
+{
+	"device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+	"driver": "vulkan",
+	"resolution": [
+		800,
+		600
+	],
+	"resource_responses": [
+		{
+			"changed": 45974,
+			"maximum": 1.0313725322485,
+			"mean_channel_error": 0.0280679243989082
+		},
+		{
+			"changed": 0,
+			"maximum": 0.0,
+			"mean_channel_error": 0.0
+		},
+		{
+			"changed": 0,
+			"maximum": 0.0,
+			"mean_channel_error": 0.0
+		},
+		{
+			"changed": 0,
+			"maximum": 0.0,
+			"mean_channel_error": 0.0
+		}
+	],
+	"scar_outside_mean_error": 0.0,
+	"scar_response": {
+		"changed": 23668,
+		"maximum": 1.37254905700684,
+		"mean_channel_error": 0.0052275274425745
+	},
+	"scope": "Native scalar-channel causality and presentation isolation; synthetic artistic ecology",
+	"terrain_core_max_error": 0.0,
+	"terrain_edge_response": {
+		"changed": 35819,
+		"maximum": 0.498039226979017,
+		"mean_channel_error": 0.00497503551076839
+	}
+}

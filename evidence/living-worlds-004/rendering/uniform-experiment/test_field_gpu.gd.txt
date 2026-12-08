@@ -1,0 +1,164 @@
+extends SceneTree
+## Compare shared CPU/GPU field centers to the original per-vertex equations.
+## The reference shader is reconstructed from the retained analytical formulas;
+## all other shader code, geometry, camera, clocks and uniforms remain identical.
+const Fields = preload("res://phenomena/field_dynamics.gd")
+var checks := 0
+var failures: Array[String] = []
+var output_directory := "user://field-shared-geometry"
+
+func _initialize() -> void:
+	_run.call_deferred()
+
+func check(condition: bool, message: String) -> void:
+	checks += 1
+	if not condition: failures.append(message)
+	print("PASS " if condition else "FAIL ", message)
+
+func _run() -> void:
+	var candidate := Fields.new()
+	root.add_child(candidate)
+	candidate.configure({"kind": 0, "seed": 1729, "line_count": 144})
+	candidate.advance(0.13)
+	check(candidate.line_material.get_shader_parameter("vortex_centers") == candidate._vortex_centers
+		and candidate.membrane_material.get_shader_parameter("pressure_centers") == candidate._pressure_centers,
+		"Both field materials receive the same bounded centers used by CPU coupling")
+	var frozen: String = candidate.state_digest()
+	var writes: int = candidate.uniform_writes
+	candidate.advance(0.0)
+	check(candidate.uniform_writes == writes and candidate.state_digest() == frozen,
+		"A frozen field does not upload duplicate shared geometry uniforms")
+	var previous = candidate.line_material.get_shader_parameter("vortex_centers").duplicate()
+	candidate.advance(0.1)
+	check(previous != candidate.line_material.get_shader_parameter("vortex_centers"),
+		"Advancing the clock updates GPU centers without aliasing the cached snapshot")
+	var results: Array = []
+	var graphics := OS.get_cmdline_user_args().has("--field-gpu-graphics")
+	for argument in OS.get_cmdline_user_args():
+		if argument.begins_with("--field-gpu-output="):
+			output_directory = argument.trim_prefix("--field-gpu-output=")
+	if graphics:
+		check(DisplayServer.get_name() != "headless" and RenderingServer.get_current_rendering_method() == "forward_plus",
+			"Shared geometry visual witness uses a native Forward+ renderer")
+		if DisplayServer.get_name() != "headless": results = await _graphics(candidate)
+	candidate.free()
+	print("FIELD_SHARED_GEOMETRY_RESULT ", JSON.stringify({"checks": checks, "failures": failures, "scenes": results,
+		"graphical_qualification": graphics and DisplayServer.get_name() != "headless"}))
+	quit(0 if failures.is_empty() else 1)
+
+func _reference_shader(path: String, common: String) -> Shader:
+	var shader := Shader.new()
+	shader.code = FileAccess.get_file_as_string(path).replace('#include "res://phenomena/field_common.gdshaderinc"', common)
+	return shader
+
+func _graphics(candidate) -> Array:
+	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(output_directory))
+	root.size = Vector2i(1000, 650)
+	root.content_scale_size = Vector2i(1000, 650)
+	var environment := WorldEnvironment.new()
+	environment.environment = Environment.new()
+	environment.environment.background_mode = Environment.BG_COLOR
+	environment.environment.background_color = Color(0.003, 0.007, 0.014)
+	root.add_child(environment)
+	var camera := Camera3D.new()
+	root.add_child(camera)
+	camera.position = Vector3(1.2, 1.4, 12.5)
+	camera.fov = 48.0
+	camera.look_at(Vector3.ZERO)
+	var common := FileAccess.get_file_as_string("res://phenomena/field_common.gdshaderinc")
+	check(common.contains("return vortex_centers[i];") and common.contains("vec2 center = pressure_centers[i];"),
+		"Native reference substitutes exactly the two shared-center lookups")
+	common = common.replace("return vortex_centers[i];", """float angle = float(i) * PI * 0.5 + field_time * 0.13 + seed_phase * 0.12;
+	float separation = 2.15 + 1.05 * sin(field_time * 0.19 + seed_phase);
+	return vec3(cos(angle) * separation, sin(angle) * separation * 0.69,
+		0.65 * sin(angle * 2.0 + field_time * 0.11));""")
+	common = common.replace("vec2 center = pressure_centers[i];", """float a = float(i) * TAU / 3.0 + field_time * (0.13 + float(i) * 0.025) + seed_phase;
+		vec2 center = vec2(cos(a) * 3.3, sin(a) * 2.1);""")
+	var reference := Fields.new()
+	root.add_child(reference)
+	reference._ensure_resources()
+	reference.line_material.shader = _reference_shader("res://phenomena/field_filaments.gdshader", common)
+	reference.membrane_material.shader = _reference_shader("res://phenomena/field_membrane.gdshader", common)
+	var results: Array = []
+	for kind in range(4):
+		var config := {"kind": kind, "seed": 1729, "line_count": 144, "tier": 1}
+		candidate.configure(config)
+		reference.configure(config)
+		for tick in range(150):
+			var parameters := {"storm": 0.65, "tension": 0.72, "flow": 0.85, "chaos": 0.73}
+			candidate.advance(1.0 / 30.0, parameters)
+			reference.advance(1.0 / 30.0, parameters)
+			if tick == 30:
+				candidate.disturb(Vector3(1.0, 0.4, 0.0), 1.75)
+				reference.disturb(Vector3(1.0, 0.4, 0.0), 1.75)
+		reference.hide()
+		candidate.show()
+		var actual := await _capture("field-%d-shared.png" % kind)
+		candidate.hide()
+		reference.show()
+		var baseline := await _capture("field-%d-reference.png" % kind)
+		var image_error := _difference(actual, baseline)
+		check(image_error.mean_channel_error < 0.0001 and image_error.changed < image_error.pixels * 0.01,
+			"Shared centers preserve the rendered field within float projection precision, family %d" % kind)
+		check(candidate.state_digest() == reference.state_digest() and candidate.lines.mesh.get_surface_count() == reference.lines.mesh.get_surface_count(),
+			"Reference and shared-center views retain identical authored numerical state and topology, family %d" % kind)
+		var timings: Dictionary = {}
+		if OS.get_cmdline_user_args().has("--benchmark"):
+			timings = await _benchmark(candidate, reference)
+		results.append({"kind": kind, "image_error": image_error, "timings": timings})
+	var receipt := {"renderer": RenderingServer.get_current_rendering_method(), "device": RenderingServer.get_video_adapter_name(),
+		"scenes": results, "resolution": [1000, 650], "scope": "Matched analytical field geometry; software-device timings are not owner-GPU performance"}
+	var file := FileAccess.open(output_directory.path_join("shared-geometry.json"), FileAccess.WRITE)
+	file.store_string(JSON.stringify(receipt, "\t"))
+	reference.free()
+	environment.free()
+	camera.free()
+	return results
+
+func _capture(name: String) -> Image:
+	for i in range(5):
+		await process_frame
+		await RenderingServer.frame_post_draw
+	var image := root.get_texture().get_image()
+	check(image.save_png(output_directory.path_join(name)) == OK, "Retained field comparison capture: " + name)
+	return image
+
+func _difference(a: Image, b: Image) -> Dictionary:
+	var total := 0.0
+	var maximum := 0.0
+	var changed := 0
+	for y in range(a.get_height()):
+		for x in range(a.get_width()):
+			var left := a.get_pixel(x, y)
+			var right := b.get_pixel(x, y)
+			var error := absf(left.r - right.r) + absf(left.g - right.g) + absf(left.b - right.b)
+			total += error
+			maximum = maxf(maximum, error)
+			if error > 0.01: changed += 1
+	return {"mean_channel_error": total / float(a.get_width() * a.get_height() * 3), "maximum": maximum,
+		"changed": changed, "pixels": a.get_width() * a.get_height()}
+
+func _benchmark(candidate, reference) -> Dictionary:
+	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
+	RenderingServer.viewport_set_measure_render_time(root.get_viewport_rid(), true)
+	var records: Array = [[], []]
+	for trial in range(5):
+		for order in range(2):
+			var version := (order + trial) % 2
+			candidate.visible = version == 1
+			reference.visible = version == 0
+			for i in range(10):
+				await process_frame
+				await RenderingServer.frame_post_draw
+			var wall := PackedFloat64Array()
+			var render := PackedFloat64Array()
+			for i in range(40):
+				var started := Time.get_ticks_usec()
+				await process_frame
+				await RenderingServer.frame_post_draw
+				wall.append(float(Time.get_ticks_usec() - started) / 1000.0)
+				render.append(RenderingServer.viewport_get_measured_render_time_gpu(root.get_viewport_rid()))
+			wall.sort()
+			render.sort()
+			records[version].append({"wall_p50_ms": wall[19], "wall_p95_ms": wall[37], "render_p50_ms": render[19], "render_p95_ms": render[37]})
+	return {"reference": records[0], "shared": records[1], "frames_per_trial": 40, "trial_order": "alternating", "vsync": DisplayServer.window_get_vsync_mode()}

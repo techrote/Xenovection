@@ -17,3 +17,13 @@ The screenshot was visually inspected: the ordinary Phenomena rail exposes recor
 The maximum-format witness contains 20,000 events and 2,048 authored samples in 11,851,902 bytes. Its recorded validation time is descriptive for that execution; its synthetic expected digest was deliberately not presented as an executed numerical result. The native and matrix contexts name the precise authoring/application revisions and distinguish them from later cumulative changes.
 
 Cross-platform file compatibility still requires explicit final-state verification. No Linux-versus-Windows arithmetic identity or physical audio playback claim is made by these local receipts.
+
+## Integrated qualification
+
+`integrated-context.json` binds the later receipts to the application tree shared with integration commit `15d94ea`. This includes numerical cache and recycling changes, incremental initial reconstruction, hidden living publication, the parent's shared-control replay guards and the renderer changes available at that checkpoint.
+
+The integrated native timeline probe again passed **30/30 checks**, with 64 dispatched input events and a 245-tick take. Actual viewport authoring, both file dialogs, cancellation, cross-scene import and all three final signatures succeeded. `native-timeline-integrated.png` was visually inspected; it shows the ordinary panel's verified result and the living/field structure. The screenshot is hosted software Vulkan and carries no physical-device performance conclusion.
+
+`binary64-integrated.json` contains the expanded **167/167** suite, including terminal control changes with no subsequent tick and zero-tick recordings. Its all-twenty-scene matrix again found 559 decimal-only discrepancies among 4,000 scalars, zero exact-sidecar discrepancies, and matching reconstruction plus equal future evolution for every scene.
+
+`portable-reference-linux.json` is the origin-platform control for the committed fixed reference in `tests/fixtures/`: **10/10** compatibility/lifecycle checks and numerical comparison **MATCH** in all three domains. It does not stand in for the Windows execution. The Windows witness must replay these unchanged bytes and report its own comparison, while the mandatory same-platform suite continues to require exact results.

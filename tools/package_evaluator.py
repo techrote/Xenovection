@@ -16,6 +16,10 @@ import tempfile
 import zipfile
 
 GODOT_VERSION = "4.7.2.stable"
+QUALIFICATION_FIXTURES = (
+    "living-worlds-004-linux.json",
+    "living-worlds-004-linux.origin.json",
+)
 
 
 def run(command: list[str], *, cwd: Path) -> None:
@@ -56,7 +60,7 @@ def main() -> int:
     package.mkdir(parents=True, exist_ok=True)
     build = {"schema": "xenovection.build.v1", "source_sha": sha, "tree_sha": tree,
              "repository": "https://github.com/techrote/Xenovection", "godot": actual_engine,
-             "status": "Draft/HOLD", "mission": "LIVING-WORLDS-RENAISSANCE-003", "primary_renderer": "Vulkan Forward+",
+             "status": "Draft/HOLD", "mission": "LIVING-WORLDS-RENAISSANCE-004", "primary_renderer": "Vulkan Forward+",
              "specimen_sha256": "745d47fa3ebd6a91ce1c9bd11181688ce4237199bbbce11e2e330dc76d78947c"}
     (app / "build_info.json").write_text(json.dumps(build, indent=2) + "\n", encoding="utf-8", newline="\n")
     # These are exact copies of committed tests, included as runtime resources
@@ -76,6 +80,7 @@ def main() -> int:
         configuration = configuration.replace(f'custom_template/{kind}=""', f'custom_template/{kind}="{template.as_posix()}"')
     qualification.mkdir()
     script_hashes = {}
+    fixture_hashes = {}
     try:
         scripts = sorted((root / "tests").glob("*.gd")) + [
             app / "rendering/filaments/verify_filaments.gd",
@@ -88,10 +93,52 @@ def main() -> int:
                 "sha256": hashlib.file_digest(script.open("rb"), "sha256").hexdigest(),
             }
         (qualification / "SOURCE.json").write_text(json.dumps(script_hashes, indent=2) + "\n", encoding="utf-8", newline="\n")
+        (qualification / "fixtures").mkdir()
+        for name in QUALIFICATION_FIXTURES:
+            fixture = root / "tests" / "fixtures" / name
+            shutil.copy2(fixture, qualification / "fixtures" / name)
+            fixture_hashes[name] = {
+                "source_path": fixture.relative_to(root).as_posix(),
+                "sha256": hashlib.sha256(fixture.read_bytes()).hexdigest(),
+                "bytes": fixture.stat().st_size,
+            }
+        (qualification / "FIXTURES.json").write_text(json.dumps(fixture_hashes, indent=2) + "\n", encoding="utf-8", newline="\n")
         export_file.write_text(configuration, encoding="utf-8", newline="\n")
         run([options.godot, "--headless", "--path", str(app), "--editor", "--import"], cwd=root)
         if not options.skip_tests:
-            for test in ("../tests/test_core.gd", "../tests/test_integration.gd", "../tests/test_matter.gd", "../tests/test_synth.gd", "../tests/test_ecology.gd", "../tests/test_compositions.gd", "../tests/test_matter_optics.gd", "../tests/test_convergence_ecology.gd", "../tests/test_convergence.gd", "../tests/test_phenomena_fields.gd", "../tests/test_phenomena_life.gd", "../tests/test_phenomena_optics.gd", "../tests/test_phenomena.gd", "../tests/test_phenomena_strokes.gd", "res://rendering/filaments/verify_filaments.gd", "res://rendering/optical/verify_optical.gd"):
+            for test in (
+                '../tests/test_core.gd',
+                '../tests/test_integration.gd',
+                '../tests/test_matter.gd',
+                '../tests/test_synth.gd',
+                '../tests/test_ecology.gd',
+                '../tests/test_compositions.gd',
+                '../tests/test_matter_optics.gd',
+                '../tests/test_convergence_ecology.gd',
+                '../tests/test_convergence.gd',
+                '../tests/test_phenomena_fields.gd',
+                '../tests/test_phenomena_life.gd',
+                '../tests/test_phenomena_optics.gd',
+                '../tests/test_phenomena.gd',
+                '../tests/test_phenomena_strokes.gd',
+                '../tests/test_field_sampling.gd',
+                '../tests/test_conservative_flux.gd',
+                '../tests/test_cached_world.gd',
+                '../tests/test_living_recycling.gd',
+                '../tests/test_living_publication.gd',
+                '../tests/test_field_compositing.gd',
+                '../tests/test_replay_controls.gd',
+                '../tests/test_phenomena_timeline_setup.gd',
+                '../tests/test_phenomena_visibility.gd',
+                '../tests/test_phenomena_timeline.gd',
+                '../tests/test_timeline_cross_platform.gd',
+                '../tests/test_scene_clock_bounds.gd',
+                '../tests/test_phenomena_compositing.gd',
+                '../tests/test_living_habitat.gd',
+                '../tests/test_scene_library.gd',
+                'res://rendering/filaments/verify_filaments.gd',
+                'res://rendering/optical/verify_optical.gd',
+            ):
                 run([options.godot, "--headless", "--path", str(app), "--script", test], cwd=root)
             import sys
             run([sys.executable, str(root / "tests" / "verify_source_exact.py"), "--godot", options.godot], cwd=root)
@@ -110,6 +157,10 @@ def main() -> int:
     shutil.copy2(app / "data/synthetic_foundry.json", package / "data/synthetic_foundry.json")
     (package / "qualification").mkdir()
     (package / "qualification/SOURCE.json").write_text(json.dumps(script_hashes, indent=2) + "\n", encoding="utf-8", newline="\n")
+    (package / "qualification/FIXTURES.json").write_text(json.dumps(fixture_hashes, indent=2) + "\n", encoding="utf-8", newline="\n")
+    (package / "qualification/fixtures").mkdir()
+    for name in QUALIFICATION_FIXTURES:
+        shutil.copy2(root / "tests" / "fixtures" / name, package / "qualification/fixtures" / name)
     shutil.copytree(root / "docs", package / "documentation", dirs_exist_ok=True)
     launchers = {
         "Launch-Xenovection.cmd": '@echo off\r\ncd /d "%~dp0"\r\nstart "" "Xenovection.exe" --rendering-method forward_plus --rendering-driver vulkan %*\r\n',
@@ -122,6 +173,7 @@ def main() -> int:
     launchers["Profile-Integrated.cmd"] = '@echo off\r\ncd /d "%~dp0"\r\n"Xenovection.console.exe" --rendering-method forward_plus --rendering-driver vulkan --disable-vsync -- --preset=composition.matter_orchestra --warmup=120 --profile-frames=600 --profile="%~dp0owner-integrated-performance.json"\r\necho Performance receipt: owner-integrated-performance.json\r\npause\r\n'
     launchers["Launch-Original-Instrument.cmd"] = launchers["Launch-Xenovection.cmd"]
     launchers["Launch-Phenomena.cmd"] = '@echo off\r\ncd /d "%~dp0"\r\nstart "" "Xenovection.exe" --rendering-method forward_plus --rendering-driver vulkan -- --preset=phenomena.vortex_lattice\r\n'
+    launchers["Launch-Living-Worlds.cmd"] = '@echo off\r\ncd /d "%~dp0"\r\nstart "" "Xenovection.exe" --rendering-method forward_plus --rendering-driver vulkan -- --preset=phenomena.estuary_succession\r\n'
     launchers["Launch-Xenovection.cmd"] = launchers["Launch-Phenomena.cmd"]
     profile_lines = ['@echo off', 'cd /d "%~dp0"', 'if not exist owner-phenomena mkdir owner-phenomena']
     for scene, tier in (("luminous_estuary", 1), ("fog_skeleton", 0), ("fog_skeleton", 1), ("fog_skeleton", 2)):
@@ -159,7 +211,7 @@ def main() -> int:
         if path.is_file() and path.name != "SHA256SUMS.json":
             hashes[path.relative_to(package).as_posix()] = hashlib.file_digest(path.open("rb"), "sha256").hexdigest()
     (package / "SHA256SUMS.json").write_text(json.dumps(hashes, indent=2) + "\n", encoding="utf-8", newline="\n")
-    archive = output / f"Xenovection-LIVING-WORLDS-RENAISSANCE-003-Windows-{sha[:12]}.zip"
+    archive = output / f"Xenovection-LIVING-WORLDS-RENAISSANCE-004-Windows-{sha[:12]}.zip"
     with zipfile.ZipFile(archive, "w", zipfile.ZIP_DEFLATED, compresslevel=6) as target:
         for path in sorted(package.rglob("*")):
             if path.is_file():

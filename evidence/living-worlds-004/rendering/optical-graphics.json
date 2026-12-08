@@ -1,0 +1,30 @@
+{
+	"adaptive_foreground_difference": 0.0,
+	"adaptive_mean_channel_difference": 0.00000629449247000957,
+	"adaptive_return_mean_channel_difference": 0.0,
+	"captures": 12,
+	"changed_pixels": [
+		201995,
+		0
+	],
+	"device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+	"driver": "vulkan",
+	"field_difference": [
+		75865.8761450886,
+		0.0
+	],
+	"grid_sampling": {
+		"domain_range": [
+			-0.15,
+			1.15
+		],
+		"history_max_error": 0.00048668794518103,
+		"legacy_history_max_error": 0.0818610469318628,
+		"model": "24 by 24 endpoint nodes, not cell centers",
+		"readback_format": "RGBH",
+		"samples": 3233,
+		"signed_pressure_max_error": 0.00097592955079151
+	},
+	"opaque_foreground_difference": 0.0,
+	"scope": "Native renderer and software-device comparison; not owner GPU performance or aesthetic acceptance"
+}

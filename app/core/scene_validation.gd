@@ -1,5 +1,6 @@
 extends RefCounted
 ## Validate a complete saved scene before the application mutates any live state.
+const Bus = preload("res://core/modulation_bus.gd")
 
 const SCHEMA := "xenovection.scene.v1"
 const COMPOSITION_SCHEMA := "xenovection.scene.v2"
@@ -101,7 +102,7 @@ static func validate(input, dataset: Dictionary, targets: Dictionary, filament_d
 		var clock: Dictionary = input.clocks[name]
 		if not clock.get("paused", null) is bool or not _number(clock.get("rate", null)) or not _number(clock.get("time", null)):
 			return _fail("Visual clock settings have invalid types")
-		if absf(float(clock.rate)) > 8.0 or absf(float(clock.time)) > 86400.0:
+		if absf(float(clock.rate)) > 8.0 or absf(float(clock.time)) > Bus.MAX_CLOCK_TIME:
 			return _fail("Visual clock settings exceed supported ranges")
 	for name in ["scientific", "paused", "modulation_enabled"]:
 		if not input.get(name, null) is bool:

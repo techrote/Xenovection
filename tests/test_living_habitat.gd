@@ -21,6 +21,14 @@ func _run() -> void:
 	var config := {"mode": "glass_mycelium", "seed": 19473, "warmup_ticks": 0, "film": 0.4}
 	check(living.configure(config), "Living habitat fixture configures through the public domain API")
 	check(living.habitat_view == 0, "Authored material remains the default habitat view")
+	check(float(living._film_material.get_shader_parameter("terrain_edge_feather")) == 0.0,
+		"Inherited living recipes retain their original unfeathered material boundary")
+	living.configure({"mode": "colony_front", "world_profile": "reef", "seed": 19473, "warmup_ticks": 0})
+	var canopy_feather: Variant = living._canopy_material.get_shader_parameter("terrain_edge_feather")
+	check(is_equal_approx(float(living._film_material.get_shader_parameter("terrain_edge_feather")), 0.035)
+		and (canopy_feather == null or float(canopy_feather) == 0.0),
+		"New profiles feather only the persistent terrain, leaving organism canopies unchanged")
+	living.configure(config)
 	var digest: String = living.state_digest()
 	var authored: Dictionary = living.authored_snapshot()
 	var material: ShaderMaterial = living._film_material
@@ -90,10 +98,32 @@ func _run_graphics(living) -> Dictionary:
 	living._upload_state()
 	var original := await _capture("material-before.png")
 	var numerical: String = living.state_digest()
+	living._film_material.set_shader_parameter("terrain_edge_feather", 0.035)
+	var feathered := await _capture("material-edge-feather.png")
+	var boundary_response := _difference(original, feathered)
+	var core_error := 0.0
+	var core_a: Vector2 = camera.unproject_position(living.domain_point(Vector2(0.12, 0.12)))
+	var core_b: Vector2 = camera.unproject_position(living.domain_point(Vector2(0.88, 0.88)))
+	for y in range(int(minf(core_a.y, core_b.y)), int(maxf(core_a.y, core_b.y))):
+		for x in range(int(minf(core_a.x, core_b.x)), int(maxf(core_a.x, core_b.x))):
+			var left := original.get_pixel(x, y)
+			var right := feathered.get_pixel(x, y)
+			core_error = maxf(core_error, absf(left.r - right.r) + absf(left.g - right.g) + absf(left.b - right.b))
+	check(boundary_response.changed > 1000 and core_error == 0.0,
+		"Terrain edge feather changes the visible boundary while retaining exact interior pixels")
+	living._film_material.set_shader_parameter("terrain_edge_feather", 0.0)
+	var no_feather := await _capture("material-edge-returned.png")
+	check(_difference(original, no_feather).maximum == 0.0,
+		"Disabling terrain feather recovers the exact inherited material image")
 	var baseline: Array[Image] = []
 	for mode in range(1, 5):
 		living.set_habitat_view(mode)
 		baseline.append(await _capture("habitat-%d-before.png" % mode))
+		living._film_material.set_shader_parameter("terrain_edge_feather", 0.035)
+		var diagnostic_feather := await _capture("habitat-%d-edge-feather.png" % mode)
+		check(_difference(baseline[mode - 1], diagnostic_feather).maximum == 0.0,
+			"Artistic boundary feather cannot hide any literal diagnostic cell, channel %d" % mode)
+		living._film_material.set_shader_parameter("terrain_edge_feather", 0.0)
 	living.set_habitat_view(0)
 	var returned := await _capture("material-returned.png")
 	check(_difference(original, returned).maximum == 0.0,
@@ -150,6 +180,7 @@ func _run_graphics(living) -> Dictionary:
 		"A spatial cut appears locally in the real scar overlay without painting distant habitat")
 	var result := {"device": RenderingServer.get_video_adapter_name(), "driver": RenderingServer.get_current_rendering_driver_name(),
 		"resource_responses": resource_responses, "scar_response": scar_response, "scar_outside_mean_error": outside_error,
+		"terrain_edge_response": boundary_response, "terrain_core_max_error": core_error,
 		"resolution": [scars_after.get_width(), scars_after.get_height()], "scope": "Native scalar-channel causality and presentation isolation; synthetic artistic ecology"}
 	var file := FileAccess.open(capture_directory.path_join("habitat-graphics.json"), FileAccess.WRITE)
 	file.store_string(JSON.stringify(result, "\t"))

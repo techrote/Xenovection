@@ -1,0 +1,21 @@
+{
+  "schema": "xenovection.timeline-reference-origin.v1",
+  "fixture": "living-worlds-004-linux.json",
+  "fixture_sha256": "71e2f03fde847bf8fde75e47d4a590f536ae342a7f74169913b7f921b431d9c7",
+  "fixture_bytes": 25633,
+  "platform": "Linux",
+  "architecture": "x86_64",
+  "engine": "4.7.2+ed1daf0bf001b61586d9930840f2f1394092c079",
+  "model": "living-worlds-004-v1",
+  "numerical_source_commit": "58254b95f50ec6dd676ca0c6a9385a8da4a5c1eb",
+  "app_tree_sha1": "13008cc11bea70b3487dbc4f18ed7d1c9fc38880",
+  "parent_app_equivalent_commit": "15d94ea27c327e487cf3dcfe54d95c41d790e25a",
+  "generator": "tools/generate_timeline_reference.gd",
+  "generator_sha256": "9ca18120b8b1689a01bf34645931ce8d2f6862353d100938f59840e5e236f03c",
+  "command": "godot --headless --path app --script ../tools/generate_timeline_reference.gd -- --output=<new-path>",
+  "case": "Estuary Succession; two initial carve samples, thirty ticks with seeded full-mantissa macro and clock inputs, two live interventions, optical freeze, and terminal tier/freeze/tool changes.",
+  "events": 32,
+  "ticks": 30,
+  "exact_scalars": 456,
+  "scope": "A fixed Linux-origin numerical tape. Other operating systems must report the actual end-state comparison; matching engine source does not guarantee cross-platform transcendental arithmetic identity."
+}

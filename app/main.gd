@@ -1221,7 +1221,7 @@ func load_scene(path: String) -> bool:
 		var settings: Dictionary = data.clocks[clock]
 		bus.set_clock(clock, settings)
 		if bus.clocks.has(clock) and is_finite(float(settings.get("time", 0.0))):
-			bus.clocks[clock].time = clampf(float(settings.get("time", 0.0)), -86400.0, 86400.0)
+			bus.clocks[clock].time = clampf(float(settings.get("time", 0.0)), -ModulationBus.MAX_CLOCK_TIME, ModulationBus.MAX_CLOCK_TIME)
 	scientific = bool(data.get("scientific", false))
 	bus.paused = bool(data.get("paused", false))
 	bus.enabled = bool(data.get("modulation_enabled", true))

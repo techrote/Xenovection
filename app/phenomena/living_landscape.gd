@@ -8,6 +8,7 @@ const CachedWorld = preload("res://phenomena/cached_world.gd")
 const FiberShader = preload("res://phenomena/living_fiber.gdshader")
 const FilmShader = preload("res://phenomena/living_membrane.gdshader")
 const Bridge = preload("res://rendering/optical/material_bridge.gd")
+const RenderOrder = preload("res://phenomena/render_order.gd")
 const MODES := ["dendritic_tide", "glass_mycelium", "signal_prairie", "colony_front"]
 const N := 32
 const DT := 1.0 / 30.0
@@ -727,14 +728,18 @@ func _ensure_resources() -> void:
 		return
 	_fiber_material = ShaderMaterial.new()
 	_fiber_material.shader = FiberShader
+	_fiber_material.render_priority = RenderOrder.LIVING_FILAMENT
 	_film_material = ShaderMaterial.new()
 	_film_material.shader = FilmShader
+	_film_material.render_priority = RenderOrder.TERRAIN
 	_canopy_material = ShaderMaterial.new()
 	_canopy_material.shader = FilmShader
+	_canopy_material.render_priority = RenderOrder.CANOPY
 	_canopy_material.set_shader_parameter("canopy", true)
 	var ribbon := _ribbon_mesh()
 	_strands = _buffer("PersistentLivingFilaments", MAX_SEGMENTS, ribbon, _fiber_material)
 	_stems = _buffer("ExcitableStems", World.MAX_POP, ribbon, _fiber_material)
+	_stems.sorting_offset = RenderOrder.INSTANCE_TIE_OFFSET
 	_canopies = _buffer("GrowthDepositedOpticalCanopies", World.MAX_POP, _grid_mesh(16, 16), _canopy_material)
 	for pool in range(3):
 		_instance_transforms[pool].resize(MAX_SEGMENTS if pool == 0 else World.MAX_POP)
@@ -943,4 +948,5 @@ func _apply_materials() -> void:
 		Bridge.set_uniform(material, "temperature", float(parameters.temperature), cache)
 		Bridge.set_uniform(material, "tension", float(parameters.tension), cache)
 	Bridge.set_uniform(_film_material, "habitat_view", habitat_view, _film_cache)
+	Bridge.set_uniform(_film_material, "terrain_edge_feather", 0.035 if not _profile.is_empty() else 0.0, _film_cache)
 	_canopies.visible = mode_index != 0 and (_tier > 0 or mode_index == 2)

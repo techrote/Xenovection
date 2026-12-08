@@ -11,6 +11,12 @@ const ALLOWED_SCRIPTS := [
 	"gui_synth_probe.gd", "gui_input_probe.gd", "gui_ecology_probe.gd", "verify_captures.gd",
 	"test_phenomena_fields.gd", "test_phenomena_life.gd", "test_phenomena_optics.gd",
 	"test_phenomena.gd", "test_phenomena_strokes.gd", "gui_phenomena_probe.gd", "soak_phenomena.gd",
+	"test_field_sampling.gd", "test_conservative_flux.gd", "test_cached_world.gd",
+	"test_living_recycling.gd", "test_living_publication.gd", "test_field_compositing.gd",
+	"test_replay_controls.gd", "test_phenomena_timeline_setup.gd", "test_phenomena_visibility.gd",
+	"test_phenomena_timeline.gd", "test_living_habitat.gd", "test_scene_library.gd",
+	"gui_scene_browser_probe.gd", "gui_timeline_probe.gd",
+	"test_timeline_cross_platform.gd", "test_scene_clock_bounds.gd", "test_phenomena_compositing.gd",
 ]
 
 func _ready() -> void:
