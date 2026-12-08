@@ -1,0 +1,56 @@
+extends SceneTree
+const Main = preload("res://main.gd")
+var out := "/tmp/xeno-allocator-diagnostic"
+var stream: FileAccess
+var records: Array = []
+func _initialize() -> void:
+	_run.call_deferred()
+func _record(app, cycle: int, scene: String) -> void:
+	var row := {"unix_time":Time.get_unix_time_from_system(),"cycle":cycle,"scene":scene,"nodes":int(Performance.get_monitor(Performance.OBJECT_NODE_COUNT)),"objects":int(Performance.get_monitor(Performance.OBJECT_COUNT)),"orphans":int(Performance.get_monitor(Performance.OBJECT_ORPHAN_NODE_COUNT)),"static_bytes":int(Performance.get_monitor(Performance.MEMORY_STATIC)),"source_edges":app.dataset.edges.size() if is_instance_valid(app) else 0}
+	records.append(row)
+	stream.store_line(JSON.stringify(row))
+	stream.flush()
+	print("STRESS_CONTROL ",JSON.stringify(row))
+func _run() -> void:
+	stream = FileAccess.open(out.path_join("transitions.jsonl"),FileAccess.WRITE)
+	root.size = Vector2i(800,600)
+	root.content_scale_size = Vector2i(800,600)
+	var app := Main.new()
+	root.add_child(app)
+	app.set_process(false)
+	app.ecology.set_process(false)
+	var source_hash := FileAccess.get_sha256("res://data/synthetic_foundry.json")
+	for cycle in range(4):
+		for index in [4,5]:
+			app.apply_preset(index)
+			app.bus.paused = false
+			app._process(1.0/30.0)
+			app.bus.paused = true
+			app.ui.clean_view = true
+			app.ui.root.hide()
+			app._frame_canvas()
+			app._process(0.0)
+			for frame in range(4):
+				await process_frame
+				await RenderingServer.frame_post_draw
+			await create_timer(0.3).timeout
+			_record(app,cycle,str(app.presets[index].id))
+	var unchanged := source_hash == FileAccess.get_sha256("res://data/synthetic_foundry.json")
+	app.free()
+	await create_timer(10.0).timeout
+	_record(null,4,"after_free")
+	var request := FileAccess.open(out.path_join("allocator-trim.request"),FileAccess.WRITE)
+	request.store_string("Explicit diagnostic after Main has been freed and ten seconds quiescent\n")
+	request.close()
+	var acknowledged := false
+	for attempt in range(100):
+		if FileAccess.file_exists(out.path_join("allocator-result.json")):
+			acknowledged = true
+			break
+		await create_timer(0.1).timeout
+	await create_timer(2.0).timeout
+	_record(null,4,"after_allocator_trim")
+	var receipt := {"allocator_acknowledged":acknowledged,"records":records,"specimen_unchanged":unchanged,"headless":DisplayServer.get_name()=="headless","scope":"Four native Scientific/Stress cycles, Main release and ten seconds quiescent, then an explicitly injected process-only malloc_trim(0) diagnostic. No production cache/allocator policy change or throughput comparison."}
+	var f := FileAccess.open(out.path_join("control.json"),FileAccess.WRITE)
+	f.store_string(JSON.stringify(receipt,"\t"));f.close();stream.close()
+	quit(0 if unchanged and acknowledged else 1)

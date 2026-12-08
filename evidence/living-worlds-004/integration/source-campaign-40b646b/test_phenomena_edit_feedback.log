@@ -1,0 +1,23 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+XENOVECTION_ECOLOGY_READY Mycelial Atlas
+XENOVECTION_READY {"build":{"source_sha":"working-tree","status":"Draft/HOLD"},"edges":11520,"nodes":288,"preset":"hybrid","source":"found-001-synthetic-foundry","source_revision":"sha256:745d47fa3ebd6a91ce1c9bd11181688ce4237199bbbce11e2e330dc76d78947c"}
+PASS A full recalled authored history is valid without a serialized undo stack
+PASS Main reports a no-op without claiming an authored change: undo
+PASS Main reports a no-op without claiming an authored change: redo
+PASS A full recalled history refuses viewport painting without losing any stroke
+PASS Full recalled-history feedback identifies fresh scene selection and explains that Restart keeps the strokes
+PASS Ordinary Restart actually retains the full authored history
+PASS The scene browser identifies the current catalogue scene for explicit fresh selection
+PASS Explicitly choosing the current catalogue scene starts a fresh authored history
+PASS A full live history retains its real bounded undo stack
+PASS Live-capacity feedback recommends an available undo operation
+PASS A real Main Undo frees a stroke slot and reports the actual change
+PASS A real Main Redo restores the authored stroke and reports the actual change
+PASS The suggested Undo route makes room for an actual new viewport stroke
+PASS Cancellation-feedback fixture installs a genuine locally recorded take
+PASS Cancel check replaces stale progress text and retains the complete current world
+PASS An actual numerical reconstruction starts for cancellation feedback
+PASS Cancel replay immediately describes the retained partial state instead of obsolete progress
+PASS All authoring feedback paths preserve the immutable scientific source
+PHENOMENA_EDIT_FEEDBACK_RESULT {"checks":18,"failures":[],"passed":18,"scope":"Actual Main undo/redo, viewport authoring, production scene-browser selection and panel cancellation callbacks; preserved recalled history and usable live-history capacity recovery."}

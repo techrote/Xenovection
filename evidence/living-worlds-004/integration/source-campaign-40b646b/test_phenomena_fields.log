@@ -1,0 +1,34 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS Presentation tiers preserve identical initial field state
+PASS Quality tiers have bounded distinct geometry budgets
+PASS Equal numerical ticks stay deterministic across GPU presentation tiers
+PASS Modulation and weather advance retain persistent meshes without geometry uploads
+PASS Coupling samples ignore presentation detail
+PASS Finite bounded flow and pressure over complete interaction domain: Vortex Lattice
+PASS Surface cost enabled only by pressure recipe: Vortex Lattice
+PASS Finite bounded flow and pressure over complete interaction domain: Atmospheric River
+PASS Surface cost enabled only by pressure recipe: Atmospheric River
+PASS Finite bounded flow and pressure over complete interaction domain: Pressure Membrane
+PASS Surface cost enabled only by pressure recipe: Pressure Membrane
+PASS Finite bounded flow and pressure over complete interaction domain: Defect Loom
+PASS Surface cost enabled only by pressure recipe: Defect Loom
+PASS The four recipes supply distinct transport fields
+PASS CHAOS changes the paired-defect geometry driver and transported field together
+PASS Pointer disturbance injects pressure at its spatial position
+PASS The same disturbance changes transported coupling flow
+PASS Disturbance is simultaneously represented in CPU coupling and GPU surface
+PASS Disturbance propagates and retains decaying temporal memory
+PASS Pause, reverse and invalid time cannot mutate irreversible memory
+PASS Non-finite spatial input rejected before mutation
+PASS Thirty interventions retain exactly eight bounded disturbance sources
+PASS Out-of-domain spatial input clamps to documented interaction extent
+PASS Reset restores initial authored field and clears memory
+PASS MEMORY and DECAY change actual recovery lifetime
+PASS Seed selects distinct coherent pressure initialization
+PASS Continuous controls clamp and non-finite values recover to explicit defaults
+PASS Vortex constellation has its own slow evolution rather than static loops
+PASS Recipe changes and sixty-second weather soak retain matching topology
+PASS Filament recipe declares one draw with no screen or depth texture copies
+PASS Live quality change increases bounded GPU detail without changing numerical history
+PHENOMENA_FIELDS_RESULT {"checks":31,"failures":[],"metrics":{"advance_cpu_usec":6,"depth_copy":false,"disturbances":0,"disturbances_total":0,"draw_calls_estimate":1,"elapsed":59.9999999999992,"geometry_builds":1,"geometry_upload_bytes_estimate":435988,"kind":0,"line_count":88,"materials":2,"model":"bounded artistic analytic weather; not numerical fluid transport","name":"Vortex Lattice","persistent_meshes":2,"sample_cache_builds":5,"sample_cache_centers":7,"screen_copy":false,"segments":64,"state_digest":"37702660cc54e46c125eeb56d3024017c51d9528b35ecb024b0b0bc66778bf9b","tier":0,"transport_time":84.0000000000003,"triangles":14464,"uniform_writes":12878,"vertices":13121,"visible":true}}

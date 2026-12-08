@@ -106,3 +106,11 @@ godot --headless --path app --script ../tests/verify_captures.gd -- \
 The executing build must have its package-generated `res://build_info.json`;
 a working-tree label cannot authorize this exception. The 11-check headless
 compositing test remains available and explicitly has no graphical status.
+
+## Receipt persistence
+
+A separate [real file-size fault](write-failure/README.md) exposed false audit
+success after an output short write. The wrapper now uses the existing verified
+file boundary, reports a nonzero failed result and preserves the complete prior
+receipt. The production CLI regression passes21 checks on POSIX, or15 portable
+checks on Windows with the unavailable POSIX fault explicitly skipped.

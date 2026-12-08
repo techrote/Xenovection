@@ -2,6 +2,7 @@ extends SceneTree
 ## The default audit rejects every uniform frame. An explicit option enables
 ## four fully validated opaque-depth negative controls from the hosted witness.
 const Audit = preload("capture_audit.gd")
+const VerifiedFile = preload("res://core/verified_file.gd")
 var directory := ""
 var output := ""
 var opaque_controls := false
@@ -27,13 +28,10 @@ func _run() -> void:
 		failures.append("Output receipt path is required")
 	else:
 		DirAccess.make_dir_recursive_absolute(output.get_base_dir())
-		var file := FileAccess.open(output, FileAccess.WRITE)
-		if file == null:
-			failures.append("Cannot write image-audit receipt: " + output)
-		else:
-			receipt.status = "PASS" if failures.is_empty() else "FAIL"
-			file.store_string(JSON.stringify(receipt, "\t"))
-			file.close()
+		receipt.status = "PASS" if failures.is_empty() else "FAIL"
+		var error := VerifiedFile.write(output, JSON.stringify(receipt, "\t").to_utf8_buffer())
+		if error != OK:
+			failures.append("Cannot write image-audit receipt: " + output + " (" + error_string(error) + ")")
 	receipt.status = "PASS" if failures.is_empty() else "FAIL"
 	print("XENOVECTION_CAPTURE_AUDIT ", JSON.stringify({"status":receipt.status,
 		"captures_checked":receipt.captures_checked, "failures":failures, "receipt":output,

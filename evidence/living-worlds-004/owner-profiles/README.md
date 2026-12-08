@@ -88,6 +88,75 @@ The focused controls therefore reconstruct Scientific and Stress eight times eac
 
 The [plot generator](lifecycle-controls/plot_memory.py) reads only the retained observations. Native runs request an 800×600 window and use llvmpipe Forward+; the headless comparison has no graphical-device qualification. Different process runs and workloads are shown explicitly, with no throughput or hardware-performance comparison.
 
+## Completed three-cycle counterexample and pipeline counters
+
+The next independent native process **completed all 135 transitions across three
+45-scene cycles**, then freed Main and remained quiescent for ten seconds. It
+exited normally with no lifecycle or engine errors. This is an important
+[counterexample](lifecycle-controls/native-pipeline-counterexample/summary.json)
+to interpreting the earlier budget stop at transition 95 as a deterministic
+application failure. These processes show substantial variation; neither the
+completed run nor the stopped run alone establishes a bounded long-session
+plateau. Runtime bytes at checkpoint `8c28033` remain identical to the earlier
+rendering-lane controls, as recorded by before/after manifests.
+
+This probe adds the engine's five pipeline-compilation counters and selected
+external process memory-map samples. The native window **and actual final image**
+are both 800×600, directly observed. It makes no allocator, shader, source or
+production cache change. The process monitor recorded 394 RSS samples across
+199.16 seconds, with a sampled peak of 1,852,592 kB.
+
+| Phase | Process RSS, kB | Engine static bytes | Surface / specialization pipeline compilations |
+| --- | ---: | ---: | ---: |
+| Before cycles | 829,924 | 154,670,977 | 11 / 6 |
+| After first cycle | 1,667,844 | 165,058,990 | 25 / 25 |
+| After second cycle | 1,704,320 | 165,063,142 | 25 / 25 |
+| After third cycle | 1,851,904 | 165,067,806 | 25 / 25 |
+| After Main release and ten seconds | 1,851,564 | 96,863,570 | 25 / 25 |
+
+The canvas counter stays 3 and mesh/draw counters stay 0. Later Stress entries do
+not compile additional pipelines, even when their process RSS increases. At the
+same final scene, node/object/resource/video proxy counts remain identical.
+After Main release, the node count is 1 with zero orphans, while most process RSS
+remains resident. Selected `/proc` maps place most residency in writable
+anonymous mappings and the process heap. Anonymous executable mappings account
+for approximately 4,492 kB after the first cycle and remain at that size in later
+selected snapshots. These are residency categories and compilation counts,
+**not allocation ownership**. They do not identify the retained pages as live
+application state, freed allocator space, driver resources or a leak.
+
+All flushed before/after transition records, full process samples, selected map
+summaries and the exact investigation scripts are retained. The
+[unmodified run log](lifecycle-controls/native-pipeline-counterexample/run.log)
+and [normal exit receipt](lifecycle-controls/native-pipeline-counterexample/process-exit.json)
+are separate from the subsequent interrupted experiment.
+
+## Allocator intervention was not reached
+
+A separate diagnostic process supplied a small C library through child-only
+`LD_PRELOAD`. The library creates one waiting observer thread. Its intended
+operation was to collect `malloc_info`/`mallinfo2` accounting and explicitly call
+`malloc_trim(0)` **only after** four Scientific/Stress pairs, Main release and ten
+seconds of quiescence. It is not an allocation interceptor, and no such library
+or allocator policy is part of the application or owner package. Its source,
+compiler arguments and built binary hash are retained; the binary is not added
+to the repository.
+
+The [attempt](lifecycle-controls/allocator-attempt-incomplete/summary.json)
+completed only the first pair. It then exited with signal 9 after 20.50 seconds,
+with the last sampled peak at 1,978,016 kB and no monitor termination request.
+There is **no trim request, no allocator result and no final control receipt**.
+The immediate external cause of signal 9 is unknown. Sampling could miss a
+shorter peak, and the extra library/thread can perturb allocation behavior; this
+is not an unmodified-baseline observation. No claim about allocator retention,
+trimming benefit, OOM, driver failure or a production remedy follows.
+
+The helper's small smoke check is retained under its explicitly named
+`helper-smoke` directory. It only shows that the helper can respond to a request
+in a separate non-Godot process; it must not be confused with the aborted native
+application experiment. Further native memory diagnosis was paused to resolve
+the first Windows campaign's concrete capture-audit failure.
+
 ## Independent checked-writer review
 
 Review of parent commit `1cb0113` reproduced a valid-path regression in the initial shared writer: the native file API accepted a **255-byte filename**, but appending the staging suffix made that component too long, so verified replacement returned `ERR_FILE_CANT_OPEN`. The previous bytes survived, but a valid destination could no longer be updated. The [adverse probe and log](verified-writer-review/before.log), exact reviewed writer, and review metadata are retained.

@@ -1,0 +1,32 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS Replay-check fixture is a real locally recorded take
+PASS Cross-operation fixture writes the genuine local take
+PASS Maximum retained tape passes the ordinary strict import boundary
+PASS Maximum retained-tape check starts without resetting the live world
+PASS Preparation owns the busy guard while retaining the current world and tape
+PASS Import and Replay cannot start a second validation worker
+PASS Conflicting numerical, restart and intervention calls cannot change a prepared world
+PASS The main loop advances while the retained maximum tape is checked
+PASS Cancel check releases preparation ownership immediately
+PASS Cancelling preparation keeps the complete prior world and recorded tape
+PASS Cancelled replay preparation is joined and cannot publish a stale result
+PASS The retained tape can be checked again after cancellation
+PASS A later retained-object edit cannot corrupt the private validation copy
+PASS Worker and caller retain distinct nested numerical values
+PASS Cancellation also discards a completed but unconsumed replay check
+PASS The public synchronous replay API still rejects malformed mutable tape atomically
+PASS Scene invalidation fixture starts another real retained-tape check
+PASS Reconfiguration invalidates a pending replay check without replacing the new world
+PASS Shutdown owns an actual outstanding retained-tape worker
+PASS Runtime destruction joins the outstanding retained-tape worker
+XENOVECTION_ECOLOGY_READY Mycelial Atlas
+XENOVECTION_READY {"build":{"source_sha":"working-tree","status":"Draft/HOLD"},"edges":11520,"nodes":288,"preset":"hybrid","source":"found-001-synthetic-foundry","source_revision":"sha256:745d47fa3ebd6a91ce1c9bd11181688ce4237199bbbce11e2e330dc76d78947c"}
+PASS Panel fixture loads its locally recorded take
+PASS Replay exposes cancellation before changing the running transport or current world
+PASS Actual Cancel check callback retains the world, tape and initially running transport
+PASS Panel cancellation reaps its retained-tape worker
+PASS Successful prepared replay reconstructs the original numerical result and holds it paused
+PASS Retained-tape Replay preserves the current camera, graph, controls and catalogue identity
+PASS Invalid retained input is refused before any live reset or tape replacement
+TIMELINE_REPLAY_CHECK_RESULT {"checks":27,"failures":[],"passed":27,"receipts":[{"cancel_usec":38,"case":"maximum-retained-tape","copy_usec":73820,"entry_usec":75632,"events":20000,"scope":"One synchronous bounded private copy, background full validation, immediate cancellation ownership; synthetic maximum trajectory not executed."},{"case":"production-replay-panel","frames":21,"recorded_ticks":30,"scope":"Genuine locally recorded take; prepared replay and cancellation preserve camera/graph/transport semantics."}],"scope":"Actual worker/copy ownership and production Replay/Cancel UI callbacks. Public synchronous validation remains strict; no format or numerical-policy changes."}

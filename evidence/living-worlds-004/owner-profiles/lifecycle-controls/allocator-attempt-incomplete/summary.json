@@ -1,0 +1,33 @@
+{
+  "schema": "xenovection.allocator-attempt.v1",
+  "status": "INCOMPLETE",
+  "requested_pairs": 4,
+  "completed_pairs": 1,
+  "completed_transition_records": 2,
+  "process_exit": {
+    "schema": "xenovection.native-process-exit.v1",
+    "exit_code": -9,
+    "termination_reason": null,
+    "elapsed_seconds": 20.498700033000205,
+    "samples": 80,
+    "peak_rss_kB": 1978016
+  },
+  "trim_request_written": false,
+  "allocator_result_present": false,
+  "final_control_receipt_present": false,
+  "library_binary_sha256": "ddf3a07176d5f100fdce694038dd2da47cf9007e1ed4b3b69ed72bdf82fa8e50",
+  "build_command": [
+    "gcc",
+    "-shared",
+    "-fPIC",
+    "-O2",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-pthread",
+    "allocator_probe.c",
+    "-o",
+    "allocator_probe.so"
+  ],
+  "scope": "An extra diagnostic thread/library was provided only to this process. Signal9 occurred before Main.free and before any requested trim; no arena/RSS before-after result exists. Immediate external termination cause is unknown. No allocator/library code is in the production application or package."
+}

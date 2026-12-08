@@ -1,0 +1,24 @@
+{
+	"build": {
+		"godot": "4.7.2.stable.official.ed1daf0bf",
+		"mission": "LIVING-WORLDS-RENAISSANCE-004",
+		"primary_renderer": "Vulkan Forward+",
+		"repository": "https://github.com/techrote/Xenovection",
+		"schema": "xenovection.build.v1",
+		"source_sha": "fffcda35b5495cba3eab0f45c1eca065a35fcce9",
+		"specimen_sha256": "745d47fa3ebd6a91ce1c9bd11181688ce4237199bbbce11e2e330dc76d78947c",
+		"status": "Draft/HOLD",
+		"tree_sha": "b360616b18d42dc01072fb43eaf68aa76ccae3d6"
+	},
+	"checks": 30,
+	"device": "llvmpipe (LLVM 23.1.6, 256 bits)",
+	"failures": [],
+	"input_events": 126,
+	"logical_viewport": [
+		1440.0,
+		900.0
+	],
+	"renderer": "forward_plus",
+	"status": "PASS",
+	"suite": "graphical-scene-browser"
+}

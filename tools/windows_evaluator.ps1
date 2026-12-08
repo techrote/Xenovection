@@ -247,6 +247,10 @@ try {
         (Join-Path $RepoRoot 'tests/test_authored_save_limits.py'), '--normal-only', '--engine', $Editor,
         '--output', (Join-Path $Evidence 'source-authored-save-contracts')
     ) -TimeoutSeconds 300
+    Invoke-Checked -Name 'capture-audit-write-contracts' -Executable 'python' -Arguments @(
+        (Join-Path $RepoRoot 'tests/test_capture_audit_write.py'), '--godot', $Editor,
+        '--receipt', (Join-Path $Evidence 'capture-audit-write-contracts.json')
+    )
     Write-TreeEvidence -Stage 'after-tests'
     Invoke-Checked -Name 'package' -Executable 'python' -Arguments @(
         (Join-Path $RepoRoot 'tools/package_evaluator.py'), '--godot', $Editor,

@@ -2,6 +2,15 @@ extends "gui_scene_browser_probe.gd"
 ## Keyboard catalogue traversal and actual popup layout at the minimum window.
 var observations: Dictionary = {}
 
+func capture(suffix: String) -> void:
+	await RenderingServer.frame_post_draw
+	var image: Image = root.get_texture().get_image()
+	if not observations.has("captured_viewports"):
+		observations.captured_viewports = {}
+	observations.captured_viewports[suffix] = [image.get_width(), image.get_height()]
+	check(not image.is_empty() and image.save_png(prefix + suffix + ".png") == OK, "Rendered capture saved: " + suffix)
+
+
 func _run() -> void:
 	if DisplayServer.get_name() == "headless":
 		quit(2)
@@ -21,7 +30,7 @@ func _run() -> void:
 	var original_pose: Dictionary = app.camera.get_pose()
 	await key(KEY_B)
 	check(root.size == Vector2i(1000, 650) and browser.visible and browser.search.has_focus(),
-		"At the minimum physical window size, B opens the catalogue with keyboard search focus")
+		"The root window reports its requested 1000×650 extent and B opens keyboard search")
 	var surface := Rect2(Vector2.ZERO, Vector2(browser.size))
 	var controls: Array = [browser.search, browser.category, browser.favourites_only, browser.results,
 		browser.favourite_button, browser.launch_button, browser.count_label, browser.status]
@@ -115,13 +124,15 @@ func _run() -> void:
 	await key(KEY_ESCAPE, help)
 	check(not help.visible and app.dataset.manifest.revision == original_source,
 		"Escape returns from help without changing the immutable scientific source")
-	observations.physical_window = [root.size.x, root.size.y]
+	observations.requested_window = [1000, 650]
+	observations.actual_window = [root.size.x, root.size.y]
+	observations.physical_window = observations.actual_window.duplicate()
 	observations.logical_viewport = [root.get_visible_rect().size.x, root.get_visible_rect().size.y]
 	observations.popup_size = [browser.size.x, browser.size.y]
 	var receipt := {"suite": "graphical-scene-browser-keyboard", "status": "PASS" if failures.is_empty() else "FAIL",
 		"checks": checks, "passed": checks - failures.size(), "failures": failures, "input_events": input_events,
 		"renderer": RenderingServer.get_current_rendering_method(), "device": RenderingServer.get_video_adapter_name(),
-		"observations": observations, "scope": "Actual keyboard search, category, favourites, result navigation and activation at 1000×650 physical window size, plus focused guide Page Up/Down, Home/End, arrows, Tab cycle and Escape."}
+		"observations": observations, "scope": "Actual keyboard search, category, favourites, result navigation and activation with a requested 1000×650 native window; reported window and captured viewport extents are separate. Includes focused guide Page Up/Down, Home/End, arrows, Tab cycle and Escape."}
 	var file := FileAccess.open(prefix + ".json", FileAccess.WRITE)
 	file.store_string(JSON.stringify(receipt, "\t", true, true))
 	file.close()

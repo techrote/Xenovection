@@ -191,6 +191,8 @@ def main() -> int:
             run([sys.executable, str(root / "tests" / "test_profile_cli.py"), "--engine", options.godot,
                  "--output", str(output / "profile-cli-contracts")], cwd=root)
             run([sys.executable, str(root / "tests" / "test_owner_profile_packaging.py")], cwd=root)
+            run([sys.executable, str(root / "tests" / "test_capture_audit_write.py"), "--godot", options.godot,
+                 "--receipt", str(output / "capture-audit-write-contracts.json")], cwd=root)
             run([sys.executable, str(root / "tests" / "test_authored_save_limits.py"), "--normal-only",
                  "--engine", options.godot, "--output", str(output / "authored-save-contracts")], cwd=root)
         run([options.godot, "--headless", "--path", str(app), "--script", str(root / "tools/export_examples.gd"), "--", "--output-directory=" + str(package / "samples")], cwd=root)

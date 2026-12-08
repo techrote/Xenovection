@@ -1,0 +1,20 @@
+{
+  "command": [
+    "/usr/local/bin/godot",
+    "--headless",
+    "--path",
+    "/workspace/scratch/2db1e5637e44/Xenovection/app",
+    "--script",
+    "/workspace/scratch/2db1e5637e44/Xenovection/tests/verify_captures.gd",
+    "--",
+    "--capture-directory=/tmp/xeno-capture-audit-write-limit/images",
+    "--output=/tmp/xeno-capture-audit-write-limit/audit.json"
+  ],
+  "file_size_limit_bytes": 256,
+  "exit_code": 0,
+  "receipt_bytes": 256,
+  "prior_preserved": false,
+  "success_marker": true,
+  "source_sha": "40b646b0b298086b8e6dd568b7c45a669130cb2f",
+  "scope": "Child-only POSIX file-size fault injection against image audit receipt, not an application graphics run"
+}
