@@ -1,0 +1,40 @@
+{
+  "schema": "xenovection.windows-candidate-review.v1",
+  "status": "FAILED_QUALIFICATION",
+  "source_sha": "fffcda35b5495cba3eab0f45c1eca065a35fcce9",
+  "tree_sha": "b360616b18d42dc01072fb43eaf68aa76ccae3d6",
+  "workflow_run": 47971189215,
+  "artifact_id": 16132800547,
+  "artifact_url": "https://github.com/techrote/Xenovection/actions/runs/47971189215/artifacts/16132800547",
+  "outer_archive_sha256": "c422248f42fe0c3e2662bbf1d9ffedaac64b258d71533fd7ebb9be4237d0ae6a",
+  "outer_archive_bytes": 88687628,
+  "inner_archive_sha256": "dd229644fbdff797afd61201dd7a102582e738060b9822c91909b92698439f1c",
+  "inner_archive_bytes": 39523376,
+  "stages": 177,
+  "passed_stages": 176,
+  "failed_stages": [
+    "graphical-capture-health"
+  ],
+  "payload_hashes_verified": 132,
+  "scenes": 45,
+  "indexed_patches": 32,
+  "captures_checked": 182,
+  "fixed_linux_origin_source_result": "MATCH",
+  "fixed_linux_origin_extracted_result": "MATCH",
+  "scope": "Independent archive integrity verification passes, but the Windows campaign remains FAILED. The universal nonuniform capture audit rejected four deliberate full-frame opaque foreground controls after 176 passing stages. Native controlled expectations are being corrected in a new candidate; no retrospective qualification pass is claimed. All later runtime changes require their own campaign.",
+  "retained_files": {
+    "source-timeline-platform.json": "e8b04f7f8839a7b905e565671f2f028c56bbe3f4ef6893a280b5229f2d900e9b",
+    "phenomena-compositing.json": "11a52e4fb4194707cf8b6419acef314bd3359ecfed2623a7f268b4e0d5d49de3",
+    "phenomena-soak.json": "d7f11fb7a0e06b99ac58052db07583e7e940f00da068427fa390869d0b7091c8",
+    "extracted-timeline-platform.json": "e8b04f7f8839a7b905e565671f2f028c56bbe3f4ef6893a280b5229f2d900e9b",
+    "living-world-unassisted-soak.json": "c393764ed59350460c18e9d2eca7fa716af72a12ef5d58b6045ea90f64d1d5f5",
+    "graphical-capture-health.log": "9da3b3cd36b7002f2b734644194d1b5dd3957ae4d60fb1227776bc30bab1d972",
+    "independent-archive.json": "6e23a7764bf89c2617fe8704b57205e98ef5e8c6901b7e4178a198b1b8220d67",
+    "qualification.json": "f8a0a73acf4418013441a2e9a34ebb5f6e1283da692d3069e87557239cc0ad72",
+    "capture-health.json": "9edd6d85b7d3f131afde9dc19a5ed6b170103d190ca220ad396499f752ad7f65",
+    "opaque-controls/pressure_garden-foreground-control.png": "c52e5dd21ec9af102d93c7c88fa9feaa559f85eb3431e65f7990cbb569cf9c3a",
+    "opaque-controls/pressure_garden-foreground-phenomena.png": "c52e5dd21ec9af102d93c7c88fa9feaa559f85eb3431e65f7990cbb569cf9c3a",
+    "opaque-controls/spectral_reefs-foreground-phenomena.png": "c52e5dd21ec9af102d93c7c88fa9feaa559f85eb3431e65f7990cbb569cf9c3a",
+    "opaque-controls/spectral_reefs-foreground-control.png": "c52e5dd21ec9af102d93c7c88fa9feaa559f85eb3431e65f7990cbb569cf9c3a"
+  }
+}

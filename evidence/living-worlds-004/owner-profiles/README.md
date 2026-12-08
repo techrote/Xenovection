@@ -67,3 +67,29 @@ The [before](lifecycle-bounded/source-before.json) and [after](lifecycle-bounded
 | After ten seconds quiescent | 1 | 1,569 | 96,851,948 | 1,619,644 |
 
 The external sample offsets, all under 0.24 seconds for these rows, are retained in the [aligned phase summary](lifecycle-bounded/phase-rss-summary.json). Linux `/proc` reports kB in KiB units. The peak sampled RSS is 1,631,376 kB, approximately **1,593.1 MiB**. Same-scene node/object/resource/video-proxy counts remain identical across cycles, and freeing Main releases its live nodes and about 68.2 MB of engine static allocations. Most process RSS remains after quiescence. These observations establish scene-node cleanup for this bounded run, but do not identify the retained allocations as an application leak, a driver leak or legitimate caching, nor explain the earlier signal-9 failure. A longer cumulative-head native session remains an unresolved qualification scope.
+
+## Extended memory controls
+
+The [extended investigation summary](lifecycle-controls/summary.json) retains three further processes with identical tracked application bytes at `b3242b7`. Runtime hashes were checked again after every process. None changes a production cache or allocator policy.
+
+| Workload | Observed completion | Peak sampled RSS, kB |
+| --- | --- | ---: |
+| Four intended cycles over all 45 scenes | **Stopped after 95 of 180 transitions** by the explicit investigator memory budget | 2,036,324 |
+| Eight Scientific/Stress pairs, headless | All eight completed; normal exit | 447,112 |
+| Eight Scientific/Stress pairs, native Vulkan | All eight completed; normal exit | 1,938,288 |
+
+The extended all-scene attempt reached its configured 2,000,000 kB monitoring budget while entering Stress in the third cycle. The monitor then sent SIGTERM, and the [exit receipt](lifecycle-controls/four-cycle-attempt/process-exit.json) explicitly records exit `-15` and `investigator_rss_budget_2000000_kB`. Sampling every half-second allows some overshoot. This attempt has no final lifecycle receipt and is **not a completion or plateau result**; unlike the earlier unexplained termination, its immediate termination reason is known.
+
+Per-scene alignment identifies Stress as the largest repeated within-transition RSS increase in both full-scene investigations. Completed first visits show increases of 196,632–213,472 kB; second visits show 230,636–340,496 kB. These intervals include source reconstruction and four witnessed rendered frames, and sampling can miss shorter peaks. Stress regenerates a 46,080-edge synthetic source, so native rendering cannot be blamed merely from the scene name.
+
+The focused controls therefore reconstruct Scientific and Stress eight times each. Headless RSS settles around 440,000–447,000 kB after initial allocation. Native RSS has a large initial increase, then much smaller changes: it is 1,887,124 kB at the second completed Stress visit and 1,930,760 kB at the eighth. Native engine static allocations at Stress stay around 307 MB, while process RSS remains much higher and barely falls when Main is freed. Repeating this pair alone does not reproduce the full-sweep sequence of several-hundred-MB increases per visit. These controls narrow the symptom, but do not identify the retained allocations or prove a bounded plateau for the full application.
+
+![Independent RSS observations for complete and budget-stopped scene sweeps and focused reconstruction controls](lifecycle-controls/memory-observations.png)
+
+The [plot generator](lifecycle-controls/plot_memory.py) reads only the retained observations. Native runs request an 800×600 window and use llvmpipe Forward+; the headless comparison has no graphical-device qualification. Different process runs and workloads are shown explicitly, with no throughput or hardware-performance comparison.
+
+## Independent checked-writer review
+
+Review of parent commit `1cb0113` reproduced a valid-path regression in the initial shared writer: the native file API accepted a **255-byte filename**, but appending the staging suffix made that component too long, so verified replacement returned `ERR_FILE_CANT_OPEN`. The previous bytes survived, but a valid destination could no longer be updated. The [adverse probe and log](verified-writer-review/before.log), exact reviewed writer, and review metadata are retained.
+
+Parent correction `aac14a2` stages under a short unique sibling basename instead. The same independent probe then returns `OK` and reads the complete replacement bytes; see the [corrected log](verified-writer-review/after.log). Parent's ordinary export tests exercise the long component only when the native filesystem accepts it directly. No serialization or current-caller ownership regression was found in the rest of this review. Fault injection and source/sample exactness gates remain independently recorded by root.

@@ -1,0 +1,4177 @@
+{
+  "schema": "xenovection.authored-save-limits.v1",
+  "status": "FAIL",
+  "engine": "4.7.2.stable.official.ed1daf0bf",
+  "before_source": {
+    "head": "99ebf4de960d439b6d816f3c36d1bf5e392a9bf5",
+    "sha256": {
+      "app/core/synth_graph.gd": "70ec92d8f8356bfe388717314677209e561cb0e477ac980644ab26e667b9d35a",
+      "app/convergence/composition_store.gd": "9e44f263f03d82f3697149d7901daa0346418bbb319afd90cd8d5236d4cd7272",
+      "app/phenomena/timeline_store.gd": "3c6f6c8e3924367add82f03fc6ca206a67c2dcca890e9da72ddd6108d3fb7588",
+      "tests/test_authored_save_limits.gd": "9c30bf9dd153cd2f7adc0694b5f0619f888bf96163d8b37ac915a3790ca91da6",
+      "tests/test_authored_save_limits.py": "c967931bb0bb2ef16a6860ce34509c90f91c761bfc4ca54ff245667a2ce6181c"
+    }
+  },
+  "after_source": {
+    "head": "99ebf4de960d439b6d816f3c36d1bf5e392a9bf5",
+    "sha256": {
+      "app/core/synth_graph.gd": "70ec92d8f8356bfe388717314677209e561cb0e477ac980644ab26e667b9d35a",
+      "app/convergence/composition_store.gd": "9e44f263f03d82f3697149d7901daa0346418bbb319afd90cd8d5236d4cd7272",
+      "app/phenomena/timeline_store.gd": "3c6f6c8e3924367add82f03fc6ca206a67c2dcca890e9da72ddd6108d3fb7588",
+      "tests/test_authored_save_limits.gd": "9c30bf9dd153cd2f7adc0694b5f0619f888bf96163d8b37ac915a3790ca91da6",
+      "tests/test_authored_save_limits.py": "c967931bb0bb2ef16a6860ce34509c90f91c761bfc4ca54ff245667a2ce6181c"
+    }
+  },
+  "checks": 645,
+  "failed_assertions": 83,
+  "fixtures": [
+    {
+      "name": "composition_live",
+      "kind": "composition",
+      "file": "composition_live.json",
+      "input": "composition_live.input.bin",
+      "serialization_bytes": 15491,
+      "sha256": "8cac54bcd7b62aa5a1a855221ad3e9a586b5057d6bd2df5584c75762c280ffa3",
+      "parser": {
+        "error": 0,
+        "object": true,
+        "line": 0,
+        "message": ""
+      },
+      "valid": true
+    },
+    {
+      "name": "patch_live",
+      "kind": "patch",
+      "file": "patch_live.json",
+      "input": "patch_live.input.bin",
+      "serialization_bytes": 4448,
+      "sha256": "41550507f537a2afd7417fc214356b1f5c82980616201ea772a4ee0623e0483d",
+      "parser": {
+        "error": 0,
+        "object": true,
+        "line": 0,
+        "message": ""
+      },
+      "valid": true
+    },
+    {
+      "name": "patch_4095",
+      "kind": "patch",
+      "file": "patch_4095.json",
+      "input": "patch_4095.input.bin",
+      "serialization_bytes": 4095,
+      "sha256": "dc64c0906e2a4bde51eb53e2724cfd1785c6e9314506844e56ec6cc1f6afecf3",
+      "parser": {
+        "error": 0,
+        "object": true,
+        "line": 0,
+        "message": ""
+      },
+      "valid": true
+    },
+    {
+      "name": "patch_4096",
+      "kind": "patch",
+      "file": "patch_4096.json",
+      "input": "patch_4096.input.bin",
+      "serialization_bytes": 4096,
+      "sha256": "75f0451370c31c2be7f07754c648c9921ce32f9c46daa1c89acae1787399403d",
+      "parser": {
+        "error": 0,
+        "object": true,
+        "line": 0,
+        "message": ""
+      },
+      "valid": true
+    },
+    {
+      "name": "patch_4097",
+      "kind": "patch",
+      "file": "patch_4097.json",
+      "input": "patch_4097.input.bin",
+      "serialization_bytes": 4097,
+      "sha256": "6f3c05fe727fa0c0013f105e1261640fe6ec08c88b457b17a12f098ab66243a9",
+      "parser": {
+        "error": 0,
+        "object": true,
+        "line": 0,
+        "message": ""
+      },
+      "valid": true
+    },
+    {
+      "name": "patch_8191",
+      "kind": "patch",
+      "file": "patch_8191.json",
+      "input": "patch_8191.input.bin",
+      "serialization_bytes": 8191,
+      "sha256": "6f71ee30b3f297d2196ae7ca300e4129fbc790a7d89099631972eec219c0fc00",
+      "parser": {
+        "error": 0,
+        "object": true,
+        "line": 0,
+        "message": ""
+      },
+      "valid": true
+    },
+    {
+      "name": "patch_8192",
+      "kind": "patch",
+      "file": "patch_8192.json",
+      "input": "patch_8192.input.bin",
+      "serialization_bytes": 8192,
+      "sha256": "d769a0812ffab21da85318c90fb441da3377691d8da833d31546bd49740612a9",
+      "parser": {
+        "error": 0,
+        "object": true,
+        "line": 0,
+        "message": ""
+      },
+      "valid": true
+    },
+    {
+      "name": "patch_8193",
+      "kind": "patch",
+      "file": "patch_8193.json",
+      "input": "patch_8193.input.bin",
+      "serialization_bytes": 8193,
+      "sha256": "3180912fd2269b2587104262af57ae6807bce7e499bf4c3bac77225f08023346",
+      "parser": {
+        "error": 0,
+        "object": true,
+        "line": 0,
+        "message": ""
+      },
+      "valid": true
+    },
+    {
+      "name": "timeline_00",
+      "kind": "timeline",
+      "file": "timeline_00.json",
+      "input": "timeline_00.input.bin",
+      "serialization_bytes": 1056,
+      "sha256": "bfe438352f4bd2b31f613b4de76c401a95dc4ab5200b78535406da240f9a8a37",
+      "parser": {
+        "error": 0,
+        "object": true,
+        "line": 0,
+        "message": ""
+      },
+      "valid": true
+    },
+    {
+      "name": "timeline_04",
+      "kind": "timeline",
+      "file": "timeline_04.json",
+      "input": "timeline_04.input.bin",
+      "serialization_bytes": 3547,
+      "sha256": "5d9db08de7edcb5192fbb071e16be58c3efed2092b7c8dc84a2ac9ff164c6cea",
+      "parser": {
+        "error": 0,
+        "object": true,
+        "line": 0,
+        "message": ""
+      },
+      "valid": true
+    },
+    {
+      "name": "timeline_05",
+      "kind": "timeline",
+      "file": "timeline_05.json",
+      "input": "timeline_05.input.bin",
+      "serialization_bytes": 4170,
+      "sha256": "fb274ba39979afb8eab419ad256e12ffb05401b06660b5e0c423150efb68af94",
+      "parser": {
+        "error": 0,
+        "object": true,
+        "line": 0,
+        "message": ""
+      },
+      "valid": true
+    },
+    {
+      "name": "timeline_06",
+      "kind": "timeline",
+      "file": "timeline_06.json",
+      "input": "timeline_06.input.bin",
+      "serialization_bytes": 4793,
+      "sha256": "7e919179aba1ff029b1b3ec967dcccacc3204fea7d6be686c53bbb04b3df7e01",
+      "parser": {
+        "error": 0,
+        "object": true,
+        "line": 0,
+        "message": ""
+      },
+      "valid": true
+    },
+    {
+      "name": "timeline_08",
+      "kind": "timeline",
+      "file": "timeline_08.json",
+      "input": "timeline_08.input.bin",
+      "serialization_bytes": 6039,
+      "sha256": "7c9c428e9cd72a98283ca9fe534144dc625954123c1fc9cc5f7f86863a277267",
+      "parser": {
+        "error": 0,
+        "object": true,
+        "line": 0,
+        "message": ""
+      },
+      "valid": true
+    },
+    {
+      "name": "timeline_12",
+      "kind": "timeline",
+      "file": "timeline_12.json",
+      "input": "timeline_12.input.bin",
+      "serialization_bytes": 8532,
+      "sha256": "017f3d0ddf5d159084fdb9585636e6cd83aea9ef605ce0e8d47384008b1dec2d",
+      "parser": {
+        "error": 0,
+        "object": true,
+        "line": 0,
+        "message": ""
+      },
+      "valid": true
+    },
+    {
+      "name": "timeline_16",
+      "kind": "timeline",
+      "file": "timeline_16.json",
+      "input": "timeline_16.input.bin",
+      "serialization_bytes": 11024,
+      "sha256": "9e36cb34d6b80fd58059632dc655d7b02429c3d6dfed6bcc7ce9bf6292d2b149",
+      "parser": {
+        "error": 0,
+        "object": true,
+        "line": 0,
+        "message": ""
+      },
+      "valid": true
+    }
+  ],
+  "runs": [
+    {
+      "checks": 37,
+      "failures": [],
+      "fixtures": [
+        {
+          "file": "composition_live.json",
+          "input": "composition_live.input.bin",
+          "kind": "composition",
+          "name": "composition_live",
+          "parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "serialization_bytes": 15491,
+          "sha256": "8cac54bcd7b62aa5a1a855221ad3e9a586b5057d6bd2df5584c75762c280ffa3",
+          "valid": true
+        },
+        {
+          "file": "patch_live.json",
+          "input": "patch_live.input.bin",
+          "kind": "patch",
+          "name": "patch_live",
+          "parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "serialization_bytes": 4448,
+          "sha256": "41550507f537a2afd7417fc214356b1f5c82980616201ea772a4ee0623e0483d",
+          "valid": true
+        },
+        {
+          "file": "patch_4095.json",
+          "input": "patch_4095.input.bin",
+          "kind": "patch",
+          "name": "patch_4095",
+          "parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "serialization_bytes": 4095,
+          "sha256": "dc64c0906e2a4bde51eb53e2724cfd1785c6e9314506844e56ec6cc1f6afecf3",
+          "valid": true
+        },
+        {
+          "file": "patch_4096.json",
+          "input": "patch_4096.input.bin",
+          "kind": "patch",
+          "name": "patch_4096",
+          "parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "serialization_bytes": 4096,
+          "sha256": "75f0451370c31c2be7f07754c648c9921ce32f9c46daa1c89acae1787399403d",
+          "valid": true
+        },
+        {
+          "file": "patch_4097.json",
+          "input": "patch_4097.input.bin",
+          "kind": "patch",
+          "name": "patch_4097",
+          "parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "serialization_bytes": 4097,
+          "sha256": "6f3c05fe727fa0c0013f105e1261640fe6ec08c88b457b17a12f098ab66243a9",
+          "valid": true
+        },
+        {
+          "file": "patch_8191.json",
+          "input": "patch_8191.input.bin",
+          "kind": "patch",
+          "name": "patch_8191",
+          "parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "serialization_bytes": 8191,
+          "sha256": "6f71ee30b3f297d2196ae7ca300e4129fbc790a7d89099631972eec219c0fc00",
+          "valid": true
+        },
+        {
+          "file": "patch_8192.json",
+          "input": "patch_8192.input.bin",
+          "kind": "patch",
+          "name": "patch_8192",
+          "parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "serialization_bytes": 8192,
+          "sha256": "d769a0812ffab21da85318c90fb441da3377691d8da833d31546bd49740612a9",
+          "valid": true
+        },
+        {
+          "file": "patch_8193.json",
+          "input": "patch_8193.input.bin",
+          "kind": "patch",
+          "name": "patch_8193",
+          "parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "serialization_bytes": 8193,
+          "sha256": "3180912fd2269b2587104262af57ae6807bce7e499bf4c3bac77225f08023346",
+          "valid": true
+        },
+        {
+          "file": "timeline_00.json",
+          "input": "timeline_00.input.bin",
+          "kind": "timeline",
+          "name": "timeline_00",
+          "parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "serialization_bytes": 1056,
+          "sha256": "bfe438352f4bd2b31f613b4de76c401a95dc4ab5200b78535406da240f9a8a37",
+          "valid": true
+        },
+        {
+          "file": "timeline_04.json",
+          "input": "timeline_04.input.bin",
+          "kind": "timeline",
+          "name": "timeline_04",
+          "parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "serialization_bytes": 3547,
+          "sha256": "5d9db08de7edcb5192fbb071e16be58c3efed2092b7c8dc84a2ac9ff164c6cea",
+          "valid": true
+        },
+        {
+          "file": "timeline_05.json",
+          "input": "timeline_05.input.bin",
+          "kind": "timeline",
+          "name": "timeline_05",
+          "parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "serialization_bytes": 4170,
+          "sha256": "fb274ba39979afb8eab419ad256e12ffb05401b06660b5e0c423150efb68af94",
+          "valid": true
+        },
+        {
+          "file": "timeline_06.json",
+          "input": "timeline_06.input.bin",
+          "kind": "timeline",
+          "name": "timeline_06",
+          "parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "serialization_bytes": 4793,
+          "sha256": "7e919179aba1ff029b1b3ec967dcccacc3204fea7d6be686c53bbb04b3df7e01",
+          "valid": true
+        },
+        {
+          "file": "timeline_08.json",
+          "input": "timeline_08.input.bin",
+          "kind": "timeline",
+          "name": "timeline_08",
+          "parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "serialization_bytes": 6039,
+          "sha256": "7c9c428e9cd72a98283ca9fe534144dc625954123c1fc9cc5f7f86863a277267",
+          "valid": true
+        },
+        {
+          "file": "timeline_12.json",
+          "input": "timeline_12.input.bin",
+          "kind": "timeline",
+          "name": "timeline_12",
+          "parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "serialization_bytes": 8532,
+          "sha256": "017f3d0ddf5d159084fdb9585636e6cd83aea9ef605ce0e8d47384008b1dec2d",
+          "valid": true
+        },
+        {
+          "file": "timeline_16.json",
+          "input": "timeline_16.input.bin",
+          "kind": "timeline",
+          "name": "timeline_16",
+          "parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "serialization_bytes": 11024,
+          "sha256": "9e36cb34d6b80fd58059632dc655d7b02429c3d6dfed6bcc7ce9bf6292d2b149",
+          "valid": true
+        }
+      ],
+      "phase": "prepare",
+      "label": "prepare",
+      "exit_code": 0
+    },
+    {
+      "checks": 76,
+      "failures": [],
+      "limit_bytes": 0,
+      "phase": "exercise",
+      "receipts": [
+        {
+          "backup_before_sha256": "8cac54bcd7b62aa5a1a855221ad3e9a586b5057d6bd2df5584c75762c280ffa3",
+          "backup_bytes": 15491,
+          "backup_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "backup_sha256": "8cac54bcd7b62aa5a1a855221ad3e9a586b5057d6bd2df5584c75762c280ffa3",
+          "before_sha256": "8cac54bcd7b62aa5a1a855221ad3e9a586b5057d6bd2df5584c75762c280ffa3",
+          "current_bytes": 15491,
+          "current_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "current_sha256": "8cac54bcd7b62aa5a1a855221ad3e9a586b5057d6bd2df5584c75762c280ffa3",
+          "expected_success": true,
+          "kind": "composition",
+          "limit_bytes": 0,
+          "name": "composition_live",
+          "reported": {
+            "ok": true
+          },
+          "serialization_bytes": 15491
+        },
+        {
+          "backup_before_sha256": "41550507f537a2afd7417fc214356b1f5c82980616201ea772a4ee0623e0483d",
+          "backup_bytes": 4448,
+          "backup_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "backup_sha256": "41550507f537a2afd7417fc214356b1f5c82980616201ea772a4ee0623e0483d",
+          "before_sha256": "41550507f537a2afd7417fc214356b1f5c82980616201ea772a4ee0623e0483d",
+          "current_bytes": 4448,
+          "current_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "current_sha256": "41550507f537a2afd7417fc214356b1f5c82980616201ea772a4ee0623e0483d",
+          "expected_success": true,
+          "kind": "patch",
+          "limit_bytes": 0,
+          "name": "patch_live",
+          "reported": {
+            "ok": true
+          },
+          "serialization_bytes": 4448
+        },
+        {
+          "backup_before_sha256": "dc64c0906e2a4bde51eb53e2724cfd1785c6e9314506844e56ec6cc1f6afecf3",
+          "backup_bytes": 4095,
+          "backup_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "backup_sha256": "dc64c0906e2a4bde51eb53e2724cfd1785c6e9314506844e56ec6cc1f6afecf3",
+          "before_sha256": "dc64c0906e2a4bde51eb53e2724cfd1785c6e9314506844e56ec6cc1f6afecf3",
+          "current_bytes": 4095,
+          "current_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "current_sha256": "dc64c0906e2a4bde51eb53e2724cfd1785c6e9314506844e56ec6cc1f6afecf3",
+          "expected_success": true,
+          "kind": "patch",
+          "limit_bytes": 0,
+          "name": "patch_4095",
+          "reported": {
+            "ok": true
+          },
+          "serialization_bytes": 4095
+        },
+        {
+          "backup_before_sha256": "75f0451370c31c2be7f07754c648c9921ce32f9c46daa1c89acae1787399403d",
+          "backup_bytes": 4096,
+          "backup_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "backup_sha256": "75f0451370c31c2be7f07754c648c9921ce32f9c46daa1c89acae1787399403d",
+          "before_sha256": "75f0451370c31c2be7f07754c648c9921ce32f9c46daa1c89acae1787399403d",
+          "current_bytes": 4096,
+          "current_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "current_sha256": "75f0451370c31c2be7f07754c648c9921ce32f9c46daa1c89acae1787399403d",
+          "expected_success": true,
+          "kind": "patch",
+          "limit_bytes": 0,
+          "name": "patch_4096",
+          "reported": {
+            "ok": true
+          },
+          "serialization_bytes": 4096
+        },
+        {
+          "backup_before_sha256": "6f3c05fe727fa0c0013f105e1261640fe6ec08c88b457b17a12f098ab66243a9",
+          "backup_bytes": 4097,
+          "backup_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "backup_sha256": "6f3c05fe727fa0c0013f105e1261640fe6ec08c88b457b17a12f098ab66243a9",
+          "before_sha256": "6f3c05fe727fa0c0013f105e1261640fe6ec08c88b457b17a12f098ab66243a9",
+          "current_bytes": 4097,
+          "current_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "current_sha256": "6f3c05fe727fa0c0013f105e1261640fe6ec08c88b457b17a12f098ab66243a9",
+          "expected_success": true,
+          "kind": "patch",
+          "limit_bytes": 0,
+          "name": "patch_4097",
+          "reported": {
+            "ok": true
+          },
+          "serialization_bytes": 4097
+        },
+        {
+          "backup_before_sha256": "6f71ee30b3f297d2196ae7ca300e4129fbc790a7d89099631972eec219c0fc00",
+          "backup_bytes": 8191,
+          "backup_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "backup_sha256": "6f71ee30b3f297d2196ae7ca300e4129fbc790a7d89099631972eec219c0fc00",
+          "before_sha256": "6f71ee30b3f297d2196ae7ca300e4129fbc790a7d89099631972eec219c0fc00",
+          "current_bytes": 8191,
+          "current_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "current_sha256": "6f71ee30b3f297d2196ae7ca300e4129fbc790a7d89099631972eec219c0fc00",
+          "expected_success": true,
+          "kind": "patch",
+          "limit_bytes": 0,
+          "name": "patch_8191",
+          "reported": {
+            "ok": true
+          },
+          "serialization_bytes": 8191
+        },
+        {
+          "backup_before_sha256": "d769a0812ffab21da85318c90fb441da3377691d8da833d31546bd49740612a9",
+          "backup_bytes": 8192,
+          "backup_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "backup_sha256": "d769a0812ffab21da85318c90fb441da3377691d8da833d31546bd49740612a9",
+          "before_sha256": "d769a0812ffab21da85318c90fb441da3377691d8da833d31546bd49740612a9",
+          "current_bytes": 8192,
+          "current_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "current_sha256": "d769a0812ffab21da85318c90fb441da3377691d8da833d31546bd49740612a9",
+          "expected_success": true,
+          "kind": "patch",
+          "limit_bytes": 0,
+          "name": "patch_8192",
+          "reported": {
+            "ok": true
+          },
+          "serialization_bytes": 8192
+        },
+        {
+          "backup_before_sha256": "3180912fd2269b2587104262af57ae6807bce7e499bf4c3bac77225f08023346",
+          "backup_bytes": 8193,
+          "backup_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "backup_sha256": "3180912fd2269b2587104262af57ae6807bce7e499bf4c3bac77225f08023346",
+          "before_sha256": "3180912fd2269b2587104262af57ae6807bce7e499bf4c3bac77225f08023346",
+          "current_bytes": 8193,
+          "current_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "current_sha256": "3180912fd2269b2587104262af57ae6807bce7e499bf4c3bac77225f08023346",
+          "expected_success": true,
+          "kind": "patch",
+          "limit_bytes": 0,
+          "name": "patch_8193",
+          "reported": {
+            "ok": true
+          },
+          "serialization_bytes": 8193
+        },
+        {
+          "backup_before_sha256": "bfe438352f4bd2b31f613b4de76c401a95dc4ab5200b78535406da240f9a8a37",
+          "backup_bytes": 1056,
+          "backup_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "backup_sha256": "bfe438352f4bd2b31f613b4de76c401a95dc4ab5200b78535406da240f9a8a37",
+          "before_sha256": "bfe438352f4bd2b31f613b4de76c401a95dc4ab5200b78535406da240f9a8a37",
+          "current_bytes": 1056,
+          "current_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "current_sha256": "bfe438352f4bd2b31f613b4de76c401a95dc4ab5200b78535406da240f9a8a37",
+          "expected_success": true,
+          "kind": "timeline",
+          "limit_bytes": 0,
+          "name": "timeline_00",
+          "reported": {
+            "bytes": 1056,
+            "ok": true,
+            "path": "/tmp/xeno-authored-save-limits-before/unconstrained/live/timeline_00.json"
+          },
+          "serialization_bytes": 1056
+        },
+        {
+          "backup_before_sha256": "5d9db08de7edcb5192fbb071e16be58c3efed2092b7c8dc84a2ac9ff164c6cea",
+          "backup_bytes": 3547,
+          "backup_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "backup_sha256": "5d9db08de7edcb5192fbb071e16be58c3efed2092b7c8dc84a2ac9ff164c6cea",
+          "before_sha256": "5d9db08de7edcb5192fbb071e16be58c3efed2092b7c8dc84a2ac9ff164c6cea",
+          "current_bytes": 3547,
+          "current_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "current_sha256": "5d9db08de7edcb5192fbb071e16be58c3efed2092b7c8dc84a2ac9ff164c6cea",
+          "expected_success": true,
+          "kind": "timeline",
+          "limit_bytes": 0,
+          "name": "timeline_04",
+          "reported": {
+            "bytes": 3547,
+            "ok": true,
+            "path": "/tmp/xeno-authored-save-limits-before/unconstrained/live/timeline_04.json"
+          },
+          "serialization_bytes": 3547
+        },
+        {
+          "backup_before_sha256": "fb274ba39979afb8eab419ad256e12ffb05401b06660b5e0c423150efb68af94",
+          "backup_bytes": 4170,
+          "backup_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "backup_sha256": "fb274ba39979afb8eab419ad256e12ffb05401b06660b5e0c423150efb68af94",
+          "before_sha256": "fb274ba39979afb8eab419ad256e12ffb05401b06660b5e0c423150efb68af94",
+          "current_bytes": 4170,
+          "current_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "current_sha256": "fb274ba39979afb8eab419ad256e12ffb05401b06660b5e0c423150efb68af94",
+          "expected_success": true,
+          "kind": "timeline",
+          "limit_bytes": 0,
+          "name": "timeline_05",
+          "reported": {
+            "bytes": 4170,
+            "ok": true,
+            "path": "/tmp/xeno-authored-save-limits-before/unconstrained/live/timeline_05.json"
+          },
+          "serialization_bytes": 4170
+        },
+        {
+          "backup_before_sha256": "7e919179aba1ff029b1b3ec967dcccacc3204fea7d6be686c53bbb04b3df7e01",
+          "backup_bytes": 4793,
+          "backup_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "backup_sha256": "7e919179aba1ff029b1b3ec967dcccacc3204fea7d6be686c53bbb04b3df7e01",
+          "before_sha256": "7e919179aba1ff029b1b3ec967dcccacc3204fea7d6be686c53bbb04b3df7e01",
+          "current_bytes": 4793,
+          "current_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "current_sha256": "7e919179aba1ff029b1b3ec967dcccacc3204fea7d6be686c53bbb04b3df7e01",
+          "expected_success": true,
+          "kind": "timeline",
+          "limit_bytes": 0,
+          "name": "timeline_06",
+          "reported": {
+            "bytes": 4793,
+            "ok": true,
+            "path": "/tmp/xeno-authored-save-limits-before/unconstrained/live/timeline_06.json"
+          },
+          "serialization_bytes": 4793
+        },
+        {
+          "backup_before_sha256": "7c9c428e9cd72a98283ca9fe534144dc625954123c1fc9cc5f7f86863a277267",
+          "backup_bytes": 6039,
+          "backup_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "backup_sha256": "7c9c428e9cd72a98283ca9fe534144dc625954123c1fc9cc5f7f86863a277267",
+          "before_sha256": "7c9c428e9cd72a98283ca9fe534144dc625954123c1fc9cc5f7f86863a277267",
+          "current_bytes": 6039,
+          "current_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "current_sha256": "7c9c428e9cd72a98283ca9fe534144dc625954123c1fc9cc5f7f86863a277267",
+          "expected_success": true,
+          "kind": "timeline",
+          "limit_bytes": 0,
+          "name": "timeline_08",
+          "reported": {
+            "bytes": 6039,
+            "ok": true,
+            "path": "/tmp/xeno-authored-save-limits-before/unconstrained/live/timeline_08.json"
+          },
+          "serialization_bytes": 6039
+        },
+        {
+          "backup_before_sha256": "017f3d0ddf5d159084fdb9585636e6cd83aea9ef605ce0e8d47384008b1dec2d",
+          "backup_bytes": 8532,
+          "backup_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "backup_sha256": "017f3d0ddf5d159084fdb9585636e6cd83aea9ef605ce0e8d47384008b1dec2d",
+          "before_sha256": "017f3d0ddf5d159084fdb9585636e6cd83aea9ef605ce0e8d47384008b1dec2d",
+          "current_bytes": 8532,
+          "current_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "current_sha256": "017f3d0ddf5d159084fdb9585636e6cd83aea9ef605ce0e8d47384008b1dec2d",
+          "expected_success": true,
+          "kind": "timeline",
+          "limit_bytes": 0,
+          "name": "timeline_12",
+          "reported": {
+            "bytes": 8532,
+            "ok": true,
+            "path": "/tmp/xeno-authored-save-limits-before/unconstrained/live/timeline_12.json"
+          },
+          "serialization_bytes": 8532
+        },
+        {
+          "backup_before_sha256": "9e36cb34d6b80fd58059632dc655d7b02429c3d6dfed6bcc7ce9bf6292d2b149",
+          "backup_bytes": 11024,
+          "backup_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "backup_sha256": "9e36cb34d6b80fd58059632dc655d7b02429c3d6dfed6bcc7ce9bf6292d2b149",
+          "before_sha256": "9e36cb34d6b80fd58059632dc655d7b02429c3d6dfed6bcc7ce9bf6292d2b149",
+          "current_bytes": 11024,
+          "current_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "current_sha256": "9e36cb34d6b80fd58059632dc655d7b02429c3d6dfed6bcc7ce9bf6292d2b149",
+          "expected_success": true,
+          "kind": "timeline",
+          "limit_bytes": 0,
+          "name": "timeline_16",
+          "reported": {
+            "bytes": 11024,
+            "ok": true,
+            "path": "/tmp/xeno-authored-save-limits-before/unconstrained/live/timeline_16.json"
+          },
+          "serialization_bytes": 11024
+        }
+      ],
+      "staging": [],
+      "label": "unconstrained-attempt-1",
+      "exit_code": 0
+    },
+    {
+      "checks": 76,
+      "failures": [],
+      "limit_bytes": 0,
+      "phase": "exercise",
+      "receipts": [
+        {
+          "backup_before_sha256": "8cac54bcd7b62aa5a1a855221ad3e9a586b5057d6bd2df5584c75762c280ffa3",
+          "backup_bytes": 15491,
+          "backup_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "backup_sha256": "8cac54bcd7b62aa5a1a855221ad3e9a586b5057d6bd2df5584c75762c280ffa3",
+          "before_sha256": "8cac54bcd7b62aa5a1a855221ad3e9a586b5057d6bd2df5584c75762c280ffa3",
+          "current_bytes": 15491,
+          "current_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "current_sha256": "8cac54bcd7b62aa5a1a855221ad3e9a586b5057d6bd2df5584c75762c280ffa3",
+          "expected_success": true,
+          "kind": "composition",
+          "limit_bytes": 0,
+          "name": "composition_live",
+          "reported": {
+            "ok": true
+          },
+          "serialization_bytes": 15491
+        },
+        {
+          "backup_before_sha256": "41550507f537a2afd7417fc214356b1f5c82980616201ea772a4ee0623e0483d",
+          "backup_bytes": 4448,
+          "backup_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "backup_sha256": "41550507f537a2afd7417fc214356b1f5c82980616201ea772a4ee0623e0483d",
+          "before_sha256": "41550507f537a2afd7417fc214356b1f5c82980616201ea772a4ee0623e0483d",
+          "current_bytes": 4448,
+          "current_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "current_sha256": "41550507f537a2afd7417fc214356b1f5c82980616201ea772a4ee0623e0483d",
+          "expected_success": true,
+          "kind": "patch",
+          "limit_bytes": 0,
+          "name": "patch_live",
+          "reported": {
+            "ok": true
+          },
+          "serialization_bytes": 4448
+        },
+        {
+          "backup_before_sha256": "dc64c0906e2a4bde51eb53e2724cfd1785c6e9314506844e56ec6cc1f6afecf3",
+          "backup_bytes": 4095,
+          "backup_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "backup_sha256": "dc64c0906e2a4bde51eb53e2724cfd1785c6e9314506844e56ec6cc1f6afecf3",
+          "before_sha256": "dc64c0906e2a4bde51eb53e2724cfd1785c6e9314506844e56ec6cc1f6afecf3",
+          "current_bytes": 4095,
+          "current_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "current_sha256": "dc64c0906e2a4bde51eb53e2724cfd1785c6e9314506844e56ec6cc1f6afecf3",
+          "expected_success": true,
+          "kind": "patch",
+          "limit_bytes": 0,
+          "name": "patch_4095",
+          "reported": {
+            "ok": true
+          },
+          "serialization_bytes": 4095
+        },
+        {
+          "backup_before_sha256": "75f0451370c31c2be7f07754c648c9921ce32f9c46daa1c89acae1787399403d",
+          "backup_bytes": 4096,
+          "backup_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "backup_sha256": "75f0451370c31c2be7f07754c648c9921ce32f9c46daa1c89acae1787399403d",
+          "before_sha256": "75f0451370c31c2be7f07754c648c9921ce32f9c46daa1c89acae1787399403d",
+          "current_bytes": 4096,
+          "current_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "current_sha256": "75f0451370c31c2be7f07754c648c9921ce32f9c46daa1c89acae1787399403d",
+          "expected_success": true,
+          "kind": "patch",
+          "limit_bytes": 0,
+          "name": "patch_4096",
+          "reported": {
+            "ok": true
+          },
+          "serialization_bytes": 4096
+        },
+        {
+          "backup_before_sha256": "6f3c05fe727fa0c0013f105e1261640fe6ec08c88b457b17a12f098ab66243a9",
+          "backup_bytes": 4097,
+          "backup_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "backup_sha256": "6f3c05fe727fa0c0013f105e1261640fe6ec08c88b457b17a12f098ab66243a9",
+          "before_sha256": "6f3c05fe727fa0c0013f105e1261640fe6ec08c88b457b17a12f098ab66243a9",
+          "current_bytes": 4097,
+          "current_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "current_sha256": "6f3c05fe727fa0c0013f105e1261640fe6ec08c88b457b17a12f098ab66243a9",
+          "expected_success": true,
+          "kind": "patch",
+          "limit_bytes": 0,
+          "name": "patch_4097",
+          "reported": {
+            "ok": true
+          },
+          "serialization_bytes": 4097
+        },
+        {
+          "backup_before_sha256": "6f71ee30b3f297d2196ae7ca300e4129fbc790a7d89099631972eec219c0fc00",
+          "backup_bytes": 8191,
+          "backup_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "backup_sha256": "6f71ee30b3f297d2196ae7ca300e4129fbc790a7d89099631972eec219c0fc00",
+          "before_sha256": "6f71ee30b3f297d2196ae7ca300e4129fbc790a7d89099631972eec219c0fc00",
+          "current_bytes": 8191,
+          "current_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "current_sha256": "6f71ee30b3f297d2196ae7ca300e4129fbc790a7d89099631972eec219c0fc00",
+          "expected_success": true,
+          "kind": "patch",
+          "limit_bytes": 0,
+          "name": "patch_8191",
+          "reported": {
+            "ok": true
+          },
+          "serialization_bytes": 8191
+        },
+        {
+          "backup_before_sha256": "d769a0812ffab21da85318c90fb441da3377691d8da833d31546bd49740612a9",
+          "backup_bytes": 8192,
+          "backup_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "backup_sha256": "d769a0812ffab21da85318c90fb441da3377691d8da833d31546bd49740612a9",
+          "before_sha256": "d769a0812ffab21da85318c90fb441da3377691d8da833d31546bd49740612a9",
+          "current_bytes": 8192,
+          "current_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "current_sha256": "d769a0812ffab21da85318c90fb441da3377691d8da833d31546bd49740612a9",
+          "expected_success": true,
+          "kind": "patch",
+          "limit_bytes": 0,
+          "name": "patch_8192",
+          "reported": {
+            "ok": true
+          },
+          "serialization_bytes": 8192
+        },
+        {
+          "backup_before_sha256": "3180912fd2269b2587104262af57ae6807bce7e499bf4c3bac77225f08023346",
+          "backup_bytes": 8193,
+          "backup_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "backup_sha256": "3180912fd2269b2587104262af57ae6807bce7e499bf4c3bac77225f08023346",
+          "before_sha256": "3180912fd2269b2587104262af57ae6807bce7e499bf4c3bac77225f08023346",
+          "current_bytes": 8193,
+          "current_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "current_sha256": "3180912fd2269b2587104262af57ae6807bce7e499bf4c3bac77225f08023346",
+          "expected_success": true,
+          "kind": "patch",
+          "limit_bytes": 0,
+          "name": "patch_8193",
+          "reported": {
+            "ok": true
+          },
+          "serialization_bytes": 8193
+        },
+        {
+          "backup_before_sha256": "bfe438352f4bd2b31f613b4de76c401a95dc4ab5200b78535406da240f9a8a37",
+          "backup_bytes": 1056,
+          "backup_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "backup_sha256": "bfe438352f4bd2b31f613b4de76c401a95dc4ab5200b78535406da240f9a8a37",
+          "before_sha256": "bfe438352f4bd2b31f613b4de76c401a95dc4ab5200b78535406da240f9a8a37",
+          "current_bytes": 1056,
+          "current_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "current_sha256": "bfe438352f4bd2b31f613b4de76c401a95dc4ab5200b78535406da240f9a8a37",
+          "expected_success": true,
+          "kind": "timeline",
+          "limit_bytes": 0,
+          "name": "timeline_00",
+          "reported": {
+            "bytes": 1056,
+            "ok": true,
+            "path": "/tmp/xeno-authored-save-limits-before/unconstrained/live/timeline_00.json"
+          },
+          "serialization_bytes": 1056
+        },
+        {
+          "backup_before_sha256": "5d9db08de7edcb5192fbb071e16be58c3efed2092b7c8dc84a2ac9ff164c6cea",
+          "backup_bytes": 3547,
+          "backup_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "backup_sha256": "5d9db08de7edcb5192fbb071e16be58c3efed2092b7c8dc84a2ac9ff164c6cea",
+          "before_sha256": "5d9db08de7edcb5192fbb071e16be58c3efed2092b7c8dc84a2ac9ff164c6cea",
+          "current_bytes": 3547,
+          "current_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "current_sha256": "5d9db08de7edcb5192fbb071e16be58c3efed2092b7c8dc84a2ac9ff164c6cea",
+          "expected_success": true,
+          "kind": "timeline",
+          "limit_bytes": 0,
+          "name": "timeline_04",
+          "reported": {
+            "bytes": 3547,
+            "ok": true,
+            "path": "/tmp/xeno-authored-save-limits-before/unconstrained/live/timeline_04.json"
+          },
+          "serialization_bytes": 3547
+        },
+        {
+          "backup_before_sha256": "fb274ba39979afb8eab419ad256e12ffb05401b06660b5e0c423150efb68af94",
+          "backup_bytes": 4170,
+          "backup_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "backup_sha256": "fb274ba39979afb8eab419ad256e12ffb05401b06660b5e0c423150efb68af94",
+          "before_sha256": "fb274ba39979afb8eab419ad256e12ffb05401b06660b5e0c423150efb68af94",
+          "current_bytes": 4170,
+          "current_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "current_sha256": "fb274ba39979afb8eab419ad256e12ffb05401b06660b5e0c423150efb68af94",
+          "expected_success": true,
+          "kind": "timeline",
+          "limit_bytes": 0,
+          "name": "timeline_05",
+          "reported": {
+            "bytes": 4170,
+            "ok": true,
+            "path": "/tmp/xeno-authored-save-limits-before/unconstrained/live/timeline_05.json"
+          },
+          "serialization_bytes": 4170
+        },
+        {
+          "backup_before_sha256": "7e919179aba1ff029b1b3ec967dcccacc3204fea7d6be686c53bbb04b3df7e01",
+          "backup_bytes": 4793,
+          "backup_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "backup_sha256": "7e919179aba1ff029b1b3ec967dcccacc3204fea7d6be686c53bbb04b3df7e01",
+          "before_sha256": "7e919179aba1ff029b1b3ec967dcccacc3204fea7d6be686c53bbb04b3df7e01",
+          "current_bytes": 4793,
+          "current_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "current_sha256": "7e919179aba1ff029b1b3ec967dcccacc3204fea7d6be686c53bbb04b3df7e01",
+          "expected_success": true,
+          "kind": "timeline",
+          "limit_bytes": 0,
+          "name": "timeline_06",
+          "reported": {
+            "bytes": 4793,
+            "ok": true,
+            "path": "/tmp/xeno-authored-save-limits-before/unconstrained/live/timeline_06.json"
+          },
+          "serialization_bytes": 4793
+        },
+        {
+          "backup_before_sha256": "7c9c428e9cd72a98283ca9fe534144dc625954123c1fc9cc5f7f86863a277267",
+          "backup_bytes": 6039,
+          "backup_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "backup_sha256": "7c9c428e9cd72a98283ca9fe534144dc625954123c1fc9cc5f7f86863a277267",
+          "before_sha256": "7c9c428e9cd72a98283ca9fe534144dc625954123c1fc9cc5f7f86863a277267",
+          "current_bytes": 6039,
+          "current_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "current_sha256": "7c9c428e9cd72a98283ca9fe534144dc625954123c1fc9cc5f7f86863a277267",
+          "expected_success": true,
+          "kind": "timeline",
+          "limit_bytes": 0,
+          "name": "timeline_08",
+          "reported": {
+            "bytes": 6039,
+            "ok": true,
+            "path": "/tmp/xeno-authored-save-limits-before/unconstrained/live/timeline_08.json"
+          },
+          "serialization_bytes": 6039
+        },
+        {
+          "backup_before_sha256": "017f3d0ddf5d159084fdb9585636e6cd83aea9ef605ce0e8d47384008b1dec2d",
+          "backup_bytes": 8532,
+          "backup_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "backup_sha256": "017f3d0ddf5d159084fdb9585636e6cd83aea9ef605ce0e8d47384008b1dec2d",
+          "before_sha256": "017f3d0ddf5d159084fdb9585636e6cd83aea9ef605ce0e8d47384008b1dec2d",
+          "current_bytes": 8532,
+          "current_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "current_sha256": "017f3d0ddf5d159084fdb9585636e6cd83aea9ef605ce0e8d47384008b1dec2d",
+          "expected_success": true,
+          "kind": "timeline",
+          "limit_bytes": 0,
+          "name": "timeline_12",
+          "reported": {
+            "bytes": 8532,
+            "ok": true,
+            "path": "/tmp/xeno-authored-save-limits-before/unconstrained/live/timeline_12.json"
+          },
+          "serialization_bytes": 8532
+        },
+        {
+          "backup_before_sha256": "9e36cb34d6b80fd58059632dc655d7b02429c3d6dfed6bcc7ce9bf6292d2b149",
+          "backup_bytes": 11024,
+          "backup_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "backup_sha256": "9e36cb34d6b80fd58059632dc655d7b02429c3d6dfed6bcc7ce9bf6292d2b149",
+          "before_sha256": "9e36cb34d6b80fd58059632dc655d7b02429c3d6dfed6bcc7ce9bf6292d2b149",
+          "current_bytes": 11024,
+          "current_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "current_sha256": "9e36cb34d6b80fd58059632dc655d7b02429c3d6dfed6bcc7ce9bf6292d2b149",
+          "expected_success": true,
+          "kind": "timeline",
+          "limit_bytes": 0,
+          "name": "timeline_16",
+          "reported": {
+            "bytes": 11024,
+            "ok": true,
+            "path": "/tmp/xeno-authored-save-limits-before/unconstrained/live/timeline_16.json"
+          },
+          "serialization_bytes": 11024
+        }
+      ],
+      "staging": [],
+      "label": "unconstrained-attempt-2",
+      "exit_code": 0
+    },
+    {
+      "checks": 76,
+      "failures": [
+        "Both successful and refused saves clean all staged output"
+      ],
+      "limit_bytes": 4095,
+      "phase": "exercise",
+      "receipts": [
+        {
+          "backup_before_sha256": "8cac54bcd7b62aa5a1a855221ad3e9a586b5057d6bd2df5584c75762c280ffa3",
+          "backup_bytes": 15491,
+          "backup_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "backup_sha256": "8cac54bcd7b62aa5a1a855221ad3e9a586b5057d6bd2df5584c75762c280ffa3",
+          "before_sha256": "8cac54bcd7b62aa5a1a855221ad3e9a586b5057d6bd2df5584c75762c280ffa3",
+          "current_bytes": 15491,
+          "current_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "current_sha256": "8cac54bcd7b62aa5a1a855221ad3e9a586b5057d6bd2df5584c75762c280ffa3",
+          "expected_success": false,
+          "kind": "composition",
+          "limit_bytes": 4095,
+          "name": "composition_live",
+          "reported": {
+            "ok": false
+          },
+          "serialization_bytes": 15491
+        },
+        {
+          "backup_before_sha256": "41550507f537a2afd7417fc214356b1f5c82980616201ea772a4ee0623e0483d",
+          "backup_bytes": 4448,
+          "backup_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "backup_sha256": "41550507f537a2afd7417fc214356b1f5c82980616201ea772a4ee0623e0483d",
+          "before_sha256": "41550507f537a2afd7417fc214356b1f5c82980616201ea772a4ee0623e0483d",
+          "current_bytes": 4448,
+          "current_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "current_sha256": "41550507f537a2afd7417fc214356b1f5c82980616201ea772a4ee0623e0483d",
+          "expected_success": false,
+          "kind": "patch",
+          "limit_bytes": 4095,
+          "name": "patch_live",
+          "reported": {
+            "ok": false
+          },
+          "serialization_bytes": 4448
+        },
+        {
+          "backup_before_sha256": "dc64c0906e2a4bde51eb53e2724cfd1785c6e9314506844e56ec6cc1f6afecf3",
+          "backup_bytes": 4095,
+          "backup_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "backup_sha256": "dc64c0906e2a4bde51eb53e2724cfd1785c6e9314506844e56ec6cc1f6afecf3",
+          "before_sha256": "dc64c0906e2a4bde51eb53e2724cfd1785c6e9314506844e56ec6cc1f6afecf3",
+          "current_bytes": 4095,
+          "current_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "current_sha256": "dc64c0906e2a4bde51eb53e2724cfd1785c6e9314506844e56ec6cc1f6afecf3",
+          "expected_success": true,
+          "kind": "patch",
+          "limit_bytes": 4095,
+          "name": "patch_4095",
+          "reported": {
+            "ok": true
+          },
+          "serialization_bytes": 4095
+        },
+        {
+          "backup_before_sha256": "75f0451370c31c2be7f07754c648c9921ce32f9c46daa1c89acae1787399403d",
+          "backup_bytes": 4096,
+          "backup_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "backup_sha256": "75f0451370c31c2be7f07754c648c9921ce32f9c46daa1c89acae1787399403d",
+          "before_sha256": "75f0451370c31c2be7f07754c648c9921ce32f9c46daa1c89acae1787399403d",
+          "current_bytes": 4096,
+          "current_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "current_sha256": "75f0451370c31c2be7f07754c648c9921ce32f9c46daa1c89acae1787399403d",
+          "expected_success": false,
+          "kind": "patch",
+          "limit_bytes": 4095,
+          "name": "patch_4096",
+          "reported": {
+            "ok": false
+          },
+          "serialization_bytes": 4096
+        },
+        {
+          "backup_before_sha256": "6f3c05fe727fa0c0013f105e1261640fe6ec08c88b457b17a12f098ab66243a9",
+          "backup_bytes": 4097,
+          "backup_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "backup_sha256": "6f3c05fe727fa0c0013f105e1261640fe6ec08c88b457b17a12f098ab66243a9",
+          "before_sha256": "6f3c05fe727fa0c0013f105e1261640fe6ec08c88b457b17a12f098ab66243a9",
+          "current_bytes": 4097,
+          "current_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "current_sha256": "6f3c05fe727fa0c0013f105e1261640fe6ec08c88b457b17a12f098ab66243a9",
+          "expected_success": false,
+          "kind": "patch",
+          "limit_bytes": 4095,
+          "name": "patch_4097",
+          "reported": {
+            "ok": false
+          },
+          "serialization_bytes": 4097
+        },
+        {
+          "backup_before_sha256": "6f71ee30b3f297d2196ae7ca300e4129fbc790a7d89099631972eec219c0fc00",
+          "backup_bytes": 8191,
+          "backup_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "backup_sha256": "6f71ee30b3f297d2196ae7ca300e4129fbc790a7d89099631972eec219c0fc00",
+          "before_sha256": "6f71ee30b3f297d2196ae7ca300e4129fbc790a7d89099631972eec219c0fc00",
+          "current_bytes": 8191,
+          "current_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "current_sha256": "6f71ee30b3f297d2196ae7ca300e4129fbc790a7d89099631972eec219c0fc00",
+          "expected_success": false,
+          "kind": "patch",
+          "limit_bytes": 4095,
+          "name": "patch_8191",
+          "reported": {
+            "ok": false
+          },
+          "serialization_bytes": 8191
+        },
+        {
+          "backup_before_sha256": "d769a0812ffab21da85318c90fb441da3377691d8da833d31546bd49740612a9",
+          "backup_bytes": 8192,
+          "backup_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "backup_sha256": "d769a0812ffab21da85318c90fb441da3377691d8da833d31546bd49740612a9",
+          "before_sha256": "d769a0812ffab21da85318c90fb441da3377691d8da833d31546bd49740612a9",
+          "current_bytes": 8192,
+          "current_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "current_sha256": "d769a0812ffab21da85318c90fb441da3377691d8da833d31546bd49740612a9",
+          "expected_success": false,
+          "kind": "patch",
+          "limit_bytes": 4095,
+          "name": "patch_8192",
+          "reported": {
+            "ok": false
+          },
+          "serialization_bytes": 8192
+        },
+        {
+          "backup_before_sha256": "3180912fd2269b2587104262af57ae6807bce7e499bf4c3bac77225f08023346",
+          "backup_bytes": 8193,
+          "backup_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "backup_sha256": "3180912fd2269b2587104262af57ae6807bce7e499bf4c3bac77225f08023346",
+          "before_sha256": "3180912fd2269b2587104262af57ae6807bce7e499bf4c3bac77225f08023346",
+          "current_bytes": 8193,
+          "current_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "current_sha256": "3180912fd2269b2587104262af57ae6807bce7e499bf4c3bac77225f08023346",
+          "expected_success": false,
+          "kind": "patch",
+          "limit_bytes": 4095,
+          "name": "patch_8193",
+          "reported": {
+            "ok": false
+          },
+          "serialization_bytes": 8193
+        },
+        {
+          "backup_before_sha256": "bfe438352f4bd2b31f613b4de76c401a95dc4ab5200b78535406da240f9a8a37",
+          "backup_bytes": 1056,
+          "backup_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "backup_sha256": "bfe438352f4bd2b31f613b4de76c401a95dc4ab5200b78535406da240f9a8a37",
+          "before_sha256": "bfe438352f4bd2b31f613b4de76c401a95dc4ab5200b78535406da240f9a8a37",
+          "current_bytes": 1056,
+          "current_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "current_sha256": "bfe438352f4bd2b31f613b4de76c401a95dc4ab5200b78535406da240f9a8a37",
+          "expected_success": true,
+          "kind": "timeline",
+          "limit_bytes": 4095,
+          "name": "timeline_00",
+          "reported": {
+            "bytes": 1056,
+            "ok": true,
+            "path": "/tmp/xeno-authored-save-limits-before/limit-4095/live/timeline_00.json"
+          },
+          "serialization_bytes": 1056
+        },
+        {
+          "backup_before_sha256": "5d9db08de7edcb5192fbb071e16be58c3efed2092b7c8dc84a2ac9ff164c6cea",
+          "backup_bytes": 3547,
+          "backup_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "backup_sha256": "5d9db08de7edcb5192fbb071e16be58c3efed2092b7c8dc84a2ac9ff164c6cea",
+          "before_sha256": "5d9db08de7edcb5192fbb071e16be58c3efed2092b7c8dc84a2ac9ff164c6cea",
+          "current_bytes": 3547,
+          "current_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "current_sha256": "5d9db08de7edcb5192fbb071e16be58c3efed2092b7c8dc84a2ac9ff164c6cea",
+          "expected_success": true,
+          "kind": "timeline",
+          "limit_bytes": 4095,
+          "name": "timeline_04",
+          "reported": {
+            "bytes": 3547,
+            "ok": true,
+            "path": "/tmp/xeno-authored-save-limits-before/limit-4095/live/timeline_04.json"
+          },
+          "serialization_bytes": 3547
+        },
+        {
+          "backup_before_sha256": "fb274ba39979afb8eab419ad256e12ffb05401b06660b5e0c423150efb68af94",
+          "backup_bytes": 4170,
+          "backup_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "backup_sha256": "fb274ba39979afb8eab419ad256e12ffb05401b06660b5e0c423150efb68af94",
+          "before_sha256": "fb274ba39979afb8eab419ad256e12ffb05401b06660b5e0c423150efb68af94",
+          "current_bytes": 4170,
+          "current_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "current_sha256": "fb274ba39979afb8eab419ad256e12ffb05401b06660b5e0c423150efb68af94",
+          "expected_success": false,
+          "kind": "timeline",
+          "limit_bytes": 4095,
+          "name": "timeline_05",
+          "reported": {
+            "error": "Timeline write failed: Can't write file",
+            "ok": false
+          },
+          "serialization_bytes": 4170
+        },
+        {
+          "backup_before_sha256": "7e919179aba1ff029b1b3ec967dcccacc3204fea7d6be686c53bbb04b3df7e01",
+          "backup_bytes": 4793,
+          "backup_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "backup_sha256": "7e919179aba1ff029b1b3ec967dcccacc3204fea7d6be686c53bbb04b3df7e01",
+          "before_sha256": "7e919179aba1ff029b1b3ec967dcccacc3204fea7d6be686c53bbb04b3df7e01",
+          "current_bytes": 4793,
+          "current_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "current_sha256": "7e919179aba1ff029b1b3ec967dcccacc3204fea7d6be686c53bbb04b3df7e01",
+          "expected_success": false,
+          "kind": "timeline",
+          "limit_bytes": 4095,
+          "name": "timeline_06",
+          "reported": {
+            "error": "Timeline write failed: Can't write file",
+            "ok": false
+          },
+          "serialization_bytes": 4793
+        },
+        {
+          "backup_before_sha256": "7c9c428e9cd72a98283ca9fe534144dc625954123c1fc9cc5f7f86863a277267",
+          "backup_bytes": 6039,
+          "backup_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "backup_sha256": "7c9c428e9cd72a98283ca9fe534144dc625954123c1fc9cc5f7f86863a277267",
+          "before_sha256": "7c9c428e9cd72a98283ca9fe534144dc625954123c1fc9cc5f7f86863a277267",
+          "current_bytes": 6039,
+          "current_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "current_sha256": "7c9c428e9cd72a98283ca9fe534144dc625954123c1fc9cc5f7f86863a277267",
+          "expected_success": false,
+          "kind": "timeline",
+          "limit_bytes": 4095,
+          "name": "timeline_08",
+          "reported": {
+            "error": "Timeline write failed: Can't write file",
+            "ok": false
+          },
+          "serialization_bytes": 6039
+        },
+        {
+          "backup_before_sha256": "017f3d0ddf5d159084fdb9585636e6cd83aea9ef605ce0e8d47384008b1dec2d",
+          "backup_bytes": 8532,
+          "backup_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "backup_sha256": "017f3d0ddf5d159084fdb9585636e6cd83aea9ef605ce0e8d47384008b1dec2d",
+          "before_sha256": "017f3d0ddf5d159084fdb9585636e6cd83aea9ef605ce0e8d47384008b1dec2d",
+          "current_bytes": 8532,
+          "current_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "current_sha256": "017f3d0ddf5d159084fdb9585636e6cd83aea9ef605ce0e8d47384008b1dec2d",
+          "expected_success": false,
+          "kind": "timeline",
+          "limit_bytes": 4095,
+          "name": "timeline_12",
+          "reported": {
+            "error": "Timeline write failed: Can't write file",
+            "ok": false
+          },
+          "serialization_bytes": 8532
+        },
+        {
+          "backup_before_sha256": "9e36cb34d6b80fd58059632dc655d7b02429c3d6dfed6bcc7ce9bf6292d2b149",
+          "backup_bytes": 11024,
+          "backup_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "backup_sha256": "9e36cb34d6b80fd58059632dc655d7b02429c3d6dfed6bcc7ce9bf6292d2b149",
+          "before_sha256": "9e36cb34d6b80fd58059632dc655d7b02429c3d6dfed6bcc7ce9bf6292d2b149",
+          "current_bytes": 11024,
+          "current_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "current_sha256": "9e36cb34d6b80fd58059632dc655d7b02429c3d6dfed6bcc7ce9bf6292d2b149",
+          "expected_success": false,
+          "kind": "timeline",
+          "limit_bytes": 4095,
+          "name": "timeline_16",
+          "reported": {
+            "error": "Timeline write failed: Can't write file",
+            "ok": false
+          },
+          "serialization_bytes": 11024
+        }
+      ],
+      "staging": [
+        "composition_live.json.tmp",
+        "patch_4096.json.tmp",
+        "patch_4097.json.tmp",
+        "patch_8191.json.tmp",
+        "patch_8192.json.tmp",
+        "patch_8193.json.tmp",
+        "patch_live.json.tmp",
+        "timeline_05.json.tmp",
+        "timeline_06.json.tmp",
+        "timeline_08.json.tmp",
+        "timeline_12.json.tmp",
+        "timeline_16.json.tmp"
+      ],
+      "label": "limit-4095-attempt-1",
+      "exit_code": 1
+    },
+    {
+      "checks": 76,
+      "failures": [
+        "Both successful and refused saves clean all staged output"
+      ],
+      "limit_bytes": 4095,
+      "phase": "exercise",
+      "receipts": [
+        {
+          "backup_before_sha256": "8cac54bcd7b62aa5a1a855221ad3e9a586b5057d6bd2df5584c75762c280ffa3",
+          "backup_bytes": 15491,
+          "backup_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "backup_sha256": "8cac54bcd7b62aa5a1a855221ad3e9a586b5057d6bd2df5584c75762c280ffa3",
+          "before_sha256": "8cac54bcd7b62aa5a1a855221ad3e9a586b5057d6bd2df5584c75762c280ffa3",
+          "current_bytes": 15491,
+          "current_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "current_sha256": "8cac54bcd7b62aa5a1a855221ad3e9a586b5057d6bd2df5584c75762c280ffa3",
+          "expected_success": false,
+          "kind": "composition",
+          "limit_bytes": 4095,
+          "name": "composition_live",
+          "reported": {
+            "ok": false
+          },
+          "serialization_bytes": 15491
+        },
+        {
+          "backup_before_sha256": "41550507f537a2afd7417fc214356b1f5c82980616201ea772a4ee0623e0483d",
+          "backup_bytes": 4448,
+          "backup_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "backup_sha256": "41550507f537a2afd7417fc214356b1f5c82980616201ea772a4ee0623e0483d",
+          "before_sha256": "41550507f537a2afd7417fc214356b1f5c82980616201ea772a4ee0623e0483d",
+          "current_bytes": 4448,
+          "current_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "current_sha256": "41550507f537a2afd7417fc214356b1f5c82980616201ea772a4ee0623e0483d",
+          "expected_success": false,
+          "kind": "patch",
+          "limit_bytes": 4095,
+          "name": "patch_live",
+          "reported": {
+            "ok": false
+          },
+          "serialization_bytes": 4448
+        },
+        {
+          "backup_before_sha256": "dc64c0906e2a4bde51eb53e2724cfd1785c6e9314506844e56ec6cc1f6afecf3",
+          "backup_bytes": 4095,
+          "backup_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "backup_sha256": "dc64c0906e2a4bde51eb53e2724cfd1785c6e9314506844e56ec6cc1f6afecf3",
+          "before_sha256": "dc64c0906e2a4bde51eb53e2724cfd1785c6e9314506844e56ec6cc1f6afecf3",
+          "current_bytes": 4095,
+          "current_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "current_sha256": "dc64c0906e2a4bde51eb53e2724cfd1785c6e9314506844e56ec6cc1f6afecf3",
+          "expected_success": true,
+          "kind": "patch",
+          "limit_bytes": 4095,
+          "name": "patch_4095",
+          "reported": {
+            "ok": true
+          },
+          "serialization_bytes": 4095
+        },
+        {
+          "backup_before_sha256": "75f0451370c31c2be7f07754c648c9921ce32f9c46daa1c89acae1787399403d",
+          "backup_bytes": 4096,
+          "backup_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "backup_sha256": "75f0451370c31c2be7f07754c648c9921ce32f9c46daa1c89acae1787399403d",
+          "before_sha256": "75f0451370c31c2be7f07754c648c9921ce32f9c46daa1c89acae1787399403d",
+          "current_bytes": 4096,
+          "current_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "current_sha256": "75f0451370c31c2be7f07754c648c9921ce32f9c46daa1c89acae1787399403d",
+          "expected_success": false,
+          "kind": "patch",
+          "limit_bytes": 4095,
+          "name": "patch_4096",
+          "reported": {
+            "ok": false
+          },
+          "serialization_bytes": 4096
+        },
+        {
+          "backup_before_sha256": "6f3c05fe727fa0c0013f105e1261640fe6ec08c88b457b17a12f098ab66243a9",
+          "backup_bytes": 4097,
+          "backup_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "backup_sha256": "6f3c05fe727fa0c0013f105e1261640fe6ec08c88b457b17a12f098ab66243a9",
+          "before_sha256": "6f3c05fe727fa0c0013f105e1261640fe6ec08c88b457b17a12f098ab66243a9",
+          "current_bytes": 4097,
+          "current_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "current_sha256": "6f3c05fe727fa0c0013f105e1261640fe6ec08c88b457b17a12f098ab66243a9",
+          "expected_success": false,
+          "kind": "patch",
+          "limit_bytes": 4095,
+          "name": "patch_4097",
+          "reported": {
+            "ok": false
+          },
+          "serialization_bytes": 4097
+        },
+        {
+          "backup_before_sha256": "6f71ee30b3f297d2196ae7ca300e4129fbc790a7d89099631972eec219c0fc00",
+          "backup_bytes": 8191,
+          "backup_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "backup_sha256": "6f71ee30b3f297d2196ae7ca300e4129fbc790a7d89099631972eec219c0fc00",
+          "before_sha256": "6f71ee30b3f297d2196ae7ca300e4129fbc790a7d89099631972eec219c0fc00",
+          "current_bytes": 8191,
+          "current_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "current_sha256": "6f71ee30b3f297d2196ae7ca300e4129fbc790a7d89099631972eec219c0fc00",
+          "expected_success": false,
+          "kind": "patch",
+          "limit_bytes": 4095,
+          "name": "patch_8191",
+          "reported": {
+            "ok": false
+          },
+          "serialization_bytes": 8191
+        },
+        {
+          "backup_before_sha256": "d769a0812ffab21da85318c90fb441da3377691d8da833d31546bd49740612a9",
+          "backup_bytes": 8192,
+          "backup_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "backup_sha256": "d769a0812ffab21da85318c90fb441da3377691d8da833d31546bd49740612a9",
+          "before_sha256": "d769a0812ffab21da85318c90fb441da3377691d8da833d31546bd49740612a9",
+          "current_bytes": 8192,
+          "current_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "current_sha256": "d769a0812ffab21da85318c90fb441da3377691d8da833d31546bd49740612a9",
+          "expected_success": false,
+          "kind": "patch",
+          "limit_bytes": 4095,
+          "name": "patch_8192",
+          "reported": {
+            "ok": false
+          },
+          "serialization_bytes": 8192
+        },
+        {
+          "backup_before_sha256": "3180912fd2269b2587104262af57ae6807bce7e499bf4c3bac77225f08023346",
+          "backup_bytes": 8193,
+          "backup_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "backup_sha256": "3180912fd2269b2587104262af57ae6807bce7e499bf4c3bac77225f08023346",
+          "before_sha256": "3180912fd2269b2587104262af57ae6807bce7e499bf4c3bac77225f08023346",
+          "current_bytes": 8193,
+          "current_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "current_sha256": "3180912fd2269b2587104262af57ae6807bce7e499bf4c3bac77225f08023346",
+          "expected_success": false,
+          "kind": "patch",
+          "limit_bytes": 4095,
+          "name": "patch_8193",
+          "reported": {
+            "ok": false
+          },
+          "serialization_bytes": 8193
+        },
+        {
+          "backup_before_sha256": "bfe438352f4bd2b31f613b4de76c401a95dc4ab5200b78535406da240f9a8a37",
+          "backup_bytes": 1056,
+          "backup_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "backup_sha256": "bfe438352f4bd2b31f613b4de76c401a95dc4ab5200b78535406da240f9a8a37",
+          "before_sha256": "bfe438352f4bd2b31f613b4de76c401a95dc4ab5200b78535406da240f9a8a37",
+          "current_bytes": 1056,
+          "current_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "current_sha256": "bfe438352f4bd2b31f613b4de76c401a95dc4ab5200b78535406da240f9a8a37",
+          "expected_success": true,
+          "kind": "timeline",
+          "limit_bytes": 4095,
+          "name": "timeline_00",
+          "reported": {
+            "bytes": 1056,
+            "ok": true,
+            "path": "/tmp/xeno-authored-save-limits-before/limit-4095/live/timeline_00.json"
+          },
+          "serialization_bytes": 1056
+        },
+        {
+          "backup_before_sha256": "5d9db08de7edcb5192fbb071e16be58c3efed2092b7c8dc84a2ac9ff164c6cea",
+          "backup_bytes": 3547,
+          "backup_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "backup_sha256": "5d9db08de7edcb5192fbb071e16be58c3efed2092b7c8dc84a2ac9ff164c6cea",
+          "before_sha256": "5d9db08de7edcb5192fbb071e16be58c3efed2092b7c8dc84a2ac9ff164c6cea",
+          "current_bytes": 3547,
+          "current_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "current_sha256": "5d9db08de7edcb5192fbb071e16be58c3efed2092b7c8dc84a2ac9ff164c6cea",
+          "expected_success": true,
+          "kind": "timeline",
+          "limit_bytes": 4095,
+          "name": "timeline_04",
+          "reported": {
+            "bytes": 3547,
+            "ok": true,
+            "path": "/tmp/xeno-authored-save-limits-before/limit-4095/live/timeline_04.json"
+          },
+          "serialization_bytes": 3547
+        },
+        {
+          "backup_before_sha256": "fb274ba39979afb8eab419ad256e12ffb05401b06660b5e0c423150efb68af94",
+          "backup_bytes": 4170,
+          "backup_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "backup_sha256": "fb274ba39979afb8eab419ad256e12ffb05401b06660b5e0c423150efb68af94",
+          "before_sha256": "fb274ba39979afb8eab419ad256e12ffb05401b06660b5e0c423150efb68af94",
+          "current_bytes": 4170,
+          "current_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "current_sha256": "fb274ba39979afb8eab419ad256e12ffb05401b06660b5e0c423150efb68af94",
+          "expected_success": false,
+          "kind": "timeline",
+          "limit_bytes": 4095,
+          "name": "timeline_05",
+          "reported": {
+            "error": "Timeline write failed: Can't write file",
+            "ok": false
+          },
+          "serialization_bytes": 4170
+        },
+        {
+          "backup_before_sha256": "7e919179aba1ff029b1b3ec967dcccacc3204fea7d6be686c53bbb04b3df7e01",
+          "backup_bytes": 4793,
+          "backup_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "backup_sha256": "7e919179aba1ff029b1b3ec967dcccacc3204fea7d6be686c53bbb04b3df7e01",
+          "before_sha256": "7e919179aba1ff029b1b3ec967dcccacc3204fea7d6be686c53bbb04b3df7e01",
+          "current_bytes": 4793,
+          "current_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "current_sha256": "7e919179aba1ff029b1b3ec967dcccacc3204fea7d6be686c53bbb04b3df7e01",
+          "expected_success": false,
+          "kind": "timeline",
+          "limit_bytes": 4095,
+          "name": "timeline_06",
+          "reported": {
+            "error": "Timeline write failed: Can't write file",
+            "ok": false
+          },
+          "serialization_bytes": 4793
+        },
+        {
+          "backup_before_sha256": "7c9c428e9cd72a98283ca9fe534144dc625954123c1fc9cc5f7f86863a277267",
+          "backup_bytes": 6039,
+          "backup_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "backup_sha256": "7c9c428e9cd72a98283ca9fe534144dc625954123c1fc9cc5f7f86863a277267",
+          "before_sha256": "7c9c428e9cd72a98283ca9fe534144dc625954123c1fc9cc5f7f86863a277267",
+          "current_bytes": 6039,
+          "current_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "current_sha256": "7c9c428e9cd72a98283ca9fe534144dc625954123c1fc9cc5f7f86863a277267",
+          "expected_success": false,
+          "kind": "timeline",
+          "limit_bytes": 4095,
+          "name": "timeline_08",
+          "reported": {
+            "error": "Timeline write failed: Can't write file",
+            "ok": false
+          },
+          "serialization_bytes": 6039
+        },
+        {
+          "backup_before_sha256": "017f3d0ddf5d159084fdb9585636e6cd83aea9ef605ce0e8d47384008b1dec2d",
+          "backup_bytes": 8532,
+          "backup_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "backup_sha256": "017f3d0ddf5d159084fdb9585636e6cd83aea9ef605ce0e8d47384008b1dec2d",
+          "before_sha256": "017f3d0ddf5d159084fdb9585636e6cd83aea9ef605ce0e8d47384008b1dec2d",
+          "current_bytes": 8532,
+          "current_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "current_sha256": "017f3d0ddf5d159084fdb9585636e6cd83aea9ef605ce0e8d47384008b1dec2d",
+          "expected_success": false,
+          "kind": "timeline",
+          "limit_bytes": 4095,
+          "name": "timeline_12",
+          "reported": {
+            "error": "Timeline write failed: Can't write file",
+            "ok": false
+          },
+          "serialization_bytes": 8532
+        },
+        {
+          "backup_before_sha256": "9e36cb34d6b80fd58059632dc655d7b02429c3d6dfed6bcc7ce9bf6292d2b149",
+          "backup_bytes": 11024,
+          "backup_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "backup_sha256": "9e36cb34d6b80fd58059632dc655d7b02429c3d6dfed6bcc7ce9bf6292d2b149",
+          "before_sha256": "9e36cb34d6b80fd58059632dc655d7b02429c3d6dfed6bcc7ce9bf6292d2b149",
+          "current_bytes": 11024,
+          "current_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "current_sha256": "9e36cb34d6b80fd58059632dc655d7b02429c3d6dfed6bcc7ce9bf6292d2b149",
+          "expected_success": false,
+          "kind": "timeline",
+          "limit_bytes": 4095,
+          "name": "timeline_16",
+          "reported": {
+            "error": "Timeline write failed: Can't write file",
+            "ok": false
+          },
+          "serialization_bytes": 11024
+        }
+      ],
+      "staging": [
+        "composition_live.json.tmp",
+        "patch_4096.json.tmp",
+        "patch_4097.json.tmp",
+        "patch_8191.json.tmp",
+        "patch_8192.json.tmp",
+        "patch_8193.json.tmp",
+        "patch_live.json.tmp",
+        "timeline_05.json.tmp",
+        "timeline_06.json.tmp",
+        "timeline_08.json.tmp",
+        "timeline_12.json.tmp",
+        "timeline_16.json.tmp"
+      ],
+      "label": "limit-4095-attempt-2",
+      "exit_code": 1
+    },
+    {
+      "checks": 76,
+      "failures": [
+        "Writer reports the actual bounded result: patch_live",
+        "Current complete authored artifact survives the attempted replacement: patch_live",
+        "Current authored artifact remains valid readable JSON: patch_live",
+        "Writer reports the actual bounded result: patch_4097",
+        "Current complete authored artifact survives the attempted replacement: patch_4097",
+        "Current authored artifact remains valid readable JSON: patch_4097",
+        "Writer reports the actual bounded result: patch_8191",
+        "Current complete authored artifact survives the attempted replacement: patch_8191",
+        "Current authored artifact remains valid readable JSON: patch_8191",
+        "Writer reports the actual bounded result: timeline_05",
+        "Current complete authored artifact survives the attempted replacement: timeline_05",
+        "Current authored artifact remains valid readable JSON: timeline_05",
+        "Writer reports the actual bounded result: timeline_06",
+        "Current complete authored artifact survives the attempted replacement: timeline_06",
+        "Current authored artifact remains valid readable JSON: timeline_06",
+        "Writer reports the actual bounded result: timeline_08",
+        "Current complete authored artifact survives the attempted replacement: timeline_08",
+        "Current authored artifact remains valid readable JSON: timeline_08",
+        "Both successful and refused saves clean all staged output"
+      ],
+      "limit_bytes": 4096,
+      "phase": "exercise",
+      "receipts": [
+        {
+          "backup_before_sha256": "8cac54bcd7b62aa5a1a855221ad3e9a586b5057d6bd2df5584c75762c280ffa3",
+          "backup_bytes": 15491,
+          "backup_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "backup_sha256": "8cac54bcd7b62aa5a1a855221ad3e9a586b5057d6bd2df5584c75762c280ffa3",
+          "before_sha256": "8cac54bcd7b62aa5a1a855221ad3e9a586b5057d6bd2df5584c75762c280ffa3",
+          "current_bytes": 15491,
+          "current_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "current_sha256": "8cac54bcd7b62aa5a1a855221ad3e9a586b5057d6bd2df5584c75762c280ffa3",
+          "expected_success": false,
+          "kind": "composition",
+          "limit_bytes": 4096,
+          "name": "composition_live",
+          "reported": {
+            "ok": false
+          },
+          "serialization_bytes": 15491
+        },
+        {
+          "backup_before_sha256": "41550507f537a2afd7417fc214356b1f5c82980616201ea772a4ee0623e0483d",
+          "backup_bytes": 4448,
+          "backup_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "backup_sha256": "41550507f537a2afd7417fc214356b1f5c82980616201ea772a4ee0623e0483d",
+          "before_sha256": "41550507f537a2afd7417fc214356b1f5c82980616201ea772a4ee0623e0483d",
+          "current_bytes": 4096,
+          "current_parser": {
+            "error": 43,
+            "line": 290,
+            "message": "Unterminated string",
+            "object": false
+          },
+          "current_sha256": "df54fddd4dd970ef4bfc56adce4efd40634bde1ebd9f4f4bfb134b20660797cc",
+          "expected_success": false,
+          "kind": "patch",
+          "limit_bytes": 4096,
+          "name": "patch_live",
+          "reported": {
+            "ok": true
+          },
+          "serialization_bytes": 4448
+        },
+        {
+          "backup_before_sha256": "dc64c0906e2a4bde51eb53e2724cfd1785c6e9314506844e56ec6cc1f6afecf3",
+          "backup_bytes": 4095,
+          "backup_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "backup_sha256": "dc64c0906e2a4bde51eb53e2724cfd1785c6e9314506844e56ec6cc1f6afecf3",
+          "before_sha256": "dc64c0906e2a4bde51eb53e2724cfd1785c6e9314506844e56ec6cc1f6afecf3",
+          "current_bytes": 4095,
+          "current_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "current_sha256": "dc64c0906e2a4bde51eb53e2724cfd1785c6e9314506844e56ec6cc1f6afecf3",
+          "expected_success": true,
+          "kind": "patch",
+          "limit_bytes": 4096,
+          "name": "patch_4095",
+          "reported": {
+            "ok": true
+          },
+          "serialization_bytes": 4095
+        },
+        {
+          "backup_before_sha256": "75f0451370c31c2be7f07754c648c9921ce32f9c46daa1c89acae1787399403d",
+          "backup_bytes": 4096,
+          "backup_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "backup_sha256": "75f0451370c31c2be7f07754c648c9921ce32f9c46daa1c89acae1787399403d",
+          "before_sha256": "75f0451370c31c2be7f07754c648c9921ce32f9c46daa1c89acae1787399403d",
+          "current_bytes": 4096,
+          "current_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "current_sha256": "75f0451370c31c2be7f07754c648c9921ce32f9c46daa1c89acae1787399403d",
+          "expected_success": true,
+          "kind": "patch",
+          "limit_bytes": 4096,
+          "name": "patch_4096",
+          "reported": {
+            "ok": true
+          },
+          "serialization_bytes": 4096
+        },
+        {
+          "backup_before_sha256": "6f3c05fe727fa0c0013f105e1261640fe6ec08c88b457b17a12f098ab66243a9",
+          "backup_bytes": 4097,
+          "backup_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "backup_sha256": "6f3c05fe727fa0c0013f105e1261640fe6ec08c88b457b17a12f098ab66243a9",
+          "before_sha256": "6f3c05fe727fa0c0013f105e1261640fe6ec08c88b457b17a12f098ab66243a9",
+          "current_bytes": 4096,
+          "current_parser": {
+            "error": 43,
+            "line": 312,
+            "message": "Expected '}' or ','",
+            "object": false
+          },
+          "current_sha256": "aa7bbe90f0b917b67f1e531122a9fe8aa9f746f705f2bfe28cfb404ed4b76a99",
+          "expected_success": false,
+          "kind": "patch",
+          "limit_bytes": 4096,
+          "name": "patch_4097",
+          "reported": {
+            "ok": true
+          },
+          "serialization_bytes": 4097
+        },
+        {
+          "backup_before_sha256": "6f71ee30b3f297d2196ae7ca300e4129fbc790a7d89099631972eec219c0fc00",
+          "backup_bytes": 8191,
+          "backup_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "backup_sha256": "6f71ee30b3f297d2196ae7ca300e4129fbc790a7d89099631972eec219c0fc00",
+          "before_sha256": "6f71ee30b3f297d2196ae7ca300e4129fbc790a7d89099631972eec219c0fc00",
+          "current_bytes": 4096,
+          "current_parser": {
+            "error": 43,
+            "line": 322,
+            "message": "Expected value, got 'EOF'",
+            "object": false
+          },
+          "current_sha256": "da0eea3378a2f3b045954ba4984e6642ab8a4d87008d55ba8698e94f576dccd5",
+          "expected_success": false,
+          "kind": "patch",
+          "limit_bytes": 4096,
+          "name": "patch_8191",
+          "reported": {
+            "ok": true
+          },
+          "serialization_bytes": 8191
+        },
+        {
+          "backup_before_sha256": "d769a0812ffab21da85318c90fb441da3377691d8da833d31546bd49740612a9",
+          "backup_bytes": 8192,
+          "backup_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "backup_sha256": "d769a0812ffab21da85318c90fb441da3377691d8da833d31546bd49740612a9",
+          "before_sha256": "d769a0812ffab21da85318c90fb441da3377691d8da833d31546bd49740612a9",
+          "current_bytes": 8192,
+          "current_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "current_sha256": "d769a0812ffab21da85318c90fb441da3377691d8da833d31546bd49740612a9",
+          "expected_success": false,
+          "kind": "patch",
+          "limit_bytes": 4096,
+          "name": "patch_8192",
+          "reported": {
+            "ok": false
+          },
+          "serialization_bytes": 8192
+        },
+        {
+          "backup_before_sha256": "3180912fd2269b2587104262af57ae6807bce7e499bf4c3bac77225f08023346",
+          "backup_bytes": 8193,
+          "backup_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "backup_sha256": "3180912fd2269b2587104262af57ae6807bce7e499bf4c3bac77225f08023346",
+          "before_sha256": "3180912fd2269b2587104262af57ae6807bce7e499bf4c3bac77225f08023346",
+          "current_bytes": 8193,
+          "current_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "current_sha256": "3180912fd2269b2587104262af57ae6807bce7e499bf4c3bac77225f08023346",
+          "expected_success": false,
+          "kind": "patch",
+          "limit_bytes": 4096,
+          "name": "patch_8193",
+          "reported": {
+            "ok": false
+          },
+          "serialization_bytes": 8193
+        },
+        {
+          "backup_before_sha256": "bfe438352f4bd2b31f613b4de76c401a95dc4ab5200b78535406da240f9a8a37",
+          "backup_bytes": 1056,
+          "backup_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "backup_sha256": "bfe438352f4bd2b31f613b4de76c401a95dc4ab5200b78535406da240f9a8a37",
+          "before_sha256": "bfe438352f4bd2b31f613b4de76c401a95dc4ab5200b78535406da240f9a8a37",
+          "current_bytes": 1056,
+          "current_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "current_sha256": "bfe438352f4bd2b31f613b4de76c401a95dc4ab5200b78535406da240f9a8a37",
+          "expected_success": true,
+          "kind": "timeline",
+          "limit_bytes": 4096,
+          "name": "timeline_00",
+          "reported": {
+            "bytes": 1056,
+            "ok": true,
+            "path": "/tmp/xeno-authored-save-limits-before/limit-4096/live/timeline_00.json"
+          },
+          "serialization_bytes": 1056
+        },
+        {
+          "backup_before_sha256": "5d9db08de7edcb5192fbb071e16be58c3efed2092b7c8dc84a2ac9ff164c6cea",
+          "backup_bytes": 3547,
+          "backup_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "backup_sha256": "5d9db08de7edcb5192fbb071e16be58c3efed2092b7c8dc84a2ac9ff164c6cea",
+          "before_sha256": "5d9db08de7edcb5192fbb071e16be58c3efed2092b7c8dc84a2ac9ff164c6cea",
+          "current_bytes": 3547,
+          "current_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "current_sha256": "5d9db08de7edcb5192fbb071e16be58c3efed2092b7c8dc84a2ac9ff164c6cea",
+          "expected_success": true,
+          "kind": "timeline",
+          "limit_bytes": 4096,
+          "name": "timeline_04",
+          "reported": {
+            "bytes": 3547,
+            "ok": true,
+            "path": "/tmp/xeno-authored-save-limits-before/limit-4096/live/timeline_04.json"
+          },
+          "serialization_bytes": 3547
+        },
+        {
+          "backup_before_sha256": "fb274ba39979afb8eab419ad256e12ffb05401b06660b5e0c423150efb68af94",
+          "backup_bytes": 4170,
+          "backup_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "backup_sha256": "fb274ba39979afb8eab419ad256e12ffb05401b06660b5e0c423150efb68af94",
+          "before_sha256": "fb274ba39979afb8eab419ad256e12ffb05401b06660b5e0c423150efb68af94",
+          "current_bytes": 4096,
+          "current_parser": {
+            "error": 43,
+            "line": 0,
+            "message": "Unterminated string",
+            "object": false
+          },
+          "current_sha256": "3cda95a57ae784cb4c8981b86397e17f9c84f6dd7792a4fbcff7c0759f530df7",
+          "expected_success": false,
+          "kind": "timeline",
+          "limit_bytes": 4096,
+          "name": "timeline_05",
+          "reported": {
+            "bytes": 4170,
+            "ok": true,
+            "path": "/tmp/xeno-authored-save-limits-before/limit-4096/live/timeline_05.json"
+          },
+          "serialization_bytes": 4170
+        },
+        {
+          "backup_before_sha256": "7e919179aba1ff029b1b3ec967dcccacc3204fea7d6be686c53bbb04b3df7e01",
+          "backup_bytes": 4793,
+          "backup_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "backup_sha256": "7e919179aba1ff029b1b3ec967dcccacc3204fea7d6be686c53bbb04b3df7e01",
+          "before_sha256": "7e919179aba1ff029b1b3ec967dcccacc3204fea7d6be686c53bbb04b3df7e01",
+          "current_bytes": 4096,
+          "current_parser": {
+            "error": 43,
+            "line": 0,
+            "message": "Unterminated string",
+            "object": false
+          },
+          "current_sha256": "1ba31d6f8aa315f68a724030558ffe909cc6b2e4ca0ca13944f13e7caa95789a",
+          "expected_success": false,
+          "kind": "timeline",
+          "limit_bytes": 4096,
+          "name": "timeline_06",
+          "reported": {
+            "bytes": 4793,
+            "ok": true,
+            "path": "/tmp/xeno-authored-save-limits-before/limit-4096/live/timeline_06.json"
+          },
+          "serialization_bytes": 4793
+        },
+        {
+          "backup_before_sha256": "7c9c428e9cd72a98283ca9fe534144dc625954123c1fc9cc5f7f86863a277267",
+          "backup_bytes": 6039,
+          "backup_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "backup_sha256": "7c9c428e9cd72a98283ca9fe534144dc625954123c1fc9cc5f7f86863a277267",
+          "before_sha256": "7c9c428e9cd72a98283ca9fe534144dc625954123c1fc9cc5f7f86863a277267",
+          "current_bytes": 4096,
+          "current_parser": {
+            "error": 43,
+            "line": 0,
+            "message": "Unterminated string",
+            "object": false
+          },
+          "current_sha256": "6d3ad22bc2d488a0eb19bc1b5349f3969050ea778def535f23570c5d5d12d336",
+          "expected_success": false,
+          "kind": "timeline",
+          "limit_bytes": 4096,
+          "name": "timeline_08",
+          "reported": {
+            "bytes": 6039,
+            "ok": true,
+            "path": "/tmp/xeno-authored-save-limits-before/limit-4096/live/timeline_08.json"
+          },
+          "serialization_bytes": 6039
+        },
+        {
+          "backup_before_sha256": "017f3d0ddf5d159084fdb9585636e6cd83aea9ef605ce0e8d47384008b1dec2d",
+          "backup_bytes": 8532,
+          "backup_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "backup_sha256": "017f3d0ddf5d159084fdb9585636e6cd83aea9ef605ce0e8d47384008b1dec2d",
+          "before_sha256": "017f3d0ddf5d159084fdb9585636e6cd83aea9ef605ce0e8d47384008b1dec2d",
+          "current_bytes": 8532,
+          "current_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "current_sha256": "017f3d0ddf5d159084fdb9585636e6cd83aea9ef605ce0e8d47384008b1dec2d",
+          "expected_success": false,
+          "kind": "timeline",
+          "limit_bytes": 4096,
+          "name": "timeline_12",
+          "reported": {
+            "error": "Timeline write failed: Can't write file",
+            "ok": false
+          },
+          "serialization_bytes": 8532
+        },
+        {
+          "backup_before_sha256": "9e36cb34d6b80fd58059632dc655d7b02429c3d6dfed6bcc7ce9bf6292d2b149",
+          "backup_bytes": 11024,
+          "backup_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "backup_sha256": "9e36cb34d6b80fd58059632dc655d7b02429c3d6dfed6bcc7ce9bf6292d2b149",
+          "before_sha256": "9e36cb34d6b80fd58059632dc655d7b02429c3d6dfed6bcc7ce9bf6292d2b149",
+          "current_bytes": 11024,
+          "current_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "current_sha256": "9e36cb34d6b80fd58059632dc655d7b02429c3d6dfed6bcc7ce9bf6292d2b149",
+          "expected_success": false,
+          "kind": "timeline",
+          "limit_bytes": 4096,
+          "name": "timeline_16",
+          "reported": {
+            "error": "Timeline write failed: Can't write file",
+            "ok": false
+          },
+          "serialization_bytes": 11024
+        }
+      ],
+      "staging": [
+        "composition_live.json.tmp",
+        "patch_8192.json.tmp",
+        "patch_8193.json.tmp",
+        "timeline_12.json.tmp",
+        "timeline_16.json.tmp"
+      ],
+      "label": "limit-4096-attempt-1",
+      "exit_code": 1
+    },
+    {
+      "checks": 76,
+      "failures": [
+        "Writer reports the actual bounded result: patch_live",
+        "Current complete authored artifact survives the attempted replacement: patch_live",
+        "Complete previous backup survives failure or receives the successful prior artifact: patch_live",
+        "Current authored artifact remains valid readable JSON: patch_live",
+        "Writer reports the actual bounded result: patch_4097",
+        "Current complete authored artifact survives the attempted replacement: patch_4097",
+        "Complete previous backup survives failure or receives the successful prior artifact: patch_4097",
+        "Current authored artifact remains valid readable JSON: patch_4097",
+        "Writer reports the actual bounded result: patch_8191",
+        "Current complete authored artifact survives the attempted replacement: patch_8191",
+        "Complete previous backup survives failure or receives the successful prior artifact: patch_8191",
+        "Current authored artifact remains valid readable JSON: patch_8191",
+        "Writer reports the actual bounded result: timeline_05",
+        "Current complete authored artifact survives the attempted replacement: timeline_05",
+        "Complete previous backup survives failure or receives the successful prior artifact: timeline_05",
+        "Current authored artifact remains valid readable JSON: timeline_05",
+        "Writer reports the actual bounded result: timeline_06",
+        "Current complete authored artifact survives the attempted replacement: timeline_06",
+        "Complete previous backup survives failure or receives the successful prior artifact: timeline_06",
+        "Current authored artifact remains valid readable JSON: timeline_06",
+        "Writer reports the actual bounded result: timeline_08",
+        "Current complete authored artifact survives the attempted replacement: timeline_08",
+        "Complete previous backup survives failure or receives the successful prior artifact: timeline_08",
+        "Current authored artifact remains valid readable JSON: timeline_08",
+        "Both successful and refused saves clean all staged output"
+      ],
+      "limit_bytes": 4096,
+      "phase": "exercise",
+      "receipts": [
+        {
+          "backup_before_sha256": "8cac54bcd7b62aa5a1a855221ad3e9a586b5057d6bd2df5584c75762c280ffa3",
+          "backup_bytes": 15491,
+          "backup_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "backup_sha256": "8cac54bcd7b62aa5a1a855221ad3e9a586b5057d6bd2df5584c75762c280ffa3",
+          "before_sha256": "8cac54bcd7b62aa5a1a855221ad3e9a586b5057d6bd2df5584c75762c280ffa3",
+          "current_bytes": 15491,
+          "current_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "current_sha256": "8cac54bcd7b62aa5a1a855221ad3e9a586b5057d6bd2df5584c75762c280ffa3",
+          "expected_success": false,
+          "kind": "composition",
+          "limit_bytes": 4096,
+          "name": "composition_live",
+          "reported": {
+            "ok": false
+          },
+          "serialization_bytes": 15491
+        },
+        {
+          "backup_before_sha256": "41550507f537a2afd7417fc214356b1f5c82980616201ea772a4ee0623e0483d",
+          "backup_bytes": 4096,
+          "backup_parser": {
+            "error": 43,
+            "line": 290,
+            "message": "Unterminated string",
+            "object": false
+          },
+          "backup_sha256": "df54fddd4dd970ef4bfc56adce4efd40634bde1ebd9f4f4bfb134b20660797cc",
+          "before_sha256": "df54fddd4dd970ef4bfc56adce4efd40634bde1ebd9f4f4bfb134b20660797cc",
+          "current_bytes": 4096,
+          "current_parser": {
+            "error": 43,
+            "line": 290,
+            "message": "Unterminated string",
+            "object": false
+          },
+          "current_sha256": "df54fddd4dd970ef4bfc56adce4efd40634bde1ebd9f4f4bfb134b20660797cc",
+          "expected_success": false,
+          "kind": "patch",
+          "limit_bytes": 4096,
+          "name": "patch_live",
+          "reported": {
+            "ok": true
+          },
+          "serialization_bytes": 4448
+        },
+        {
+          "backup_before_sha256": "dc64c0906e2a4bde51eb53e2724cfd1785c6e9314506844e56ec6cc1f6afecf3",
+          "backup_bytes": 4095,
+          "backup_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "backup_sha256": "dc64c0906e2a4bde51eb53e2724cfd1785c6e9314506844e56ec6cc1f6afecf3",
+          "before_sha256": "dc64c0906e2a4bde51eb53e2724cfd1785c6e9314506844e56ec6cc1f6afecf3",
+          "current_bytes": 4095,
+          "current_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "current_sha256": "dc64c0906e2a4bde51eb53e2724cfd1785c6e9314506844e56ec6cc1f6afecf3",
+          "expected_success": true,
+          "kind": "patch",
+          "limit_bytes": 4096,
+          "name": "patch_4095",
+          "reported": {
+            "ok": true
+          },
+          "serialization_bytes": 4095
+        },
+        {
+          "backup_before_sha256": "75f0451370c31c2be7f07754c648c9921ce32f9c46daa1c89acae1787399403d",
+          "backup_bytes": 4096,
+          "backup_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "backup_sha256": "75f0451370c31c2be7f07754c648c9921ce32f9c46daa1c89acae1787399403d",
+          "before_sha256": "75f0451370c31c2be7f07754c648c9921ce32f9c46daa1c89acae1787399403d",
+          "current_bytes": 4096,
+          "current_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "current_sha256": "75f0451370c31c2be7f07754c648c9921ce32f9c46daa1c89acae1787399403d",
+          "expected_success": true,
+          "kind": "patch",
+          "limit_bytes": 4096,
+          "name": "patch_4096",
+          "reported": {
+            "ok": true
+          },
+          "serialization_bytes": 4096
+        },
+        {
+          "backup_before_sha256": "6f3c05fe727fa0c0013f105e1261640fe6ec08c88b457b17a12f098ab66243a9",
+          "backup_bytes": 4096,
+          "backup_parser": {
+            "error": 43,
+            "line": 312,
+            "message": "Expected '}' or ','",
+            "object": false
+          },
+          "backup_sha256": "aa7bbe90f0b917b67f1e531122a9fe8aa9f746f705f2bfe28cfb404ed4b76a99",
+          "before_sha256": "aa7bbe90f0b917b67f1e531122a9fe8aa9f746f705f2bfe28cfb404ed4b76a99",
+          "current_bytes": 4096,
+          "current_parser": {
+            "error": 43,
+            "line": 312,
+            "message": "Expected '}' or ','",
+            "object": false
+          },
+          "current_sha256": "aa7bbe90f0b917b67f1e531122a9fe8aa9f746f705f2bfe28cfb404ed4b76a99",
+          "expected_success": false,
+          "kind": "patch",
+          "limit_bytes": 4096,
+          "name": "patch_4097",
+          "reported": {
+            "ok": true
+          },
+          "serialization_bytes": 4097
+        },
+        {
+          "backup_before_sha256": "6f71ee30b3f297d2196ae7ca300e4129fbc790a7d89099631972eec219c0fc00",
+          "backup_bytes": 4096,
+          "backup_parser": {
+            "error": 43,
+            "line": 322,
+            "message": "Expected value, got 'EOF'",
+            "object": false
+          },
+          "backup_sha256": "da0eea3378a2f3b045954ba4984e6642ab8a4d87008d55ba8698e94f576dccd5",
+          "before_sha256": "da0eea3378a2f3b045954ba4984e6642ab8a4d87008d55ba8698e94f576dccd5",
+          "current_bytes": 4096,
+          "current_parser": {
+            "error": 43,
+            "line": 322,
+            "message": "Expected value, got 'EOF'",
+            "object": false
+          },
+          "current_sha256": "da0eea3378a2f3b045954ba4984e6642ab8a4d87008d55ba8698e94f576dccd5",
+          "expected_success": false,
+          "kind": "patch",
+          "limit_bytes": 4096,
+          "name": "patch_8191",
+          "reported": {
+            "ok": true
+          },
+          "serialization_bytes": 8191
+        },
+        {
+          "backup_before_sha256": "d769a0812ffab21da85318c90fb441da3377691d8da833d31546bd49740612a9",
+          "backup_bytes": 8192,
+          "backup_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "backup_sha256": "d769a0812ffab21da85318c90fb441da3377691d8da833d31546bd49740612a9",
+          "before_sha256": "d769a0812ffab21da85318c90fb441da3377691d8da833d31546bd49740612a9",
+          "current_bytes": 8192,
+          "current_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "current_sha256": "d769a0812ffab21da85318c90fb441da3377691d8da833d31546bd49740612a9",
+          "expected_success": false,
+          "kind": "patch",
+          "limit_bytes": 4096,
+          "name": "patch_8192",
+          "reported": {
+            "ok": false
+          },
+          "serialization_bytes": 8192
+        },
+        {
+          "backup_before_sha256": "3180912fd2269b2587104262af57ae6807bce7e499bf4c3bac77225f08023346",
+          "backup_bytes": 8193,
+          "backup_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "backup_sha256": "3180912fd2269b2587104262af57ae6807bce7e499bf4c3bac77225f08023346",
+          "before_sha256": "3180912fd2269b2587104262af57ae6807bce7e499bf4c3bac77225f08023346",
+          "current_bytes": 8193,
+          "current_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "current_sha256": "3180912fd2269b2587104262af57ae6807bce7e499bf4c3bac77225f08023346",
+          "expected_success": false,
+          "kind": "patch",
+          "limit_bytes": 4096,
+          "name": "patch_8193",
+          "reported": {
+            "ok": false
+          },
+          "serialization_bytes": 8193
+        },
+        {
+          "backup_before_sha256": "bfe438352f4bd2b31f613b4de76c401a95dc4ab5200b78535406da240f9a8a37",
+          "backup_bytes": 1056,
+          "backup_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "backup_sha256": "bfe438352f4bd2b31f613b4de76c401a95dc4ab5200b78535406da240f9a8a37",
+          "before_sha256": "bfe438352f4bd2b31f613b4de76c401a95dc4ab5200b78535406da240f9a8a37",
+          "current_bytes": 1056,
+          "current_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "current_sha256": "bfe438352f4bd2b31f613b4de76c401a95dc4ab5200b78535406da240f9a8a37",
+          "expected_success": true,
+          "kind": "timeline",
+          "limit_bytes": 4096,
+          "name": "timeline_00",
+          "reported": {
+            "bytes": 1056,
+            "ok": true,
+            "path": "/tmp/xeno-authored-save-limits-before/limit-4096/live/timeline_00.json"
+          },
+          "serialization_bytes": 1056
+        },
+        {
+          "backup_before_sha256": "5d9db08de7edcb5192fbb071e16be58c3efed2092b7c8dc84a2ac9ff164c6cea",
+          "backup_bytes": 3547,
+          "backup_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "backup_sha256": "5d9db08de7edcb5192fbb071e16be58c3efed2092b7c8dc84a2ac9ff164c6cea",
+          "before_sha256": "5d9db08de7edcb5192fbb071e16be58c3efed2092b7c8dc84a2ac9ff164c6cea",
+          "current_bytes": 3547,
+          "current_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "current_sha256": "5d9db08de7edcb5192fbb071e16be58c3efed2092b7c8dc84a2ac9ff164c6cea",
+          "expected_success": true,
+          "kind": "timeline",
+          "limit_bytes": 4096,
+          "name": "timeline_04",
+          "reported": {
+            "bytes": 3547,
+            "ok": true,
+            "path": "/tmp/xeno-authored-save-limits-before/limit-4096/live/timeline_04.json"
+          },
+          "serialization_bytes": 3547
+        },
+        {
+          "backup_before_sha256": "fb274ba39979afb8eab419ad256e12ffb05401b06660b5e0c423150efb68af94",
+          "backup_bytes": 4096,
+          "backup_parser": {
+            "error": 43,
+            "line": 0,
+            "message": "Unterminated string",
+            "object": false
+          },
+          "backup_sha256": "3cda95a57ae784cb4c8981b86397e17f9c84f6dd7792a4fbcff7c0759f530df7",
+          "before_sha256": "3cda95a57ae784cb4c8981b86397e17f9c84f6dd7792a4fbcff7c0759f530df7",
+          "current_bytes": 4096,
+          "current_parser": {
+            "error": 43,
+            "line": 0,
+            "message": "Unterminated string",
+            "object": false
+          },
+          "current_sha256": "3cda95a57ae784cb4c8981b86397e17f9c84f6dd7792a4fbcff7c0759f530df7",
+          "expected_success": false,
+          "kind": "timeline",
+          "limit_bytes": 4096,
+          "name": "timeline_05",
+          "reported": {
+            "bytes": 4170,
+            "ok": true,
+            "path": "/tmp/xeno-authored-save-limits-before/limit-4096/live/timeline_05.json"
+          },
+          "serialization_bytes": 4170
+        },
+        {
+          "backup_before_sha256": "7e919179aba1ff029b1b3ec967dcccacc3204fea7d6be686c53bbb04b3df7e01",
+          "backup_bytes": 4096,
+          "backup_parser": {
+            "error": 43,
+            "line": 0,
+            "message": "Unterminated string",
+            "object": false
+          },
+          "backup_sha256": "1ba31d6f8aa315f68a724030558ffe909cc6b2e4ca0ca13944f13e7caa95789a",
+          "before_sha256": "1ba31d6f8aa315f68a724030558ffe909cc6b2e4ca0ca13944f13e7caa95789a",
+          "current_bytes": 4096,
+          "current_parser": {
+            "error": 43,
+            "line": 0,
+            "message": "Unterminated string",
+            "object": false
+          },
+          "current_sha256": "1ba31d6f8aa315f68a724030558ffe909cc6b2e4ca0ca13944f13e7caa95789a",
+          "expected_success": false,
+          "kind": "timeline",
+          "limit_bytes": 4096,
+          "name": "timeline_06",
+          "reported": {
+            "bytes": 4793,
+            "ok": true,
+            "path": "/tmp/xeno-authored-save-limits-before/limit-4096/live/timeline_06.json"
+          },
+          "serialization_bytes": 4793
+        },
+        {
+          "backup_before_sha256": "7c9c428e9cd72a98283ca9fe534144dc625954123c1fc9cc5f7f86863a277267",
+          "backup_bytes": 4096,
+          "backup_parser": {
+            "error": 43,
+            "line": 0,
+            "message": "Unterminated string",
+            "object": false
+          },
+          "backup_sha256": "6d3ad22bc2d488a0eb19bc1b5349f3969050ea778def535f23570c5d5d12d336",
+          "before_sha256": "6d3ad22bc2d488a0eb19bc1b5349f3969050ea778def535f23570c5d5d12d336",
+          "current_bytes": 4096,
+          "current_parser": {
+            "error": 43,
+            "line": 0,
+            "message": "Unterminated string",
+            "object": false
+          },
+          "current_sha256": "6d3ad22bc2d488a0eb19bc1b5349f3969050ea778def535f23570c5d5d12d336",
+          "expected_success": false,
+          "kind": "timeline",
+          "limit_bytes": 4096,
+          "name": "timeline_08",
+          "reported": {
+            "bytes": 6039,
+            "ok": true,
+            "path": "/tmp/xeno-authored-save-limits-before/limit-4096/live/timeline_08.json"
+          },
+          "serialization_bytes": 6039
+        },
+        {
+          "backup_before_sha256": "017f3d0ddf5d159084fdb9585636e6cd83aea9ef605ce0e8d47384008b1dec2d",
+          "backup_bytes": 8532,
+          "backup_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "backup_sha256": "017f3d0ddf5d159084fdb9585636e6cd83aea9ef605ce0e8d47384008b1dec2d",
+          "before_sha256": "017f3d0ddf5d159084fdb9585636e6cd83aea9ef605ce0e8d47384008b1dec2d",
+          "current_bytes": 8532,
+          "current_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "current_sha256": "017f3d0ddf5d159084fdb9585636e6cd83aea9ef605ce0e8d47384008b1dec2d",
+          "expected_success": false,
+          "kind": "timeline",
+          "limit_bytes": 4096,
+          "name": "timeline_12",
+          "reported": {
+            "error": "Timeline write failed: Can't write file",
+            "ok": false
+          },
+          "serialization_bytes": 8532
+        },
+        {
+          "backup_before_sha256": "9e36cb34d6b80fd58059632dc655d7b02429c3d6dfed6bcc7ce9bf6292d2b149",
+          "backup_bytes": 11024,
+          "backup_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "backup_sha256": "9e36cb34d6b80fd58059632dc655d7b02429c3d6dfed6bcc7ce9bf6292d2b149",
+          "before_sha256": "9e36cb34d6b80fd58059632dc655d7b02429c3d6dfed6bcc7ce9bf6292d2b149",
+          "current_bytes": 11024,
+          "current_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "current_sha256": "9e36cb34d6b80fd58059632dc655d7b02429c3d6dfed6bcc7ce9bf6292d2b149",
+          "expected_success": false,
+          "kind": "timeline",
+          "limit_bytes": 4096,
+          "name": "timeline_16",
+          "reported": {
+            "error": "Timeline write failed: Can't write file",
+            "ok": false
+          },
+          "serialization_bytes": 11024
+        }
+      ],
+      "staging": [
+        "composition_live.json.tmp",
+        "patch_8192.json.tmp",
+        "patch_8193.json.tmp",
+        "timeline_12.json.tmp",
+        "timeline_16.json.tmp"
+      ],
+      "label": "limit-4096-attempt-2",
+      "exit_code": 1
+    },
+    {
+      "checks": 76,
+      "failures": [
+        "Writer reports the actual bounded result: patch_live",
+        "Current complete authored artifact survives the attempted replacement: patch_live",
+        "Current authored artifact remains valid readable JSON: patch_live",
+        "Writer reports the actual bounded result: patch_8191",
+        "Current complete authored artifact survives the attempted replacement: patch_8191",
+        "Current authored artifact remains valid readable JSON: patch_8191",
+        "Writer reports the actual bounded result: timeline_05",
+        "Current complete authored artifact survives the attempted replacement: timeline_05",
+        "Current authored artifact remains valid readable JSON: timeline_05",
+        "Writer reports the actual bounded result: timeline_06",
+        "Current complete authored artifact survives the attempted replacement: timeline_06",
+        "Current authored artifact remains valid readable JSON: timeline_06",
+        "Writer reports the actual bounded result: timeline_08",
+        "Current complete authored artifact survives the attempted replacement: timeline_08",
+        "Current authored artifact remains valid readable JSON: timeline_08",
+        "Both successful and refused saves clean all staged output"
+      ],
+      "limit_bytes": 4097,
+      "phase": "exercise",
+      "receipts": [
+        {
+          "backup_before_sha256": "8cac54bcd7b62aa5a1a855221ad3e9a586b5057d6bd2df5584c75762c280ffa3",
+          "backup_bytes": 15491,
+          "backup_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "backup_sha256": "8cac54bcd7b62aa5a1a855221ad3e9a586b5057d6bd2df5584c75762c280ffa3",
+          "before_sha256": "8cac54bcd7b62aa5a1a855221ad3e9a586b5057d6bd2df5584c75762c280ffa3",
+          "current_bytes": 15491,
+          "current_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "current_sha256": "8cac54bcd7b62aa5a1a855221ad3e9a586b5057d6bd2df5584c75762c280ffa3",
+          "expected_success": false,
+          "kind": "composition",
+          "limit_bytes": 4097,
+          "name": "composition_live",
+          "reported": {
+            "ok": false
+          },
+          "serialization_bytes": 15491
+        },
+        {
+          "backup_before_sha256": "41550507f537a2afd7417fc214356b1f5c82980616201ea772a4ee0623e0483d",
+          "backup_bytes": 4448,
+          "backup_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "backup_sha256": "41550507f537a2afd7417fc214356b1f5c82980616201ea772a4ee0623e0483d",
+          "before_sha256": "41550507f537a2afd7417fc214356b1f5c82980616201ea772a4ee0623e0483d",
+          "current_bytes": 4097,
+          "current_parser": {
+            "error": 43,
+            "line": 290,
+            "message": "Unterminated string",
+            "object": false
+          },
+          "current_sha256": "384ba3dc8ef9b8be1d32a06ac8ecc568e4c55d31cdf6f2a76600ca44d2e7706b",
+          "expected_success": false,
+          "kind": "patch",
+          "limit_bytes": 4097,
+          "name": "patch_live",
+          "reported": {
+            "ok": true
+          },
+          "serialization_bytes": 4448
+        },
+        {
+          "backup_before_sha256": "dc64c0906e2a4bde51eb53e2724cfd1785c6e9314506844e56ec6cc1f6afecf3",
+          "backup_bytes": 4095,
+          "backup_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "backup_sha256": "dc64c0906e2a4bde51eb53e2724cfd1785c6e9314506844e56ec6cc1f6afecf3",
+          "before_sha256": "dc64c0906e2a4bde51eb53e2724cfd1785c6e9314506844e56ec6cc1f6afecf3",
+          "current_bytes": 4095,
+          "current_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "current_sha256": "dc64c0906e2a4bde51eb53e2724cfd1785c6e9314506844e56ec6cc1f6afecf3",
+          "expected_success": true,
+          "kind": "patch",
+          "limit_bytes": 4097,
+          "name": "patch_4095",
+          "reported": {
+            "ok": true
+          },
+          "serialization_bytes": 4095
+        },
+        {
+          "backup_before_sha256": "75f0451370c31c2be7f07754c648c9921ce32f9c46daa1c89acae1787399403d",
+          "backup_bytes": 4096,
+          "backup_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "backup_sha256": "75f0451370c31c2be7f07754c648c9921ce32f9c46daa1c89acae1787399403d",
+          "before_sha256": "75f0451370c31c2be7f07754c648c9921ce32f9c46daa1c89acae1787399403d",
+          "current_bytes": 4096,
+          "current_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "current_sha256": "75f0451370c31c2be7f07754c648c9921ce32f9c46daa1c89acae1787399403d",
+          "expected_success": true,
+          "kind": "patch",
+          "limit_bytes": 4097,
+          "name": "patch_4096",
+          "reported": {
+            "ok": true
+          },
+          "serialization_bytes": 4096
+        },
+        {
+          "backup_before_sha256": "6f3c05fe727fa0c0013f105e1261640fe6ec08c88b457b17a12f098ab66243a9",
+          "backup_bytes": 4097,
+          "backup_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "backup_sha256": "6f3c05fe727fa0c0013f105e1261640fe6ec08c88b457b17a12f098ab66243a9",
+          "before_sha256": "6f3c05fe727fa0c0013f105e1261640fe6ec08c88b457b17a12f098ab66243a9",
+          "current_bytes": 4097,
+          "current_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "current_sha256": "6f3c05fe727fa0c0013f105e1261640fe6ec08c88b457b17a12f098ab66243a9",
+          "expected_success": true,
+          "kind": "patch",
+          "limit_bytes": 4097,
+          "name": "patch_4097",
+          "reported": {
+            "ok": true
+          },
+          "serialization_bytes": 4097
+        },
+        {
+          "backup_before_sha256": "6f71ee30b3f297d2196ae7ca300e4129fbc790a7d89099631972eec219c0fc00",
+          "backup_bytes": 8191,
+          "backup_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "backup_sha256": "6f71ee30b3f297d2196ae7ca300e4129fbc790a7d89099631972eec219c0fc00",
+          "before_sha256": "6f71ee30b3f297d2196ae7ca300e4129fbc790a7d89099631972eec219c0fc00",
+          "current_bytes": 4097,
+          "current_parser": {
+            "error": 43,
+            "line": 322,
+            "message": "Expected value, got 'EOF'",
+            "object": false
+          },
+          "current_sha256": "458ec924d508ee4362e1e6322dec6485a9ed948ba46032ad96ae72beaef7b02d",
+          "expected_success": false,
+          "kind": "patch",
+          "limit_bytes": 4097,
+          "name": "patch_8191",
+          "reported": {
+            "ok": true
+          },
+          "serialization_bytes": 8191
+        },
+        {
+          "backup_before_sha256": "d769a0812ffab21da85318c90fb441da3377691d8da833d31546bd49740612a9",
+          "backup_bytes": 8192,
+          "backup_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "backup_sha256": "d769a0812ffab21da85318c90fb441da3377691d8da833d31546bd49740612a9",
+          "before_sha256": "d769a0812ffab21da85318c90fb441da3377691d8da833d31546bd49740612a9",
+          "current_bytes": 8192,
+          "current_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "current_sha256": "d769a0812ffab21da85318c90fb441da3377691d8da833d31546bd49740612a9",
+          "expected_success": false,
+          "kind": "patch",
+          "limit_bytes": 4097,
+          "name": "patch_8192",
+          "reported": {
+            "ok": false
+          },
+          "serialization_bytes": 8192
+        },
+        {
+          "backup_before_sha256": "3180912fd2269b2587104262af57ae6807bce7e499bf4c3bac77225f08023346",
+          "backup_bytes": 8193,
+          "backup_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "backup_sha256": "3180912fd2269b2587104262af57ae6807bce7e499bf4c3bac77225f08023346",
+          "before_sha256": "3180912fd2269b2587104262af57ae6807bce7e499bf4c3bac77225f08023346",
+          "current_bytes": 8193,
+          "current_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "current_sha256": "3180912fd2269b2587104262af57ae6807bce7e499bf4c3bac77225f08023346",
+          "expected_success": false,
+          "kind": "patch",
+          "limit_bytes": 4097,
+          "name": "patch_8193",
+          "reported": {
+            "ok": false
+          },
+          "serialization_bytes": 8193
+        },
+        {
+          "backup_before_sha256": "bfe438352f4bd2b31f613b4de76c401a95dc4ab5200b78535406da240f9a8a37",
+          "backup_bytes": 1056,
+          "backup_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "backup_sha256": "bfe438352f4bd2b31f613b4de76c401a95dc4ab5200b78535406da240f9a8a37",
+          "before_sha256": "bfe438352f4bd2b31f613b4de76c401a95dc4ab5200b78535406da240f9a8a37",
+          "current_bytes": 1056,
+          "current_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "current_sha256": "bfe438352f4bd2b31f613b4de76c401a95dc4ab5200b78535406da240f9a8a37",
+          "expected_success": true,
+          "kind": "timeline",
+          "limit_bytes": 4097,
+          "name": "timeline_00",
+          "reported": {
+            "bytes": 1056,
+            "ok": true,
+            "path": "/tmp/xeno-authored-save-limits-before/limit-4097/live/timeline_00.json"
+          },
+          "serialization_bytes": 1056
+        },
+        {
+          "backup_before_sha256": "5d9db08de7edcb5192fbb071e16be58c3efed2092b7c8dc84a2ac9ff164c6cea",
+          "backup_bytes": 3547,
+          "backup_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "backup_sha256": "5d9db08de7edcb5192fbb071e16be58c3efed2092b7c8dc84a2ac9ff164c6cea",
+          "before_sha256": "5d9db08de7edcb5192fbb071e16be58c3efed2092b7c8dc84a2ac9ff164c6cea",
+          "current_bytes": 3547,
+          "current_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "current_sha256": "5d9db08de7edcb5192fbb071e16be58c3efed2092b7c8dc84a2ac9ff164c6cea",
+          "expected_success": true,
+          "kind": "timeline",
+          "limit_bytes": 4097,
+          "name": "timeline_04",
+          "reported": {
+            "bytes": 3547,
+            "ok": true,
+            "path": "/tmp/xeno-authored-save-limits-before/limit-4097/live/timeline_04.json"
+          },
+          "serialization_bytes": 3547
+        },
+        {
+          "backup_before_sha256": "fb274ba39979afb8eab419ad256e12ffb05401b06660b5e0c423150efb68af94",
+          "backup_bytes": 4170,
+          "backup_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "backup_sha256": "fb274ba39979afb8eab419ad256e12ffb05401b06660b5e0c423150efb68af94",
+          "before_sha256": "fb274ba39979afb8eab419ad256e12ffb05401b06660b5e0c423150efb68af94",
+          "current_bytes": 4097,
+          "current_parser": {
+            "error": 43,
+            "line": 0,
+            "message": "Unterminated string",
+            "object": false
+          },
+          "current_sha256": "06c09b390f9316c77c719722e1d85378a29dca0eb762e262cd6cb1bba7ab16e9",
+          "expected_success": false,
+          "kind": "timeline",
+          "limit_bytes": 4097,
+          "name": "timeline_05",
+          "reported": {
+            "bytes": 4170,
+            "ok": true,
+            "path": "/tmp/xeno-authored-save-limits-before/limit-4097/live/timeline_05.json"
+          },
+          "serialization_bytes": 4170
+        },
+        {
+          "backup_before_sha256": "7e919179aba1ff029b1b3ec967dcccacc3204fea7d6be686c53bbb04b3df7e01",
+          "backup_bytes": 4793,
+          "backup_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "backup_sha256": "7e919179aba1ff029b1b3ec967dcccacc3204fea7d6be686c53bbb04b3df7e01",
+          "before_sha256": "7e919179aba1ff029b1b3ec967dcccacc3204fea7d6be686c53bbb04b3df7e01",
+          "current_bytes": 4097,
+          "current_parser": {
+            "error": 43,
+            "line": 0,
+            "message": "Unterminated string",
+            "object": false
+          },
+          "current_sha256": "4e6250ff0798aea03dcb7aa87eb08424549d33e3497bbd3f67566ca75c459824",
+          "expected_success": false,
+          "kind": "timeline",
+          "limit_bytes": 4097,
+          "name": "timeline_06",
+          "reported": {
+            "bytes": 4793,
+            "ok": true,
+            "path": "/tmp/xeno-authored-save-limits-before/limit-4097/live/timeline_06.json"
+          },
+          "serialization_bytes": 4793
+        },
+        {
+          "backup_before_sha256": "7c9c428e9cd72a98283ca9fe534144dc625954123c1fc9cc5f7f86863a277267",
+          "backup_bytes": 6039,
+          "backup_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "backup_sha256": "7c9c428e9cd72a98283ca9fe534144dc625954123c1fc9cc5f7f86863a277267",
+          "before_sha256": "7c9c428e9cd72a98283ca9fe534144dc625954123c1fc9cc5f7f86863a277267",
+          "current_bytes": 4097,
+          "current_parser": {
+            "error": 43,
+            "line": 0,
+            "message": "Unterminated string",
+            "object": false
+          },
+          "current_sha256": "a6fb71a15440056466d78ab2d3509146f4eceb05b279fe7bad8ffdcebb0dca71",
+          "expected_success": false,
+          "kind": "timeline",
+          "limit_bytes": 4097,
+          "name": "timeline_08",
+          "reported": {
+            "bytes": 6039,
+            "ok": true,
+            "path": "/tmp/xeno-authored-save-limits-before/limit-4097/live/timeline_08.json"
+          },
+          "serialization_bytes": 6039
+        },
+        {
+          "backup_before_sha256": "017f3d0ddf5d159084fdb9585636e6cd83aea9ef605ce0e8d47384008b1dec2d",
+          "backup_bytes": 8532,
+          "backup_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "backup_sha256": "017f3d0ddf5d159084fdb9585636e6cd83aea9ef605ce0e8d47384008b1dec2d",
+          "before_sha256": "017f3d0ddf5d159084fdb9585636e6cd83aea9ef605ce0e8d47384008b1dec2d",
+          "current_bytes": 8532,
+          "current_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "current_sha256": "017f3d0ddf5d159084fdb9585636e6cd83aea9ef605ce0e8d47384008b1dec2d",
+          "expected_success": false,
+          "kind": "timeline",
+          "limit_bytes": 4097,
+          "name": "timeline_12",
+          "reported": {
+            "error": "Timeline write failed: Can't write file",
+            "ok": false
+          },
+          "serialization_bytes": 8532
+        },
+        {
+          "backup_before_sha256": "9e36cb34d6b80fd58059632dc655d7b02429c3d6dfed6bcc7ce9bf6292d2b149",
+          "backup_bytes": 11024,
+          "backup_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "backup_sha256": "9e36cb34d6b80fd58059632dc655d7b02429c3d6dfed6bcc7ce9bf6292d2b149",
+          "before_sha256": "9e36cb34d6b80fd58059632dc655d7b02429c3d6dfed6bcc7ce9bf6292d2b149",
+          "current_bytes": 11024,
+          "current_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "current_sha256": "9e36cb34d6b80fd58059632dc655d7b02429c3d6dfed6bcc7ce9bf6292d2b149",
+          "expected_success": false,
+          "kind": "timeline",
+          "limit_bytes": 4097,
+          "name": "timeline_16",
+          "reported": {
+            "error": "Timeline write failed: Can't write file",
+            "ok": false
+          },
+          "serialization_bytes": 11024
+        }
+      ],
+      "staging": [
+        "composition_live.json.tmp",
+        "patch_8192.json.tmp",
+        "patch_8193.json.tmp",
+        "timeline_12.json.tmp",
+        "timeline_16.json.tmp"
+      ],
+      "label": "limit-4097-attempt-1",
+      "exit_code": 1
+    },
+    {
+      "checks": 76,
+      "failures": [
+        "Writer reports the actual bounded result: patch_live",
+        "Current complete authored artifact survives the attempted replacement: patch_live",
+        "Complete previous backup survives failure or receives the successful prior artifact: patch_live",
+        "Current authored artifact remains valid readable JSON: patch_live",
+        "Writer reports the actual bounded result: patch_8191",
+        "Current complete authored artifact survives the attempted replacement: patch_8191",
+        "Complete previous backup survives failure or receives the successful prior artifact: patch_8191",
+        "Current authored artifact remains valid readable JSON: patch_8191",
+        "Writer reports the actual bounded result: timeline_05",
+        "Current complete authored artifact survives the attempted replacement: timeline_05",
+        "Complete previous backup survives failure or receives the successful prior artifact: timeline_05",
+        "Current authored artifact remains valid readable JSON: timeline_05",
+        "Writer reports the actual bounded result: timeline_06",
+        "Current complete authored artifact survives the attempted replacement: timeline_06",
+        "Complete previous backup survives failure or receives the successful prior artifact: timeline_06",
+        "Current authored artifact remains valid readable JSON: timeline_06",
+        "Writer reports the actual bounded result: timeline_08",
+        "Current complete authored artifact survives the attempted replacement: timeline_08",
+        "Complete previous backup survives failure or receives the successful prior artifact: timeline_08",
+        "Current authored artifact remains valid readable JSON: timeline_08",
+        "Both successful and refused saves clean all staged output"
+      ],
+      "limit_bytes": 4097,
+      "phase": "exercise",
+      "receipts": [
+        {
+          "backup_before_sha256": "8cac54bcd7b62aa5a1a855221ad3e9a586b5057d6bd2df5584c75762c280ffa3",
+          "backup_bytes": 15491,
+          "backup_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "backup_sha256": "8cac54bcd7b62aa5a1a855221ad3e9a586b5057d6bd2df5584c75762c280ffa3",
+          "before_sha256": "8cac54bcd7b62aa5a1a855221ad3e9a586b5057d6bd2df5584c75762c280ffa3",
+          "current_bytes": 15491,
+          "current_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "current_sha256": "8cac54bcd7b62aa5a1a855221ad3e9a586b5057d6bd2df5584c75762c280ffa3",
+          "expected_success": false,
+          "kind": "composition",
+          "limit_bytes": 4097,
+          "name": "composition_live",
+          "reported": {
+            "ok": false
+          },
+          "serialization_bytes": 15491
+        },
+        {
+          "backup_before_sha256": "41550507f537a2afd7417fc214356b1f5c82980616201ea772a4ee0623e0483d",
+          "backup_bytes": 4097,
+          "backup_parser": {
+            "error": 43,
+            "line": 290,
+            "message": "Unterminated string",
+            "object": false
+          },
+          "backup_sha256": "384ba3dc8ef9b8be1d32a06ac8ecc568e4c55d31cdf6f2a76600ca44d2e7706b",
+          "before_sha256": "384ba3dc8ef9b8be1d32a06ac8ecc568e4c55d31cdf6f2a76600ca44d2e7706b",
+          "current_bytes": 4097,
+          "current_parser": {
+            "error": 43,
+            "line": 290,
+            "message": "Unterminated string",
+            "object": false
+          },
+          "current_sha256": "384ba3dc8ef9b8be1d32a06ac8ecc568e4c55d31cdf6f2a76600ca44d2e7706b",
+          "expected_success": false,
+          "kind": "patch",
+          "limit_bytes": 4097,
+          "name": "patch_live",
+          "reported": {
+            "ok": true
+          },
+          "serialization_bytes": 4448
+        },
+        {
+          "backup_before_sha256": "dc64c0906e2a4bde51eb53e2724cfd1785c6e9314506844e56ec6cc1f6afecf3",
+          "backup_bytes": 4095,
+          "backup_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "backup_sha256": "dc64c0906e2a4bde51eb53e2724cfd1785c6e9314506844e56ec6cc1f6afecf3",
+          "before_sha256": "dc64c0906e2a4bde51eb53e2724cfd1785c6e9314506844e56ec6cc1f6afecf3",
+          "current_bytes": 4095,
+          "current_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "current_sha256": "dc64c0906e2a4bde51eb53e2724cfd1785c6e9314506844e56ec6cc1f6afecf3",
+          "expected_success": true,
+          "kind": "patch",
+          "limit_bytes": 4097,
+          "name": "patch_4095",
+          "reported": {
+            "ok": true
+          },
+          "serialization_bytes": 4095
+        },
+        {
+          "backup_before_sha256": "75f0451370c31c2be7f07754c648c9921ce32f9c46daa1c89acae1787399403d",
+          "backup_bytes": 4096,
+          "backup_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "backup_sha256": "75f0451370c31c2be7f07754c648c9921ce32f9c46daa1c89acae1787399403d",
+          "before_sha256": "75f0451370c31c2be7f07754c648c9921ce32f9c46daa1c89acae1787399403d",
+          "current_bytes": 4096,
+          "current_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "current_sha256": "75f0451370c31c2be7f07754c648c9921ce32f9c46daa1c89acae1787399403d",
+          "expected_success": true,
+          "kind": "patch",
+          "limit_bytes": 4097,
+          "name": "patch_4096",
+          "reported": {
+            "ok": true
+          },
+          "serialization_bytes": 4096
+        },
+        {
+          "backup_before_sha256": "6f3c05fe727fa0c0013f105e1261640fe6ec08c88b457b17a12f098ab66243a9",
+          "backup_bytes": 4097,
+          "backup_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "backup_sha256": "6f3c05fe727fa0c0013f105e1261640fe6ec08c88b457b17a12f098ab66243a9",
+          "before_sha256": "6f3c05fe727fa0c0013f105e1261640fe6ec08c88b457b17a12f098ab66243a9",
+          "current_bytes": 4097,
+          "current_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "current_sha256": "6f3c05fe727fa0c0013f105e1261640fe6ec08c88b457b17a12f098ab66243a9",
+          "expected_success": true,
+          "kind": "patch",
+          "limit_bytes": 4097,
+          "name": "patch_4097",
+          "reported": {
+            "ok": true
+          },
+          "serialization_bytes": 4097
+        },
+        {
+          "backup_before_sha256": "6f71ee30b3f297d2196ae7ca300e4129fbc790a7d89099631972eec219c0fc00",
+          "backup_bytes": 4097,
+          "backup_parser": {
+            "error": 43,
+            "line": 322,
+            "message": "Expected value, got 'EOF'",
+            "object": false
+          },
+          "backup_sha256": "458ec924d508ee4362e1e6322dec6485a9ed948ba46032ad96ae72beaef7b02d",
+          "before_sha256": "458ec924d508ee4362e1e6322dec6485a9ed948ba46032ad96ae72beaef7b02d",
+          "current_bytes": 4097,
+          "current_parser": {
+            "error": 43,
+            "line": 322,
+            "message": "Expected value, got 'EOF'",
+            "object": false
+          },
+          "current_sha256": "458ec924d508ee4362e1e6322dec6485a9ed948ba46032ad96ae72beaef7b02d",
+          "expected_success": false,
+          "kind": "patch",
+          "limit_bytes": 4097,
+          "name": "patch_8191",
+          "reported": {
+            "ok": true
+          },
+          "serialization_bytes": 8191
+        },
+        {
+          "backup_before_sha256": "d769a0812ffab21da85318c90fb441da3377691d8da833d31546bd49740612a9",
+          "backup_bytes": 8192,
+          "backup_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "backup_sha256": "d769a0812ffab21da85318c90fb441da3377691d8da833d31546bd49740612a9",
+          "before_sha256": "d769a0812ffab21da85318c90fb441da3377691d8da833d31546bd49740612a9",
+          "current_bytes": 8192,
+          "current_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "current_sha256": "d769a0812ffab21da85318c90fb441da3377691d8da833d31546bd49740612a9",
+          "expected_success": false,
+          "kind": "patch",
+          "limit_bytes": 4097,
+          "name": "patch_8192",
+          "reported": {
+            "ok": false
+          },
+          "serialization_bytes": 8192
+        },
+        {
+          "backup_before_sha256": "3180912fd2269b2587104262af57ae6807bce7e499bf4c3bac77225f08023346",
+          "backup_bytes": 8193,
+          "backup_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "backup_sha256": "3180912fd2269b2587104262af57ae6807bce7e499bf4c3bac77225f08023346",
+          "before_sha256": "3180912fd2269b2587104262af57ae6807bce7e499bf4c3bac77225f08023346",
+          "current_bytes": 8193,
+          "current_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "current_sha256": "3180912fd2269b2587104262af57ae6807bce7e499bf4c3bac77225f08023346",
+          "expected_success": false,
+          "kind": "patch",
+          "limit_bytes": 4097,
+          "name": "patch_8193",
+          "reported": {
+            "ok": false
+          },
+          "serialization_bytes": 8193
+        },
+        {
+          "backup_before_sha256": "bfe438352f4bd2b31f613b4de76c401a95dc4ab5200b78535406da240f9a8a37",
+          "backup_bytes": 1056,
+          "backup_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "backup_sha256": "bfe438352f4bd2b31f613b4de76c401a95dc4ab5200b78535406da240f9a8a37",
+          "before_sha256": "bfe438352f4bd2b31f613b4de76c401a95dc4ab5200b78535406da240f9a8a37",
+          "current_bytes": 1056,
+          "current_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "current_sha256": "bfe438352f4bd2b31f613b4de76c401a95dc4ab5200b78535406da240f9a8a37",
+          "expected_success": true,
+          "kind": "timeline",
+          "limit_bytes": 4097,
+          "name": "timeline_00",
+          "reported": {
+            "bytes": 1056,
+            "ok": true,
+            "path": "/tmp/xeno-authored-save-limits-before/limit-4097/live/timeline_00.json"
+          },
+          "serialization_bytes": 1056
+        },
+        {
+          "backup_before_sha256": "5d9db08de7edcb5192fbb071e16be58c3efed2092b7c8dc84a2ac9ff164c6cea",
+          "backup_bytes": 3547,
+          "backup_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "backup_sha256": "5d9db08de7edcb5192fbb071e16be58c3efed2092b7c8dc84a2ac9ff164c6cea",
+          "before_sha256": "5d9db08de7edcb5192fbb071e16be58c3efed2092b7c8dc84a2ac9ff164c6cea",
+          "current_bytes": 3547,
+          "current_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "current_sha256": "5d9db08de7edcb5192fbb071e16be58c3efed2092b7c8dc84a2ac9ff164c6cea",
+          "expected_success": true,
+          "kind": "timeline",
+          "limit_bytes": 4097,
+          "name": "timeline_04",
+          "reported": {
+            "bytes": 3547,
+            "ok": true,
+            "path": "/tmp/xeno-authored-save-limits-before/limit-4097/live/timeline_04.json"
+          },
+          "serialization_bytes": 3547
+        },
+        {
+          "backup_before_sha256": "fb274ba39979afb8eab419ad256e12ffb05401b06660b5e0c423150efb68af94",
+          "backup_bytes": 4097,
+          "backup_parser": {
+            "error": 43,
+            "line": 0,
+            "message": "Unterminated string",
+            "object": false
+          },
+          "backup_sha256": "06c09b390f9316c77c719722e1d85378a29dca0eb762e262cd6cb1bba7ab16e9",
+          "before_sha256": "06c09b390f9316c77c719722e1d85378a29dca0eb762e262cd6cb1bba7ab16e9",
+          "current_bytes": 4097,
+          "current_parser": {
+            "error": 43,
+            "line": 0,
+            "message": "Unterminated string",
+            "object": false
+          },
+          "current_sha256": "06c09b390f9316c77c719722e1d85378a29dca0eb762e262cd6cb1bba7ab16e9",
+          "expected_success": false,
+          "kind": "timeline",
+          "limit_bytes": 4097,
+          "name": "timeline_05",
+          "reported": {
+            "bytes": 4170,
+            "ok": true,
+            "path": "/tmp/xeno-authored-save-limits-before/limit-4097/live/timeline_05.json"
+          },
+          "serialization_bytes": 4170
+        },
+        {
+          "backup_before_sha256": "7e919179aba1ff029b1b3ec967dcccacc3204fea7d6be686c53bbb04b3df7e01",
+          "backup_bytes": 4097,
+          "backup_parser": {
+            "error": 43,
+            "line": 0,
+            "message": "Unterminated string",
+            "object": false
+          },
+          "backup_sha256": "4e6250ff0798aea03dcb7aa87eb08424549d33e3497bbd3f67566ca75c459824",
+          "before_sha256": "4e6250ff0798aea03dcb7aa87eb08424549d33e3497bbd3f67566ca75c459824",
+          "current_bytes": 4097,
+          "current_parser": {
+            "error": 43,
+            "line": 0,
+            "message": "Unterminated string",
+            "object": false
+          },
+          "current_sha256": "4e6250ff0798aea03dcb7aa87eb08424549d33e3497bbd3f67566ca75c459824",
+          "expected_success": false,
+          "kind": "timeline",
+          "limit_bytes": 4097,
+          "name": "timeline_06",
+          "reported": {
+            "bytes": 4793,
+            "ok": true,
+            "path": "/tmp/xeno-authored-save-limits-before/limit-4097/live/timeline_06.json"
+          },
+          "serialization_bytes": 4793
+        },
+        {
+          "backup_before_sha256": "7c9c428e9cd72a98283ca9fe534144dc625954123c1fc9cc5f7f86863a277267",
+          "backup_bytes": 4097,
+          "backup_parser": {
+            "error": 43,
+            "line": 0,
+            "message": "Unterminated string",
+            "object": false
+          },
+          "backup_sha256": "a6fb71a15440056466d78ab2d3509146f4eceb05b279fe7bad8ffdcebb0dca71",
+          "before_sha256": "a6fb71a15440056466d78ab2d3509146f4eceb05b279fe7bad8ffdcebb0dca71",
+          "current_bytes": 4097,
+          "current_parser": {
+            "error": 43,
+            "line": 0,
+            "message": "Unterminated string",
+            "object": false
+          },
+          "current_sha256": "a6fb71a15440056466d78ab2d3509146f4eceb05b279fe7bad8ffdcebb0dca71",
+          "expected_success": false,
+          "kind": "timeline",
+          "limit_bytes": 4097,
+          "name": "timeline_08",
+          "reported": {
+            "bytes": 6039,
+            "ok": true,
+            "path": "/tmp/xeno-authored-save-limits-before/limit-4097/live/timeline_08.json"
+          },
+          "serialization_bytes": 6039
+        },
+        {
+          "backup_before_sha256": "017f3d0ddf5d159084fdb9585636e6cd83aea9ef605ce0e8d47384008b1dec2d",
+          "backup_bytes": 8532,
+          "backup_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "backup_sha256": "017f3d0ddf5d159084fdb9585636e6cd83aea9ef605ce0e8d47384008b1dec2d",
+          "before_sha256": "017f3d0ddf5d159084fdb9585636e6cd83aea9ef605ce0e8d47384008b1dec2d",
+          "current_bytes": 8532,
+          "current_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "current_sha256": "017f3d0ddf5d159084fdb9585636e6cd83aea9ef605ce0e8d47384008b1dec2d",
+          "expected_success": false,
+          "kind": "timeline",
+          "limit_bytes": 4097,
+          "name": "timeline_12",
+          "reported": {
+            "error": "Timeline write failed: Can't write file",
+            "ok": false
+          },
+          "serialization_bytes": 8532
+        },
+        {
+          "backup_before_sha256": "9e36cb34d6b80fd58059632dc655d7b02429c3d6dfed6bcc7ce9bf6292d2b149",
+          "backup_bytes": 11024,
+          "backup_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "backup_sha256": "9e36cb34d6b80fd58059632dc655d7b02429c3d6dfed6bcc7ce9bf6292d2b149",
+          "before_sha256": "9e36cb34d6b80fd58059632dc655d7b02429c3d6dfed6bcc7ce9bf6292d2b149",
+          "current_bytes": 11024,
+          "current_parser": {
+            "error": 0,
+            "line": 0,
+            "message": "",
+            "object": true
+          },
+          "current_sha256": "9e36cb34d6b80fd58059632dc655d7b02429c3d6dfed6bcc7ce9bf6292d2b149",
+          "expected_success": false,
+          "kind": "timeline",
+          "limit_bytes": 4097,
+          "name": "timeline_16",
+          "reported": {
+            "error": "Timeline write failed: Can't write file",
+            "ok": false
+          },
+          "serialization_bytes": 11024
+        }
+      ],
+      "staging": [
+        "composition_live.json.tmp",
+        "patch_8192.json.tmp",
+        "patch_8193.json.tmp",
+        "timeline_12.json.tmp",
+        "timeline_16.json.tmp"
+      ],
+      "label": "limit-4097-attempt-2",
+      "exit_code": 1
+    }
+  ],
+  "scope": "Genuine Main composition, validated live/exact-size authored graphs and executed 0/4/5/6/8/12/16-tick timelines. Each production writer runs twice with an existing complete file and backup at no cap and isolated 4095/4096/4097-byte process caps. Exact fixture/input bytes and per-attempt current/backup artifacts are retained.",
+  "limitations": [
+    "Fault caps apply only to the test children, never the driver or user process.",
+    "Repeated baseline failures can include consequences of the first damaged file; they are not independent defects.",
+    "This tests reported I/O failures and complete-file/backup preservation, not hardware crash durability or atomic replacement of two directory entries."
+  ]
+}

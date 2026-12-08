@@ -1,0 +1,17 @@
+{"cycle":0,"nodes":1839,"objects":6127,"orphans":0,"scene":"scientific","source_edges":11520,"static_bytes":125249151,"unix_time":1796699824.7567}
+{"cycle":0,"nodes":1839,"objects":6199,"orphans":0,"scene":"stress","source_edges":46080,"static_bytes":271919391,"unix_time":1796699826.55837}
+{"cycle":1,"nodes":1839,"objects":6127,"orphans":0,"scene":"scientific","source_edges":11520,"static_bytes":135518507,"unix_time":1796699827.54366}
+{"cycle":1,"nodes":1839,"objects":6199,"orphans":0,"scene":"stress","source_edges":46080,"static_bytes":271921347,"unix_time":1796699829.41202}
+{"cycle":2,"nodes":1839,"objects":6127,"orphans":0,"scene":"scientific","source_edges":11520,"static_bytes":135520555,"unix_time":1796699830.41053}
+{"cycle":2,"nodes":1839,"objects":6199,"orphans":0,"scene":"stress","source_edges":46080,"static_bytes":271923371,"unix_time":1796699832.40331}
+{"cycle":3,"nodes":1839,"objects":6127,"orphans":0,"scene":"scientific","source_edges":11520,"static_bytes":135522459,"unix_time":1796699833.45949}
+{"cycle":3,"nodes":1839,"objects":6199,"orphans":0,"scene":"stress","source_edges":46080,"static_bytes":271925467,"unix_time":1796699835.34417}
+{"cycle":4,"nodes":1839,"objects":6127,"orphans":0,"scene":"scientific","source_edges":11520,"static_bytes":135585927,"unix_time":1796699836.39381}
+{"cycle":4,"nodes":1839,"objects":6199,"orphans":0,"scene":"stress","source_edges":46080,"static_bytes":271988839,"unix_time":1796699838.34631}
+{"cycle":5,"nodes":1839,"objects":6127,"orphans":0,"scene":"scientific","source_edges":11520,"static_bytes":135587855,"unix_time":1796699839.43792}
+{"cycle":5,"nodes":1839,"objects":6199,"orphans":0,"scene":"stress","source_edges":46080,"static_bytes":271990959,"unix_time":1796699841.72684}
+{"cycle":6,"nodes":1839,"objects":6127,"orphans":0,"scene":"scientific","source_edges":11520,"static_bytes":135589975,"unix_time":1796699842.96482}
+{"cycle":6,"nodes":1839,"objects":6199,"orphans":0,"scene":"stress","source_edges":46080,"static_bytes":271992935,"unix_time":1796699845.10706}
+{"cycle":7,"nodes":1839,"objects":6127,"orphans":0,"scene":"scientific","source_edges":11520,"static_bytes":135591951,"unix_time":1796699846.29034}
+{"cycle":7,"nodes":1839,"objects":6199,"orphans":0,"scene":"stress","source_edges":46080,"static_bytes":271994767,"unix_time":1796699848.48939}
+{"cycle":8,"nodes":1,"objects":1586,"orphans":0,"scene":"after_free","source_edges":0,"static_bytes":71516467,"unix_time":1796699851.71321}

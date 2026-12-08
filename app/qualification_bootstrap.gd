@@ -20,8 +20,9 @@ const ALLOWED_SCRIPTS := [
 	"test_particle_time_accounting.gd", "test_source_exact_encoding.gd", "test_timeline_import.gd", "gui_timeline_import_probe.gd",
 	"test_frame_recorder.gd",
 	"test_import_world_hold.gd",
-	"test_timeline_verification.gd", "test_verified_exports.gd",
+	"test_timeline_verification.gd", "test_verified_exports.gd", "test_authored_save_limits.gd", "test_capture_audit.gd",
 	"test_timeline_replay_check.gd", "gui_timeline_replay_check_probe.gd", "test_timeline_life_controls.gd", "test_authored_restore_publication.gd",
+	"test_phenomena_edit_feedback.gd", "gui_timeline_status_probe.gd", "gui_timeline_record_reset_probe.gd", "gui_scene_browser_keyboard_probe.gd",
 ]
 
 func _ready() -> void:

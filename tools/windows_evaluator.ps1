@@ -219,6 +219,8 @@ try {
         'timeline-replay-preparation' = (Join-Path $RepoRoot 'tests/test_timeline_replay_check.gd')
         'timeline-life-control-ownership' = (Join-Path $RepoRoot 'tests/test_timeline_life_controls.gd')
         'authored-restore-publication' = (Join-Path $RepoRoot 'tests/test_authored_restore_publication.gd')
+        'phenomena-edit-feedback' = (Join-Path $RepoRoot 'tests/test_phenomena_edit_feedback.gd')
+        'capture-audit-contracts' = (Join-Path $RepoRoot 'tests/test_capture_audit.gd')
         'phenomena-compositing-contracts' = (Join-Path $RepoRoot 'tests/test_phenomena_compositing.gd')
         'filament-contracts' = 'res://rendering/filaments/verify_filaments.gd'
         'optical-contracts' = 'res://rendering/optical/verify_optical.gd'
@@ -241,6 +243,10 @@ try {
         (Join-Path $RepoRoot 'tests/test_profile_cli.py'), '--engine', $Editor,
         '--output', (Join-Path $Evidence 'source-profile-command-contracts')
     )
+    Invoke-Checked -Name 'source-authored-save-contracts' -Executable 'python' -Arguments @(
+        (Join-Path $RepoRoot 'tests/test_authored_save_limits.py'), '--normal-only', '--engine', $Editor,
+        '--output', (Join-Path $Evidence 'source-authored-save-contracts')
+    ) -TimeoutSeconds 300
     Write-TreeEvidence -Stage 'after-tests'
     Invoke-Checked -Name 'package' -Executable 'python' -Arguments @(
         (Join-Path $RepoRoot 'tools/package_evaluator.py'), '--godot', $Editor,
@@ -310,6 +316,12 @@ try {
         (Join-Path $RepoRoot 'tests/test_profile_cli.py'), '--application', $Application,
         '--source-sha', $SourceSha, '--output', (Join-Path $Evidence 'extracted-profile-command-contracts')
     )
+    Invoke-Checked -Name 'extracted-authored-save-contracts' -Executable 'python' -Arguments @(
+        (Join-Path $Payload 'qualification/test_authored_save_limits.py'), '--normal-only', '--application', $Application,
+        '--source-sha', $SourceSha, '--output', (Join-Path $Evidence 'extracted-authored-save-contracts')
+    ) -TimeoutSeconds 300
+    $Qualification.authored_save_contracts = Get-Content -Raw (Join-Path $Evidence 'extracted-authored-save-contracts/authored-save-limits.json') | ConvertFrom-Json
+    if ($Qualification.authored_save_contracts.status -ne 'PASS' -or $Qualification.authored_save_contracts.checks -lt 189) { throw 'Extracted authored-save contract receipt is incomplete' }
     $Qualification.script_custody = Get-Content -Raw (Join-Path $Payload 'qualification/SOURCE.json') | ConvertFrom-Json -AsHashtable
     foreach ($Entry in $Qualification.script_custody.Values) {
         Assert-FileHash -Path (Join-Path $RepoRoot $Entry.source_path) -Expected $Entry.sha256
@@ -328,7 +340,7 @@ try {
         'test_scene_library.gd', 'test_scene_clock_bounds.gd', 'test_phenomena_compositing.gd',
         'test_particle_time_accounting.gd', 'test_source_exact_encoding.gd', 'test_timeline_import.gd', 'test_frame_recorder.gd', 'test_import_world_hold.gd',
         'test_timeline_verification.gd', 'test_verified_exports.gd',
-        'test_timeline_replay_check.gd', 'test_timeline_life_controls.gd', 'test_authored_restore_publication.gd',
+        'test_timeline_replay_check.gd', 'test_timeline_life_controls.gd', 'test_authored_restore_publication.gd', 'test_phenomena_edit_feedback.gd', 'test_capture_audit.gd',
         'verify_filaments.gd', 'verify_optical.gd')) {
         $ScriptTimeout = $(if ($Script -eq 'test_core.gd') { 60 } else { 600 })
         Invoke-ExtractedScript -Name ('extracted-' + $Script.Replace('.gd', '')) -ScriptName $Script -TimeoutSeconds $ScriptTimeout
@@ -363,14 +375,16 @@ try {
     Assert-FileHash -Path (Join-Path $Payload 'data/synthetic_foundry.json') -Expected $EmbeddedBuild.specimen_sha256
     # New material/interaction gates run first so a meaningful new shader or
     # authoring failure is diagnosed before the expensive scene populations.
-    foreach ($Probe in @('scene_browser', 'timeline', 'timeline_import', 'timeline_replay_check', 'phenomena', 'material', 'spatial_ecology', 'convergence')) {
+    $ProbeMinimumChecks = @{ timeline_status = 12; timeline_record_reset = 11 }
+    foreach ($Probe in @('scene_browser', 'scene_browser_keyboard', 'timeline', 'timeline_import', 'timeline_replay_check', 'timeline_status', 'timeline_record_reset', 'phenomena', 'material', 'spatial_ecology', 'convergence')) {
         $ProbePrefix = Join-Path $Evidence ('gui-' + $Probe)
         $ProbeLog = $ProbePrefix + '-engine.log'
         Invoke-ExtractedScript -Name ('extracted-graphical-' + $Probe) -ScriptName ('gui_' + $Probe + '_probe.gd') -EngineArguments (
             $Graphics + @('--log-file', $ProbeLog)
         ) -UserArguments @("--output-prefix=$ProbePrefix") -TimeoutSeconds 600 -EngineLog $ProbeLog
         $ProbeReceipt = Get-Content -Raw ($ProbePrefix + '.json') | ConvertFrom-Json
-        if ($ProbeReceipt.status -ne 'PASS' -or $ProbeReceipt.checks -lt 15) {
+        $MinimumChecks = $(if ($ProbeMinimumChecks.ContainsKey($Probe)) { $ProbeMinimumChecks[$Probe] } else { 15 })
+        if ($ProbeReceipt.status -ne 'PASS' -or $ProbeReceipt.checks -lt $MinimumChecks) {
             throw "Incomplete graphical interoperability receipt: $Probe"
         }
     }
@@ -870,7 +884,7 @@ try {
         scope = 'Equal frozen state and ceiling on the same hosted software device; quality witness separate'
     }
     Invoke-ExtractedScript -Name 'graphical-capture-health' -ScriptName 'verify_captures.gd' -UserArguments @(
-        "--capture-directory=$Evidence",
+        '--opaque-compositing-controls', "--capture-directory=$Evidence",
         "--output=$(Join-Path $Evidence 'capture-health.json')"
     ) -TimeoutSeconds 180
     $Qualification.capture_health = Get-Content -Raw (Join-Path $Evidence 'capture-health.json') | ConvertFrom-Json

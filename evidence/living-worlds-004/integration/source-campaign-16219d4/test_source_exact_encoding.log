@@ -1,0 +1,139 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS Ordinary finite source fixture loads
+PASS Malformed/nonfinite node binary64 payload is refused: +000000000000000
+PASS Refusal preserves immutable snapshot and lookup indices
+PASS Real JSON import also refuses malformed node bytes without replacement
+PASS Malformed/nonfinite node binary64 payload is refused: -000000000000000
+PASS Refusal preserves immutable snapshot and lookup indices
+PASS Real JSON import also refuses malformed node bytes without replacement
+PASS Malformed/nonfinite node binary64 payload is refused: 000000000000000g
+PASS Refusal preserves immutable snapshot and lookup indices
+PASS Real JSON import also refuses malformed node bytes without replacement
+PASS Malformed/nonfinite node binary64 payload is refused: 0x00000000000000
+PASS Refusal preserves immutable snapshot and lookup indices
+PASS Real JSON import also refuses malformed node bytes without replacement
+PASS Malformed/nonfinite node binary64 payload is refused: 000000000000000
+PASS Refusal preserves immutable snapshot and lookup indices
+PASS Real JSON import also refuses malformed node bytes without replacement
+PASS Malformed/nonfinite node binary64 payload is refused: 00000000000000000
+PASS Refusal preserves immutable snapshot and lookup indices
+PASS Real JSON import also refuses malformed node bytes without replacement
+PASS Malformed/nonfinite node binary64 payload is refused:  000000000000000
+PASS Refusal preserves immutable snapshot and lookup indices
+PASS Real JSON import also refuses malformed node bytes without replacement
+PASS Malformed/nonfinite node binary64 payload is refused: 000000000000000 
+PASS Refusal preserves immutable snapshot and lookup indices
+PASS Real JSON import also refuses malformed node bytes without replacement
+PASS Malformed/nonfinite node binary64 payload is refused: 
+PASS Refusal preserves immutable snapshot and lookup indices
+PASS Real JSON import also refuses malformed node bytes without replacement
+PASS Malformed/nonfinite node binary64 payload is refused: <null>
+PASS Refusal preserves immutable snapshot and lookup indices
+PASS Real JSON import also refuses malformed node bytes without replacement
+PASS Malformed/nonfinite node binary64 payload is refused: 0
+PASS Refusal preserves immutable snapshot and lookup indices
+PASS Real JSON import also refuses malformed node bytes without replacement
+PASS Malformed/nonfinite node binary64 payload is refused: true
+PASS Refusal preserves immutable snapshot and lookup indices
+PASS Real JSON import also refuses malformed node bytes without replacement
+PASS Malformed/nonfinite node binary64 payload is refused: []
+PASS Refusal preserves immutable snapshot and lookup indices
+PASS Real JSON import also refuses malformed node bytes without replacement
+PASS Malformed/nonfinite node binary64 payload is refused: {  }
+PASS Refusal preserves immutable snapshot and lookup indices
+PASS Real JSON import also refuses malformed node bytes without replacement
+PASS Malformed/nonfinite node binary64 payload is refused: 000000000000f07f
+PASS Refusal preserves immutable snapshot and lookup indices
+PASS Real JSON import also refuses malformed node bytes without replacement
+PASS Malformed/nonfinite node binary64 payload is refused: 000000000000f0ff
+PASS Refusal preserves immutable snapshot and lookup indices
+PASS Real JSON import also refuses malformed node bytes without replacement
+PASS Malformed/nonfinite node binary64 payload is refused: ffffffffffffffff
+PASS Refusal preserves immutable snapshot and lookup indices
+PASS Real JSON import also refuses malformed node bytes without replacement
+PASS Malformed/nonfinite edge binary64 payload is refused: +000000000000000
+PASS Refusal preserves immutable snapshot and lookup indices
+PASS Real JSON import also refuses malformed edge bytes without replacement
+PASS Malformed/nonfinite edge binary64 payload is refused: -000000000000000
+PASS Refusal preserves immutable snapshot and lookup indices
+PASS Real JSON import also refuses malformed edge bytes without replacement
+PASS Malformed/nonfinite edge binary64 payload is refused: 000000000000000g
+PASS Refusal preserves immutable snapshot and lookup indices
+PASS Real JSON import also refuses malformed edge bytes without replacement
+PASS Malformed/nonfinite edge binary64 payload is refused: 0x00000000000000
+PASS Refusal preserves immutable snapshot and lookup indices
+PASS Real JSON import also refuses malformed edge bytes without replacement
+PASS Malformed/nonfinite edge binary64 payload is refused: 000000000000000
+PASS Refusal preserves immutable snapshot and lookup indices
+PASS Real JSON import also refuses malformed edge bytes without replacement
+PASS Malformed/nonfinite edge binary64 payload is refused: 00000000000000000
+PASS Refusal preserves immutable snapshot and lookup indices
+PASS Real JSON import also refuses malformed edge bytes without replacement
+PASS Malformed/nonfinite edge binary64 payload is refused:  000000000000000
+PASS Refusal preserves immutable snapshot and lookup indices
+PASS Real JSON import also refuses malformed edge bytes without replacement
+PASS Malformed/nonfinite edge binary64 payload is refused: 000000000000000 
+PASS Refusal preserves immutable snapshot and lookup indices
+PASS Real JSON import also refuses malformed edge bytes without replacement
+PASS Malformed/nonfinite edge binary64 payload is refused: 
+PASS Refusal preserves immutable snapshot and lookup indices
+PASS Real JSON import also refuses malformed edge bytes without replacement
+PASS Malformed/nonfinite edge binary64 payload is refused: <null>
+PASS Refusal preserves immutable snapshot and lookup indices
+PASS Real JSON import also refuses malformed edge bytes without replacement
+PASS Malformed/nonfinite edge binary64 payload is refused: 0
+PASS Refusal preserves immutable snapshot and lookup indices
+PASS Real JSON import also refuses malformed edge bytes without replacement
+PASS Malformed/nonfinite edge binary64 payload is refused: true
+PASS Refusal preserves immutable snapshot and lookup indices
+PASS Real JSON import also refuses malformed edge bytes without replacement
+PASS Malformed/nonfinite edge binary64 payload is refused: []
+PASS Refusal preserves immutable snapshot and lookup indices
+PASS Real JSON import also refuses malformed edge bytes without replacement
+PASS Malformed/nonfinite edge binary64 payload is refused: {  }
+PASS Refusal preserves immutable snapshot and lookup indices
+PASS Real JSON import also refuses malformed edge bytes without replacement
+PASS Malformed/nonfinite edge binary64 payload is refused: 000000000000f07f
+PASS Refusal preserves immutable snapshot and lookup indices
+PASS Real JSON import also refuses malformed edge bytes without replacement
+PASS Malformed/nonfinite edge binary64 payload is refused: 000000000000f0ff
+PASS Refusal preserves immutable snapshot and lookup indices
+PASS Real JSON import also refuses malformed edge bytes without replacement
+PASS Malformed/nonfinite edge binary64 payload is refused: ffffffffffffffff
+PASS Refusal preserves immutable snapshot and lookup indices
+PASS Real JSON import also refuses malformed edge bytes without replacement
+PASS Valid signed/finite binary64 encoding remains supported
+PASS Node and edge preserve the exact eight input bytes
+PASS Exact supported payload exports
+PASS Export and real-file import preserve all binary64 bits
+PASS Valid signed/finite binary64 encoding remains supported
+PASS Node and edge preserve the exact eight input bytes
+PASS Exact supported payload exports
+PASS Export and real-file import preserve all binary64 bits
+PASS Valid signed/finite binary64 encoding remains supported
+PASS Node and edge preserve the exact eight input bytes
+PASS Exact supported payload exports
+PASS Export and real-file import preserve all binary64 bits
+PASS Valid signed/finite binary64 encoding remains supported
+PASS Node and edge preserve the exact eight input bytes
+PASS Exact supported payload exports
+PASS Export and real-file import preserve all binary64 bits
+PASS Valid signed/finite binary64 encoding remains supported
+PASS Node and edge preserve the exact eight input bytes
+PASS Exact supported payload exports
+PASS Export and real-file import preserve all binary64 bits
+PASS Valid signed/finite binary64 encoding remains supported
+PASS Node and edge preserve the exact eight input bytes
+PASS Exact supported payload exports
+PASS Export and real-file import preserve all binary64 bits
+PASS Valid signed/finite binary64 encoding remains supported
+PASS Node and edge preserve the exact eight input bytes
+PASS Exact supported payload exports
+PASS Export and real-file import preserve all binary64 bits
+PASS Valid signed/finite binary64 encoding remains supported
+PASS Node and edge preserve the exact eight input bytes
+PASS Exact supported payload exports
+PASS Export and real-file import preserve all binary64 bits
+PASS Strict byte decoding preserves independently verified historical custody
+SOURCE_EXACT_ENCODING_RESULT {"checks":136,"failures":[],"malformed_payloads":17,"scope":"Strict binary64 byte encoding, atomic source import and valid bit preservation","valid_roundtrips":8}

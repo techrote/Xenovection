@@ -45,10 +45,10 @@ def main() -> int:
         rows = [line[len(marker):] for line in process.stdout.splitlines() if line.startswith(marker)]
         result = json.loads(rows[-1]) if rows else {"failures": ["Child produced no export contract receipt"]}
         passed = (process.returncode == 0 and rows and result.get("write_limit_expected") is True
-                  and result.get("checks", 0) >= 20 and not result.get("failures"))
+                  and result.get("checks", 0) >= 27 and not result.get("failures"))
         report = {"schema": "xenovection.export-write-limit.v1", "status": "PASS" if passed else "FAIL",
                   "limit_bytes": 4096, "exit_code": process.returncode, "contracts": result,
-                  "scope": "Real per-process POSIX file-write limit; earlier artifacts must survive failed source, sample and performance exports."}
+                  "scope": "Real per-process POSIX file-write limit; earlier artifacts must survive failed source, sample, performance and actual Main Selection exports."}
         (output / "export-write-limit.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
         print(json.dumps(report))
         return 0 if passed else 1

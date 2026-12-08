@@ -1,0 +1,134 @@
+{
+  "test_commit": "ba9cd0bdf3444d49bdff9c4e8936ca517329fe4c",
+  "fix_commit": "a72b80760db63e6c3cf2cb1e17b8f56494f29526",
+  "engine": "4.7.2+ed1daf0bf001b61586d9930840f2f1394092c079",
+  "before": {
+    "checks": 645,
+    "failed_assertions": 83,
+    "status": "FAIL",
+    "source": {
+      "head": "ba9cd0bdf3444d49bdff9c4e8936ca517329fe4c",
+      "sha256": {
+        "app/core/synth_graph.gd": "70ec92d8f8356bfe388717314677209e561cb0e477ac980644ab26e667b9d35a",
+        "app/convergence/composition_store.gd": "9e44f263f03d82f3697149d7901daa0346418bbb319afd90cd8d5236d4cd7272",
+        "app/phenomena/timeline_store.gd": "3c6f6c8e3924367add82f03fc6ca206a67c2dcca890e9da72ddd6108d3fb7588",
+        "app/core/verified_file.gd": "8478d31920cb42423b32ae8c3b76d272ae65a6958b8e3566eb5ce22c4de5b13e",
+        "tests/test_authored_save_limits.gd": "0cc044e2e9dc24126975420121910c764b5d8729fc5710c83fcb23fd8e19e53d",
+        "tests/test_authored_save_limits.py": "d2f290b16dd63209049eb24c2a31027b2f6d6271773d14e27f521eacc484e846"
+      }
+    }
+  },
+  "after": {
+    "checks": 645,
+    "failed_assertions": 0,
+    "status": "PASS",
+    "source": {
+      "head": "0f0acb0886c3e6fd87c7b7db4666082635035706",
+      "sha256": {
+        "app/core/synth_graph.gd": "12aae3ad01bf103a91e5bd8bb09c74d59ee46dbb8f576a8eb32cc05888706021",
+        "app/convergence/composition_store.gd": "5b9e0221e36007cb74b44dae0ba2136aaf0180da3f014fe9541d705e42bc167c",
+        "app/phenomena/timeline_store.gd": "4e2792b0400418be9946f37cf1e3df0da0a6ef175f04fe001085ab28bbf47203",
+        "app/core/verified_file.gd": "8478d31920cb42423b32ae8c3b76d272ae65a6958b8e3566eb5ce22c4de5b13e",
+        "tests/test_authored_save_limits.gd": "0cc044e2e9dc24126975420121910c764b5d8729fc5710c83fcb23fd8e19e53d",
+        "tests/test_authored_save_limits.py": "d2f290b16dd63209049eb24c2a31027b2f6d6271773d14e27f521eacc484e846"
+      }
+    }
+  },
+  "normal": {
+    "checks": 189,
+    "failed_assertions": 0,
+    "status": "PASS"
+  },
+  "same_fixture_hashes_before_and_after": true,
+  "false_successes": [
+    {
+      "case": "limit-4096-attempt-1",
+      "fixtures": [
+        "patch_live",
+        "patch_4097",
+        "patch_8191",
+        "timeline_05",
+        "timeline_06",
+        "timeline_08"
+      ]
+    },
+    {
+      "case": "limit-4096-attempt-2",
+      "fixtures": [
+        "patch_live",
+        "patch_4097",
+        "patch_8191",
+        "timeline_05",
+        "timeline_06",
+        "timeline_08"
+      ]
+    },
+    {
+      "case": "limit-4097-attempt-1",
+      "fixtures": [
+        "patch_live",
+        "patch_8191",
+        "timeline_05",
+        "timeline_06",
+        "timeline_08"
+      ]
+    },
+    {
+      "case": "limit-4097-attempt-2",
+      "fixtures": [
+        "patch_live",
+        "patch_8191",
+        "timeline_05",
+        "timeline_06",
+        "timeline_08"
+      ]
+    }
+  ],
+  "archives": {
+    "initial-before": {
+      "file": "initial-before.zip",
+      "bytes": 418280,
+      "sha256": "9711b9c12d327c83e8cc6bcaecca57ed7429f5b56d43aa6df8656427d08052dc",
+      "files": 477
+    },
+    "initial-after": {
+      "file": "initial-after.zip",
+      "bytes": 371454,
+      "sha256": "e9fcfce104206373cc0f7803f9db9f920abf7459510fd7677e677bb210490d7a",
+      "files": 411
+    },
+    "controlled-before": {
+      "file": "controlled-before.zip",
+      "bytes": 425417,
+      "sha256": "c6fcf314f86494b5433974f4a05c26859f8bf7f701d62d133b5115eea26fee0d",
+      "files": 479
+    },
+    "verified-after": {
+      "file": "verified-after.zip",
+      "bytes": 378397,
+      "sha256": "8b46b67a45eb1eaf1f2c80252c508582f0237da28ce4ffa9a16f2e66a840058b",
+      "files": 413
+    },
+    "portable-normal": {
+      "file": "portable-normal.zip",
+      "bytes": 130545,
+      "sha256": "c5c72dae195db20b03330920d8332bd6481315472925b19969b6bd79522b973d",
+      "files": 131
+    }
+  },
+  "findings": [
+    "On the original writer components, complete valid patch and timeline documents slightly larger than 4096 bytes can report successful saves while only 4096 bytes reach disk.",
+    "Repeating that failed save overwrites the good .bak with the already truncated current file. Larger writes can instead report failure correctly, explaining why an 8192-character opaque fixture missed this size-dependent case.",
+    "The verified writer reads back the complete staged bytes before moving either existing filename. All 645 boundary checks pass after the fix, including repeated failures and cleanup.",
+    "Portable unconstrained mode passes 189 checks. Full POSIX mode is explicitly separate, and all final matrix child logs have zero engine/parse/leak diagnostics."
+  ],
+  "limitations": [
+    "The controlled before run restores the three original writer component blobs on the final test tree; it is a component comparison, not a historical exact-head application qualification.",
+    "The after tests ran with stable production files and final uncommitted helper contents subsequently committed as ba9cd0b. Exact content hashes are retained in every report.",
+    "The first before/after runs used earlier driver logging/entry options and remain archived. The controlled-before and verified-after archives contain identical final helper source files.",
+    "All fixtures are synthetic authored application data. Fault limits apply only to test children. No user files or host-wide limits are involved.",
+    "The failure count includes cumulative preservation consequences and stale-stage cleanup; it is not a count of independent bugs.",
+    "This proves handled I/O failure preservation and reported success accuracy. It does not establish hardware crash durability or an atomic transaction across both current and backup names.",
+    "The extracted-executable command path is implemented for the approved qualification bootstrap; actual Windows execution remains a separate qualification result."
+  ]
+}

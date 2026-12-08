@@ -1,0 +1,5 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+XENOVECTION_QUALIFICATION_SCRIPT_STARTED verify_captures.gd
+XENOVECTION_CAPTURE_AUDIT {"captures_checked":182,"failures":["Capture is black, empty or effectively uniform: phenomena-compositing-witness/pressure_garden-foreground-control.png","Capture is black, empty or effectively uniform: phenomena-compositing-witness/pressure_garden-foreground-phenomena.png","Capture is black, empty or effectively uniform: phenomena-compositing-witness/spectral_reefs-foreground-control.png","Capture is black, empty or effectively uniform: phenomena-compositing-witness/spectral_reefs-foreground-phenomena.png"],"receipt":"D:\\a\\Xenovection\\Xenovection\\build\\windows-evidence\\capture-health.json","status":"FAIL","visual_review_required":true}
+

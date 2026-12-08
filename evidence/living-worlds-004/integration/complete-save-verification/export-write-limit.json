@@ -1,0 +1,14 @@
+{
+  "schema": "xenovection.export-write-limit.v1",
+  "status": "PASS",
+  "limit_bytes": 4096,
+  "exit_code": 0,
+  "contracts": {
+    "checks": 27,
+    "failures": [],
+    "long_filename_admitted_by_native_api": false,
+    "scope": "Production export boundaries and retained user artifacts; long filenames are conditional on native filesystem support, with no crash-durability or storage hardware claim",
+    "write_limit_expected": true
+  },
+  "scope": "Real per-process POSIX file-write limit; earlier artifacts must survive failed source, sample, performance and actual Main Selection exports."
+}

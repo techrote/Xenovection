@@ -1,0 +1,101 @@
+{
+  "archive": "/workspace/scratch/2db1e5637e44/Xenovection/build/living-worlds-004/first-candidate-unpacked/Xenovection-LIVING-WORLDS-RENAISSANCE-004-Windows-fffcda35b549.zip",
+  "archive_bytes": 39523376,
+  "archive_sha256": "dd229644fbdff797afd61201dd7a102582e738060b9822c91909b92698439f1c",
+  "build": {
+    "godot": "4.7.2.stable.official.ed1daf0bf",
+    "mission": "LIVING-WORLDS-RENAISSANCE-004",
+    "primary_renderer": "Vulkan Forward+",
+    "repository": "https://github.com/techrote/Xenovection",
+    "schema": "xenovection.build.v1",
+    "source_sha": "fffcda35b5495cba3eab0f45c1eca065a35fcce9",
+    "specimen_sha256": "745d47fa3ebd6a91ce1c9bd11181688ce4237199bbbce11e2e330dc76d78947c",
+    "status": "Draft/HOLD",
+    "tree_sha": "b360616b18d42dc01072fb43eaf68aa76ccae3d6"
+  },
+  "examples": {
+    "patches": 32,
+    "phenomena": [
+      "phenomena.atmospheric_river",
+      "phenomena.breathing_expanse",
+      "phenomena.colony_front",
+      "phenomena.defect_loom",
+      "phenomena.dendritic_tide",
+      "phenomena.dormant_basin",
+      "phenomena.estuary_succession",
+      "phenomena.fog_skeleton",
+      "phenomena.glass_mycelium",
+      "phenomena.lantern_marsh",
+      "phenomena.luminous_estuary",
+      "phenomena.membrane_cathedral",
+      "phenomena.optical_bloom",
+      "phenomena.pressure_garden",
+      "phenomena.scar_archipelago",
+      "phenomena.signal_prairie",
+      "phenomena.spectral_reef",
+      "phenomena.spectral_reefs",
+      "phenomena.vortex_lattice",
+      "phenomena.vortex_orchard"
+    ],
+    "scenes": 45
+  },
+  "executables": {
+    "Xenovection.console.exe": {
+      "bytes": 100352,
+      "machine": "AMD64",
+      "optional_header": "PE32+",
+      "sections": 10
+    },
+    "Xenovection.exe": {
+      "bytes": 109177856,
+      "machine": "AMD64",
+      "optional_header": "PE32+",
+      "sections": 12
+    }
+  },
+  "executed_payload": false,
+  "manifest_sha256": "d4ca8de44673f1e318854977d3716511de7ef894a3326761d2ec21306c765a06",
+  "payload_files": 132,
+  "pck": {
+    "engine_version": [
+      4,
+      7,
+      2
+    ],
+    "format": 4
+  },
+  "physical_owner_acceptance": false,
+  "qualification_custody_entries": 46,
+  "qualification_fixture_entries": 2,
+  "required_qualification": [
+    "gui_phenomena_probe.gd",
+    "gui_scene_browser_probe.gd",
+    "gui_timeline_probe.gd",
+    "soak_phenomena.gd",
+    "test_cached_world.gd",
+    "test_conservative_flux.gd",
+    "test_field_compositing.gd",
+    "test_field_sampling.gd",
+    "test_living_habitat.gd",
+    "test_living_publication.gd",
+    "test_living_recycling.gd",
+    "test_phenomena.gd",
+    "test_phenomena_compositing.gd",
+    "test_phenomena_fields.gd",
+    "test_phenomena_life.gd",
+    "test_phenomena_optics.gd",
+    "test_phenomena_strokes.gd",
+    "test_phenomena_timeline.gd",
+    "test_phenomena_timeline_setup.gd",
+    "test_phenomena_visibility.gd",
+    "test_replay_controls.gd",
+    "test_scene_clock_bounds.gd",
+    "test_scene_library.gd",
+    "test_timeline_cross_platform.gd"
+  ],
+  "schema": "xenovection.phenomena.archive-verification.v1",
+  "scope": "Archive integrity and declared identity; packed scripts, rendering and owner performance are separate gates.",
+  "status": "PASS",
+  "uncompressed_bytes": 111798910,
+  "verified_at_utc": "2026-12-08T03:39:14.345364+00:00"
+}

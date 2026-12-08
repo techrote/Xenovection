@@ -16,6 +16,7 @@ import tempfile
 import zipfile
 
 GODOT_VERSION = "4.7.2.stable"
+QUALIFICATION_DRIVERS = ("test_authored_save_limits.py",)
 QUALIFICATION_FIXTURES = (
     "living-worlds-004-linux.json",
     "living-worlds-004-linux.origin.json",
@@ -121,6 +122,10 @@ def main() -> int:
                 "source_path": script.relative_to(root).as_posix(),
                 "sha256": hashlib.file_digest(script.open("rb"), "sha256").hexdigest(),
             }
+        for name in QUALIFICATION_DRIVERS:
+            driver = root / "tests" / name
+            script_hashes[name] = {"source_path": driver.relative_to(root).as_posix(),
+                                   "sha256": hashlib.sha256(driver.read_bytes()).hexdigest()}
         (qualification / "SOURCE.json").write_text(json.dumps(script_hashes, indent=2) + "\n", encoding="utf-8", newline="\n")
         (qualification / "fixtures").mkdir()
         for name in QUALIFICATION_FIXTURES:
@@ -172,6 +177,8 @@ def main() -> int:
                 '../tests/test_timeline_replay_check.gd',
                 '../tests/test_timeline_life_controls.gd',
                 '../tests/test_authored_restore_publication.gd',
+                '../tests/test_phenomena_edit_feedback.gd',
+                '../tests/test_capture_audit.gd',
                 '../tests/test_phenomena_compositing.gd',
                 '../tests/test_living_habitat.gd',
                 '../tests/test_scene_library.gd',
@@ -184,6 +191,8 @@ def main() -> int:
             run([sys.executable, str(root / "tests" / "test_profile_cli.py"), "--engine", options.godot,
                  "--output", str(output / "profile-cli-contracts")], cwd=root)
             run([sys.executable, str(root / "tests" / "test_owner_profile_packaging.py")], cwd=root)
+            run([sys.executable, str(root / "tests" / "test_authored_save_limits.py"), "--normal-only",
+                 "--engine", options.godot, "--output", str(output / "authored-save-contracts")], cwd=root)
         run([options.godot, "--headless", "--path", str(app), "--script", str(root / "tools/export_examples.gd"), "--", "--output-directory=" + str(package / "samples")], cwd=root)
         run([options.godot, "--headless", "--path", str(app), "--export-release", "Windows Desktop", str(package / "Xenovection.exe")], cwd=root)
     finally:
@@ -199,6 +208,8 @@ def main() -> int:
     shutil.copy2(app / "data/synthetic_foundry.json", package / "data/synthetic_foundry.json")
     (package / "qualification").mkdir()
     (package / "qualification/SOURCE.json").write_text(json.dumps(script_hashes, indent=2) + "\n", encoding="utf-8", newline="\n")
+    for name in QUALIFICATION_DRIVERS:
+        shutil.copy2(root / "tests" / name, package / "qualification" / name)
     (package / "qualification/FIXTURES.json").write_text(json.dumps(fixture_hashes, indent=2) + "\n", encoding="utf-8", newline="\n")
     (package / "qualification/fixtures").mkdir()
     for name in QUALIFICATION_FIXTURES:

@@ -1,0 +1,587 @@
+{
+	"build": {
+		"schema": "xenovection.build.v1",
+		"scope": "Local source-native audit validation, not extracted Windows qualification",
+		"source_sha": "9aeee507257956b302824a60ef41b8507565f1e0",
+		"status": "Draft/HOLD",
+		"tree_sha": "0bbd4a528df9e0a772a5bc964849d2dc33250270"
+	},
+	"capture_manifest": {
+		"pressure_garden-baseline.png": {
+			"dimensions": [
+				1000,
+				650
+			],
+			"pixel_sha256": "cb69948e0e01af403055339c36960f95c01e6ec34d19e23f31a5f4f667a8beab",
+			"sha256": "daffba321ef9bbcf784e94894b0ed6dff4aead44cd3d8bc27667719efab8d276"
+		},
+		"pressure_garden-camera-returned.png": {
+			"dimensions": [
+				1000,
+				650
+			],
+			"pixel_sha256": "cb69948e0e01af403055339c36960f95c01e6ec34d19e23f31a5f4f667a8beab",
+			"sha256": "daffba321ef9bbcf784e94894b0ed6dff4aead44cd3d8bc27667719efab8d276"
+		},
+		"pressure_garden-canopies-hidden.png": {
+			"dimensions": [
+				1000,
+				650
+			],
+			"pixel_sha256": "94295ec7f10aea19ec4def74f28dc774e4f311fc9962b34ce60d805b8402bc05",
+			"sha256": "825ba9842b0b9443db99c94e15e74c640faf19e3d773038e54033a1df3c82f18"
+		},
+		"pressure_garden-canopies-returned.png": {
+			"dimensions": [
+				1000,
+				650
+			],
+			"pixel_sha256": "cb69948e0e01af403055339c36960f95c01e6ec34d19e23f31a5f4f667a8beab",
+			"sha256": "daffba321ef9bbcf784e94894b0ed6dff4aead44cd3d8bc27667719efab8d276"
+		},
+		"pressure_garden-field-hidden.png": {
+			"dimensions": [
+				1000,
+				650
+			],
+			"pixel_sha256": "9792f448ef9df6dc586e750492aa726cc93d2fa4e6b563079259a23127bf76bf",
+			"sha256": "fa06a727b29160566ef034c064c35efce19e8fec3e39624a0bf3c73254febad9"
+		},
+		"pressure_garden-field-returned.png": {
+			"dimensions": [
+				1000,
+				650
+			],
+			"pixel_sha256": "cb69948e0e01af403055339c36960f95c01e6ec34d19e23f31a5f4f667a8beab",
+			"sha256": "daffba321ef9bbcf784e94894b0ed6dff4aead44cd3d8bc27667719efab8d276"
+		},
+		"pressure_garden-final.png": {
+			"dimensions": [
+				1000,
+				650
+			],
+			"pixel_sha256": "cb69948e0e01af403055339c36960f95c01e6ec34d19e23f31a5f4f667a8beab",
+			"sha256": "daffba321ef9bbcf784e94894b0ed6dff4aead44cd3d8bc27667719efab8d276"
+		},
+		"pressure_garden-foreground-control.png": {
+			"dimensions": [
+				1000,
+				650
+			],
+			"pixel_sha256": "519eba2f97b5148b7b85a100fda56286fa46b72713b103b81796eff61eecf5d2",
+			"sha256": "c52e5dd21ec9af102d93c7c88fa9feaa559f85eb3431e65f7990cbb569cf9c3a"
+		},
+		"pressure_garden-foreground-phenomena.png": {
+			"dimensions": [
+				1000,
+				650
+			],
+			"pixel_sha256": "519eba2f97b5148b7b85a100fda56286fa46b72713b103b81796eff61eecf5d2",
+			"sha256": "c52e5dd21ec9af102d93c7c88fa9feaa559f85eb3431e65f7990cbb569cf9c3a"
+		},
+		"pressure_garden-living-hidden.png": {
+			"dimensions": [
+				1000,
+				650
+			],
+			"pixel_sha256": "9a3daefbb0a7532d6124d557ef0ddc1e4d1369fa1d363cf157a91e6f8aa352ad",
+			"sha256": "107eb279274a348d93d1b6c0a4355a6777cd17c8903fa99adeb7b684d4019f22"
+		},
+		"pressure_garden-living-returned.png": {
+			"dimensions": [
+				1000,
+				650
+			],
+			"pixel_sha256": "cb69948e0e01af403055339c36960f95c01e6ec34d19e23f31a5f4f667a8beab",
+			"sha256": "daffba321ef9bbcf784e94894b0ed6dff4aead44cd3d8bc27667719efab8d276"
+		},
+		"pressure_garden-material-returned.png": {
+			"dimensions": [
+				1000,
+				650
+			],
+			"pixel_sha256": "cb69948e0e01af403055339c36960f95c01e6ec34d19e23f31a5f4f667a8beab",
+			"sha256": "daffba321ef9bbcf784e94894b0ed6dff4aead44cd3d8bc27667719efab8d276"
+		},
+		"pressure_garden-optics-hidden.png": {
+			"dimensions": [
+				1000,
+				650
+			],
+			"pixel_sha256": "4e76b671bb3ddb968ec142b4529881fec1b066b0f28f57fa86a4a47e4cc10bc9",
+			"sha256": "e4360b70b0fb356163785bd31f2601e00d2783b192eaeb33966ac2a3b1309d8b"
+		},
+		"pressure_garden-optics-returned.png": {
+			"dimensions": [
+				1000,
+				650
+			],
+			"pixel_sha256": "cb69948e0e01af403055339c36960f95c01e6ec34d19e23f31a5f4f667a8beab",
+			"sha256": "daffba321ef9bbcf784e94894b0ed6dff4aead44cd3d8bc27667719efab8d276"
+		},
+		"pressure_garden-resource.png": {
+			"dimensions": [
+				1000,
+				650
+			],
+			"pixel_sha256": "126f9bd3d8151192c532b2ef041af8a2ef2ecf77610ef1d6ea2b7dbe2dfaefea",
+			"sha256": "b9202365a0917d9d77a36218e0b6886497223e34c591e55c3098edbd93c66bba"
+		},
+		"pressure_garden-reverse-camera-optics-returned.png": {
+			"dimensions": [
+				1000,
+				650
+			],
+			"pixel_sha256": "a1268a097df0559f3c7d50317e4676e8fca034c64b3b1be45498120295a13996",
+			"sha256": "02b02cfd3e9f518b51974463f96ff3e47307ab1a51755847c2f71e323ceea71f"
+		},
+		"pressure_garden-reverse-camera.png": {
+			"dimensions": [
+				1000,
+				650
+			],
+			"pixel_sha256": "a1268a097df0559f3c7d50317e4676e8fca034c64b3b1be45498120295a13996",
+			"sha256": "02b02cfd3e9f518b51974463f96ff3e47307ab1a51755847c2f71e323ceea71f"
+		},
+		"pressure_garden-second-film-hidden.png": {
+			"dimensions": [
+				1000,
+				650
+			],
+			"pixel_sha256": "cacc5014c07fdb4cc25b9a8deb8ea890c58f3304f1cc4efe413239480bfb7039",
+			"sha256": "4b6f9c27e7842c26e16e6d1d27be60f9f3c104189584a011ff50a5072602c283"
+		},
+		"pressure_garden-second-film-returned.png": {
+			"dimensions": [
+				1000,
+				650
+			],
+			"pixel_sha256": "cb69948e0e01af403055339c36960f95c01e6ec34d19e23f31a5f4f667a8beab",
+			"sha256": "daffba321ef9bbcf784e94894b0ed6dff4aead44cd3d8bc27667719efab8d276"
+		},
+		"pressure_garden-terrain-hidden.png": {
+			"dimensions": [
+				1000,
+				650
+			],
+			"pixel_sha256": "696a2aeba5284f5978195fed01f1e5a6b8d785048d6d0b7fdc4af285358ccdad",
+			"sha256": "e7629a5cc134b9534f6252fdc566fdc9e769af632c7eb8e507b35a12c53485fd"
+		},
+		"pressure_garden-terrain-returned.png": {
+			"dimensions": [
+				1000,
+				650
+			],
+			"pixel_sha256": "cb69948e0e01af403055339c36960f95c01e6ec34d19e23f31a5f4f667a8beab",
+			"sha256": "daffba321ef9bbcf784e94894b0ed6dff4aead44cd3d8bc27667719efab8d276"
+		},
+		"spectral_reefs-baseline.png": {
+			"dimensions": [
+				1000,
+				650
+			],
+			"pixel_sha256": "2d127d9c9c529f0105654236df8de6a2a372b45c4e238b03c7a74ac76864b466",
+			"sha256": "ea972969d39df0620908f5ed734ef46974b84550e078deb0b453bf32df32e490"
+		},
+		"spectral_reefs-camera-returned.png": {
+			"dimensions": [
+				1000,
+				650
+			],
+			"pixel_sha256": "2d127d9c9c529f0105654236df8de6a2a372b45c4e238b03c7a74ac76864b466",
+			"sha256": "ea972969d39df0620908f5ed734ef46974b84550e078deb0b453bf32df32e490"
+		},
+		"spectral_reefs-canopies-hidden.png": {
+			"dimensions": [
+				1000,
+				650
+			],
+			"pixel_sha256": "e3a7f20cb6d4ecab29cfb1e295a6439d75ff28885aee48a8d08a8870426a85d8",
+			"sha256": "3e10cb7958a709fd7793c9d46e82c8afec6c29d296ce8ef5b204bbe99bc1274d"
+		},
+		"spectral_reefs-canopies-returned.png": {
+			"dimensions": [
+				1000,
+				650
+			],
+			"pixel_sha256": "2d127d9c9c529f0105654236df8de6a2a372b45c4e238b03c7a74ac76864b466",
+			"sha256": "ea972969d39df0620908f5ed734ef46974b84550e078deb0b453bf32df32e490"
+		},
+		"spectral_reefs-field-hidden.png": {
+			"dimensions": [
+				1000,
+				650
+			],
+			"pixel_sha256": "169dad7431f3e67d4c4b1da7f327ef87a594e502e484ca8d9777ef874cb10849",
+			"sha256": "3f0abfec09082b97f64fb507c4086c2d8089d6d7013d3f8dccc471c12f86fcd0"
+		},
+		"spectral_reefs-field-returned.png": {
+			"dimensions": [
+				1000,
+				650
+			],
+			"pixel_sha256": "2d127d9c9c529f0105654236df8de6a2a372b45c4e238b03c7a74ac76864b466",
+			"sha256": "ea972969d39df0620908f5ed734ef46974b84550e078deb0b453bf32df32e490"
+		},
+		"spectral_reefs-final.png": {
+			"dimensions": [
+				1000,
+				650
+			],
+			"pixel_sha256": "2d127d9c9c529f0105654236df8de6a2a372b45c4e238b03c7a74ac76864b466",
+			"sha256": "ea972969d39df0620908f5ed734ef46974b84550e078deb0b453bf32df32e490"
+		},
+		"spectral_reefs-foreground-control.png": {
+			"dimensions": [
+				1000,
+				650
+			],
+			"pixel_sha256": "519eba2f97b5148b7b85a100fda56286fa46b72713b103b81796eff61eecf5d2",
+			"sha256": "c52e5dd21ec9af102d93c7c88fa9feaa559f85eb3431e65f7990cbb569cf9c3a"
+		},
+		"spectral_reefs-foreground-phenomena.png": {
+			"dimensions": [
+				1000,
+				650
+			],
+			"pixel_sha256": "519eba2f97b5148b7b85a100fda56286fa46b72713b103b81796eff61eecf5d2",
+			"sha256": "c52e5dd21ec9af102d93c7c88fa9feaa559f85eb3431e65f7990cbb569cf9c3a"
+		},
+		"spectral_reefs-living-hidden.png": {
+			"dimensions": [
+				1000,
+				650
+			],
+			"pixel_sha256": "5defae3c66cc75515c47b7d8643b3c97ed9bd91f15ff97c8767b778b77f96912",
+			"sha256": "1fdeefd96a59695fc4271b7bade1d0284c109edce7497f4b28f9ffcac251bb6c"
+		},
+		"spectral_reefs-living-returned.png": {
+			"dimensions": [
+				1000,
+				650
+			],
+			"pixel_sha256": "2d127d9c9c529f0105654236df8de6a2a372b45c4e238b03c7a74ac76864b466",
+			"sha256": "ea972969d39df0620908f5ed734ef46974b84550e078deb0b453bf32df32e490"
+		},
+		"spectral_reefs-material-returned.png": {
+			"dimensions": [
+				1000,
+				650
+			],
+			"pixel_sha256": "2d127d9c9c529f0105654236df8de6a2a372b45c4e238b03c7a74ac76864b466",
+			"sha256": "ea972969d39df0620908f5ed734ef46974b84550e078deb0b453bf32df32e490"
+		},
+		"spectral_reefs-optics-hidden.png": {
+			"dimensions": [
+				1000,
+				650
+			],
+			"pixel_sha256": "128702d3e09ae095a6a3cf41af7540037c9aa51226bcaf769318d082229fd05a",
+			"sha256": "1f839a2c7c057b6cf667f9f8199b61ae5bc4d27cfec79b347759fe18ba011f09"
+		},
+		"spectral_reefs-optics-returned.png": {
+			"dimensions": [
+				1000,
+				650
+			],
+			"pixel_sha256": "2d127d9c9c529f0105654236df8de6a2a372b45c4e238b03c7a74ac76864b466",
+			"sha256": "ea972969d39df0620908f5ed734ef46974b84550e078deb0b453bf32df32e490"
+		},
+		"spectral_reefs-resource.png": {
+			"dimensions": [
+				1000,
+				650
+			],
+			"pixel_sha256": "e5b37a7fcd4dce2ee3e1d8483e4bcc52052f1b29a25c86d65dd90e49e72abe10",
+			"sha256": "3fed2c06c23b36024df9e77ba4cead908c4d656c74460468ba58483ebca35176"
+		},
+		"spectral_reefs-reverse-camera-optics-returned.png": {
+			"dimensions": [
+				1000,
+				650
+			],
+			"pixel_sha256": "d98c8c99143c871b3b97a4d1b173cff65e038abce5152fbffcd9bb2ab56d76e9",
+			"sha256": "3ff48c321f6e5c63360751a3bc2bb2a64ea8fd2c8444791cf3104aa599f7d25b"
+		},
+		"spectral_reefs-reverse-camera.png": {
+			"dimensions": [
+				1000,
+				650
+			],
+			"pixel_sha256": "d98c8c99143c871b3b97a4d1b173cff65e038abce5152fbffcd9bb2ab56d76e9",
+			"sha256": "3ff48c321f6e5c63360751a3bc2bb2a64ea8fd2c8444791cf3104aa599f7d25b"
+		},
+		"spectral_reefs-terrain-hidden.png": {
+			"dimensions": [
+				1000,
+				650
+			],
+			"pixel_sha256": "4e8c5bd38b910538026dec131efe786ad9279e3f29e46022f012462ab8f2fcb3",
+			"sha256": "a073ca5715b96e42f5ae0a2627e7d1bdc1ec3463a8e77a9b58ea924e01c57aba"
+		},
+		"spectral_reefs-terrain-returned.png": {
+			"dimensions": [
+				1000,
+				650
+			],
+			"pixel_sha256": "2d127d9c9c529f0105654236df8de6a2a372b45c4e238b03c7a74ac76864b466",
+			"sha256": "ea972969d39df0620908f5ed734ef46974b84550e078deb0b453bf32df32e490"
+		}
+	},
+	"checks": 84,
+	"device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+	"driver": "vulkan",
+	"failures": [],
+	"graphical_qualification": true,
+	"renderer": "forward_plus",
+	"resolution": [
+		1000,
+		650
+	],
+	"scenes": [
+		{
+			"authored_unchanged": true,
+			"camera_return": {
+				"changed": 0,
+				"maximum": 0.0,
+				"mean_channel_error": 0.0,
+				"pixels": 650000
+			},
+			"final_return": {
+				"changed": 0,
+				"maximum": 0.0,
+				"mean_channel_error": 0.0,
+				"pixels": 650000
+			},
+			"id": "pressure_garden",
+			"numerical_unchanged": true,
+			"opaque_foreground_max_error": 0.0,
+			"priorities": [
+				-10,
+				-2,
+				-1,
+				0,
+				1,
+				2,
+				3
+			],
+			"resources_unchanged": true,
+			"reverse_optics_return": {
+				"changed": 0,
+				"maximum": 0.0,
+				"mean_channel_error": 0.0,
+				"pixels": 650000
+			},
+			"simulation_ticks": 240,
+			"two_optical_films": true,
+			"visibility": [
+				{
+					"layer": "terrain",
+					"removal": {
+						"changed": 54271,
+						"maximum": 0.91764709353447,
+						"mean_channel_error": 0.00121863051617327,
+						"pixels": 650000
+					},
+					"return": {
+						"changed": 0,
+						"maximum": 0.0,
+						"mean_channel_error": 0.0,
+						"pixels": 650000
+					}
+				},
+				{
+					"layer": "canopies",
+					"removal": {
+						"changed": 14679,
+						"maximum": 1.14117648871616,
+						"mean_channel_error": 0.000806159894572189,
+						"pixels": 650000
+					},
+					"return": {
+						"changed": 0,
+						"maximum": 0.0,
+						"mean_channel_error": 0.0,
+						"pixels": 650000
+					}
+				},
+				{
+					"layer": "living",
+					"removal": {
+						"changed": 58658,
+						"maximum": 2.54117646068335,
+						"mean_channel_error": 0.00749910315469982,
+						"pixels": 650000
+					},
+					"return": {
+						"changed": 0,
+						"maximum": 0.0,
+						"mean_channel_error": 0.0,
+						"pixels": 650000
+					}
+				},
+				{
+					"layer": "field",
+					"removal": {
+						"changed": 80008,
+						"maximum": 1.47843142692,
+						"mean_channel_error": 0.00621231399097743,
+						"pixels": 650000
+					},
+					"return": {
+						"changed": 0,
+						"maximum": 0.0,
+						"mean_channel_error": 0.0,
+						"pixels": 650000
+					}
+				},
+				{
+					"layer": "optics",
+					"removal": {
+						"changed": 111297,
+						"maximum": 1.60000005131587,
+						"mean_channel_error": 0.0327417988904642,
+						"pixels": 650000
+					},
+					"return": {
+						"changed": 0,
+						"maximum": 0.0,
+						"mean_channel_error": 0.0,
+						"pixels": 650000
+					}
+				},
+				{
+					"layer": "second-film",
+					"removal": {
+						"changed": 91107,
+						"maximum": 1.05098040169105,
+						"mean_channel_error": 0.0115311819989175,
+						"pixels": 650000
+					},
+					"return": {
+						"changed": 0,
+						"maximum": 0.0,
+						"mean_channel_error": 0.0,
+						"pixels": 650000
+					}
+				}
+			]
+		},
+		{
+			"authored_unchanged": true,
+			"camera_return": {
+				"changed": 0,
+				"maximum": 0.0,
+				"mean_channel_error": 0.0,
+				"pixels": 650000
+			},
+			"final_return": {
+				"changed": 0,
+				"maximum": 0.0,
+				"mean_channel_error": 0.0,
+				"pixels": 650000
+			},
+			"id": "spectral_reefs",
+			"numerical_unchanged": true,
+			"opaque_foreground_max_error": 0.0,
+			"priorities": [
+				-10,
+				-2,
+				-1,
+				0,
+				1,
+				2,
+				3
+			],
+			"resources_unchanged": true,
+			"reverse_optics_return": {
+				"changed": 0,
+				"maximum": 0.0,
+				"mean_channel_error": 0.0,
+				"pixels": 650000
+			},
+			"simulation_ticks": 240,
+			"two_optical_films": false,
+			"visibility": [
+				{
+					"layer": "terrain",
+					"removal": {
+						"changed": 115554,
+						"maximum": 2.31764709623531,
+						"mean_channel_error": 0.0410339278189938,
+						"pixels": 650000
+					},
+					"return": {
+						"changed": 0,
+						"maximum": 0.0,
+						"mean_channel_error": 0.0,
+						"pixels": 650000
+					}
+				},
+				{
+					"layer": "canopies",
+					"removal": {
+						"changed": 47829,
+						"maximum": 1.47450985014439,
+						"mean_channel_error": 0.0034731102591944,
+						"pixels": 650000
+					},
+					"return": {
+						"changed": 0,
+						"maximum": 0.0,
+						"mean_channel_error": 0.0,
+						"pixels": 650000
+					}
+				},
+				{
+					"layer": "living",
+					"removal": {
+						"changed": 123715,
+						"maximum": 2.89019608264789,
+						"mean_channel_error": 0.0676765890903012,
+						"pixels": 650000
+					},
+					"return": {
+						"changed": 0,
+						"maximum": 0.0,
+						"mean_channel_error": 0.0,
+						"pixels": 650000
+					}
+				},
+				{
+					"layer": "field",
+					"removal": {
+						"changed": 99771,
+						"maximum": 1.01568630337715,
+						"mean_channel_error": 0.00484504587866509,
+						"pixels": 650000
+					},
+					"return": {
+						"changed": 0,
+						"maximum": 0.0,
+						"mean_channel_error": 0.0,
+						"pixels": 650000
+					}
+				},
+				{
+					"layer": "optics",
+					"removal": {
+						"changed": 150123,
+						"maximum": 0.843137294054031,
+						"mean_channel_error": 0.00790130942597555,
+						"pixels": 650000
+					},
+					"return": {
+						"changed": 0,
+						"maximum": 0.0,
+						"mean_channel_error": 0.0,
+						"pixels": 650000
+					}
+				}
+			]
+		}
+	],
+	"schema": "xenovection.phenomena-compositing.v2",
+	"scope": "Native artistic transparent ordering and opaque depth; no multi-hit optical transport claim",
+	"source_unchanged": true
+}

@@ -823,11 +823,11 @@ func restart() -> void:
 	configure(data)
 	_restore_settings(saved)
 
-func undo(redo: bool = false) -> void:
-	if timeline_busy(): return
+func undo(redo: bool = false) -> bool:
+	if timeline_busy(): return false
 	var source: Array = redo_history if redo else history
 	var destination: Array = history if redo else redo_history
-	if source.is_empty(): return
+	if source.is_empty(): return false
 	destination.append(gestures.duplicate(true))
 	var restored: Array = source.pop_back()
 	var old_history := history.duplicate(true)
@@ -839,6 +839,7 @@ func undo(redo: bool = false) -> void:
 	_restore_settings(saved)
 	history = old_history
 	redo_history = old_redo
+	return true
 
 func authored_snapshot() -> Dictionary:
 	return {"schema": SCHEMA, "active": active, "recipe_id": str(recipe.get("id", "")), "tier": tier,

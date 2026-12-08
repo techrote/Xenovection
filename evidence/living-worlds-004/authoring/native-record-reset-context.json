@@ -1,0 +1,10 @@
+{
+  "application_source": "c7717a25eaadfa7d92cd6f3bfa51d861f3ed2015",
+  "application_tree": "55d153362ef679d632b05941825b0a49ad9cf1e5",
+  "command": "python3 tools/run_graphical.py --icd /tmp/xeno-render-tools/mesa/usr/share/vulkan/icd.d/lvp_icd.json --library-path /tmp/xeno-render-tools/mesa/usr/lib/x86_64-linux-gnu --timeout 180 -- --path app --audio-driver Dummy --rendering-method forward_plus --rendering-driver vulkan --disable-vsync --script ../tests/gui_timeline_record_reset_probe.gd -- --preset=phenomena.estuary_succession --tier=0 --output-prefix=/tmp/xeno-native-record-reset",
+  "probe": "tests/gui_timeline_record_reset_probe.gd added with this evidence checkpoint",
+  "probe_sha256": "8aa06355bf3beff63bf7e8ffe738e3d94629c9d8d80891897270f6fd13b9b815",
+  "remaining_observation": "Native Ctrl+Z on the recalled maximum history leaves numerical state unchanged with zero undo entries, but the old Main toast incorrectly claims an authored edit. The adverse raw observation is retained before the separate feedback correction.",
+  "scope": "Hosted software Vulkan native control delivery. A real maximum initial history is recorded and sealed; reconstruction is deliberately cancelled, without an exact final-state claim. No GPU or hard-latency guarantee.",
+  "visual_scope": "Actual partial-state status and preserved recorded take; no completed-replay verification claim."
+}

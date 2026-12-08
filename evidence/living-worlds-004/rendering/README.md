@@ -231,3 +231,12 @@ uses `--compositing-graphics --compositing-output=OUTPUT_DIRECTORY` and writes
 `phenomena-compositing.json`. A headless success is never
 reported as graphical qualification. These checks do not establish owner-GPU
 throughput, physical monitor appearance or long-duration driver stability.
+
+## Capture health and opaque negative controls
+
+The first Windows candidate's final audit incorrectly rejected four intentionally
+uniform full-frame depth controls. Its failure remains recorded. The new
+[source-bound expectation and adverse PNG contracts](capture-health/README.md)
+accept only those four fully validated controls, while ordinary red/black frames
+still fail. The new local native witness passes84/84 and its complete40-image
+audit passes with exactly four declared expectations.

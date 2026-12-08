@@ -1,6 +1,7 @@
 extends RefCounted
 ## Portable numerical input tapes. No executable paths, arbitrary recipes or
 ## serialized Objects are accepted. Validation finishes before live mutation.
+const VerifiedFile = preload("res://core/verified_file.gd")
 const Scenes = preload("res://phenomena/scenes.gd")
 const SCHEMA := "xenovection.living-world-timeline.v2"
 const MODEL := "living-worlds-004-v1"
@@ -246,26 +247,11 @@ static func _restore_number(container: Variant, key: Variant, cursor: Dictionary
 	return true
 
 static func write(path: String, value: Dictionary) -> Dictionary:
-	var encoded := JSON.stringify(value, "", false, true)
-	if encoded.to_utf8_buffer().size() > MAX_BYTES: return _fail("Timeline exceeds the 16 MiB file budget")
-	var temporary := path + ".tmp"
-	var file := FileAccess.open(temporary, FileAccess.WRITE)
-	if file == null: return _fail("Could not create timeline file: " + error_string(FileAccess.get_open_error()))
-	file.store_string(encoded)
-	file.flush()
-	var error := file.get_error()
-	file.close()
-	if error != OK: return _fail("Timeline write failed: " + error_string(error))
-	var absolute := ProjectSettings.globalize_path(path)
-	var backup := absolute + ".bak"
-	if FileAccess.file_exists(absolute):
-		if FileAccess.file_exists(backup) and DirAccess.remove_absolute(backup) != OK:
-			return _fail("Could not replace the previous timeline backup")
-		if DirAccess.rename_absolute(absolute, backup) != OK: return _fail("Could not preserve the previous timeline")
-	if DirAccess.rename_absolute(ProjectSettings.globalize_path(temporary), absolute) != OK:
-		if FileAccess.file_exists(backup): DirAccess.rename_absolute(backup, absolute)
-		return _fail("Could not finish the atomic timeline save")
-	return {"ok": true, "path": absolute, "bytes": encoded.to_utf8_buffer().size()}
+	var encoded := JSON.stringify(value, "", false, true).to_utf8_buffer()
+	if encoded.size() > MAX_BYTES: return _fail("Timeline exceeds the 16 MiB file budget")
+	var error: Error = VerifiedFile.write(path, encoded, true)
+	if error != OK: return _fail("Could not save complete timeline: " + error_string(error))
+	return {"ok": true, "path": ProjectSettings.globalize_path(path), "bytes": encoded.size()}
 
 static func _gesture_keys(gesture: Dictionary) -> bool:
 	return _keys(gesture, ["tool", "point", "points", "strength"] if gesture.has("points") else ["tool", "point", "strength"])

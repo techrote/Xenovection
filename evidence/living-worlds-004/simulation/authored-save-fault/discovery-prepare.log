@@ -1,0 +1,5 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+XENOVECTION_ECOLOGY_READY Mycelial Atlas
+XENOVECTION_READY {"build":{"source_sha":"working-tree","status":"Draft/HOLD"},"edges":11520,"nodes":288,"preset":"hybrid","source":"found-001-synthetic-foundry","source_revision":"sha256:745d47fa3ebd6a91ce1c9bd11181688ce4237199bbbce11e2e330dc76d78947c"}
+AUTHORED_SAVE_FAULT_REVIEW_RESULT {"preparation":true,"prepared_valid":[true,true,true],"receipts":[{"before_bytes":15448,"before_json_valid":true,"before_sha256":"06b2dd4f32ef6433bc97cc6aa1776c4cc7048ea0aeaf73952191c5f66a51d767","name":"composition"},{"before_bytes":4448,"before_json_valid":true,"before_sha256":"41550507f537a2afd7417fc214356b1f5c82980616201ea772a4ee0623e0483d","name":"patch"},{"before_bytes":6039,"before_json_valid":true,"before_sha256":"7c9c428e9cd72a98283ca9fe534144dc625954123c1fc9cc5f7f86863a277267","name":"timeline"}],"scope":"Genuine Main composition roundtrip, live Synth patch and eight-tick numerical timeline are written normally first. A separate child process then receives a 4096-byte file-size limit and attempts each unchanged production save twice."}

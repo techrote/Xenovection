@@ -1,0 +1,177 @@
+{
+	"headless": false,
+	"records": [
+		{
+			"cycle": 0,
+			"nodes": 1839,
+			"objects": 6105,
+			"orphans": 0,
+			"scene": "scientific",
+			"source_edges": 11520,
+			"static_bytes": 148627835,
+			"unix_time": 1796699933.2189
+		},
+		{
+			"cycle": 0,
+			"nodes": 1839,
+			"objects": 6177,
+			"orphans": 0,
+			"scene": "stress",
+			"source_edges": 46080,
+			"static_bytes": 307136041,
+			"unix_time": 1796699946.44734
+		},
+		{
+			"cycle": 1,
+			"nodes": 1839,
+			"objects": 6105,
+			"orphans": 0,
+			"scene": "scientific",
+			"source_edges": 11520,
+			"static_bytes": 161883641,
+			"unix_time": 1796699948.74222
+		},
+		{
+			"cycle": 1,
+			"nodes": 1839,
+			"objects": 6177,
+			"orphans": 0,
+			"scene": "stress",
+			"source_edges": 46080,
+			"static_bytes": 307137993,
+			"unix_time": 1796699959.35419
+		},
+		{
+			"cycle": 2,
+			"nodes": 1839,
+			"objects": 6105,
+			"orphans": 0,
+			"scene": "scientific",
+			"source_edges": 11520,
+			"static_bytes": 161885689,
+			"unix_time": 1796699960.97964
+		},
+		{
+			"cycle": 2,
+			"nodes": 1839,
+			"objects": 6177,
+			"orphans": 0,
+			"scene": "stress",
+			"source_edges": 46080,
+			"static_bytes": 307140017,
+			"unix_time": 1796699970.64152
+		},
+		{
+			"cycle": 3,
+			"nodes": 1839,
+			"objects": 6105,
+			"orphans": 0,
+			"scene": "scientific",
+			"source_edges": 11520,
+			"static_bytes": 161887593,
+			"unix_time": 1796699971.97956
+		},
+		{
+			"cycle": 3,
+			"nodes": 1839,
+			"objects": 6177,
+			"orphans": 0,
+			"scene": "stress",
+			"source_edges": 46080,
+			"static_bytes": 307142113,
+			"unix_time": 1796699981.78876
+		},
+		{
+			"cycle": 4,
+			"nodes": 1839,
+			"objects": 6105,
+			"orphans": 0,
+			"scene": "scientific",
+			"source_edges": 11520,
+			"static_bytes": 161889621,
+			"unix_time": 1796699983.46821
+		},
+		{
+			"cycle": 4,
+			"nodes": 1839,
+			"objects": 6177,
+			"orphans": 0,
+			"scene": "stress",
+			"source_edges": 46080,
+			"static_bytes": 307144045,
+			"unix_time": 1796699992.95864
+		},
+		{
+			"cycle": 5,
+			"nodes": 1839,
+			"objects": 6105,
+			"orphans": 0,
+			"scene": "scientific",
+			"source_edges": 11520,
+			"static_bytes": 161891549,
+			"unix_time": 1796699994.46517
+		},
+		{
+			"cycle": 5,
+			"nodes": 1839,
+			"objects": 6177,
+			"orphans": 0,
+			"scene": "stress",
+			"source_edges": 46080,
+			"static_bytes": 307146165,
+			"unix_time": 1796700003.69942
+		},
+		{
+			"cycle": 6,
+			"nodes": 1839,
+			"objects": 6105,
+			"orphans": 0,
+			"scene": "scientific",
+			"source_edges": 11520,
+			"static_bytes": 161893669,
+			"unix_time": 1796700005.01717
+		},
+		{
+			"cycle": 6,
+			"nodes": 1839,
+			"objects": 6177,
+			"orphans": 0,
+			"scene": "stress",
+			"source_edges": 46080,
+			"static_bytes": 307148141,
+			"unix_time": 1796700013.85034
+		},
+		{
+			"cycle": 7,
+			"nodes": 1839,
+			"objects": 6105,
+			"orphans": 0,
+			"scene": "scientific",
+			"source_edges": 11520,
+			"static_bytes": 161895645,
+			"unix_time": 1796700015.26545
+		},
+		{
+			"cycle": 7,
+			"nodes": 1839,
+			"objects": 6177,
+			"orphans": 0,
+			"scene": "stress",
+			"source_edges": 46080,
+			"static_bytes": 307149973,
+			"unix_time": 1796700024.50093
+		},
+		{
+			"cycle": 8,
+			"nodes": 1,
+			"objects": 1565,
+			"orphans": 0,
+			"scene": "after_free",
+			"source_edges": 0,
+			"static_bytes": 94278291,
+			"unix_time": 1796700027.663
+		}
+	],
+	"scope": "Eight Scientific/Stress source reconstruction cycles with native Vulkan and four witnessed render frames per scene. No causal driver attribution or throughput comparison.",
+	"specimen_unchanged": true
+}

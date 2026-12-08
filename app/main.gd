@@ -2,6 +2,7 @@ extends Node3D
 ## Unified instrument: source, authoring, numerical ecology and rendering have explicit owners.
 
 const SourceModel = preload("res://core/source_model.gd")
+const VerifiedFile = preload("res://core/verified_file.gd")
 const SelectionState = preload("res://core/selection_state.gd")
 const ModulationBus = preload("res://core/modulation_bus.gd")
 const SynthGraph = preload("res://core/synth_graph.gd")
@@ -931,7 +932,13 @@ func _paint_phenomenon(screen: Vector2, first_sample: bool = false) -> bool:
 	if not first_sample and Vector3(hit.point.x, hit.point.y, 0.0) == phenomena.last_point: return true
 	var applied: bool = phenomena.begin_stroke(phenomena.tool, hit.point) if first_sample else phenomena.extend_stroke(hit.point)
 	if not applied:
-		ui.show_message("No room for this intervention; change tool, undo or reset", 4)
+		if phenomena.gestures.size() >= Phenomena.MAX_GESTURES:
+			if phenomena.history.is_empty():
+				ui.show_message("All 64 stroke slots are used. Choose this scene again in Browse [B] for a fresh history; Restart preserves these strokes.", 8)
+			else:
+				ui.show_message("All 64 stroke slots are used. Undo a recent stroke to make room.", 6)
+		else:
+			ui.show_message("No room for this intervention; try another tool or undo a recent stroke.", 5)
 	return applied
 
 func handle_action(action: String) -> void:
@@ -968,8 +975,10 @@ func handle_action(action: String) -> void:
 			phenomena_panel.refresh()
 			return
 		if action in ["undo", "redo"] and ui.tabs.current_tab == ui.tabs.get_node("Phenomena").get_index():
-			phenomena.undo(action == "redo")
-			ui.show_message("Authored gesture edited; evolution restarted from initial conditions", 5)
+			if phenomena.undo(action == "redo"):
+				ui.show_message("Authored gesture edited; evolution restarted from initial conditions", 5)
+			else:
+				ui.show_message("No authored stroke available to " + action + ".", 5)
 			phenomena_panel.refresh()
 			return
 	if action in ["undo", "redo"] and is_instance_valid(synth_panel) and ui.tabs.current_tab == ui.tabs.get_node("Synth").get_index():
@@ -1270,13 +1279,13 @@ func load_scene(path: String) -> bool:
 	ui.show_message("Composition restored · exact source IDs · authored histories restarted")
 	return true
 
-func _save_json(path: String, content: Dictionary) -> void:
-	var file := FileAccess.open(path, FileAccess.WRITE)
-	if file == null:
-		ui.show_message("Could not write " + path, 6)
-		return
-	file.store_string(JSON.stringify(content, "\t"))
-	ui.show_message("Saved " + path.get_file() + " · " + OS.get_user_data_dir(), 8)
+func _save_json(path: String, content: Dictionary) -> Error:
+	var error: Error = VerifiedFile.write(path, JSON.stringify(content, "\t").to_utf8_buffer())
+	if error != OK:
+		ui.show_message("Could not save %s: %s" % [path.get_file(), error_string(error)], 8)
+		return error
+	ui.show_message("Saved " + ProjectSettings.globalize_path(path), 8)
+	return OK
 
 func _capture(path: String) -> void:
 	if DisplayServer.get_name() == "headless":

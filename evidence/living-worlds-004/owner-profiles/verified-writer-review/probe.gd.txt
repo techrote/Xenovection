@@ -1,0 +1,18 @@
+extends SceneTree
+const Verified = preload("res://core/verified_file.gd")
+func _initialize() -> void:
+	var folder := "/tmp/xeno-verified-review"
+	var target := folder.path_join("a".repeat(250) + ".json")
+	var prior := "previous-complete-artifact".to_utf8_buffer()
+	var replacement := "new-complete-artifact".to_utf8_buffer()
+	var direct := FileAccess.open(target, FileAccess.WRITE)
+	var opened := direct != null
+	if direct != null:
+		direct.store_buffer(prior)
+		direct.close()
+	var before := FileAccess.get_file_as_bytes(target)
+	var error := Verified.write(target, replacement)
+	var after := FileAccess.get_file_as_bytes(target)
+	print("VERIFIED_PATH_REVIEW ", JSON.stringify({"filename_bytes":target.get_file().to_utf8_buffer().size(),"direct_write_opened":opened,"prior_written":before==prior,"verified_error":error,"verified_error_name":error_string(error),"replacement_written":after==replacement,"prior_preserved":after==prior}))
+	DirAccess.remove_absolute(target)
+	quit()

@@ -1,0 +1,18 @@
+{
+  "checks": 15,
+  "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+  "failures": [],
+  "input_events": 24,
+  "observations": {
+    "cancelled_toast": "Replay cancelled \u00b7 partial state held paused \u00b7 stored take retained",
+    "mismatch_toast": "Replay finished without verification \u00b7 see F8 for the result and details",
+    "verified_toast": "Numerical replay verified \u00b7 30 recorded ticks \u00b7 result held paused"
+  },
+  "passed": 15,
+  "platform": "Linux",
+  "renderer": "forward_plus",
+  "scope": "Native Replay/Cancel/Undo delivery, truthful matched and deliberately unmatched completion feedback, genuine locally recorded take. Software Vulkan; no physical owner acceptance.",
+  "source_revision": "sha256:745d47fa3ebd6a91ce1c9bd11181688ce4237199bbbce11e2e330dc76d78947c",
+  "status": "PASS",
+  "suite": "graphical-timeline-terminal-status"
+}

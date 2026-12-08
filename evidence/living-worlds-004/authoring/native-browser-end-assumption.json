@@ -1,0 +1,35 @@
+{
+  "checks": 31,
+  "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+  "failures": [
+    "Keyboard menu navigation commits the Fields and living-worlds category"
+  ],
+  "input_events": 124,
+  "observations": {
+    "help_keyboard": {
+      "after_page_down": 0,
+      "before_scroll": 0,
+      "focus_owner": "@Button@1869:<Button#156179110643>",
+      "scroll_focus_mode": 0,
+      "scroll_max": 680.0,
+      "scroll_page": 516.0
+    },
+    "logical_viewport": [
+      1440.0,
+      900.0
+    ],
+    "physical_window": [
+      1000,
+      650
+    ],
+    "popup_size": [
+      900,
+      620
+    ]
+  },
+  "passed": 30,
+  "renderer": "forward_plus",
+  "scope": "Actual keyboard search, category, favourites, result navigation and activation at1000\u00d7650 physical window size. Help scrolling is retained as an independent observation, not a passing accessibility claim.",
+  "status": "FAIL",
+  "suite": "graphical-scene-browser-keyboard"
+}

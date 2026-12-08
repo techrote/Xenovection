@@ -42,8 +42,9 @@ REQUIRED_QUALIFICATION = {
     "test_particle_time_accounting.gd", "test_source_exact_encoding.gd", "test_timeline_import.gd", "gui_timeline_import_probe.gd",
     "test_frame_recorder.gd",
     "test_import_world_hold.gd",
-    "test_timeline_verification.gd", "test_verified_exports.gd",
+    "test_timeline_verification.gd", "test_verified_exports.gd", "test_authored_save_limits.gd", "test_authored_save_limits.py", "test_capture_audit.gd", "capture_audit.gd",
     "test_timeline_replay_check.gd", "gui_timeline_replay_check_probe.gd", "test_timeline_life_controls.gd", "test_authored_restore_publication.gd",
+    "test_phenomena_edit_feedback.gd", "gui_timeline_status_probe.gd", "gui_timeline_record_reset_probe.gd", "gui_scene_browser_keyboard_probe.gd",
 }
 REQUIRED_FIXTURES = {
     "living-worlds-004-linux.json", "living-worlds-004-linux.origin.json",
@@ -260,6 +261,11 @@ def verify(path: Path, source_sha: str | None, tree_sha: str | None) -> dict:
                     "Invalid qualification source hash")
             if name in REQUIRED_QUALIFICATION:
                 require(identity["source_path"] == "tests/" + name, "Incorrect test source path: " + name)
+            if name.endswith(".py"):
+                driver_path = "qualification/" + name
+                require(driver_path in entries, "Missing external qualification driver: " + name)
+                require(hashlib.sha256(archive.read(entries[driver_path])).hexdigest() == identity["sha256"],
+                        "External qualification driver differs from its source custody: " + name)
         fixtures, _ = read_json(archive, entries, "qualification/FIXTURES.json")
         require(isinstance(fixtures, dict) and set(fixtures) == REQUIRED_FIXTURES,
                 "Qualification data fixtures do not match the declared bounded set")

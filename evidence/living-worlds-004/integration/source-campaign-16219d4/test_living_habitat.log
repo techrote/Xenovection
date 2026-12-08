@@ -1,0 +1,18 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS Living habitat fixture configures through the public domain API
+PASS Authored material remains the default habitat view
+PASS Inherited living recipes retain their original unfeathered material boundary
+PASS New profiles feather only the persistent terrain, leaving organism canopies unchanged
+PASS Habitat mode 0 reaches the persistent terrain shader
+PASS Habitat mode 1 reaches the persistent terrain shader
+PASS Habitat mode 2 reaches the persistent terrain shader
+PASS Habitat mode 3 reaches the persistent terrain shader
+PASS Habitat mode 4 reaches the persistent terrain shader
+PASS Habitat inspection changes neither numerical history nor the authored recipe
+PASS Switching diagnostics reuses the existing mesh material and state texture without uploads
+PASS Out-of-range habitat requests clamp to the finite channel catalogue
+PASS Negative habitat requests restore authored materials
+PASS A new scene clears the session-local diagnostic view
+PASS Habitat inspection and interventions preserve the immutable source specimen
+LIVING_HABITAT_RESULT {"checks":15,"failures":[],"graphical_qualification":false,"graphics":{}}

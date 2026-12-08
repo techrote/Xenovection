@@ -1,0 +1,19 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+AUTHORED_SAVE_FAULT_REVIEW_RESULT {"preparation":false,"prepared_valid":[],"receipts":[{"attempts":[{"attempt":1,"backup_bytes":0,"backup_matches_previous":false,"current_bytes":15448,"current_json_valid":true,"current_matches_previous":true,"result":false},{"attempt":2,"backup_bytes":0,"backup_matches_previous":false,"current_bytes":15448,"current_json_valid":true,"current_matches_previous":true,"result":false}],"before_bytes":15448,"before_json_valid":true,"before_sha256":"06b2dd4f32ef6433bc97cc6aa1776c4cc7048ea0aeaf73952191c5f66a51d767","name":"composition"},{"attempts":[{"attempt":1,"backup_bytes":4448,"backup_matches_previous":true,"current_bytes":4096,"current_json_valid":false,"current_matches_previous":false,"result":true},{"attempt":2,"backup_bytes":4096,"backup_matches_previous":false,"current_bytes":4096,"current_json_valid":false,"current_matches_previous":false,"result":true}],"before_bytes":4448,"before_json_valid":true,"before_sha256":"41550507f537a2afd7417fc214356b1f5c82980616201ea772a4ee0623e0483d","name":"patch"},{"attempts":[{"attempt":1,"backup_bytes":6039,"backup_matches_previous":true,"current_bytes":4096,"current_json_valid":false,"current_matches_previous":false,"result":{"bytes":6063,"ok":true,"path":"/tmp/xeno-authored-save-fault-awuzebgm/artifacts/timeline.json"}},{"attempt":2,"backup_bytes":4096,"backup_matches_previous":false,"current_bytes":4096,"current_json_valid":false,"current_matches_previous":false,"result":{"bytes":6063,"ok":true,"path":"/tmp/xeno-authored-save-fault-awuzebgm/artifacts/timeline.json"}}],"before_bytes":6039,"before_json_valid":true,"before_sha256":"7c9c428e9cd72a98283ca9fe534144dc625954123c1fc9cc5f7f86863a277267","name":"timeline"}],"scope":"Genuine Main composition roundtrip, live Synth patch and eight-tick numerical timeline are written normally first. A separate child process then receives a 4096-byte file-size limit and attempts each unchanged production save twice."}
+ERROR: Parse JSON failed. Error at line 290: Unterminated string
+   at: parse_string (core/io/json.cpp:629)
+   GDScript backtrace (most recent call first):
+       [0] _run (/tmp/xeno-authored-save-fault-review.gd:49)
+ERROR: Parse JSON failed. Error at line 290: Unterminated string
+   at: parse_string (core/io/json.cpp:629)
+   GDScript backtrace (most recent call first):
+       [0] _run (/tmp/xeno-authored-save-fault-review.gd:49)
+ERROR: Parse JSON failed. Error at line 0: Unterminated string
+   at: parse_string (core/io/json.cpp:629)
+   GDScript backtrace (most recent call first):
+       [0] _run (/tmp/xeno-authored-save-fault-review.gd:49)
+ERROR: Parse JSON failed. Error at line 0: Unterminated string
+   at: parse_string (core/io/json.cpp:629)
+   GDScript backtrace (most recent call first):
+       [0] _run (/tmp/xeno-authored-save-fault-review.gd:49)

@@ -1,0 +1,758 @@
+{
+	"schema": "xenovection.scene.v2",
+	"source_revision": "sha256:745d47fa3ebd6a91ce1c9bd11181688ce4237199bbbce11e2e330dc76d78947c",
+	"source_projection_revision": "sha256:74b6c24d0486781e386d2266ffcaaa13511c1153e91039284b6bb5cc4fbe2fe2",
+	"source_id": "found-001-synthetic-foundry",
+	"source_descriptor": {
+		"kind": "historical",
+		"density": 48
+	},
+	"density": 48,
+	"preset_index": 37,
+	"base_parameters": {
+		"filament.line_width_px": 0.52,
+		"filament.opacity": 0.16,
+		"filament.intensity": 0.9,
+		"filament.phase_speed": 0.7,
+		"filament.phase_frequency": 2.4,
+		"filament.wave_amplitude": 0.11,
+		"filament.wave_frequency": 1.5,
+		"filament.braid_radius": 0.065,
+		"filament.braid_turns": 2.0,
+		"filament.turbulence": 0.025,
+		"filament.resonance": 0.04,
+		"filament.palette_amount": 0.18,
+		"filament.palette_phase": 0.0,
+		"filament.coverage": 1.0,
+		"filament.adaptive_coverage": 1.0,
+		"filament.selection_fade": 0.28,
+		"filament.node_radius": 0.012,
+		"optical.sky_speed": 0.55,
+		"optical.sky_diagonal": 0.65,
+		"optical.sky_radius": 1.7,
+		"optical.sky_warp": 0.38,
+		"optical.sky_contrast": 1.7,
+		"optical.sky_intensity": 2.3,
+		"optical.sky_rotation": 0.0,
+		"optical.palette_phase": 0.0,
+		"optical.background_strength": 0.006,
+		"optical.roughness": 0.19,
+		"optical.metallic": 0.92,
+		"optical.normal_strength": 0.24,
+		"optical.displacement": 0.12,
+		"optical.domain_warp": 0.12,
+		"optical.surface_opacity": 1.0,
+		"optical.optical_mix": 0.0,
+		"optical.optical_thickness": 0.35,
+		"optical.absorption": 0.7,
+		"optical.transmission": 0.78,
+		"optical.ior": 1.45,
+		"optical.interference_phase": 0.0,
+		"optical.interference_strength": 0.7,
+		"optical.spectral_bandwidth": 0.45,
+		"optical.dispersion_strength": 0.25,
+		"optical.reflection_intensity": 0.85,
+		"optical.optical_field": 0.4,
+		"optical.illumination_direction": 0.0,
+		"optical.illumination_intensity": 0.65,
+		"optical.illumination_balance": 0.5,
+		"optical.refraction_strength": 0.0,
+		"optical.layer_spacing": 0.0,
+		"optical.atmospheric_density": 0.0,
+		"optical.optical_diagnostic": 0.0,
+		"optical.sky_frequency": {
+			"_type": "v2",
+			"value": [
+				1.600000023841858,
+				2.0999999046325684
+			]
+		},
+		"optical.sky_pan": {
+			"_type": "v2",
+			"value": [
+				0.0,
+				0.0
+			]
+		},
+		"optical.material_tint": {
+			"_type": "color",
+			"value": [
+				0.3199999928474426,
+				0.5899999737739563,
+				0.6399999856948853,
+				1.0
+			]
+		},
+		"matter.region0.visible": 0.0,
+		"matter.region0.mode": 1.0,
+		"matter.region0.seed": 73.0,
+		"matter.region0.count": 96.0,
+		"matter.region0.field": 0.0,
+		"matter.region0.secondary": 2.0,
+		"matter.region0.mix": 0.42,
+		"matter.region0.integration": 0.055,
+		"matter.region0.pathline": 0.0,
+		"matter.region0.strength": 1.0,
+		"matter.region0.origin_x": 0.0,
+		"matter.region0.origin_y": 0.0,
+		"matter.region0.origin_z": 0.0,
+		"matter.region0.condensation": 0.7,
+		"matter.region0.shell": 0.0,
+		"matter.region0.deformation": 0.45,
+		"matter.region0.pore_size": 0.22,
+		"matter.region0.growth": 1.0,
+		"matter.region0.thickness": 0.42,
+		"matter.region0.roughness": 0.26,
+		"matter.region0.absorption": 0.2,
+		"matter.region0.opacity": 0.45,
+		"matter.region0.optical_mix": 0.0,
+		"matter.region0.line_width": 0.65,
+		"matter.region0.hue": 0.0,
+		"matter.region0.trails": 0.35,
+		"matter.region0.particles": 0.0,
+		"matter.region0.x": 0.0,
+		"matter.region0.y": 0.0,
+		"matter.region0.z": 0.0,
+		"matter.region0.rotation": 0.0,
+		"matter.region0.scale": 1.0,
+		"matter.region1.visible": 0.0,
+		"matter.region1.mode": 1.0,
+		"matter.region1.seed": 73.0,
+		"matter.region1.count": 96.0,
+		"matter.region1.field": 0.0,
+		"matter.region1.secondary": 2.0,
+		"matter.region1.mix": 0.42,
+		"matter.region1.integration": 0.055,
+		"matter.region1.pathline": 0.0,
+		"matter.region1.strength": 1.0,
+		"matter.region1.origin_x": 0.0,
+		"matter.region1.origin_y": 0.0,
+		"matter.region1.origin_z": 0.0,
+		"matter.region1.condensation": 0.7,
+		"matter.region1.shell": 0.0,
+		"matter.region1.deformation": 0.45,
+		"matter.region1.pore_size": 0.22,
+		"matter.region1.growth": 1.0,
+		"matter.region1.thickness": 0.42,
+		"matter.region1.roughness": 0.26,
+		"matter.region1.absorption": 0.2,
+		"matter.region1.opacity": 0.45,
+		"matter.region1.optical_mix": 0.0,
+		"matter.region1.line_width": 0.65,
+		"matter.region1.hue": 0.0,
+		"matter.region1.trails": 0.35,
+		"matter.region1.particles": 0.0,
+		"matter.region1.x": 0.0,
+		"matter.region1.y": 0.0,
+		"matter.region1.z": 0.0,
+		"matter.region1.rotation": 0.0,
+		"matter.region1.scale": 1.0,
+		"matter.region2.visible": 0.0,
+		"matter.region2.mode": 1.0,
+		"matter.region2.seed": 73.0,
+		"matter.region2.count": 96.0,
+		"matter.region2.field": 0.0,
+		"matter.region2.secondary": 2.0,
+		"matter.region2.mix": 0.42,
+		"matter.region2.integration": 0.055,
+		"matter.region2.pathline": 0.0,
+		"matter.region2.strength": 1.0,
+		"matter.region2.origin_x": 0.0,
+		"matter.region2.origin_y": 0.0,
+		"matter.region2.origin_z": 0.0,
+		"matter.region2.condensation": 0.7,
+		"matter.region2.shell": 0.0,
+		"matter.region2.deformation": 0.45,
+		"matter.region2.pore_size": 0.22,
+		"matter.region2.growth": 1.0,
+		"matter.region2.thickness": 0.42,
+		"matter.region2.roughness": 0.26,
+		"matter.region2.absorption": 0.2,
+		"matter.region2.opacity": 0.45,
+		"matter.region2.optical_mix": 0.0,
+		"matter.region2.line_width": 0.65,
+		"matter.region2.hue": 0.0,
+		"matter.region2.trails": 0.35,
+		"matter.region2.particles": 0.0,
+		"matter.region2.x": 0.0,
+		"matter.region2.y": 0.0,
+		"matter.region2.z": 0.0,
+		"matter.region2.rotation": 0.0,
+		"matter.region2.scale": 1.0,
+		"phenomena.storm": 0.24,
+		"phenomena.flow": 1.15,
+		"phenomena.growth": 0.62,
+		"phenomena.density": 0.65,
+		"phenomena.memory": 0.85,
+		"phenomena.coupling": 0.95,
+		"phenomena.tension": 0.45,
+		"phenomena.refraction": 0.45,
+		"phenomena.temperature": 0.45,
+		"phenomena.decay": 0.35,
+		"phenomena.chaos": 0.25,
+		"eco.growth": 1.0,
+		"eco.interaction": 1.0,
+		"eco.diffusion": 0.16,
+		"eco.resource": 1.0,
+		"eco.alignment": 0.7,
+		"eco.excitation": 1.0,
+		"eco.mutation": 0.06,
+		"eco.material": 1.0
+	},
+	"filament_flags": {
+		"enabled": false,
+		"scientific": false,
+		"nodes_visible": true,
+		"line_width_px": 0.52,
+		"opacity": 0.16,
+		"intensity": 0.9,
+		"phase_speed": 0.7,
+		"phase_frequency": 2.4,
+		"wave_amplitude": 0.11,
+		"wave_frequency": 1.5,
+		"braid_radius": 0.065,
+		"braid_turns": 2.0,
+		"turbulence": 0.025,
+		"resonance": 0.04,
+		"palette_amount": 0.18,
+		"palette_phase": 0.0,
+		"coverage": 1.0,
+		"adaptive_coverage": 1.0,
+		"selection_fade": 0.28,
+		"fibres": 2,
+		"segments": 24,
+		"node_radius": 0.012,
+		"counterflow": true,
+		"positive_colour": {
+			"_type": "color",
+			"value": [
+				0.07999999821186066,
+				0.7200000286102295,
+				0.8700000047683716,
+				1.0
+			]
+		},
+		"negative_colour": {
+			"_type": "color",
+			"value": [
+				0.949999988079071,
+				0.23000000417232513,
+				0.1899999976158142,
+				1.0
+			]
+		}
+	},
+	"optical_flags": {
+		"enabled": false,
+		"scientific": false,
+		"sky_visible": false,
+		"sky_frequency": {
+			"_type": "v2",
+			"value": [
+				1.600000023841858,
+				2.0999999046325684
+			]
+		},
+		"sky_speed": 0.55,
+		"sky_diagonal": 0.65,
+		"sky_radius": 1.7,
+		"sky_warp": 0.38,
+		"sky_contrast": 1.7,
+		"sky_intensity": 2.3,
+		"sky_rotation": 0.0,
+		"sky_pan": {
+			"_type": "v2",
+			"value": [
+				0.0,
+				0.0
+			]
+		},
+		"palette_phase": 0.0,
+		"background_strength": 0.006,
+		"roughness": 0.19,
+		"metallic": 0.92,
+		"normal_strength": 0.24,
+		"displacement": 0.12,
+		"domain_warp": 0.12,
+		"surface_opacity": 1.0,
+		"material_tint": {
+			"_type": "color",
+			"value": [
+				0.3199999928474426,
+				0.5899999737739563,
+				0.6399999856948853,
+				1.0
+			]
+		},
+		"palette": "glacier",
+		"optical_mix": 0.0,
+		"optical_thickness": 0.35,
+		"absorption": 0.7,
+		"transmission": 0.78,
+		"ior": 1.45,
+		"interference_phase": 0.0,
+		"interference_strength": 0.7,
+		"spectral_bandwidth": 0.45,
+		"dispersion_strength": 0.25,
+		"reflection_intensity": 0.85,
+		"optical_field": 0.4,
+		"illumination_direction": 0.0,
+		"illumination_intensity": 0.65,
+		"illumination_balance": 0.5,
+		"refraction_strength": 0.0,
+		"layer_spacing": 0.0,
+		"atmospheric_density": 0.0,
+		"optical_diagnostic": 0.0
+	},
+	"selection": {
+		"node_ids": [],
+		"edge_ids": [],
+		"isolate": false,
+		"hidden_layers": [],
+		"materialisation": "none",
+		"selection_origin": "exact-induced-two-layer-region"
+	},
+	"camera": {
+		"pivot": {
+			"_type": "v3",
+			"value": [
+				0.0,
+				0.0,
+				0.0
+			]
+		},
+		"distance": 17.0,
+		"yaw": 0.3,
+		"pitch": 0.23,
+		"position": {
+			"_type": "v3",
+			"value": [
+				4.891547203063965,
+				3.8756179809570313,
+				15.813043594360352
+			]
+		},
+		"fov": 48.0
+	},
+	"clocks": {
+		"filament": {
+			"time": 0.0,
+			"rate": 1.0,
+			"paused": false
+		},
+		"sky": {
+			"time": 0.0,
+			"rate": 1.0,
+			"paused": false
+		},
+		"normal": {
+			"time": 0.0,
+			"rate": 1.0,
+			"paused": false
+		},
+		"displacement": {
+			"time": 0.0,
+			"rate": 1.0,
+			"paused": false
+		},
+		"palette": {
+			"time": 0.0,
+			"rate": 1.0,
+			"paused": false
+		}
+	},
+	"scientific": false,
+	"paused": false,
+	"modulation_enabled": true,
+	"mod_depth": 1.0,
+	"mod_frequency": 0.08,
+	"mod_waveform": "sine",
+	"replay_enabled": false,
+	"synth_patch": {
+		"schema": "xenovection.patch.v1",
+		"preset": 37,
+		"bpm": 84.0,
+		"clocks": {
+			"filament": {
+				"rate": 1.0,
+				"paused": false
+			},
+			"sky": {
+				"rate": 1.0,
+				"paused": false
+			},
+			"normal": {
+				"rate": 1.0,
+				"paused": false
+			},
+			"displacement": {
+				"rate": 1.0,
+				"paused": false
+			},
+			"palette": {
+				"rate": 1.0,
+				"paused": false
+			}
+		},
+		"xy": [
+			"FLOW",
+			"STORM"
+		],
+		"sources": [
+			{
+				"id": "weather",
+				"kind": "sine",
+				"clock": "displacement",
+				"rate": 0.035,
+				"phase": 0.0,
+				"value": 0.0,
+				"param": 0.25,
+				"seed": 1,
+				"a": "",
+				"b": "",
+				"c": "",
+				"steps": [
+					0.0,
+					0.5,
+					1.0,
+					-0.5,
+					0.25,
+					-1.0,
+					0.75,
+					0.0
+				]
+			},
+			{
+				"id": "tide",
+				"kind": "sine",
+				"clock": "filament",
+				"rate": 0.075,
+				"phase": 0.22,
+				"value": 0.0,
+				"param": 0.25,
+				"seed": 1,
+				"a": "",
+				"b": "",
+				"c": "",
+				"steps": [
+					0.0,
+					0.5,
+					1.0,
+					-0.5,
+					0.25,
+					-1.0,
+					0.75,
+					0.0
+				]
+			},
+			{
+				"id": "light",
+				"kind": "triangle",
+				"clock": "normal",
+				"rate": 0.045,
+				"phase": 0.0,
+				"value": 0.0,
+				"param": 0.25,
+				"seed": 1,
+				"a": "",
+				"b": "",
+				"c": "",
+				"steps": [
+					0.0,
+					0.5,
+					1.0,
+					-0.5,
+					0.25,
+					-1.0,
+					0.75,
+					0.0
+				]
+			},
+			{
+				"id": "FLOW",
+				"kind": "manual",
+				"clock": "filament",
+				"rate": 0.2,
+				"phase": 0.0,
+				"value": 0.0,
+				"param": 0.25,
+				"seed": 1,
+				"a": "",
+				"b": "",
+				"c": "",
+				"steps": [
+					0.0,
+					0.5,
+					1.0,
+					-0.5,
+					0.25,
+					-1.0,
+					0.75,
+					0.0
+				]
+			},
+			{
+				"id": "STORM",
+				"kind": "manual",
+				"clock": "filament",
+				"rate": 0.2,
+				"phase": 0.0,
+				"value": 0.0,
+				"param": 0.25,
+				"seed": 1,
+				"a": "",
+				"b": "",
+				"c": "",
+				"steps": [
+					0.0,
+					0.5,
+					1.0,
+					-0.5,
+					0.25,
+					-1.0,
+					0.75,
+					0.0
+				]
+			},
+			{
+				"id": "GROWTH",
+				"kind": "manual",
+				"clock": "filament",
+				"rate": 0.2,
+				"phase": 0.0,
+				"value": 0.0,
+				"param": 0.25,
+				"seed": 1,
+				"a": "",
+				"b": "",
+				"c": "",
+				"steps": [
+					0.0,
+					0.5,
+					1.0,
+					-0.5,
+					0.25,
+					-1.0,
+					0.75,
+					0.0
+				]
+			},
+			{
+				"id": "MEMORY",
+				"kind": "manual",
+				"clock": "filament",
+				"rate": 0.2,
+				"phase": 0.0,
+				"value": 0.0,
+				"param": 0.25,
+				"seed": 1,
+				"a": "",
+				"b": "",
+				"c": "",
+				"steps": [
+					0.0,
+					0.5,
+					1.0,
+					-0.5,
+					0.25,
+					-1.0,
+					0.75,
+					0.0
+				]
+			},
+			{
+				"id": "strike",
+				"kind": "envelope",
+				"clock": "filament",
+				"rate": 1.0,
+				"phase": 0.0,
+				"value": 0.0,
+				"param": 0.16,
+				"seed": 1,
+				"a": "",
+				"b": "",
+				"c": "",
+				"steps": [
+					0.0,
+					0.5,
+					1.0,
+					-0.5,
+					0.25,
+					-1.0,
+					0.75,
+					0.0
+				]
+			}
+		],
+		"routes": [
+			{
+				"id": "slow-weather",
+				"source": "weather",
+				"target": "phenomena.storm",
+				"operation": "add",
+				"amplitude": 0.12,
+				"offset": 0.0,
+				"mask": 1.0,
+				"enabled": true
+			},
+			{
+				"id": "tidal-flow",
+				"source": "tide",
+				"target": "phenomena.flow",
+				"operation": "add",
+				"amplitude": 0.2,
+				"offset": 0.0,
+				"mask": 1.0,
+				"enabled": true
+			},
+			{
+				"id": "optical-breath",
+				"source": "light",
+				"target": "phenomena.refraction",
+				"operation": "add",
+				"amplitude": 0.15,
+				"offset": 0.0,
+				"mask": 1.0,
+				"enabled": true
+			},
+			{
+				"id": "perform-flow",
+				"source": "FLOW",
+				"target": "phenomena.flow",
+				"operation": "add",
+				"amplitude": 0.8,
+				"offset": 0.0,
+				"mask": 1.0,
+				"enabled": true
+			},
+			{
+				"id": "perform-storm",
+				"source": "STORM",
+				"target": "phenomena.storm",
+				"operation": "add",
+				"amplitude": 0.4,
+				"offset": 0.0,
+				"mask": 1.0,
+				"enabled": true
+			},
+			{
+				"id": "perform-growth",
+				"source": "GROWTH",
+				"target": "phenomena.growth",
+				"operation": "add",
+				"amplitude": 0.4,
+				"offset": 0.0,
+				"mask": 1.0,
+				"enabled": true
+			},
+			{
+				"id": "perform-memory",
+				"source": "MEMORY",
+				"target": "phenomena.memory",
+				"operation": "add",
+				"amplitude": 0.3,
+				"offset": 0.0,
+				"mask": 1.0,
+				"enabled": true
+			},
+			{
+				"id": "strike-excitation",
+				"source": "strike",
+				"target": "phenomena.storm",
+				"operation": "add",
+				"amplitude": 0.45,
+				"offset": 0.0,
+				"mask": 1.0,
+				"enabled": true
+			},
+			{
+				"id": "strike-coupling",
+				"source": "strike",
+				"target": "phenomena.coupling",
+				"operation": "add",
+				"amplitude": 0.25,
+				"offset": 0.0,
+				"mask": 1.0,
+				"enabled": true
+			}
+		],
+		"preset_id": "phenomena.estuary_succession"
+	},
+	"matter": {
+		"schema": "xenovection.matter.v1",
+		"active": false,
+		"selected": 0,
+		"isolated": false,
+		"baked": []
+	},
+	"phenomena": {
+		"schema": "xenovection.phenomena.v1",
+		"active": true,
+		"recipe_id": "estuary_succession",
+		"tier": 1,
+		"selected": "field",
+		"isolated": false,
+		"frozen": {
+			"field": false,
+			"living": false,
+			"optical": false
+		},
+		"enabled": {
+			"field": true,
+			"living": true,
+			"optical": true
+		},
+		"tool": "disturb",
+		"gestures": []
+	},
+	"preset_id": "phenomena.estuary_succession",
+	"ecology": {
+		"enabled": false,
+		"paused": false,
+		"configuration": {
+			"schema": "xenovection.ecology.v1",
+			"preset": 0,
+			"seed": 7301,
+			"interactions": true,
+			"reproduce": false,
+			"lfo": false,
+			"params": {
+				"growth": 1.35,
+				"interaction": 1.0,
+				"diffusion": 0.16,
+				"resource": 1.0,
+				"alignment": 0.7,
+				"excitation": 1.0,
+				"mutation": 0.06,
+				"material": 1.0
+			},
+			"plants": [],
+			"sources": [
+				[
+					0.24,
+					0.28,
+					1.0
+				],
+				[
+					0.75,
+					0.64,
+					0.8
+				],
+				[
+					0.52,
+					0.48,
+					-0.35
+				]
+			]
+		},
+		"representation": {
+			"mode": "spatial",
+			"quality": 0,
+			"field_mode": 1,
+			"selected": -1,
+			"isolated": -1
+		}
+	},
+	"workspace": "instrument",
+	"history_scope": "Authored configuration; graph delays, particles and organism histories restart on recall."
+}

@@ -7,6 +7,7 @@ var checks := 0
 var failures: Array[String] = []
 var output_directory := "user://phenomena-compositing"
 var app
+var capture_manifest: Dictionary = {}
 
 func _initialize() -> void:
 	_run.call_deferred()
@@ -92,7 +93,9 @@ func _run() -> void:
 		records.append(record)
 	check(source_hash == FileAccess.get_sha256("res://data/synthetic_foundry.json"),
 		"Hosted compositing preserves the immutable synthetic specimen")
-	var receipt := {"checks": checks, "failures": failures, "scenes": records, "graphical_qualification": graphics and native,
+	var receipt := {"schema":"xenovection.phenomena-compositing.v2", "build":app._build.duplicate(true),
+		"source_unchanged":source_hash == FileAccess.get_sha256("res://data/synthetic_foundry.json"),
+		"capture_manifest":capture_manifest, "driver":RenderingServer.get_current_rendering_driver_name(), "checks": checks, "failures": failures, "scenes": records, "graphical_qualification": graphics and native,
 		"renderer": RenderingServer.get_current_rendering_method(), "device": RenderingServer.get_video_adapter_name(),
 		"resolution": [1000, 650], "scope": "Native artistic transparent ordering and opaque depth; no multi-hit optical transport claim"}
 	var file := FileAccess.open(output_directory.path_join("phenomena-compositing.json"), FileAccess.WRITE)
@@ -183,7 +186,17 @@ func _frames() -> void:
 func _capture(name: String) -> Image:
 	await _frames()
 	var image := root.get_texture().get_image()
-	check(image.save_png(output_directory.path_join(name)) == OK, "Retained composition capture: " + name)
+	var path := output_directory.path_join(name)
+	var error := image.save_png(path)
+	check(error == OK, "Retained composition capture: " + name)
+	if error == OK:
+		var decoded := Image.new()
+		if decoded.load(path) == OK:
+			var hasher := HashingContext.new()
+			hasher.start(HashingContext.HASH_SHA256)
+			hasher.update(decoded.get_data())
+			capture_manifest[name] = {"sha256":FileAccess.get_sha256(path),
+				"pixel_sha256":hasher.finish().hex_encode(), "dimensions":[decoded.get_width(), decoded.get_height()]}
 	return image
 
 func _difference(a: Image, b: Image) -> Dictionary:

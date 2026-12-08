@@ -1,0 +1,1613 @@
+{
+	"capture_directory": "/tmp/xeno-capture-audit-native",
+	"captures": [
+		{
+			"bright_samples": 6468,
+			"central_scene_lit_fraction": 0.568616926104849,
+			"central_scene_samples": 11178,
+			"dimensions": [
+				1000,
+				650
+			],
+			"file": "phenomena-compositing-witness/pressure_garden-baseline.png",
+			"lit_fraction": 0.158723926380368,
+			"luminance_lit_fraction": 0.156147239263804,
+			"luminance_max": 1.0,
+			"luminance_mean": 0.0768991932430493,
+			"luminance_min": 0.00729254959151149,
+			"luminance_stddev": 0.173157290898374,
+			"maximum_channel_range": 0.996078431606293,
+			"ordinary_status": "PASS",
+			"pixel_sha256": "cb69948e0e01af403055339c36960f95c01e6ec34d19e23f31a5f4f667a8beab",
+			"rgb_max": [
+				1.0,
+				1.0,
+				1.0
+			],
+			"rgb_mean": [
+				0.0566572435200214,
+				0.0812614560127258,
+				0.0931198224425316
+			],
+			"rgb_min": [
+				0.00392156885936856,
+				0.00784313771873713,
+				0.0117647061124444
+			],
+			"samples": 40750,
+			"sha256": "daffba321ef9bbcf784e94894b0ed6dff4aead44cd3d8bc27667719efab8d276",
+			"status": "PASS",
+			"stride": 4
+		},
+		{
+			"bright_samples": 6468,
+			"central_scene_lit_fraction": 0.568616926104849,
+			"central_scene_samples": 11178,
+			"dimensions": [
+				1000,
+				650
+			],
+			"file": "phenomena-compositing-witness/pressure_garden-camera-returned.png",
+			"lit_fraction": 0.158723926380368,
+			"luminance_lit_fraction": 0.156147239263804,
+			"luminance_max": 1.0,
+			"luminance_mean": 0.0768991932430493,
+			"luminance_min": 0.00729254959151149,
+			"luminance_stddev": 0.173157290898374,
+			"maximum_channel_range": 0.996078431606293,
+			"ordinary_status": "PASS",
+			"pixel_sha256": "cb69948e0e01af403055339c36960f95c01e6ec34d19e23f31a5f4f667a8beab",
+			"rgb_max": [
+				1.0,
+				1.0,
+				1.0
+			],
+			"rgb_mean": [
+				0.0566572435200214,
+				0.0812614560127258,
+				0.0931198224425316
+			],
+			"rgb_min": [
+				0.00392156885936856,
+				0.00784313771873713,
+				0.0117647061124444
+			],
+			"samples": 40750,
+			"sha256": "daffba321ef9bbcf784e94894b0ed6dff4aead44cd3d8bc27667719efab8d276",
+			"status": "PASS",
+			"stride": 4
+		},
+		{
+			"bright_samples": 6466,
+			"central_scene_lit_fraction": 0.568438003220612,
+			"central_scene_samples": 11178,
+			"dimensions": [
+				1000,
+				650
+			],
+			"file": "phenomena-compositing-witness/pressure_garden-canopies-hidden.png",
+			"lit_fraction": 0.158674846625767,
+			"luminance_lit_fraction": 0.156073619631902,
+			"luminance_max": 1.0,
+			"luminance_mean": 0.0761857800752816,
+			"luminance_min": 0.00729254959151149,
+			"luminance_stddev": 0.171349788743667,
+			"maximum_channel_range": 0.996078431606293,
+			"ordinary_status": "PASS",
+			"pixel_sha256": "94295ec7f10aea19ec4def74f28dc774e4f311fc9962b34ce60d805b8402bc05",
+			"rgb_max": [
+				1.0,
+				1.0,
+				1.0
+			],
+			"rgb_mean": [
+				0.0557371191680431,
+				0.0806088894605637,
+				0.0924123823642731
+			],
+			"rgb_min": [
+				0.00392156885936856,
+				0.00784313771873713,
+				0.0117647061124444
+			],
+			"samples": 40750,
+			"sha256": "825ba9842b0b9443db99c94e15e74c640faf19e3d773038e54033a1df3c82f18",
+			"status": "PASS",
+			"stride": 4
+		},
+		{
+			"bright_samples": 6468,
+			"central_scene_lit_fraction": 0.568616926104849,
+			"central_scene_samples": 11178,
+			"dimensions": [
+				1000,
+				650
+			],
+			"file": "phenomena-compositing-witness/pressure_garden-canopies-returned.png",
+			"lit_fraction": 0.158723926380368,
+			"luminance_lit_fraction": 0.156147239263804,
+			"luminance_max": 1.0,
+			"luminance_mean": 0.0768991932430493,
+			"luminance_min": 0.00729254959151149,
+			"luminance_stddev": 0.173157290898374,
+			"maximum_channel_range": 0.996078431606293,
+			"ordinary_status": "PASS",
+			"pixel_sha256": "cb69948e0e01af403055339c36960f95c01e6ec34d19e23f31a5f4f667a8beab",
+			"rgb_max": [
+				1.0,
+				1.0,
+				1.0
+			],
+			"rgb_mean": [
+				0.0566572435200214,
+				0.0812614560127258,
+				0.0931198224425316
+			],
+			"rgb_min": [
+				0.00392156885936856,
+				0.00784313771873713,
+				0.0117647061124444
+			],
+			"samples": 40750,
+			"sha256": "daffba321ef9bbcf784e94894b0ed6dff4aead44cd3d8bc27667719efab8d276",
+			"status": "PASS",
+			"stride": 4
+		},
+		{
+			"bright_samples": 6340,
+			"central_scene_lit_fraction": 0.557165861513688,
+			"central_scene_samples": 11178,
+			"dimensions": [
+				1000,
+				650
+			],
+			"file": "phenomena-compositing-witness/pressure_garden-field-hidden.png",
+			"lit_fraction": 0.15558282208589,
+			"luminance_lit_fraction": 0.152539877300613,
+			"luminance_max": 1.0,
+			"luminance_mean": 0.0705905060712705,
+			"luminance_min": 0.00729254959151149,
+			"luminance_stddev": 0.160723589318451,
+			"maximum_channel_range": 0.996078431606293,
+			"ordinary_status": "PASS",
+			"pixel_sha256": "9792f448ef9df6dc586e750492aa726cc93d2fa4e6b563079259a23127bf76bf",
+			"rgb_max": [
+				1.0,
+				1.0,
+				1.0
+			],
+			"rgb_mean": [
+				0.0535315684974194,
+				0.0741599798202515,
+				0.0852976515889168
+			],
+			"rgb_min": [
+				0.00392156885936856,
+				0.00784313771873713,
+				0.0117647061124444
+			],
+			"samples": 40750,
+			"sha256": "fa06a727b29160566ef034c064c35efce19e8fec3e39624a0bf3c73254febad9",
+			"status": "PASS",
+			"stride": 4
+		},
+		{
+			"bright_samples": 6468,
+			"central_scene_lit_fraction": 0.568616926104849,
+			"central_scene_samples": 11178,
+			"dimensions": [
+				1000,
+				650
+			],
+			"file": "phenomena-compositing-witness/pressure_garden-field-returned.png",
+			"lit_fraction": 0.158723926380368,
+			"luminance_lit_fraction": 0.156147239263804,
+			"luminance_max": 1.0,
+			"luminance_mean": 0.0768991932430493,
+			"luminance_min": 0.00729254959151149,
+			"luminance_stddev": 0.173157290898374,
+			"maximum_channel_range": 0.996078431606293,
+			"ordinary_status": "PASS",
+			"pixel_sha256": "cb69948e0e01af403055339c36960f95c01e6ec34d19e23f31a5f4f667a8beab",
+			"rgb_max": [
+				1.0,
+				1.0,
+				1.0
+			],
+			"rgb_mean": [
+				0.0566572435200214,
+				0.0812614560127258,
+				0.0931198224425316
+			],
+			"rgb_min": [
+				0.00392156885936856,
+				0.00784313771873713,
+				0.0117647061124444
+			],
+			"samples": 40750,
+			"sha256": "daffba321ef9bbcf784e94894b0ed6dff4aead44cd3d8bc27667719efab8d276",
+			"status": "PASS",
+			"stride": 4
+		},
+		{
+			"bright_samples": 6468,
+			"central_scene_lit_fraction": 0.568616926104849,
+			"central_scene_samples": 11178,
+			"dimensions": [
+				1000,
+				650
+			],
+			"file": "phenomena-compositing-witness/pressure_garden-final.png",
+			"lit_fraction": 0.158723926380368,
+			"luminance_lit_fraction": 0.156147239263804,
+			"luminance_max": 1.0,
+			"luminance_mean": 0.0768991932430493,
+			"luminance_min": 0.00729254959151149,
+			"luminance_stddev": 0.173157290898374,
+			"maximum_channel_range": 0.996078431606293,
+			"ordinary_status": "PASS",
+			"pixel_sha256": "cb69948e0e01af403055339c36960f95c01e6ec34d19e23f31a5f4f667a8beab",
+			"rgb_max": [
+				1.0,
+				1.0,
+				1.0
+			],
+			"rgb_mean": [
+				0.0566572435200214,
+				0.0812614560127258,
+				0.0931198224425316
+			],
+			"rgb_min": [
+				0.00392156885936856,
+				0.00784313771873713,
+				0.0117647061124444
+			],
+			"samples": 40750,
+			"sha256": "daffba321ef9bbcf784e94894b0ed6dff4aead44cd3d8bc27667719efab8d276",
+			"status": "PASS",
+			"stride": 4
+		},
+		{
+			"bright_samples": 40750,
+			"central_scene_lit_fraction": 1.0,
+			"central_scene_samples": 11178,
+			"dimensions": [
+				1000,
+				650
+			],
+			"expectation": "opaque-compositing-negative-control",
+			"file": "phenomena-compositing-witness/pressure_garden-foreground-control.png",
+			"lit_fraction": 1.0,
+			"luminance_lit_fraction": 1.0,
+			"luminance_max": 0.198008626699448,
+			"luminance_mean": 0.198008626699448,
+			"luminance_min": 0.198008626699448,
+			"luminance_stddev": 0.0,
+			"maximum_channel_range": 0.0,
+			"ordinary_status": "FAIL",
+			"pixel_sha256": "519eba2f97b5148b7b85a100fda56286fa46b72713b103b81796eff61eecf5d2",
+			"rgb_max": [
+				0.725490212440491,
+				0.0588235296308994,
+				0.0235294122248888
+			],
+			"rgb_mean": [
+				0.725142538547516,
+				0.0588362663984299,
+				0.0235432777553797
+			],
+			"rgb_min": [
+				0.725490212440491,
+				0.0588235296308994,
+				0.0235294122248888
+			],
+			"samples": 40750,
+			"sha256": "c52e5dd21ec9af102d93c7c88fa9feaa559f85eb3431e65f7990cbb569cf9c3a",
+			"status": "PASS",
+			"stride": 4
+		},
+		{
+			"bright_samples": 40750,
+			"central_scene_lit_fraction": 1.0,
+			"central_scene_samples": 11178,
+			"dimensions": [
+				1000,
+				650
+			],
+			"expectation": "opaque-compositing-negative-control",
+			"file": "phenomena-compositing-witness/pressure_garden-foreground-phenomena.png",
+			"lit_fraction": 1.0,
+			"luminance_lit_fraction": 1.0,
+			"luminance_max": 0.198008626699448,
+			"luminance_mean": 0.198008626699448,
+			"luminance_min": 0.198008626699448,
+			"luminance_stddev": 0.0,
+			"maximum_channel_range": 0.0,
+			"ordinary_status": "FAIL",
+			"pixel_sha256": "519eba2f97b5148b7b85a100fda56286fa46b72713b103b81796eff61eecf5d2",
+			"rgb_max": [
+				0.725490212440491,
+				0.0588235296308994,
+				0.0235294122248888
+			],
+			"rgb_mean": [
+				0.725142538547516,
+				0.0588362663984299,
+				0.0235432777553797
+			],
+			"rgb_min": [
+				0.725490212440491,
+				0.0588235296308994,
+				0.0235294122248888
+			],
+			"samples": 40750,
+			"sha256": "c52e5dd21ec9af102d93c7c88fa9feaa559f85eb3431e65f7990cbb569cf9c3a",
+			"status": "PASS",
+			"stride": 4
+		},
+		{
+			"bright_samples": 6452,
+			"central_scene_lit_fraction": 0.567185543030954,
+			"central_scene_samples": 11178,
+			"dimensions": [
+				1000,
+				650
+			],
+			"file": "phenomena-compositing-witness/pressure_garden-living-hidden.png",
+			"lit_fraction": 0.158331288343558,
+			"luminance_lit_fraction": 0.155754601226994,
+			"luminance_max": 0.736427485942841,
+			"luminance_mean": 0.0701167989681858,
+			"luminance_min": 0.00729254959151149,
+			"luminance_stddev": 0.153378285756391,
+			"maximum_channel_range": 0.858823537826538,
+			"ordinary_status": "PASS",
+			"pixel_sha256": "9a3daefbb0a7532d6124d557ef0ddc1e4d1369fa1d363cf157a91e6f8aa352ad",
+			"rgb_max": [
+				0.537254929542542,
+				0.796078443527222,
+				0.87058824300766
+			],
+			"rgb_mean": [
+				0.0472370870411396,
+				0.0752833038568497,
+				0.0861444622278214
+			],
+			"rgb_min": [
+				0.00392156885936856,
+				0.00784313771873713,
+				0.0117647061124444
+			],
+			"samples": 40750,
+			"sha256": "107eb279274a348d93d1b6c0a4355a6777cd17c8903fa99adeb7b684d4019f22",
+			"status": "PASS",
+			"stride": 4
+		},
+		{
+			"bright_samples": 6468,
+			"central_scene_lit_fraction": 0.568616926104849,
+			"central_scene_samples": 11178,
+			"dimensions": [
+				1000,
+				650
+			],
+			"file": "phenomena-compositing-witness/pressure_garden-living-returned.png",
+			"lit_fraction": 0.158723926380368,
+			"luminance_lit_fraction": 0.156147239263804,
+			"luminance_max": 1.0,
+			"luminance_mean": 0.0768991932430493,
+			"luminance_min": 0.00729254959151149,
+			"luminance_stddev": 0.173157290898374,
+			"maximum_channel_range": 0.996078431606293,
+			"ordinary_status": "PASS",
+			"pixel_sha256": "cb69948e0e01af403055339c36960f95c01e6ec34d19e23f31a5f4f667a8beab",
+			"rgb_max": [
+				1.0,
+				1.0,
+				1.0
+			],
+			"rgb_mean": [
+				0.0566572435200214,
+				0.0812614560127258,
+				0.0931198224425316
+			],
+			"rgb_min": [
+				0.00392156885936856,
+				0.00784313771873713,
+				0.0117647061124444
+			],
+			"samples": 40750,
+			"sha256": "daffba321ef9bbcf784e94894b0ed6dff4aead44cd3d8bc27667719efab8d276",
+			"status": "PASS",
+			"stride": 4
+		},
+		{
+			"bright_samples": 6468,
+			"central_scene_lit_fraction": 0.568616926104849,
+			"central_scene_samples": 11178,
+			"dimensions": [
+				1000,
+				650
+			],
+			"file": "phenomena-compositing-witness/pressure_garden-material-returned.png",
+			"lit_fraction": 0.158723926380368,
+			"luminance_lit_fraction": 0.156147239263804,
+			"luminance_max": 1.0,
+			"luminance_mean": 0.0768991932430493,
+			"luminance_min": 0.00729254959151149,
+			"luminance_stddev": 0.173157290898374,
+			"maximum_channel_range": 0.996078431606293,
+			"ordinary_status": "PASS",
+			"pixel_sha256": "cb69948e0e01af403055339c36960f95c01e6ec34d19e23f31a5f4f667a8beab",
+			"rgb_max": [
+				1.0,
+				1.0,
+				1.0
+			],
+			"rgb_mean": [
+				0.0566572435200214,
+				0.0812614560127258,
+				0.0931198224425316
+			],
+			"rgb_min": [
+				0.00392156885936856,
+				0.00784313771873713,
+				0.0117647061124444
+			],
+			"samples": 40750,
+			"sha256": "daffba321ef9bbcf784e94894b0ed6dff4aead44cd3d8bc27667719efab8d276",
+			"status": "PASS",
+			"stride": 4
+		},
+		{
+			"bright_samples": 5234,
+			"central_scene_lit_fraction": 0.468241188047951,
+			"central_scene_samples": 11178,
+			"dimensions": [
+				1000,
+				650
+			],
+			"file": "phenomena-compositing-witness/pressure_garden-optics-hidden.png",
+			"lit_fraction": 0.128441717791411,
+			"luminance_lit_fraction": 0.126773006134969,
+			"luminance_max": 0.985976457595825,
+			"luminance_mean": 0.0434733428243731,
+			"luminance_min": 0.00729254959151149,
+			"luminance_stddev": 0.114831808513641,
+			"maximum_channel_range": 0.996078431606293,
+			"ordinary_status": "PASS",
+			"pixel_sha256": "4e76b671bb3ddb968ec142b4529881fec1b066b0f28f57fa86a4a47e4cc10bc9",
+			"rgb_max": [
+				1.0,
+				0.980392158031464,
+				1.0
+			],
+			"rgb_mean": [
+				0.0319297723472118,
+				0.0456677488982677,
+				0.05557506904006
+			],
+			"rgb_min": [
+				0.00392156885936856,
+				0.00784313771873713,
+				0.0117647061124444
+			],
+			"samples": 40750,
+			"sha256": "e4360b70b0fb356163785bd31f2601e00d2783b192eaeb33966ac2a3b1309d8b",
+			"status": "PASS",
+			"stride": 4
+		},
+		{
+			"bright_samples": 6468,
+			"central_scene_lit_fraction": 0.568616926104849,
+			"central_scene_samples": 11178,
+			"dimensions": [
+				1000,
+				650
+			],
+			"file": "phenomena-compositing-witness/pressure_garden-optics-returned.png",
+			"lit_fraction": 0.158723926380368,
+			"luminance_lit_fraction": 0.156147239263804,
+			"luminance_max": 1.0,
+			"luminance_mean": 0.0768991932430493,
+			"luminance_min": 0.00729254959151149,
+			"luminance_stddev": 0.173157290898374,
+			"maximum_channel_range": 0.996078431606293,
+			"ordinary_status": "PASS",
+			"pixel_sha256": "cb69948e0e01af403055339c36960f95c01e6ec34d19e23f31a5f4f667a8beab",
+			"rgb_max": [
+				1.0,
+				1.0,
+				1.0
+			],
+			"rgb_mean": [
+				0.0566572435200214,
+				0.0812614560127258,
+				0.0931198224425316
+			],
+			"rgb_min": [
+				0.00392156885936856,
+				0.00784313771873713,
+				0.0117647061124444
+			],
+			"samples": 40750,
+			"sha256": "daffba321ef9bbcf784e94894b0ed6dff4aead44cd3d8bc27667719efab8d276",
+			"status": "PASS",
+			"stride": 4
+		},
+		{
+			"bright_samples": 8193,
+			"central_scene_lit_fraction": 0.699499015924137,
+			"central_scene_samples": 11178,
+			"dimensions": [
+				1000,
+				650
+			],
+			"file": "phenomena-compositing-witness/pressure_garden-resource.png",
+			"lit_fraction": 0.201055214723926,
+			"luminance_lit_fraction": 0.200245398773006,
+			"luminance_max": 1.0,
+			"luminance_mean": 0.15488965453468,
+			"luminance_min": 0.00729254959151149,
+			"luminance_stddev": 0.299038940756814,
+			"maximum_channel_range": 0.996078431606293,
+			"ordinary_status": "PASS",
+			"pixel_sha256": "126f9bd3d8151192c532b2ef041af8a2ef2ecf77610ef1d6ea2b7dbe2dfaefea",
+			"rgb_max": [
+				1.0,
+				1.0,
+				1.0
+			],
+			"rgb_mean": [
+				0.113483257591724,
+				0.166028931736946,
+				0.16625402867794
+			],
+			"rgb_min": [
+				0.00392156885936856,
+				0.00784313771873713,
+				0.0117647061124444
+			],
+			"samples": 40750,
+			"sha256": "b9202365a0917d9d77a36218e0b6886497223e34c591e55c3098edbd93c66bba",
+			"status": "PASS",
+			"stride": 4
+		},
+		{
+			"bright_samples": 6324,
+			"central_scene_lit_fraction": 0.562175702272321,
+			"central_scene_samples": 11178,
+			"dimensions": [
+				1000,
+				650
+			],
+			"file": "phenomena-compositing-witness/pressure_garden-reverse-camera-optics-returned.png",
+			"lit_fraction": 0.15519018404908,
+			"luminance_lit_fraction": 0.15278527607362,
+			"luminance_max": 1.0,
+			"luminance_mean": 0.0751390295001032,
+			"luminance_min": 0.00729254959151149,
+			"luminance_stddev": 0.170407125345546,
+			"maximum_channel_range": 0.996078431606293,
+			"ordinary_status": "PASS",
+			"pixel_sha256": "a1268a097df0559f3c7d50317e4676e8fca034c64b3b1be45498120295a13996",
+			"rgb_max": [
+				1.0,
+				1.0,
+				1.0
+			],
+			"rgb_mean": [
+				0.0562596023082733,
+				0.0791155397891998,
+				0.0911658331751823
+			],
+			"rgb_min": [
+				0.00392156885936856,
+				0.00784313771873713,
+				0.0117647061124444
+			],
+			"samples": 40750,
+			"sha256": "02b02cfd3e9f518b51974463f96ff3e47307ab1a51755847c2f71e323ceea71f",
+			"status": "PASS",
+			"stride": 4
+		},
+		{
+			"bright_samples": 6324,
+			"central_scene_lit_fraction": 0.562175702272321,
+			"central_scene_samples": 11178,
+			"dimensions": [
+				1000,
+				650
+			],
+			"file": "phenomena-compositing-witness/pressure_garden-reverse-camera.png",
+			"lit_fraction": 0.15519018404908,
+			"luminance_lit_fraction": 0.15278527607362,
+			"luminance_max": 1.0,
+			"luminance_mean": 0.0751390295001032,
+			"luminance_min": 0.00729254959151149,
+			"luminance_stddev": 0.170407125345546,
+			"maximum_channel_range": 0.996078431606293,
+			"ordinary_status": "PASS",
+			"pixel_sha256": "a1268a097df0559f3c7d50317e4676e8fca034c64b3b1be45498120295a13996",
+			"rgb_max": [
+				1.0,
+				1.0,
+				1.0
+			],
+			"rgb_mean": [
+				0.0562596023082733,
+				0.0791155397891998,
+				0.0911658331751823
+			],
+			"rgb_min": [
+				0.00392156885936856,
+				0.00784313771873713,
+				0.0117647061124444
+			],
+			"samples": 40750,
+			"sha256": "02b02cfd3e9f518b51974463f96ff3e47307ab1a51755847c2f71e323ceea71f",
+			"status": "PASS",
+			"stride": 4
+		},
+		{
+			"bright_samples": 6279,
+			"central_scene_lit_fraction": 0.555108248344963,
+			"central_scene_samples": 11178,
+			"dimensions": [
+				1000,
+				650
+			],
+			"file": "phenomena-compositing-witness/pressure_garden-second-film-hidden.png",
+			"lit_fraction": 0.154085889570552,
+			"luminance_lit_fraction": 0.151312883435583,
+			"luminance_max": 0.994390606880188,
+			"luminance_mean": 0.0650424985026975,
+			"luminance_min": 0.00729254959151149,
+			"luminance_stddev": 0.149738791723013,
+			"maximum_channel_range": 0.996078431606293,
+			"ordinary_status": "PASS",
+			"pixel_sha256": "cacc5014c07fdb4cc25b9a8deb8ea890c58f3304f1cc4efe413239480bfb7039",
+			"rgb_max": [
+				1.0,
+				0.992156863212585,
+				1.0
+			],
+			"rgb_mean": [
+				0.0480473414063454,
+				0.0685820579528809,
+				0.0798594728112221
+			],
+			"rgb_min": [
+				0.00392156885936856,
+				0.00784313771873713,
+				0.0117647061124444
+			],
+			"samples": 40750,
+			"sha256": "4b6f9c27e7842c26e16e6d1d27be60f9f3c104189584a011ff50a5072602c283",
+			"status": "PASS",
+			"stride": 4
+		},
+		{
+			"bright_samples": 6468,
+			"central_scene_lit_fraction": 0.568616926104849,
+			"central_scene_samples": 11178,
+			"dimensions": [
+				1000,
+				650
+			],
+			"file": "phenomena-compositing-witness/pressure_garden-second-film-returned.png",
+			"lit_fraction": 0.158723926380368,
+			"luminance_lit_fraction": 0.156147239263804,
+			"luminance_max": 1.0,
+			"luminance_mean": 0.0768991932430493,
+			"luminance_min": 0.00729254959151149,
+			"luminance_stddev": 0.173157290898374,
+			"maximum_channel_range": 0.996078431606293,
+			"ordinary_status": "PASS",
+			"pixel_sha256": "cb69948e0e01af403055339c36960f95c01e6ec34d19e23f31a5f4f667a8beab",
+			"rgb_max": [
+				1.0,
+				1.0,
+				1.0
+			],
+			"rgb_mean": [
+				0.0566572435200214,
+				0.0812614560127258,
+				0.0931198224425316
+			],
+			"rgb_min": [
+				0.00392156885936856,
+				0.00784313771873713,
+				0.0117647061124444
+			],
+			"samples": 40750,
+			"sha256": "daffba321ef9bbcf784e94894b0ed6dff4aead44cd3d8bc27667719efab8d276",
+			"status": "PASS",
+			"stride": 4
+		},
+		{
+			"bright_samples": 6454,
+			"central_scene_lit_fraction": 0.567364465915191,
+			"central_scene_samples": 11178,
+			"dimensions": [
+				1000,
+				650
+			],
+			"file": "phenomena-compositing-witness/pressure_garden-terrain-hidden.png",
+			"lit_fraction": 0.15838036809816,
+			"luminance_lit_fraction": 0.155852760736196,
+			"luminance_max": 1.0,
+			"luminance_mean": 0.0757739319634607,
+			"luminance_min": 0.00729254959151149,
+			"luminance_stddev": 0.170793565374419,
+			"maximum_channel_range": 0.996078431606293,
+			"ordinary_status": "PASS",
+			"pixel_sha256": "696a2aeba5284f5978195fed01f1e5a6b8d785048d6d0b7fdc4af285358ccdad",
+			"rgb_max": [
+				1.0,
+				1.0,
+				1.0
+			],
+			"rgb_mean": [
+				0.0552023947238922,
+				0.0802179276943207,
+				0.0921560451388359
+			],
+			"rgb_min": [
+				0.00392156885936856,
+				0.00784313771873713,
+				0.0117647061124444
+			],
+			"samples": 40750,
+			"sha256": "e7629a5cc134b9534f6252fdc566fdc9e769af632c7eb8e507b35a12c53485fd",
+			"status": "PASS",
+			"stride": 4
+		},
+		{
+			"bright_samples": 6468,
+			"central_scene_lit_fraction": 0.568616926104849,
+			"central_scene_samples": 11178,
+			"dimensions": [
+				1000,
+				650
+			],
+			"file": "phenomena-compositing-witness/pressure_garden-terrain-returned.png",
+			"lit_fraction": 0.158723926380368,
+			"luminance_lit_fraction": 0.156147239263804,
+			"luminance_max": 1.0,
+			"luminance_mean": 0.0768991932430493,
+			"luminance_min": 0.00729254959151149,
+			"luminance_stddev": 0.173157290898374,
+			"maximum_channel_range": 0.996078431606293,
+			"ordinary_status": "PASS",
+			"pixel_sha256": "cb69948e0e01af403055339c36960f95c01e6ec34d19e23f31a5f4f667a8beab",
+			"rgb_max": [
+				1.0,
+				1.0,
+				1.0
+			],
+			"rgb_mean": [
+				0.0566572435200214,
+				0.0812614560127258,
+				0.0931198224425316
+			],
+			"rgb_min": [
+				0.00392156885936856,
+				0.00784313771873713,
+				0.0117647061124444
+			],
+			"samples": 40750,
+			"sha256": "daffba321ef9bbcf784e94894b0ed6dff4aead44cd3d8bc27667719efab8d276",
+			"status": "PASS",
+			"stride": 4
+		},
+		{
+			"bright_samples": 10380,
+			"central_scene_lit_fraction": 0.830291644301306,
+			"central_scene_samples": 11178,
+			"dimensions": [
+				1000,
+				650
+			],
+			"file": "phenomena-compositing-witness/spectral_reefs-baseline.png",
+			"lit_fraction": 0.254723926380368,
+			"luminance_lit_fraction": 0.249742331288344,
+			"luminance_max": 1.0,
+			"luminance_mean": 0.115627982171595,
+			"luminance_min": 0.00729254959151149,
+			"luminance_stddev": 0.21890112018061,
+			"maximum_channel_range": 0.996078431606293,
+			"ordinary_status": "PASS",
+			"pixel_sha256": "2d127d9c9c529f0105654236df8de6a2a372b45c4e238b03c7a74ac76864b466",
+			"rgb_max": [
+				1.0,
+				1.0,
+				1.0
+			],
+			"rgb_mean": [
+				0.103077873587608,
+				0.119528494775295,
+				0.113770179450512
+			],
+			"rgb_min": [
+				0.00392156885936856,
+				0.00784313771873713,
+				0.0117647061124444
+			],
+			"samples": 40750,
+			"sha256": "ea972969d39df0620908f5ed734ef46974b84550e078deb0b453bf32df32e490",
+			"status": "PASS",
+			"stride": 4
+		},
+		{
+			"bright_samples": 10380,
+			"central_scene_lit_fraction": 0.830291644301306,
+			"central_scene_samples": 11178,
+			"dimensions": [
+				1000,
+				650
+			],
+			"file": "phenomena-compositing-witness/spectral_reefs-camera-returned.png",
+			"lit_fraction": 0.254723926380368,
+			"luminance_lit_fraction": 0.249742331288344,
+			"luminance_max": 1.0,
+			"luminance_mean": 0.115627982171595,
+			"luminance_min": 0.00729254959151149,
+			"luminance_stddev": 0.21890112018061,
+			"maximum_channel_range": 0.996078431606293,
+			"ordinary_status": "PASS",
+			"pixel_sha256": "2d127d9c9c529f0105654236df8de6a2a372b45c4e238b03c7a74ac76864b466",
+			"rgb_max": [
+				1.0,
+				1.0,
+				1.0
+			],
+			"rgb_mean": [
+				0.103077873587608,
+				0.119528494775295,
+				0.113770179450512
+			],
+			"rgb_min": [
+				0.00392156885936856,
+				0.00784313771873713,
+				0.0117647061124444
+			],
+			"samples": 40750,
+			"sha256": "ea972969d39df0620908f5ed734ef46974b84550e078deb0b453bf32df32e490",
+			"status": "PASS",
+			"stride": 4
+		},
+		{
+			"bright_samples": 10337,
+			"central_scene_lit_fraction": 0.829665414206477,
+			"central_scene_samples": 11178,
+			"dimensions": [
+				1000,
+				650
+			],
+			"file": "phenomena-compositing-witness/spectral_reefs-canopies-hidden.png",
+			"lit_fraction": 0.253668711656442,
+			"luminance_lit_fraction": 0.248515337423313,
+			"luminance_max": 1.0,
+			"luminance_mean": 0.112733247156546,
+			"luminance_min": 0.00729254959151149,
+			"luminance_stddev": 0.215017929332036,
+			"maximum_channel_range": 0.996078431606293,
+			"ordinary_status": "PASS",
+			"pixel_sha256": "e3a7f20cb6d4ecab29cfb1e295a6439d75ff28885aee48a8d08a8870426a85d8",
+			"rgb_max": [
+				1.0,
+				1.0,
+				1.0
+			],
+			"rgb_mean": [
+				0.10087376832962,
+				0.116518899798393,
+				0.109982952475548
+			],
+			"rgb_min": [
+				0.00392156885936856,
+				0.00784313771873713,
+				0.0117647061124444
+			],
+			"samples": 40750,
+			"sha256": "3e10cb7958a709fd7793c9d46e82c8afec6c29d296ce8ef5b204bbe99bc1274d",
+			"status": "PASS",
+			"stride": 4
+		},
+		{
+			"bright_samples": 10380,
+			"central_scene_lit_fraction": 0.830291644301306,
+			"central_scene_samples": 11178,
+			"dimensions": [
+				1000,
+				650
+			],
+			"file": "phenomena-compositing-witness/spectral_reefs-canopies-returned.png",
+			"lit_fraction": 0.254723926380368,
+			"luminance_lit_fraction": 0.249742331288344,
+			"luminance_max": 1.0,
+			"luminance_mean": 0.115627982171595,
+			"luminance_min": 0.00729254959151149,
+			"luminance_stddev": 0.21890112018061,
+			"maximum_channel_range": 0.996078431606293,
+			"ordinary_status": "PASS",
+			"pixel_sha256": "2d127d9c9c529f0105654236df8de6a2a372b45c4e238b03c7a74ac76864b466",
+			"rgb_max": [
+				1.0,
+				1.0,
+				1.0
+			],
+			"rgb_mean": [
+				0.103077873587608,
+				0.119528494775295,
+				0.113770179450512
+			],
+			"rgb_min": [
+				0.00392156885936856,
+				0.00784313771873713,
+				0.0117647061124444
+			],
+			"samples": 40750,
+			"sha256": "ea972969d39df0620908f5ed734ef46974b84550e078deb0b453bf32df32e490",
+			"status": "PASS",
+			"stride": 4
+		},
+		{
+			"bright_samples": 9983,
+			"central_scene_lit_fraction": 0.79495437466452,
+			"central_scene_samples": 11178,
+			"dimensions": [
+				1000,
+				650
+			],
+			"file": "phenomena-compositing-witness/spectral_reefs-field-hidden.png",
+			"lit_fraction": 0.244981595092025,
+			"luminance_lit_fraction": 0.23798773006135,
+			"luminance_max": 1.0,
+			"luminance_mean": 0.111406389939524,
+			"luminance_min": 0.00729254959151149,
+			"luminance_stddev": 0.217436547694255,
+			"maximum_channel_range": 0.996078431606293,
+			"ordinary_status": "PASS",
+			"pixel_sha256": "169dad7431f3e67d4c4b1da7f327ef87a594e502e484ca8d9777ef874cb10849",
+			"rgb_max": [
+				1.0,
+				1.0,
+				1.0
+			],
+			"rgb_mean": [
+				0.0960183665156364,
+				0.116012908518314,
+				0.110915929079056
+			],
+			"rgb_min": [
+				0.00392156885936856,
+				0.00784313771873713,
+				0.0117647061124444
+			],
+			"samples": 40750,
+			"sha256": "3f0abfec09082b97f64fb507c4086c2d8089d6d7013d3f8dccc471c12f86fcd0",
+			"status": "PASS",
+			"stride": 4
+		},
+		{
+			"bright_samples": 10380,
+			"central_scene_lit_fraction": 0.830291644301306,
+			"central_scene_samples": 11178,
+			"dimensions": [
+				1000,
+				650
+			],
+			"file": "phenomena-compositing-witness/spectral_reefs-field-returned.png",
+			"lit_fraction": 0.254723926380368,
+			"luminance_lit_fraction": 0.249742331288344,
+			"luminance_max": 1.0,
+			"luminance_mean": 0.115627982171595,
+			"luminance_min": 0.00729254959151149,
+			"luminance_stddev": 0.21890112018061,
+			"maximum_channel_range": 0.996078431606293,
+			"ordinary_status": "PASS",
+			"pixel_sha256": "2d127d9c9c529f0105654236df8de6a2a372b45c4e238b03c7a74ac76864b466",
+			"rgb_max": [
+				1.0,
+				1.0,
+				1.0
+			],
+			"rgb_mean": [
+				0.103077873587608,
+				0.119528494775295,
+				0.113770179450512
+			],
+			"rgb_min": [
+				0.00392156885936856,
+				0.00784313771873713,
+				0.0117647061124444
+			],
+			"samples": 40750,
+			"sha256": "ea972969d39df0620908f5ed734ef46974b84550e078deb0b453bf32df32e490",
+			"status": "PASS",
+			"stride": 4
+		},
+		{
+			"bright_samples": 10380,
+			"central_scene_lit_fraction": 0.830291644301306,
+			"central_scene_samples": 11178,
+			"dimensions": [
+				1000,
+				650
+			],
+			"file": "phenomena-compositing-witness/spectral_reefs-final.png",
+			"lit_fraction": 0.254723926380368,
+			"luminance_lit_fraction": 0.249742331288344,
+			"luminance_max": 1.0,
+			"luminance_mean": 0.115627982171595,
+			"luminance_min": 0.00729254959151149,
+			"luminance_stddev": 0.21890112018061,
+			"maximum_channel_range": 0.996078431606293,
+			"ordinary_status": "PASS",
+			"pixel_sha256": "2d127d9c9c529f0105654236df8de6a2a372b45c4e238b03c7a74ac76864b466",
+			"rgb_max": [
+				1.0,
+				1.0,
+				1.0
+			],
+			"rgb_mean": [
+				0.103077873587608,
+				0.119528494775295,
+				0.113770179450512
+			],
+			"rgb_min": [
+				0.00392156885936856,
+				0.00784313771873713,
+				0.0117647061124444
+			],
+			"samples": 40750,
+			"sha256": "ea972969d39df0620908f5ed734ef46974b84550e078deb0b453bf32df32e490",
+			"status": "PASS",
+			"stride": 4
+		},
+		{
+			"bright_samples": 40750,
+			"central_scene_lit_fraction": 1.0,
+			"central_scene_samples": 11178,
+			"dimensions": [
+				1000,
+				650
+			],
+			"expectation": "opaque-compositing-negative-control",
+			"file": "phenomena-compositing-witness/spectral_reefs-foreground-control.png",
+			"lit_fraction": 1.0,
+			"luminance_lit_fraction": 1.0,
+			"luminance_max": 0.198008626699448,
+			"luminance_mean": 0.198008626699448,
+			"luminance_min": 0.198008626699448,
+			"luminance_stddev": 0.0,
+			"maximum_channel_range": 0.0,
+			"ordinary_status": "FAIL",
+			"pixel_sha256": "519eba2f97b5148b7b85a100fda56286fa46b72713b103b81796eff61eecf5d2",
+			"rgb_max": [
+				0.725490212440491,
+				0.0588235296308994,
+				0.0235294122248888
+			],
+			"rgb_mean": [
+				0.725142538547516,
+				0.0588362663984299,
+				0.0235432777553797
+			],
+			"rgb_min": [
+				0.725490212440491,
+				0.0588235296308994,
+				0.0235294122248888
+			],
+			"samples": 40750,
+			"sha256": "c52e5dd21ec9af102d93c7c88fa9feaa559f85eb3431e65f7990cbb569cf9c3a",
+			"status": "PASS",
+			"stride": 4
+		},
+		{
+			"bright_samples": 40750,
+			"central_scene_lit_fraction": 1.0,
+			"central_scene_samples": 11178,
+			"dimensions": [
+				1000,
+				650
+			],
+			"expectation": "opaque-compositing-negative-control",
+			"file": "phenomena-compositing-witness/spectral_reefs-foreground-phenomena.png",
+			"lit_fraction": 1.0,
+			"luminance_lit_fraction": 1.0,
+			"luminance_max": 0.198008626699448,
+			"luminance_mean": 0.198008626699448,
+			"luminance_min": 0.198008626699448,
+			"luminance_stddev": 0.0,
+			"maximum_channel_range": 0.0,
+			"ordinary_status": "FAIL",
+			"pixel_sha256": "519eba2f97b5148b7b85a100fda56286fa46b72713b103b81796eff61eecf5d2",
+			"rgb_max": [
+				0.725490212440491,
+				0.0588235296308994,
+				0.0235294122248888
+			],
+			"rgb_mean": [
+				0.725142538547516,
+				0.0588362663984299,
+				0.0235432777553797
+			],
+			"rgb_min": [
+				0.725490212440491,
+				0.0588235296308994,
+				0.0235294122248888
+			],
+			"samples": 40750,
+			"sha256": "c52e5dd21ec9af102d93c7c88fa9feaa559f85eb3431e65f7990cbb569cf9c3a",
+			"status": "PASS",
+			"stride": 4
+		},
+		{
+			"bright_samples": 9164,
+			"central_scene_lit_fraction": 0.77133655394525,
+			"central_scene_samples": 11178,
+			"dimensions": [
+				1000,
+				650
+			],
+			"file": "phenomena-compositing-witness/spectral_reefs-living-hidden.png",
+			"lit_fraction": 0.224883435582822,
+			"luminance_lit_fraction": 0.21720245398773,
+			"luminance_max": 0.372614115476608,
+			"luminance_mean": 0.0445424263374023,
+			"luminance_min": 0.00729254959151149,
+			"luminance_stddev": 0.0730341734775319,
+			"maximum_channel_range": 0.447058826684952,
+			"ordinary_status": "PASS",
+			"pixel_sha256": "5defae3c66cc75515c47b7d8643b3c97ed9bd91f15ff97c8767b778b77f96912",
+			"rgb_max": [
+				0.450980395078659,
+				0.360784322023392,
+				0.30588236451149
+			],
+			"rgb_mean": [
+				0.0411574654281139,
+				0.0451858043670654,
+				0.0480214729905128
+			],
+			"rgb_min": [
+				0.00392156885936856,
+				0.00784313771873713,
+				0.0117647061124444
+			],
+			"samples": 40750,
+			"sha256": "1fdeefd96a59695fc4271b7bade1d0284c109edce7497f4b28f9ffcac251bb6c",
+			"status": "PASS",
+			"stride": 4
+		},
+		{
+			"bright_samples": 10380,
+			"central_scene_lit_fraction": 0.830291644301306,
+			"central_scene_samples": 11178,
+			"dimensions": [
+				1000,
+				650
+			],
+			"file": "phenomena-compositing-witness/spectral_reefs-living-returned.png",
+			"lit_fraction": 0.254723926380368,
+			"luminance_lit_fraction": 0.249742331288344,
+			"luminance_max": 1.0,
+			"luminance_mean": 0.115627982171595,
+			"luminance_min": 0.00729254959151149,
+			"luminance_stddev": 0.21890112018061,
+			"maximum_channel_range": 0.996078431606293,
+			"ordinary_status": "PASS",
+			"pixel_sha256": "2d127d9c9c529f0105654236df8de6a2a372b45c4e238b03c7a74ac76864b466",
+			"rgb_max": [
+				1.0,
+				1.0,
+				1.0
+			],
+			"rgb_mean": [
+				0.103077873587608,
+				0.119528494775295,
+				0.113770179450512
+			],
+			"rgb_min": [
+				0.00392156885936856,
+				0.00784313771873713,
+				0.0117647061124444
+			],
+			"samples": 40750,
+			"sha256": "ea972969d39df0620908f5ed734ef46974b84550e078deb0b453bf32df32e490",
+			"status": "PASS",
+			"stride": 4
+		},
+		{
+			"bright_samples": 10380,
+			"central_scene_lit_fraction": 0.830291644301306,
+			"central_scene_samples": 11178,
+			"dimensions": [
+				1000,
+				650
+			],
+			"file": "phenomena-compositing-witness/spectral_reefs-material-returned.png",
+			"lit_fraction": 0.254723926380368,
+			"luminance_lit_fraction": 0.249742331288344,
+			"luminance_max": 1.0,
+			"luminance_mean": 0.115627982171595,
+			"luminance_min": 0.00729254959151149,
+			"luminance_stddev": 0.21890112018061,
+			"maximum_channel_range": 0.996078431606293,
+			"ordinary_status": "PASS",
+			"pixel_sha256": "2d127d9c9c529f0105654236df8de6a2a372b45c4e238b03c7a74ac76864b466",
+			"rgb_max": [
+				1.0,
+				1.0,
+				1.0
+			],
+			"rgb_mean": [
+				0.103077873587608,
+				0.119528494775295,
+				0.113770179450512
+			],
+			"rgb_min": [
+				0.00392156885936856,
+				0.00784313771873713,
+				0.0117647061124444
+			],
+			"samples": 40750,
+			"sha256": "ea972969d39df0620908f5ed734ef46974b84550e078deb0b453bf32df32e490",
+			"status": "PASS",
+			"stride": 4
+		},
+		{
+			"bright_samples": 9845,
+			"central_scene_lit_fraction": 0.803095365897298,
+			"central_scene_samples": 11178,
+			"dimensions": [
+				1000,
+				650
+			],
+			"file": "phenomena-compositing-witness/spectral_reefs-optics-hidden.png",
+			"lit_fraction": 0.24159509202454,
+			"luminance_lit_fraction": 0.23840490797546,
+			"luminance_max": 1.0,
+			"luminance_mean": 0.10775372399304,
+			"luminance_min": 0.00729254959151149,
+			"luminance_stddev": 0.215177386476742,
+			"maximum_channel_range": 0.996078431606293,
+			"ordinary_status": "PASS",
+			"pixel_sha256": "128702d3e09ae095a6a3cf41af7540037c9aa51226bcaf769318d082229fd05a",
+			"rgb_max": [
+				1.0,
+				1.0,
+				1.0
+			],
+			"rgb_mean": [
+				0.0978810116648674,
+				0.111060090363026,
+				0.103902712464333
+			],
+			"rgb_min": [
+				0.00392156885936856,
+				0.00784313771873713,
+				0.0117647061124444
+			],
+			"samples": 40750,
+			"sha256": "1f839a2c7c057b6cf667f9f8199b61ae5bc4d27cfec79b347759fe18ba011f09",
+			"status": "PASS",
+			"stride": 4
+		},
+		{
+			"bright_samples": 10380,
+			"central_scene_lit_fraction": 0.830291644301306,
+			"central_scene_samples": 11178,
+			"dimensions": [
+				1000,
+				650
+			],
+			"file": "phenomena-compositing-witness/spectral_reefs-optics-returned.png",
+			"lit_fraction": 0.254723926380368,
+			"luminance_lit_fraction": 0.249742331288344,
+			"luminance_max": 1.0,
+			"luminance_mean": 0.115627982171595,
+			"luminance_min": 0.00729254959151149,
+			"luminance_stddev": 0.21890112018061,
+			"maximum_channel_range": 0.996078431606293,
+			"ordinary_status": "PASS",
+			"pixel_sha256": "2d127d9c9c529f0105654236df8de6a2a372b45c4e238b03c7a74ac76864b466",
+			"rgb_max": [
+				1.0,
+				1.0,
+				1.0
+			],
+			"rgb_mean": [
+				0.103077873587608,
+				0.119528494775295,
+				0.113770179450512
+			],
+			"rgb_min": [
+				0.00392156885936856,
+				0.00784313771873713,
+				0.0117647061124444
+			],
+			"samples": 40750,
+			"sha256": "ea972969d39df0620908f5ed734ef46974b84550e078deb0b453bf32df32e490",
+			"status": "PASS",
+			"stride": 4
+		},
+		{
+			"bright_samples": 13344,
+			"central_scene_lit_fraction": 0.968599033816425,
+			"central_scene_samples": 11178,
+			"dimensions": [
+				1000,
+				650
+			],
+			"file": "phenomena-compositing-witness/spectral_reefs-resource.png",
+			"lit_fraction": 0.327460122699387,
+			"luminance_lit_fraction": 0.325349693251534,
+			"luminance_max": 1.0,
+			"luminance_mean": 0.229844105383518,
+			"luminance_min": 0.00729254959151149,
+			"luminance_stddev": 0.326717909338428,
+			"maximum_channel_range": 0.996078431606293,
+			"ordinary_status": "PASS",
+			"pixel_sha256": "e5b37a7fcd4dce2ee3e1d8483e4bcc52052f1b29a25c86d65dd90e49e72abe10",
+			"rgb_max": [
+				1.0,
+				1.0,
+				1.0
+			],
+			"rgb_mean": [
+				0.132687389850616,
+				0.255450397729874,
+				0.261935353279114
+			],
+			"rgb_min": [
+				0.00392156885936856,
+				0.00784313771873713,
+				0.0117647061124444
+			],
+			"samples": 40750,
+			"sha256": "3fed2c06c23b36024df9e77ba4cead908c4d656c74460468ba58483ebca35176",
+			"status": "PASS",
+			"stride": 4
+		},
+		{
+			"bright_samples": 10219,
+			"central_scene_lit_fraction": 0.824834496332081,
+			"central_scene_samples": 11178,
+			"dimensions": [
+				1000,
+				650
+			],
+			"file": "phenomena-compositing-witness/spectral_reefs-reverse-camera-optics-returned.png",
+			"lit_fraction": 0.250773006134969,
+			"luminance_lit_fraction": 0.24640490797546,
+			"luminance_max": 1.0,
+			"luminance_mean": 0.0979636901046829,
+			"luminance_min": 0.00729254959151149,
+			"luminance_stddev": 0.197955233052488,
+			"maximum_channel_range": 0.996078431606293,
+			"ordinary_status": "PASS",
+			"pixel_sha256": "d98c8c99143c871b3b97a4d1b173cff65e038abce5152fbffcd9bb2ab56d76e9",
+			"rgb_max": [
+				1.0,
+				1.0,
+				1.0
+			],
+			"rgb_mean": [
+				0.0879286304116249,
+				0.100984483957291,
+				0.0974333509802818
+			],
+			"rgb_min": [
+				0.00392156885936856,
+				0.00784313771873713,
+				0.0117647061124444
+			],
+			"samples": 40750,
+			"sha256": "3ff48c321f6e5c63360751a3bc2bb2a64ea8fd2c8444791cf3104aa599f7d25b",
+			"status": "PASS",
+			"stride": 4
+		},
+		{
+			"bright_samples": 10219,
+			"central_scene_lit_fraction": 0.824834496332081,
+			"central_scene_samples": 11178,
+			"dimensions": [
+				1000,
+				650
+			],
+			"file": "phenomena-compositing-witness/spectral_reefs-reverse-camera.png",
+			"lit_fraction": 0.250773006134969,
+			"luminance_lit_fraction": 0.24640490797546,
+			"luminance_max": 1.0,
+			"luminance_mean": 0.0979636901046829,
+			"luminance_min": 0.00729254959151149,
+			"luminance_stddev": 0.197955233052488,
+			"maximum_channel_range": 0.996078431606293,
+			"ordinary_status": "PASS",
+			"pixel_sha256": "d98c8c99143c871b3b97a4d1b173cff65e038abce5152fbffcd9bb2ab56d76e9",
+			"rgb_max": [
+				1.0,
+				1.0,
+				1.0
+			],
+			"rgb_mean": [
+				0.0879286304116249,
+				0.100984483957291,
+				0.0974333509802818
+			],
+			"rgb_min": [
+				0.00392156885936856,
+				0.00784313771873713,
+				0.0117647061124444
+			],
+			"samples": 40750,
+			"sha256": "3ff48c321f6e5c63360751a3bc2bb2a64ea8fd2c8444791cf3104aa599f7d25b",
+			"status": "PASS",
+			"stride": 4
+		},
+		{
+			"bright_samples": 9492,
+			"central_scene_lit_fraction": 0.790481302558597,
+			"central_scene_samples": 11178,
+			"dimensions": [
+				1000,
+				650
+			],
+			"file": "phenomena-compositing-witness/spectral_reefs-terrain-hidden.png",
+			"lit_fraction": 0.232932515337423,
+			"luminance_lit_fraction": 0.226184049079755,
+			"luminance_max": 1.0,
+			"luminance_mean": 0.0716740922345751,
+			"luminance_min": 0.00729254959151149,
+			"luminance_stddev": 0.147970514225805,
+			"maximum_channel_range": 0.996078431606293,
+			"ordinary_status": "PASS",
+			"pixel_sha256": "4e8c5bd38b910538026dec131efe786ad9279e3f29e46022f012462ab8f2fcb3",
+			"rgb_max": [
+				1.0,
+				1.0,
+				1.0
+			],
+			"rgb_mean": [
+				0.0640784949064255,
+				0.0734527036547661,
+				0.0762744322419167
+			],
+			"rgb_min": [
+				0.00392156885936856,
+				0.00784313771873713,
+				0.0117647061124444
+			],
+			"samples": 40750,
+			"sha256": "a073ca5715b96e42f5ae0a2627e7d1bdc1ec3463a8e77a9b58ea924e01c57aba",
+			"status": "PASS",
+			"stride": 4
+		},
+		{
+			"bright_samples": 10380,
+			"central_scene_lit_fraction": 0.830291644301306,
+			"central_scene_samples": 11178,
+			"dimensions": [
+				1000,
+				650
+			],
+			"file": "phenomena-compositing-witness/spectral_reefs-terrain-returned.png",
+			"lit_fraction": 0.254723926380368,
+			"luminance_lit_fraction": 0.249742331288344,
+			"luminance_max": 1.0,
+			"luminance_mean": 0.115627982171595,
+			"luminance_min": 0.00729254959151149,
+			"luminance_stddev": 0.21890112018061,
+			"maximum_channel_range": 0.996078431606293,
+			"ordinary_status": "PASS",
+			"pixel_sha256": "2d127d9c9c529f0105654236df8de6a2a372b45c4e238b03c7a74ac76864b466",
+			"rgb_max": [
+				1.0,
+				1.0,
+				1.0
+			],
+			"rgb_mean": [
+				0.103077873587608,
+				0.119528494775295,
+				0.113770179450512
+			],
+			"rgb_min": [
+				0.00392156885936856,
+				0.00784313771873713,
+				0.0117647061124444
+			],
+			"samples": 40750,
+			"sha256": "ea972969d39df0620908f5ed734ef46974b84550e078deb0b453bf32df32e490",
+			"status": "PASS",
+			"stride": 4
+		}
+	],
+	"captures_checked": 40,
+	"failures": [],
+	"identical_pixel_groups": [
+		{
+			"files": [
+				"phenomena-compositing-witness/pressure_garden-baseline.png",
+				"phenomena-compositing-witness/pressure_garden-camera-returned.png",
+				"phenomena-compositing-witness/pressure_garden-canopies-returned.png",
+				"phenomena-compositing-witness/pressure_garden-field-returned.png",
+				"phenomena-compositing-witness/pressure_garden-final.png",
+				"phenomena-compositing-witness/pressure_garden-living-returned.png",
+				"phenomena-compositing-witness/pressure_garden-material-returned.png",
+				"phenomena-compositing-witness/pressure_garden-optics-returned.png",
+				"phenomena-compositing-witness/pressure_garden-second-film-returned.png",
+				"phenomena-compositing-witness/pressure_garden-terrain-returned.png"
+			],
+			"pixel_sha256": "cb69948e0e01af403055339c36960f95c01e6ec34d19e23f31a5f4f667a8beab"
+		},
+		{
+			"files": [
+				"phenomena-compositing-witness/pressure_garden-foreground-control.png",
+				"phenomena-compositing-witness/pressure_garden-foreground-phenomena.png",
+				"phenomena-compositing-witness/spectral_reefs-foreground-control.png",
+				"phenomena-compositing-witness/spectral_reefs-foreground-phenomena.png"
+			],
+			"pixel_sha256": "519eba2f97b5148b7b85a100fda56286fa46b72713b103b81796eff61eecf5d2"
+		},
+		{
+			"files": [
+				"phenomena-compositing-witness/pressure_garden-reverse-camera-optics-returned.png",
+				"phenomena-compositing-witness/pressure_garden-reverse-camera.png"
+			],
+			"pixel_sha256": "a1268a097df0559f3c7d50317e4676e8fca034c64b3b1be45498120295a13996"
+		},
+		{
+			"files": [
+				"phenomena-compositing-witness/spectral_reefs-baseline.png",
+				"phenomena-compositing-witness/spectral_reefs-camera-returned.png",
+				"phenomena-compositing-witness/spectral_reefs-canopies-returned.png",
+				"phenomena-compositing-witness/spectral_reefs-field-returned.png",
+				"phenomena-compositing-witness/spectral_reefs-final.png",
+				"phenomena-compositing-witness/spectral_reefs-living-returned.png",
+				"phenomena-compositing-witness/spectral_reefs-material-returned.png",
+				"phenomena-compositing-witness/spectral_reefs-optics-returned.png",
+				"phenomena-compositing-witness/spectral_reefs-terrain-returned.png"
+			],
+			"pixel_sha256": "2d127d9c9c529f0105654236df8de6a2a372b45c4e238b03c7a74ac76864b466"
+		},
+		{
+			"files": [
+				"phenomena-compositing-witness/spectral_reefs-reverse-camera-optics-returned.png",
+				"phenomena-compositing-witness/spectral_reefs-reverse-camera.png"
+			],
+			"pixel_sha256": "d98c8c99143c871b3b97a4d1b173cff65e038abce5152fbffcd9bb2ab56d76e9"
+		}
+	],
+	"opaque_compositing_expectation": {
+		"accepted_controls": [
+			"phenomena-compositing-witness/pressure_garden-foreground-control.png",
+			"phenomena-compositing-witness/pressure_garden-foreground-phenomena.png",
+			"phenomena-compositing-witness/spectral_reefs-foreground-control.png",
+			"phenomena-compositing-witness/spectral_reefs-foreground-phenomena.png"
+		],
+		"build": {
+			"source_sha": "9aeee507257956b302824a60ef41b8507565f1e0",
+			"tree_sha": "0bbd4a528df9e0a772a5bc964849d2dc33250270"
+		},
+		"enabled": true,
+		"failures": [],
+		"policy": "Only four named opaque-red depth controls; complete source-bound passing witness, hashed captures, exact paired pixels and healthy unoccluded returns are required. All other images keep the ordinary nonuniformity gate.",
+		"receipt": "phenomena-compositing-witness/phenomena-compositing.json",
+		"receipt_sha256": "9cd7ae44e53ff0eb184dac3b37a4cc7750ec682a4dd636c8223ee7761269f7f2",
+		"status": "PASS"
+	},
+	"policy": {
+		"bright_channel_threshold": 0.06,
+		"maximum_samples_per_image": 131072,
+		"minimum_bright_samples": 51,
+		"minimum_rgb_range": 0.00392156862745098,
+		"note": "Conservative corruption/black-frame gate. UI pixels can satisfy coverage; central-scene statistics and independent visual inspection remain necessary. No aesthetic acceptance is implied."
+	},
+	"schema": "xenovection.capture-audit.v1",
+	"status": "PASS",
+	"visual_review_required": true
+}

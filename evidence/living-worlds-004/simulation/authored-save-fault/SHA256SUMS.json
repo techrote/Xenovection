@@ -1,0 +1,21 @@
+{
+  "discovery.gd.txt": "0d515daa8d127ad18bed77ddda700b59ea2377c4f6850da18e402b163df7a969",
+  "initial-before.json": "918ef1e18b2afa2e255a71fad2e8982bfa3095f08ddf39e5e2638c0fa5aa8ba7",
+  "discovery-constrained.log": "21bf91acec573d3d281671cb02a343bda70712e9e84e66a19f5fa441a81961bb",
+  "discovery.json": "f48c794f336b1c5aa6eb365fc5efaa1ea04fbe159719ad00cae6f08a60d41535",
+  "verified-after.json": "137813b9bcc637f471d269c223bd2f6b21abf070e2b59b533d6e7739cdb190d2",
+  "portable-normal.zip": "c5c72dae195db20b03330920d8332bd6481315472925b19969b6bd79522b973d",
+  "initial-after.zip": "e9fcfce104206373cc0f7803f9db9f920abf7459510fd7677e677bb210490d7a",
+  "controlled-before.zip": "c6fcf314f86494b5433974f4a05c26859f8bf7f701d62d133b5115eea26fee0d",
+  "verified-after.zip": "8b46b67a45eb1eaf1f2c80252c508582f0237da28ce4ffa9a16f2e66a840058b",
+  "portable-normal.json": "2e2e54ba2332197c9265d494252e8f31f1d32094075fdb63a2848739b7a6349b",
+  "controlled-before.json": "92bdf08200388b7ef956d612879e13db10855e35457e5cfa3c30d37296a8de46",
+  "discovery-prepare.log": "1848f735b1dda19c34cb1a5e3ea96c97767c193cca58cb8aa19e18cb305c9120",
+  "initial-after.json": "84661e5266ef4c5f866456abef3b711b4a01418718a9f528648da534464c0017",
+  "summary.json": "fb0cdc31291c3e9b4ca1f3d31e994ba158155122b79cc210d01a9bfd67324ff8",
+  "README.md": "ce88d58fb0b6746ef5ecb98f043f758fe992b6c8953d8565360783213da367f6",
+  "initial-before.zip": "9711b9c12d327c83e8cc6bcaecca57ed7429f5b56d43aa6df8656427d08052dc",
+  "discovery-fixtures/composition.json": "06b2dd4f32ef6433bc97cc6aa1776c4cc7048ea0aeaf73952191c5f66a51d767",
+  "discovery-fixtures/patch.json": "41550507f537a2afd7417fc214356b1f5c82980616201ea772a4ee0623e0483d",
+  "discovery-fixtures/timeline.json": "7c9c428e9cd72a98283ca9fe534144dc625954123c1fc9cc5f7f86863a277267"
+}

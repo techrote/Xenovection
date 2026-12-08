@@ -198,9 +198,11 @@ func setup(application) -> void:
 	timeline_cancel.tooltip_text = "Stop reconstruction and hold the partially replayed state paused. The original tape remains available."
 	timeline_cancel.pressed.connect(func():
 		if host.phenomena.timeline_importing or host.phenomena.timeline_preparing_replay:
-			host.phenomena.cancel_timeline_preparation()
+			if host.phenomena.cancel_timeline_preparation():
+				host.ui.show_message("Timeline check cancelled · current world and stored take retained", 6)
 		elif host.phenomena.cancel_timeline():
 			host.bus.paused = true
+			host.ui.show_message("Replay cancelled · partial state held paused · stored take retained", 6)
 		host.ui.set_transport(host.scientific, host.bus.paused)
 		refresh())
 	timeline_row.add_child(timeline_cancel)

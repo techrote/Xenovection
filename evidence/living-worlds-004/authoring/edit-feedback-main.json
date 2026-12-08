@@ -1,0 +1,6 @@
+{
+  "checks": 18,
+  "failures": [],
+  "passed": 18,
+  "scope": "Actual Main undo/redo, viewport authoring, production scene-browser selection and panel cancellation callbacks; preserved recalled history and usable live-history capacity recovery."
+}

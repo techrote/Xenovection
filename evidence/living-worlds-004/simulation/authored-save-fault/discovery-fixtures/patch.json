@@ -1,0 +1,310 @@
+{
+	"schema": "xenovection.patch.v1",
+	"preset": 37,
+	"bpm": 84.0,
+	"clocks": {
+		"filament": {
+			"rate": 1.0,
+			"paused": false
+		},
+		"sky": {
+			"rate": 1.0,
+			"paused": false
+		},
+		"normal": {
+			"rate": 1.0,
+			"paused": false
+		},
+		"displacement": {
+			"rate": 1.0,
+			"paused": false
+		},
+		"palette": {
+			"rate": 1.0,
+			"paused": false
+		}
+	},
+	"xy": [
+		"FLOW",
+		"STORM"
+	],
+	"sources": [
+		{
+			"id": "weather",
+			"kind": "sine",
+			"clock": "displacement",
+			"rate": 0.035,
+			"phase": 0.0,
+			"value": 0.0,
+			"param": 0.25,
+			"seed": 1,
+			"a": "",
+			"b": "",
+			"c": "",
+			"steps": [
+				0.0,
+				0.5,
+				1.0,
+				-0.5,
+				0.25,
+				-1.0,
+				0.75,
+				0.0
+			]
+		},
+		{
+			"id": "tide",
+			"kind": "sine",
+			"clock": "filament",
+			"rate": 0.075,
+			"phase": 0.22,
+			"value": 0.0,
+			"param": 0.25,
+			"seed": 1,
+			"a": "",
+			"b": "",
+			"c": "",
+			"steps": [
+				0.0,
+				0.5,
+				1.0,
+				-0.5,
+				0.25,
+				-1.0,
+				0.75,
+				0.0
+			]
+		},
+		{
+			"id": "light",
+			"kind": "triangle",
+			"clock": "normal",
+			"rate": 0.045,
+			"phase": 0.0,
+			"value": 0.0,
+			"param": 0.25,
+			"seed": 1,
+			"a": "",
+			"b": "",
+			"c": "",
+			"steps": [
+				0.0,
+				0.5,
+				1.0,
+				-0.5,
+				0.25,
+				-1.0,
+				0.75,
+				0.0
+			]
+		},
+		{
+			"id": "FLOW",
+			"kind": "manual",
+			"clock": "filament",
+			"rate": 0.2,
+			"phase": 0.0,
+			"value": 0.0,
+			"param": 0.25,
+			"seed": 1,
+			"a": "",
+			"b": "",
+			"c": "",
+			"steps": [
+				0.0,
+				0.5,
+				1.0,
+				-0.5,
+				0.25,
+				-1.0,
+				0.75,
+				0.0
+			]
+		},
+		{
+			"id": "STORM",
+			"kind": "manual",
+			"clock": "filament",
+			"rate": 0.2,
+			"phase": 0.0,
+			"value": 0.0,
+			"param": 0.25,
+			"seed": 1,
+			"a": "",
+			"b": "",
+			"c": "",
+			"steps": [
+				0.0,
+				0.5,
+				1.0,
+				-0.5,
+				0.25,
+				-1.0,
+				0.75,
+				0.0
+			]
+		},
+		{
+			"id": "GROWTH",
+			"kind": "manual",
+			"clock": "filament",
+			"rate": 0.2,
+			"phase": 0.0,
+			"value": 0.0,
+			"param": 0.25,
+			"seed": 1,
+			"a": "",
+			"b": "",
+			"c": "",
+			"steps": [
+				0.0,
+				0.5,
+				1.0,
+				-0.5,
+				0.25,
+				-1.0,
+				0.75,
+				0.0
+			]
+		},
+		{
+			"id": "MEMORY",
+			"kind": "manual",
+			"clock": "filament",
+			"rate": 0.2,
+			"phase": 0.0,
+			"value": 0.0,
+			"param": 0.25,
+			"seed": 1,
+			"a": "",
+			"b": "",
+			"c": "",
+			"steps": [
+				0.0,
+				0.5,
+				1.0,
+				-0.5,
+				0.25,
+				-1.0,
+				0.75,
+				0.0
+			]
+		},
+		{
+			"id": "strike",
+			"kind": "envelope",
+			"clock": "filament",
+			"rate": 1.0,
+			"phase": 0.0,
+			"value": 0.0,
+			"param": 0.16,
+			"seed": 1,
+			"a": "",
+			"b": "",
+			"c": "",
+			"steps": [
+				0.0,
+				0.5,
+				1.0,
+				-0.5,
+				0.25,
+				-1.0,
+				0.75,
+				0.0
+			]
+		}
+	],
+	"routes": [
+		{
+			"id": "slow-weather",
+			"source": "weather",
+			"target": "phenomena.storm",
+			"operation": "add",
+			"amplitude": 0.12,
+			"offset": 0.0,
+			"mask": 1.0,
+			"enabled": true
+		},
+		{
+			"id": "tidal-flow",
+			"source": "tide",
+			"target": "phenomena.flow",
+			"operation": "add",
+			"amplitude": 0.2,
+			"offset": 0.0,
+			"mask": 1.0,
+			"enabled": true
+		},
+		{
+			"id": "optical-breath",
+			"source": "light",
+			"target": "phenomena.refraction",
+			"operation": "add",
+			"amplitude": 0.15,
+			"offset": 0.0,
+			"mask": 1.0,
+			"enabled": true
+		},
+		{
+			"id": "perform-flow",
+			"source": "FLOW",
+			"target": "phenomena.flow",
+			"operation": "add",
+			"amplitude": 0.8,
+			"offset": 0.0,
+			"mask": 1.0,
+			"enabled": true
+		},
+		{
+			"id": "perform-storm",
+			"source": "STORM",
+			"target": "phenomena.storm",
+			"operation": "add",
+			"amplitude": 0.4,
+			"offset": 0.0,
+			"mask": 1.0,
+			"enabled": true
+		},
+		{
+			"id": "perform-growth",
+			"source": "GROWTH",
+			"target": "phenomena.growth",
+			"operation": "add",
+			"amplitude": 0.4,
+			"offset": 0.0,
+			"mask": 1.0,
+			"enabled": true
+		},
+		{
+			"id": "perform-memory",
+			"source": "MEMORY",
+			"target": "phenomena.memory",
+			"operation": "add",
+			"amplitude": 0.3,
+			"offset": 0.0,
+			"mask": 1.0,
+			"enabled": true
+		},
+		{
+			"id": "strike-excitation",
+			"source": "strike",
+			"target": "phenomena.storm",
+			"operation": "add",
+			"amplitude": 0.45,
+			"offset": 0.0,
+			"mask": 1.0,
+			"enabled": true
+		},
+		{
+			"id": "strike-coupling",
+			"source": "strike",
+			"target": "phenomena.coupling",
+			"operation": "add",
+			"amplitude": 0.25,
+			"offset": 0.0,
+			"mask": 1.0,
+			"enabled": true
+		}
+	],
+	"preset_id": "phenomena.estuary_succession"
+}

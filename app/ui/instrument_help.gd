@@ -1,5 +1,6 @@
 extends PopupPanel
 ## Discoverable controls stay in the application, including the history scope.
+var _scroll: ScrollContainer
 
 
 func _ready() -> void:
@@ -23,9 +24,12 @@ func _ready() -> void:
 	close.pressed.connect(hide)
 	heading.add_child(close)
 	var scroll := ScrollContainer.new()
+	_scroll = scroll
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	scroll.custom_minimum_size = Vector2(660, 390)
+	scroll.focus_mode = Control.FOCUS_ALL
+	scroll.gui_input.connect(_scroll_key)
 	content.add_child(scroll)
 	var text := RichTextLabel.new()
 	text.bbcode_enabled = true
@@ -53,6 +57,11 @@ F8's numerical timeline records seeded evolution and accepted interventions. Imp
 F8's volume, render scale and VSync controls remain available while exploring. Ecological audio is opt-in. Empty populations are possible: Plant reseeds; Feed alone cannot create organisms.
 """
 	scroll.add_child(text)
+	var keys := Label.new()
+	# Keep this short line unwrapped: a PopupPanel may measure a wrapping
+	# label before its first width allocation and grow beyond the viewport.
+	keys.text = "↑ / ↓ scroll · PgUp / PgDn · Home / End · Tab: Close · Esc: return"
+	content.add_child(keys)
 	close_requested.connect(hide)
 	window_input.connect(func(event):
 		if event is InputEventKey and event.pressed and event.keycode in [KEY_ESCAPE, KEY_F1]:
@@ -63,3 +72,21 @@ F8's volume, render scale and VSync controls remain available while exploring. E
 func open(theme_value: Theme) -> void:
 	theme = theme_value
 	popup_centered_clamped(Vector2i(780, 620), 0.92)
+	_scroll.grab_focus()
+
+
+func _scroll_key(event: InputEvent) -> void:
+	if not event is InputEventKey or not event.pressed: return
+	var bar := _scroll.get_v_scroll_bar()
+	var page := maxi(1, roundi(bar.page * 0.9))
+	var next := _scroll.scroll_vertical
+	match event.keycode:
+		KEY_UP: next -= 40
+		KEY_DOWN: next += 40
+		KEY_PAGEUP: next -= page
+		KEY_PAGEDOWN: next += page
+		KEY_HOME: next = 0
+		KEY_END: next = ceili(bar.max_value - bar.page)
+		_: return
+	_scroll.scroll_vertical = clampi(next, 0, maxi(0, ceili(bar.max_value - bar.page)))
+	_scroll.accept_event()

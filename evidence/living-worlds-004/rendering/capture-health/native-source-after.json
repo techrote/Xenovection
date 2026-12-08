@@ -1,0 +1,11 @@
+{
+  "build": {
+    "schema": "xenovection.build.v1",
+    "source_sha": "9aeee507257956b302824a60ef41b8507565f1e0",
+    "tree_sha": "0bbd4a528df9e0a772a5bc964849d2dc33250270",
+    "status": "Draft/HOLD",
+    "scope": "Local source-native audit validation, not extracted Windows qualification"
+  },
+  "tracked_files_checked": 119,
+  "changed_paths": []
+}
