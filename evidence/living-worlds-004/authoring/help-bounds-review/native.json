@@ -1,0 +1,133 @@
+{
+	"actual_window": [
+		1000,
+		650
+	],
+	"autowrap_mode": 3,
+	"checks": [
+		{
+			"label": "Scroll bounds are enclosed by the popup",
+			"ok": true
+		},
+		{
+			"label": "RichTextLabel width is enclosed by the scroll viewport",
+			"ok": true
+		},
+		{
+			"label": "Laid-out text content width does not exceed its label",
+			"ok": true
+		},
+		{
+			"label": "Text wraps and the scroll viewport clips its children",
+			"ok": true
+		},
+		{
+			"label": "Hiding only guide text leaves popup and scroll geometry fixed",
+			"ok": true
+		},
+		{
+			"label": "Guide visibility produces a meaningful text-pixel positive control",
+			"ok": true
+		},
+		{
+			"label": "No pixels outside the popup change when only Help body text is hidden",
+			"ok": true
+		}
+	],
+	"device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+	"failures": [],
+	"guide": {
+		"clip_contents": true,
+		"minimum": [
+			1.0,
+			460.0
+		],
+		"rect": [
+			32.0,
+			76.0,
+			716.0,
+			460.0
+		]
+	},
+	"guide_content_height": 460,
+	"guide_content_width": 712,
+	"guide_image_rect": [
+		251.38888549804688,
+		150.0,
+		497.2221984863281,
+		319.4444274902344
+	],
+	"heading": {
+		"clip_contents": false,
+		"minimum": [
+			194.0,
+			30.70833396911621
+		],
+		"rect": [
+			32.0,
+			30.0,
+			613.0,
+			30.708335876464844
+		]
+	},
+	"horizontal_scroll_mode": 0,
+	"image_pixels": [
+		1000,
+		625
+	],
+	"lines": 24,
+	"logical_viewport": [
+		0.0,
+		0.0,
+		1440.0,
+		900.0
+	],
+	"paragraphs": 15,
+	"pixel_comparison": {
+		"bytes_per_pixel": 3,
+		"format": 4,
+		"inside_guide": 47402,
+		"inside_popup": 47402,
+		"leftmost_changed_x": 251,
+		"outside_popup": 0,
+		"rightmost_changed_x": 744
+	},
+	"popup_image_rect": [
+		229.16665649414063,
+		97.22222137451172,
+		541.6666259765625,
+		430.5555419921875
+	],
+	"popup_position": [
+		330,
+		140
+	],
+	"popup_screen_transform": "[X: (0.694444, 0.0), Y: (0.0, 0.694444), O: (229.1667, 110.2222)]",
+	"popup_size": [
+		780,
+		620
+	],
+	"renderer": "forward_plus",
+	"requested_window": [
+		1000,
+		650
+	],
+	"root_screen_transform": "[X: (0.694444, 0.0), Y: (0.0, 0.694444), O: (0.0, 13.0)]",
+	"scroll": {
+		"clip_contents": true,
+		"minimum": [
+			660.0,
+			390.0
+		],
+		"rect": [
+			32.0,
+			76.0,
+			716.0,
+			484.0
+		]
+	},
+	"scroll_horizontal": 0,
+	"scroll_vertical": 0,
+	"status": "PASS",
+	"suite": "native-help-bounds"
+}

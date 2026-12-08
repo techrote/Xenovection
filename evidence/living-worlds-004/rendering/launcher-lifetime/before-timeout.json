@@ -1,0 +1,12 @@
+{
+  "schema": "xenovection.graphical-launcher-timeout-review.v1",
+  "launcher_sha256": "79e00bb8306975dce344b5bffd15be509f65cfe4d3980a1d3b8a8c10a1935136",
+  "wrapper_timeout_seconds": 1,
+  "exit_code": 1,
+  "elapsed_seconds": 1.463965453000128,
+  "child_started": true,
+  "heartbeat_at_launcher_exit": "18",
+  "heartbeat_300ms_later": "24",
+  "descendant_still_running_after_timeout": true,
+  "scope": "Dummy engine wrapper spawns a private-session child exactly as the retained diagnostic monitors do. No Godot or application code runs. The test explicitly terminates its own child afterward."
+}

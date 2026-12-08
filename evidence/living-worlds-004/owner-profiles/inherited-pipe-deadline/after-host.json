@@ -1,0 +1,5 @@
+{
+  "exit_code": 0,
+  "host_elapsed_seconds": 1.8766124850008055,
+  "scope": "Standalone local PowerShell 7.5.2 process lifetime includes helper startup, output collection and disposal; wrapper child TTL remains five seconds."
+}

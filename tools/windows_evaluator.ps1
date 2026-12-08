@@ -142,6 +142,13 @@ try {
     if ($LASTEXITCODE -ne 0 -or $SourceSha -notmatch '^[0-9a-f]{40}$') { throw 'Cannot identify source revision' }
     $Qualification.source_sha = $SourceSha
     Write-TreeEvidence -Stage 'initial'
+    Invoke-Checked -Name 'qualification-wiring-contracts' -Executable 'python' -Arguments @(
+        (Join-Path $RepoRoot 'tools/check_qualification_wiring.py'),
+        '--output', (Join-Path $Evidence 'qualification-wiring.json')
+    )
+    Invoke-Checked -Name 'qualification-wiring-regressions' -Executable 'python' -Arguments @(
+        (Join-Path $RepoRoot 'tests/test_qualification_wiring.py')
+    )
     Invoke-Checked -Name 'prepare-runtime' -Executable 'python' -Arguments @(
         (Join-Path $RepoRoot 'tools/prepare_runtime.py'), '--runtime', $Runtime, '--evidence', $Evidence
     ) -TimeoutSeconds 1200
@@ -172,7 +179,7 @@ try {
         '-OutputDirectory', $OwnerContracts
     )
     $OwnerContractReceipt = Get-Content -Raw (Join-Path $OwnerContracts 'owner-profile-contracts.json') | ConvertFrom-Json
-    if ($OwnerContractReceipt.checks -lt 44 -or $OwnerContractReceipt.failures.Count -ne 0 -or
+    if ($OwnerContractReceipt.checks -lt 71 -or $OwnerContractReceipt.failures.Count -ne 0 -or
         -not $OwnerContractReceipt.powershell.StartsWith('5.1.')) { throw 'Stock Windows PowerShell owner contracts incomplete' }
     $Qualification.owner_profile_contracts = $OwnerContractReceipt
     # The recovered historical verifier is kept unchanged, including NumPy use.
@@ -397,8 +404,8 @@ try {
     Assert-FileHash -Path (Join-Path $Payload 'data/synthetic_foundry.json') -Expected $EmbeddedBuild.specimen_sha256
     # New material/interaction gates run first so a meaningful new shader or
     # authoring failure is diagnosed before the expensive scene populations.
-    $ProbeMinimumChecks = @{ timeline_status = 12; timeline_record_reset = 11; help_screenshot = 17 }
-    foreach ($Probe in @('scene_browser', 'scene_browser_keyboard', 'help_screenshot', 'timeline', 'timeline_import', 'timeline_replay_check', 'timeline_status', 'timeline_record_reset', 'phenomena', 'material', 'spatial_ecology', 'convergence')) {
+    $ProbeMinimumChecks = @{ timeline_status = 12; timeline_record_reset = 11; help_screenshot = 17; pointer_cancel = 47 }
+    foreach ($Probe in @('scene_browser', 'scene_browser_keyboard', 'help_screenshot', 'pointer_cancel', 'timeline', 'timeline_import', 'timeline_replay_check', 'timeline_status', 'timeline_record_reset', 'phenomena', 'material', 'spatial_ecology', 'convergence')) {
         $ProbePrefix = Join-Path $Evidence ('gui-' + $Probe)
         $ProbeLog = $ProbePrefix + '-engine.log'
         Invoke-ExtractedScript -Name ('extracted-graphical-' + $Probe) -ScriptName ('gui_' + $Probe + '_probe.gd') -EngineArguments (

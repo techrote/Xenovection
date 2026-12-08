@@ -1,0 +1,423 @@
+{
+  "schema": "xenovection.graphical-lifetime-contracts.v1",
+  "checks": 69,
+  "failures": [],
+  "skipped": [],
+  "cases": [
+    {
+      "case": "exit-0",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "elapsed_seconds": 0.2644497230012348,
+      "outer_timeout": false,
+      "stdout": "",
+      "stderr": "",
+      "observed_processes": [
+        {
+          "pid": 12,
+          "start_ticks": "1248565",
+          "session": 12,
+          "executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+          "role": "engine",
+          "parent": 7,
+          "display": "127.0.0.1:384"
+        },
+        {
+          "pid": 8,
+          "start_ticks": "1248555",
+          "session": 8,
+          "executable": "/usr/lib/xorg/Xorg"
+        },
+        {
+          "pid": 12,
+          "start_ticks": "1248565",
+          "session": 12,
+          "executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12"
+        }
+      ],
+      "remaining_processes": [],
+      "continuing_heartbeats": []
+    },
+    {
+      "case": "exit-7",
+      "exit_code": 7,
+      "expected_exit": 7,
+      "elapsed_seconds": 0.20908155500001158,
+      "outer_timeout": false,
+      "stdout": "",
+      "stderr": "",
+      "observed_processes": [
+        {
+          "pid": 18,
+          "start_ticks": "1248610",
+          "session": 18,
+          "executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+          "role": "engine",
+          "parent": 13,
+          "display": "127.0.0.1:402"
+        },
+        {
+          "pid": 14,
+          "start_ticks": "1248600",
+          "session": 14,
+          "executable": "/usr/lib/xorg/Xorg"
+        },
+        {
+          "pid": 18,
+          "start_ticks": "1248610",
+          "session": 18,
+          "executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12"
+        }
+      ],
+      "remaining_processes": [],
+      "continuing_heartbeats": []
+    },
+    {
+      "case": "direct-timeout",
+      "exit_code": 124,
+      "expected_exit": 124,
+      "elapsed_seconds": 1.1973468989999674,
+      "outer_timeout": false,
+      "stdout": "",
+      "stderr": "Graphical engine exceeded its 1-second timeout\n",
+      "observed_processes": [
+        {
+          "pid": 24,
+          "start_ticks": "1248649",
+          "session": 24,
+          "executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+          "role": "engine",
+          "parent": 19,
+          "display": "127.0.0.1:347"
+        },
+        {
+          "pid": 20,
+          "start_ticks": "1248638",
+          "session": 20,
+          "executable": "/usr/lib/xorg/Xorg"
+        },
+        {
+          "pid": 24,
+          "start_ticks": "1248649",
+          "session": 24,
+          "executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12"
+        }
+      ],
+      "remaining_processes": [],
+      "continuing_heartbeats": []
+    },
+    {
+      "case": "private-timeout",
+      "exit_code": 124,
+      "expected_exit": 124,
+      "elapsed_seconds": 1.2373266569993575,
+      "outer_timeout": false,
+      "stdout": "",
+      "stderr": "Graphical engine exceeded its 1-second timeout\nCleaned up 1 remaining graphical descendant(s)\n",
+      "observed_processes": [
+        {
+          "pid": 31,
+          "start_ticks": "1248786",
+          "session": 31,
+          "executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+          "role": "leaf",
+          "parent": 30,
+          "display": "127.0.0.1:310"
+        },
+        {
+          "pid": 30,
+          "start_ticks": "1248784",
+          "session": 30,
+          "executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+          "role": "engine",
+          "parent": 25,
+          "display": "127.0.0.1:310"
+        },
+        {
+          "pid": 26,
+          "start_ticks": "1248773",
+          "session": 26,
+          "executable": "/usr/lib/xorg/Xorg"
+        },
+        {
+          "pid": 30,
+          "start_ticks": "1248784",
+          "session": 30,
+          "executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12"
+        }
+      ],
+      "remaining_processes": [],
+      "continuing_heartbeats": []
+    },
+    {
+      "case": "nested-timeout",
+      "exit_code": 124,
+      "expected_exit": 124,
+      "elapsed_seconds": 1.2555904199998622,
+      "outer_timeout": false,
+      "stdout": "",
+      "stderr": "Graphical engine exceeded its 1-second timeout\nCleaned up 2 remaining graphical descendant(s)\n",
+      "observed_processes": [
+        {
+          "pid": 39,
+          "start_ticks": "1248933",
+          "session": 39,
+          "executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+          "role": "leaf",
+          "parent": 38,
+          "display": "127.0.0.1:366"
+        },
+        {
+          "pid": 38,
+          "start_ticks": "1248925",
+          "session": 38,
+          "executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+          "role": "branch",
+          "parent": 37,
+          "display": "127.0.0.1:366"
+        },
+        {
+          "pid": 37,
+          "start_ticks": "1248920",
+          "session": 37,
+          "executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+          "role": "engine",
+          "parent": 32,
+          "display": "127.0.0.1:366"
+        },
+        {
+          "pid": 33,
+          "start_ticks": "1248910",
+          "session": 33,
+          "executable": "/usr/lib/xorg/Xorg"
+        },
+        {
+          "pid": 37,
+          "start_ticks": "1248920",
+          "session": 37,
+          "executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12"
+        }
+      ],
+      "remaining_processes": [],
+      "continuing_heartbeats": []
+    },
+    {
+      "case": "resistant-timeout",
+      "exit_code": 124,
+      "expected_exit": 124,
+      "elapsed_seconds": 2.238051977001305,
+      "outer_timeout": false,
+      "stdout": "",
+      "stderr": "Graphical engine exceeded its 1-second timeout\nCleaned up 1 remaining graphical descendant(s)\n",
+      "observed_processes": [
+        {
+          "pid": 46,
+          "start_ticks": "1249065",
+          "session": 46,
+          "executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+          "role": "leaf",
+          "parent": 45,
+          "display": "127.0.0.1:396"
+        },
+        {
+          "pid": 45,
+          "start_ticks": "1249062",
+          "session": 45,
+          "executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+          "role": "engine",
+          "parent": 40,
+          "display": "127.0.0.1:396"
+        },
+        {
+          "pid": 41,
+          "start_ticks": "1249052",
+          "session": 41,
+          "executable": "/usr/lib/xorg/Xorg"
+        },
+        {
+          "pid": 45,
+          "start_ticks": "1249062",
+          "session": 45,
+          "executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12"
+        }
+      ],
+      "remaining_processes": [],
+      "continuing_heartbeats": []
+    },
+    {
+      "case": "resistant-engine-timeout",
+      "exit_code": 124,
+      "expected_exit": 124,
+      "elapsed_seconds": 2.2181267319992912,
+      "outer_timeout": false,
+      "stdout": "",
+      "stderr": "Graphical engine exceeded its 1-second timeout\nCleaned up 1 remaining graphical descendant(s)\n",
+      "observed_processes": [
+        {
+          "pid": 53,
+          "start_ticks": "1249303",
+          "session": 53,
+          "executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+          "role": "leaf",
+          "parent": 52,
+          "display": "127.0.0.1:232"
+        },
+        {
+          "pid": 52,
+          "start_ticks": "1249301",
+          "session": 52,
+          "executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+          "role": "engine",
+          "parent": 47,
+          "display": "127.0.0.1:232"
+        },
+        {
+          "pid": 48,
+          "start_ticks": "1249291",
+          "session": 48,
+          "executable": "/usr/lib/xorg/Xorg"
+        },
+        {
+          "pid": 52,
+          "start_ticks": "1249301",
+          "session": 52,
+          "executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12"
+        }
+      ],
+      "remaining_processes": [],
+      "continuing_heartbeats": []
+    },
+    {
+      "case": "exit-with-child",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "elapsed_seconds": 0.24051630699977977,
+      "outer_timeout": false,
+      "stdout": "",
+      "stderr": "Cleaned up 1 remaining graphical descendant(s)\n",
+      "observed_processes": [
+        {
+          "pid": 60,
+          "start_ticks": "1249538",
+          "session": 60,
+          "executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+          "role": "leaf",
+          "parent": 59,
+          "display": "127.0.0.1:280"
+        },
+        {
+          "pid": 59,
+          "start_ticks": "1249535",
+          "session": 59,
+          "executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+          "role": "engine",
+          "parent": 54,
+          "display": "127.0.0.1:280"
+        },
+        {
+          "pid": 55,
+          "start_ticks": "1249525",
+          "session": 55,
+          "executable": "/usr/lib/xorg/Xorg"
+        },
+        {
+          "pid": 59,
+          "start_ticks": "1249535",
+          "session": 59,
+          "executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12"
+        }
+      ],
+      "remaining_processes": [],
+      "continuing_heartbeats": []
+    },
+    {
+      "case": "interrupt",
+      "exit_code": 130,
+      "expected_exit": 130,
+      "elapsed_seconds": 0.2868677110000135,
+      "outer_timeout": false,
+      "stdout": "",
+      "stderr": "Graphical launch cancelled by signal 2\nCleaned up 1 remaining graphical descendant(s)\n",
+      "observed_processes": [
+        {
+          "pid": 67,
+          "start_ticks": "1249581",
+          "session": 67,
+          "executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+          "role": "leaf",
+          "parent": 66,
+          "display": "127.0.0.1:334"
+        },
+        {
+          "pid": 66,
+          "start_ticks": "1249577",
+          "session": 66,
+          "executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+          "role": "engine",
+          "parent": 61,
+          "display": "127.0.0.1:334"
+        },
+        {
+          "pid": 62,
+          "start_ticks": "1249567",
+          "session": 62,
+          "executable": "/usr/lib/xorg/Xorg"
+        },
+        {
+          "pid": 66,
+          "start_ticks": "1249577",
+          "session": 66,
+          "executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12"
+        }
+      ],
+      "remaining_processes": [],
+      "continuing_heartbeats": []
+    },
+    {
+      "case": "terminate",
+      "exit_code": 143,
+      "expected_exit": 143,
+      "elapsed_seconds": 0.23342879399933736,
+      "outer_timeout": false,
+      "stdout": "",
+      "stderr": "Graphical launch cancelled by signal 15\nCleaned up 1 remaining graphical descendant(s)\n",
+      "observed_processes": [
+        {
+          "pid": 74,
+          "start_ticks": "1249621",
+          "session": 74,
+          "executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+          "role": "leaf",
+          "parent": 73,
+          "display": "127.0.0.1:361"
+        },
+        {
+          "pid": 73,
+          "start_ticks": "1249617",
+          "session": 73,
+          "executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+          "role": "engine",
+          "parent": 68,
+          "display": "127.0.0.1:361"
+        },
+        {
+          "pid": 69,
+          "start_ticks": "1249607",
+          "session": 69,
+          "executable": "/usr/lib/xorg/Xorg"
+        },
+        {
+          "pid": 73,
+          "start_ticks": "1249617",
+          "session": 73,
+          "executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12"
+        }
+      ],
+      "remaining_processes": [],
+      "continuing_heartbeats": []
+    }
+  ],
+  "launcher_sha256": "05a6c926de0ad3e99f9a51458f4e3b50a82b3dedcd109668a79249f6c529bb30",
+  "graphical_application_run": false,
+  "scope": "Real Xorg plus bounded dummy processes; process ownership and cleanup only, with no Godot or Vulkan workload"
+}

@@ -62,6 +62,35 @@ function ConvertTo-OwnerProcessArgument {
     return '"' + $Escaped + '"'
 }
 
+function Receive-OwnerAvailableOutput {
+    param($Streams)
+    $Progress = $false
+    foreach ($Stream in $Streams) {
+        if ($null -eq $Stream.task -or -not $Stream.task.IsCompleted) { continue }
+        $Progress = $true
+        try {
+            $Count = $Stream.task.GetAwaiter().GetResult()
+            if ($Count -eq 0) { $Stream.complete = $true; $Stream.task = $null }
+            else {
+                $Stream.capture.Write($Stream.buffer, 0, $Count)
+                $Stream.task = $Stream.reader.BaseStream.ReadAsync($Stream.buffer, 0, $Stream.buffer.Length)
+            }
+        }
+        catch { $Stream.error = $_.Exception.Message; $Stream.task = $null }
+    }
+    return $Progress
+}
+
+function ConvertFrom-OwnerOutputBytes {
+    param([AllowEmptyCollection()][byte[]]$Bytes, [System.Text.Encoding]$DefaultEncoding)
+    # Preserve StreamReader's original BOM detection without reading a live
+    # pipe here. This finite byte array has already been collected by deadline.
+    $Memory = [System.IO.MemoryStream]::new($Bytes, $false)
+    $Reader = [System.IO.StreamReader]::new($Memory, $DefaultEncoding, $true)
+    try { return $Reader.ReadToEnd() }
+    finally { $Reader.Dispose(); $Memory.Dispose() }
+}
+
 function Invoke-OwnerProcess {
     param([string]$Executable, [string[]]$Arguments, [string]$WorkingDirectory,
         [string]$LogPrefix, [string]$EngineLog, [int]$TimeoutSeconds)
@@ -75,32 +104,90 @@ function Invoke-OwnerProcess {
     $Process = [System.Diagnostics.Process]::new()
     $Process.StartInfo = $Start
     $Timer = [System.Diagnostics.Stopwatch]::StartNew()
+    $Streams = @()
+    $Result = $null
     try {
         if (-not $Process.Start()) { throw "Could not start $Executable" }
-        $OutputTask = $Process.StandardOutput.ReadToEndAsync()
-        $ErrorTask = $Process.StandardError.ReadToEndAsync()
-        $Finished = $Process.WaitForExit($TimeoutSeconds * 1000)
-        if (-not $Finished) {
-            if ([Environment]::OSVersion.Platform -eq [PlatformID]::Win32NT) {
-                # The console launcher can own a child executable. End the tree
-                # on timeout so a failed run cannot contaminate the next run.
-                & taskkill.exe /PID $Process.Id /T /F 2>&1 | Out-Null
-            }
-            if (-not $Process.HasExited) { $Process.Kill() }
-            $Process.WaitForExit()
+        foreach ($Reader in @($Process.StandardOutput, $Process.StandardError)) {
+            $Stream = [pscustomobject]@{ reader = $Reader; buffer = [byte[]]::new(8192)
+                capture = [System.IO.MemoryStream]::new(); task = $null; complete = $false; error = $null }
+            $Stream.task = $Reader.BaseStream.ReadAsync($Stream.buffer, 0, $Stream.buffer.Length)
+            $Streams += $Stream
         }
-        $OutputText = $OutputTask.GetAwaiter().GetResult()
-        $ErrorText = $ErrorTask.GetAwaiter().GetResult()
-        [System.IO.File]::WriteAllText($LogPrefix + '-stdout.log', $OutputText)
-        [System.IO.File]::WriteAllText($LogPrefix + '-stderr.log', $ErrorText)
+        # A wrapper may exit while a descendant still holds its output pipe.
+        # Process completion and both EOFs share this one deadline. Byte reads
+        # retain available partial output without waiting for a line or EOF.
+        $TimedOut = $false
+        while ($true) {
+            if ($Timer.Elapsed.TotalSeconds -ge $TimeoutSeconds) { $TimedOut = $true; break }
+            $Progress = Receive-OwnerAvailableOutput $Streams
+            if (@($Streams | Where-Object { $_.error }).Count -gt 0) { break }
+            if ($Process.HasExited -and $Streams[0].complete -and $Streams[1].complete) {
+                if ($Timer.Elapsed.TotalSeconds -ge $TimeoutSeconds) { $TimedOut = $true }
+                break
+            }
+            if ($Timer.Elapsed.TotalSeconds -ge $TimeoutSeconds) { $TimedOut = $true; break }
+            if (-not $Progress) { [System.Threading.Thread]::Sleep(10) }
+        }
+        $TreeTerminationAttempted = $false
+        $TerminationError = $null
+        if (-not $Process.HasExited) {
+            if ([Environment]::OSVersion.Platform -eq [PlatformID]::Win32NT) {
+                # Target this still-live process only. Once a wrapper has exited
+                # its PID cannot safely identify descendants; do not reuse it.
+                $TreeTerminationAttempted = $true
+                $KillStart = [System.Diagnostics.ProcessStartInfo]::new()
+                $KillStart.FileName = 'taskkill.exe'
+                $KillStart.Arguments = '/PID ' + $Process.Id + ' /T /F'
+                $KillStart.UseShellExecute = $false
+                $KillStart.CreateNoWindow = $true
+                $Killer = [System.Diagnostics.Process]::new()
+                $Killer.StartInfo = $KillStart
+                try {
+                    if (-not $Killer.Start()) { throw 'Could not start taskkill.exe' }
+                    if (-not $Killer.WaitForExit(1000)) { $Killer.Kill(); [void]$Killer.WaitForExit(1000) }
+                }
+                catch { $TerminationError = $_.Exception.Message }
+                finally { $Killer.Dispose() }
+            }
+            try {
+                if (-not $Process.HasExited) { $Process.Kill() }
+                [void]$Process.WaitForExit(1000)
+            }
+            catch { $TerminationError = $_.Exception.Message }
+        }
+        # Collect any bytes already completing during termination, with a short
+        # cleanup bound. Never turn a missed main deadline back into success.
+        $DrainUntil = $Timer.Elapsed.TotalSeconds + 0.1
+        while ($Timer.Elapsed.TotalSeconds -lt $DrainUntil) {
+            $Progress = Receive-OwnerAvailableOutput $Streams
+            if ($Streams[0].complete -and $Streams[1].complete) { break }
+            if (-not $Progress) { [System.Threading.Thread]::Sleep(5) }
+        }
+        $OutputBytes = $Streams[0].capture.ToArray()
+        $ErrorBytes = $Streams[1].capture.ToArray()
+        [System.IO.File]::WriteAllBytes($LogPrefix + '-stdout.log', $OutputBytes)
+        [System.IO.File]::WriteAllBytes($LogPrefix + '-stderr.log', $ErrorBytes)
+        $OutputText = ConvertFrom-OwnerOutputBytes $OutputBytes $Streams[0].reader.CurrentEncoding
+        $ErrorText = ConvertFrom-OwnerOutputBytes $ErrorBytes $Streams[1].reader.CurrentEncoding
         $Inspect = $OutputText + "`n" + $ErrorText
         if (Test-Path -LiteralPath $EngineLog -PathType Leaf) { $Inspect += "`n" + [System.IO.File]::ReadAllText($EngineLog) }
         $EngineError = $Inspect -match '(?m)(SCRIPT ERROR:|Parse Error:|Shader compilation failed|^\s*ERROR:|ObjectDB instances leaked|resources still in use|RIDs of type|XENOVECTION_PROFILE_FAILED)'
-        return [pscustomobject]@{ exit_code = $Process.ExitCode; timeout = -not $Finished; engine_error = $EngineError
-            elapsed_seconds = [Math]::Round($Timer.Elapsed.TotalSeconds, 3)
+        $StreamErrors = @($Streams | Where-Object { $_.error } | ForEach-Object { $_.error })
+        $Result = [pscustomobject]@{ exit_code = $(if ($Process.HasExited) { $Process.ExitCode } else { $null })
+            timeout = $TimedOut; engine_error = $EngineError -or $StreamErrors.Count -gt 0
+            process_exited = $Process.HasExited; stdout_complete = $Streams[0].complete; stderr_complete = $Streams[1].complete
+            pipes_complete = $Streams[0].complete -and $Streams[1].complete; stream_errors = $StreamErrors
+            tree_termination_attempted = $TreeTerminationAttempted; descendant_cleanup_verified = $false; termination_error = $TerminationError
+            elapsed_seconds = 0
             stdout = [System.IO.Path]::GetFileName($LogPrefix + '-stdout.log'); stderr = [System.IO.Path]::GetFileName($LogPrefix + '-stderr.log') }
     }
-    finally { $Process.Dispose() }
+    finally {
+        foreach ($Stream in $Streams) { $Stream.reader.Dispose(); $Stream.capture.Dispose() }
+        $Process.Dispose()
+    }
+    $Result.elapsed_seconds = [Math]::Round($Timer.Elapsed.TotalSeconds, 3)
+    return $Result
 }
 
 function Get-OwnerPresentationKey {
@@ -211,7 +298,9 @@ function Invoke-OwnerProfileSuite {
             Write-Host "Profiling $($Job.name)"
             $Result = & $ProcessRunner -Executable $Executable -Arguments $Arguments -WorkingDirectory $PackageDirectory -LogPrefix (Join-Path $Directory $Job.name) -EngineLog $EngineLog -TimeoutSeconds $TimeoutSeconds
             $Entry.process = $Result
-            if ($Result.timeout -or $Result.exit_code -ne 0 -or $Result.engine_error) { throw "Process failed (exit $($Result.exit_code), timeout=$($Result.timeout), engine_error=$($Result.engine_error))" }
+            if ($Result.timeout -or $Result.exit_code -ne 0 -or $Result.engine_error -or -not $Result.process_exited -or -not $Result.pipes_complete) {
+                throw "Process failed (exit $($Result.exit_code), timeout=$($Result.timeout), engine_error=$($Result.engine_error), pipes_complete=$($Result.pipes_complete))"
+            }
             if (-not (Test-Path -LiteralPath $EngineLog -PathType Leaf)) { throw 'The process produced no engine log in this run' }
             $Entry.measurement = Test-OwnerProfileReceipt -Path $ReceiptPath -Build $Build -Job $Job -Suite $Suite
             if ($null -ne $Reference) {

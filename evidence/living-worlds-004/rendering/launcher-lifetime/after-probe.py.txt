@@ -1,0 +1,23 @@
+import hashlib,json,os,signal,subprocess,sys,time
+from pathlib import Path
+folder=Path(__file__).parent
+launcher=Path(sys.argv[1])
+for name in ('child.pid','heartbeat.txt'):
+    (folder/name).unlink(missing_ok=True)
+started=time.monotonic()
+process=subprocess.run([sys.executable,str(launcher),'--engine',str(folder/'engine-wrapper'),'--timeout','1','--'],capture_output=True,text=True,timeout=8)
+elapsed=time.monotonic()-started
+(folder/'after.log').write_text(process.stdout+process.stderr)
+pid=int((folder/'child.pid').read_text())
+first=(folder/'heartbeat.txt').read_text()
+time.sleep(.3)
+last=(folder/'heartbeat.txt').read_text()
+present=Path('/proc/%s/stat'%pid).exists()
+summary={'schema':'xenovection.graphical-launcher-timeout-review.v1','launcher_sha256':hashlib.sha256(launcher.read_bytes()).hexdigest(),'wrapper_timeout_seconds':1,'exit_code':process.returncode,'elapsed_seconds':elapsed,'child_started':True,'heartbeat_at_launcher_exit':first,'heartbeat_300ms_later':last,'descendant_still_running_after_timeout':present,'scope':'Same unchanged dummy wrapper and private-session child as original proof. No Godot or application code runs.'}
+(folder/'after.json').write_text(json.dumps(summary,indent=2)+'\n')
+if present:
+    cmdline=Path('/proc/%s/cmdline'%pid).read_bytes()
+    if str(folder/'child.py').encode() in cmdline:
+        os.kill(pid,signal.SIGKILL)
+print(json.dumps(summary))
+raise SystemExit(0 if process.returncode==124 and first==last and not present else 1)

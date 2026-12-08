@@ -1,0 +1,6 @@
+. /workspace/scratch/2db1e5637e44/xeno-audit-receipt/packaging/Profile-Owner.ps1 -FunctionsOnly
+$Folder = '/tmp/xeno-owner-pipe-lifetime/after'
+$Result = Invoke-OwnerProcess -Executable '/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python' -Arguments @('/tmp/xeno-owner-pipe-lifetime/engine-wrapper.py') -WorkingDirectory $Folder -LogPrefix (Join-Path $Folder 'wrapper') -EngineLog (Join-Path $Folder 'engine.log') -TimeoutSeconds 1
+$Receipt = [ordered]@{schema='xenovection.owner-inherited-pipe-observation.v1'; powershell=$PSVersionTable.PSVersion.ToString(); requested_timeout_seconds=1; bounded_descendant_seconds=5; result=$Result; source_sha='b7627c602c1b61678f35675f2e30d7725bcc5904'; scope='Production Invoke-OwnerProcess with a zero-exit Python wrapper and a bounded private-session descendant inheriting output pipes. Linux PS7 only; no Godot, Windows qualification or GPU workload.'}
+Write-OwnerJson (Join-Path $Folder 'receipt.json') $Receipt
+$Receipt | ConvertTo-Json -Depth 8

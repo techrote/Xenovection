@@ -1,0 +1,12 @@
+{
+  "schema": "xenovection.graphical-launcher-timeout-review.v1",
+  "launcher_sha256": "05a6c926de0ad3e99f9a51458f4e3b50a82b3dedcd109668a79249f6c529bb30",
+  "wrapper_timeout_seconds": 1,
+  "exit_code": 124,
+  "elapsed_seconds": 1.205996969001717,
+  "child_started": true,
+  "heartbeat_at_launcher_exit": "18",
+  "heartbeat_300ms_later": "18",
+  "descendant_still_running_after_timeout": false,
+  "scope": "Same unchanged dummy wrapper and private-session child as original proof. No Godot or application code runs."
+}

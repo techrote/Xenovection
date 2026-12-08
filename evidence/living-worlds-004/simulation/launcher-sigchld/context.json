@@ -1,0 +1,181 @@
+{
+  "schema": "xenovection.graphical-sigchld-review.v1",
+  "reviewed_launcher_commit": "f9a319f939d6e8584a8374672735aa0d96512363",
+  "before_source_commit": "2c4a35e6c1593237e4282787f25c9a2f38cacf5a",
+  "fixed_source_commit": "a86868519c975d0b34ada8344f21fe6bbd6fc263",
+  "parent_integrated_commit": "6995102f81147682b6774d041f3987fe365e2ece",
+  "before_launcher_sha256": "05a6c926de0ad3e99f9a51458f4e3b50a82b3dedcd109668a79249f6c529bb30",
+  "fixed_launcher_sha256": "44baad30abcc85ea5b6477de91e5651885198d278a921205105be519204a0014",
+  "test_sha256": "df448840f52985e5b589d5496e54dad90e98f4806845190f378a0cfe32aa8610",
+  "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "reproduce_before": [
+    "python3",
+    "tests/test_graphical_lifetime.py",
+    "--launcher",
+    "evidence/living-worlds-004/simulation/launcher-sigchld/before-run_graphical.py",
+    "--receipt",
+    "build/graphical-sigchld/before.json"
+  ],
+  "reproduce_after": [
+    "python3",
+    "tests/test_graphical_lifetime.py",
+    "--receipt",
+    "build/graphical-sigchld/after.json"
+  ],
+  "runs": [
+    {
+      "receipt": "before.json",
+      "status": "expected inherited-signal regression",
+      "checks": 76,
+      "passed": 74,
+      "failures": [
+        "ignored-sigchld-exit-7: truthful exit status",
+        "ignored-sigchld-exit-7: inherited ignored SIGCHLD is normalized before spawning"
+      ],
+      "skipped": [],
+      "launcher_sha256": "05a6c926de0ad3e99f9a51458f4e3b50a82b3dedcd109668a79249f6c529bb30",
+      "inherited_ignore_case": {
+        "case": "ignored-sigchld-exit-7",
+        "exit_code": 0,
+        "expected_exit": 7,
+        "inherited_sigchld_ignored": true,
+        "elapsed_seconds": 0.1902717049997591,
+        "outer_timeout": false,
+        "stdout": "",
+        "stderr": "",
+        "observed_processes": [
+          {
+            "pid": 26,
+            "start_ticks": "1338639",
+            "session": 26,
+            "executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+            "role": "engine",
+            "parent": 21,
+            "display": "127.0.0.1:479",
+            "sigchld": 1
+          },
+          {
+            "pid": 22,
+            "start_ticks": "1338628",
+            "session": 22,
+            "executable": "/usr/lib/xorg/Xorg"
+          },
+          {
+            "pid": 26,
+            "start_ticks": "1338639",
+            "session": 26,
+            "executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12"
+          }
+        ],
+        "remaining_processes": [],
+        "continuing_heartbeats": []
+      }
+    },
+    {
+      "receipt": "after-startup-failures.json",
+      "status": "pre-engine startup failures retained",
+      "checks": 76,
+      "passed": 69,
+      "failures": [
+        "direct-timeout: truthful exit status",
+        "direct-timeout: dummy engine starts on its display",
+        "direct-timeout: native Xorg process is directly observed",
+        "resistant-engine-timeout: truthful exit status",
+        "resistant-engine-timeout: dummy engine starts on its display",
+        "resistant-engine-timeout: native Xorg process is directly observed",
+        "resistant-engine-timeout: leaf actually starts in a private session"
+      ],
+      "skipped": [],
+      "launcher_sha256": "44baad30abcc85ea5b6477de91e5651885198d278a921205105be519204a0014",
+      "inherited_ignore_case": {
+        "case": "ignored-sigchld-exit-7",
+        "exit_code": 7,
+        "expected_exit": 7,
+        "inherited_sigchld_ignored": true,
+        "elapsed_seconds": 0.19649520000166376,
+        "outer_timeout": false,
+        "stdout": "",
+        "stderr": "",
+        "observed_processes": [
+          {
+            "pid": 25,
+            "start_ticks": "1343683",
+            "session": 25,
+            "executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+            "role": "engine",
+            "parent": 20,
+            "display": "127.0.0.1:333",
+            "sigchld": 0
+          },
+          {
+            "pid": 21,
+            "start_ticks": "1343673",
+            "session": 21,
+            "executable": "/usr/lib/xorg/Xorg"
+          },
+          {
+            "pid": 25,
+            "start_ticks": "1343683",
+            "session": 25,
+            "executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12"
+          }
+        ],
+        "remaining_processes": [],
+        "continuing_heartbeats": []
+      }
+    },
+    {
+      "receipt": "after-final.json",
+      "status": "single repeated run passed",
+      "checks": 76,
+      "passed": 76,
+      "failures": [],
+      "skipped": [],
+      "launcher_sha256": "44baad30abcc85ea5b6477de91e5651885198d278a921205105be519204a0014",
+      "inherited_ignore_case": {
+        "case": "ignored-sigchld-exit-7",
+        "exit_code": 7,
+        "expected_exit": 7,
+        "inherited_sigchld_ignored": true,
+        "elapsed_seconds": 0.2689164729999902,
+        "outer_timeout": false,
+        "stdout": "",
+        "stderr": "",
+        "observed_processes": [
+          {
+            "pid": 26,
+            "start_ticks": "1349483",
+            "session": 26,
+            "executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+            "role": "engine",
+            "parent": 21,
+            "display": "127.0.0.1:320",
+            "sigchld": 0
+          },
+          {
+            "pid": 22,
+            "start_ticks": "1349473",
+            "session": 22,
+            "executable": "/usr/lib/xorg/Xorg"
+          },
+          {
+            "pid": 26,
+            "start_ticks": "1349483",
+            "session": 26,
+            "executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12"
+          }
+        ],
+        "remaining_processes": [],
+        "continuing_heartbeats": []
+      }
+    }
+  ],
+  "graphical_application_run": false,
+  "scope": "Linux real Xorg plus bounded Python process fixtures; exit status, signal inheritance, descendant ownership, pipe closure and cleanup only. No Godot, Vulkan workload, throughput, numerical, Windows or long-session qualification.",
+  "limits": [
+    "Two pre-engine Xorg startup failures occurred in the first corrected run; their exact output is retained. No cause is assigned.",
+    "One repeat completed all 76 checks. The failed run is not replaced or relabelled.",
+    "The Linux development launcher is outside the Windows packaged application execution path."
+  ]
+}

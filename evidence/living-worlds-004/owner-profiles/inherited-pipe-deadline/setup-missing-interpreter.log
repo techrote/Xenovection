@@ -1,0 +1,7 @@
+ParentContainsErrorRecordException: /workspace/scratch/2db1e5637e44/Xenovection/packaging/Profile-Owner.ps1:79
+Line |
+  79 |          if (-not $Process.Start()) { throw "Could not start $Executab …
+     |              ~~~~~~~~~~~~~~~~~~~~~
+     | Exception calling "Start" with "0" argument(s): "An error occurred
+     | trying to start process '/usr/local/bin/python' with working directory
+     | '/tmp/xeno-owner-pipe-lifetime'. No such file or directory"

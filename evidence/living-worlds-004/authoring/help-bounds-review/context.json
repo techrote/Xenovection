@@ -1,0 +1,38 @@
+{
+  "source_sha": "d8d3121ee43718cf8e37bf9fae913415b863872e",
+  "tree_sha": "4838a2557ed74f1719a860c7e3a3d2ba7b2176ed",
+  "scope": "Read-only native geometry and isolated Help-body visibility pixel control. Main child process callbacks frozen only for pixel stability. Product source unchanged.",
+  "files": {
+    "probe.gd": {
+      "original_path": "/tmp/xeno-help-bounds-probe.gd",
+      "bytes": 5666,
+      "sha256": "57b6f57c3d105c4bd9ca2c3fa739ff0d4c17a2834c65625648fc9f17710b222e"
+    },
+    "native.json": {
+      "original_path": "/tmp/xeno-help-bounds.json",
+      "bytes": 2282,
+      "sha256": "30a6b0af7853b7230081126d74db36e82ee9404c4b0012857a4d0f5fe7e75167"
+    },
+    "native.log": {
+      "original_path": "/tmp/xeno-help-bounds.log",
+      "bytes": 2759,
+      "sha256": "9cadf3adbdbbe6d0d0f3197052bbd9dfc677341ce68e5b93bbe2e7357c5e8892"
+    },
+    "visible.png": {
+      "original_path": "/tmp/xeno-help-bounds-visible.png",
+      "bytes": 201715,
+      "sha256": "6f300932b48da29009d7f1408c3b1ccadeab645c9ecc2c834efea7163aaebb8f"
+    },
+    "guide-hidden.png": {
+      "original_path": "/tmp/xeno-help-bounds-guide-hidden.png",
+      "bytes": 64733,
+      "sha256": "8df284874759b2d5f1e39533d989b372e6a3b8b4abc01a5bf8eee3db80da11d4"
+    }
+  },
+  "command": "env XDG_DATA_HOME=/tmp/xeno-help-bounds-user python3 tools/run_graphical.py --icd /tmp/xeno-render-tools/mesa/usr/share/vulkan/icd.d/lvp_icd.json --library-path /tmp/xeno-render-tools/mesa/usr/lib/x86_64-linux-gnu --timeout 90 -- --path app --audio-driver Dummy --rendering-method forward_plus --rendering-driver vulkan --disable-vsync --script /tmp/xeno-help-bounds-probe.gd -- --preset=phenomena.vortex_lattice --tier=0 --output-prefix=/tmp/xeno-help-bounds",
+  "exit_code": 0,
+  "visual_review": [
+    "visible.png",
+    "guide-hidden.png"
+  ]
+}

@@ -1,0 +1,129 @@
+{
+  "scope": "Actual final contract output logs, including large stdout/stderr retained locally; large payloads are represented by hashes here.",
+  "files": {
+    "pipe-bom-utf-16-be-stderr.log": {
+      "bytes": 88,
+      "sha256": "47a196fd459d212916b49aab0310a9a8596a4f465d3f343402dfd0a9ee145ab2"
+    },
+    "pipe-bom-utf-16-be-stdout.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "pipe-bom-utf-16-le-stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "pipe-bom-utf-16-le-stdout.log": {
+      "bytes": 88,
+      "sha256": "75318e7d63790c70a5266d6cb4ae881aa9687bf88f130977bc2ea3b0af605405"
+    },
+    "pipe-bom-utf-32-be-stderr.log": {
+      "bytes": 176,
+      "sha256": "d4886110c0277e1c07e77dae08592be10d638f2c312cce4cf8ea4e0ef19538eb"
+    },
+    "pipe-bom-utf-32-be-stdout.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "pipe-bom-utf-32-le-stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "pipe-bom-utf-32-le-stdout.log": {
+      "bytes": 176,
+      "sha256": "9c4890cceb717d3d89275125278a285480e34d9d432cfa756b676302e0daab01"
+    },
+    "pipe-bom-utf-8-stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "pipe-bom-utf-8-stdout.log": {
+      "bytes": 46,
+      "sha256": "ebc6c1e458141ec9569b843e96be10868a8b9adbbe3cf1ac206d0cb7f22a3044"
+    },
+    "pipe-closed-process-alive-stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "pipe-closed-process-alive-stdout.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "pipe-large-output-stderr.log": {
+      "bytes": 262160,
+      "sha256": "30908e088c6ef338b21c743f8cd85e871065797a22eb10e97acfa5167ae2cc3b"
+    },
+    "pipe-large-output-stdout.log": {
+      "bytes": 262160,
+      "sha256": "8d11552c3e319cfa23241f1ac74765cbb20d28b7f57b3006d062d691ba331741"
+    },
+    "pipe-late-wrapper-stderr.log": {
+      "bytes": 32,
+      "sha256": "b45c7b52bf862bea78eea51d834154f7339361a7a79f50afedfc53b118d152a1"
+    },
+    "pipe-late-wrapper-stdout.log": {
+      "bytes": 32,
+      "sha256": "1ac5a29040387085f02b3d0b5a9c6daea371e06ed876d8462e79b2d4518025d5"
+    },
+    "pipe-stderr-only-stderr.log": {
+      "bytes": 32,
+      "sha256": "b45c7b52bf862bea78eea51d834154f7339361a7a79f50afedfc53b118d152a1"
+    },
+    "pipe-stderr-only-stdout.log": {
+      "bytes": 32,
+      "sha256": "1ac5a29040387085f02b3d0b5a9c6daea371e06ed876d8462e79b2d4518025d5"
+    },
+    "pipe-stdout-only-stderr.log": {
+      "bytes": 32,
+      "sha256": "b45c7b52bf862bea78eea51d834154f7339361a7a79f50afedfc53b118d152a1"
+    },
+    "pipe-stdout-only-stdout.log": {
+      "bytes": 32,
+      "sha256": "1ac5a29040387085f02b3d0b5a9c6daea371e06ed876d8462e79b2d4518025d5"
+    },
+    "process-engine-error-stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "process-engine-error-stdout.log": {
+      "bytes": 38,
+      "sha256": "61aaca7ec6a8330d074b29d13eedaf0a04ee7b391a788b07fe3821bcdb17395b"
+    },
+    "process-engine-log-engine.log": {
+      "bytes": 34,
+      "sha256": "0234404af707a99d5c6e3725e0dd8c2f6f76d2188f594bacb0a9df39fba8c777"
+    },
+    "process-engine-log-stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "process-engine-log-stdout.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "process-exit7-stderr.log": {
+      "bytes": 22,
+      "sha256": "8eee9c4209ffd24b55599d25f384be62977d04e73a683c362ae2bb6e921d28ef"
+    },
+    "process-exit7-stdout.log": {
+      "bytes": 22,
+      "sha256": "89fa41494fa20a9a6b3d20760575091ad8482571f5deb4a405beea8628481f6c"
+    },
+    "process-timeout-stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "process-timeout-stdout.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "process-valid-stderr.log": {
+      "bytes": 22,
+      "sha256": "8eee9c4209ffd24b55599d25f384be62977d04e73a683c362ae2bb6e921d28ef"
+    },
+    "process-valid-stdout.log": {
+      "bytes": 22,
+      "sha256": "89fa41494fa20a9a6b3d20760575091ad8482571f5deb4a405beea8628481f6c"
+    }
+  }
+}

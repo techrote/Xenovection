@@ -1,0 +1,53 @@
+{
+  "source_base": "d8d3121ee43718cf8e37bf9fae913415b863872e",
+  "source_tree": "4838a2557ed74f1719a860c7e3a3d2ba7b2176ed",
+  "app_unchanged": true,
+  "commands": [
+    "python tools/check_qualification_wiring.py --output current.json",
+    "python tests/test_qualification_wiring.py -v"
+  ],
+  "runtime": "Python standard library; no Godot, package export or Windows execution",
+  "controls": [
+    {
+      "case": "removed screenshot custody",
+      "mutated_path": "tools/verify_phenomena_package.py",
+      "mutated_sha256": "baeea4ccf5f2066cd465ab43aa0eab1314b4af778ae114adaab7527ac7b38c42",
+      "expected_error": "missing_required_custody",
+      "status": "FAIL",
+      "errors": [
+        {
+          "code": "missing_required_custody",
+          "scripts": [
+            "test_screenshot_write.gd"
+          ],
+          "description": "Newly dispatched qualification scripts and external drivers require independent archive custody"
+        }
+      ]
+    },
+    {
+      "case": "missing extracted dispatch",
+      "mutated_path": "tools/windows_evaluator.ps1",
+      "mutated_sha256": "17cc1ccab2de3ca180c3b86888dfcb934a90a2aa32c5d7314792a3322a23c806",
+      "expected_error": "missing_extracted_contract",
+      "status": "FAIL",
+      "errors": [
+        {
+          "code": "missing_extracted_contract",
+          "scripts": [
+            "test_screenshot_write.gd"
+          ],
+          "description": "Ordinary source contracts must also run from the extracted application"
+        }
+      ]
+    }
+  ],
+  "tool_sha256": {
+    "tools/check_qualification_wiring.py": "0107858e4f6067ece29752b27acf7d30524588fae9ad691014d55f579d01e7fc",
+    "tests/test_qualification_wiring.py": "b138a659a5d5b7431df721ca9b64c9f77edf570354abf6f1996c987ec1f81d8d",
+    "docs/QUALIFICATION-WIRING.md": "9dc8a45ad0b709504f63ab74501142d34d3eec51194c1e7e4a7befbeb47c54db"
+  },
+  "tooling_commit": "a4431c3f86fe73171fa2be2c30fc79653e172f2a",
+  "ci_commit": "005258080d44db60447928c942fc9dcd8204d5ec",
+  "ci_application_tree_unchanged": true,
+  "ast_parser": "/tmp/xeno-owner-tools/pwsh"
+}

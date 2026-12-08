@@ -75,7 +75,8 @@ $FixtureProcess = {
     [System.IO.File]::WriteAllText($LogPrefix + '-stdout.log', 'fixture stdout')
     [System.IO.File]::WriteAllText($LogPrefix + '-stderr.log', 'fixture stderr')
     return [pscustomobject]@{ exit_code = $(if ($script:Scenario -eq 'nonzero') { 7 } else { 0 }); timeout = $script:Scenario -eq 'timeout'
-        engine_error = $script:Scenario -eq 'engine-error'; elapsed_seconds = 0.1; stdout = 'fixture'; stderr = 'fixture' }
+        engine_error = $script:Scenario -eq 'engine-error'; process_exited = $script:Scenario -ne 'incomplete-process'; pipes_complete = $script:Scenario -ne 'open-pipe'
+        elapsed_seconds = 0.1; stdout = 'fixture'; stderr = 'fixture' }
 }
 
 function Invoke-FixtureSuite {
@@ -108,7 +109,7 @@ Assert-OwnerContract ($Second.status -eq 'FAIL' -and $First.output_directory -ne
 Assert-OwnerContract ((Get-FileHash $PriorPath -Algorithm SHA256).Hash -eq $PriorHash) 'A failed rerun preserves the earlier receipt bytes'
 Assert-OwnerContract ((Get-Content -Raw (Join-Path $Second.output_directory 'status.json') | ConvertFrom-Json).status -eq 'FAIL') 'Missing output leaves an explicit failed status receipt'
 
-foreach ($Scenario in @('nonzero', 'timeout', 'engine-error', 'malformed', 'missing-log', 'wrong-build', 'short', 'headless', 'fallback', 'no-readback', 'mixed', 'late-change')) {
+foreach ($Scenario in @('nonzero', 'timeout', 'engine-error', 'malformed', 'missing-log', 'wrong-build', 'short', 'headless', 'fallback', 'no-readback', 'mixed', 'late-change', 'incomplete-process', 'open-pipe')) {
     $Result = Invoke-FixtureSuite 'This-PC' $Scenario
     Assert-OwnerContract ($Result.status -eq 'FAIL' -and $Result.error -and $Result.jobs[0].status -eq 'FAIL') "Incomplete or invalid owner run fails honestly: $Scenario"
 }
@@ -159,8 +160,82 @@ $Prefix = Join-Path $OutputDirectory 'process-engine-log'
 $Result = Invoke-OwnerProcess -Executable $Shell -Arguments @('-NoProfile', '-NonInteractive', '-Command', 'exit 0') -WorkingDirectory $OutputDirectory -LogPrefix $Prefix -EngineLog ($Prefix + '-engine.log') -TimeoutSeconds 2
 Assert-OwnerContract ($Result.exit_code -eq 0 -and $Result.engine_error) 'Separate engine logs participate in failure detection'
 
+# These bounded children inherit real pipe handles across a zero-exit wrapper.
+# Python is already required by the packaging/Windows qualification workflow;
+# the packaged owner helper itself still needs only stock PowerShell 5.1.
+$Python = (Get-Command python -ErrorAction Stop).Source
+$PipeChild = Join-Path $OutputDirectory 'inherited pipe child.py'
+$PipeSource = @'
+import codecs, os, subprocess, sys, time
+from pathlib import Path
+mode = sys.argv[1]
+if mode == 'leaf':
+    time.sleep(float(sys.argv[2]))
+    raise SystemExit(0)
+if mode == 'large-output':
+    sys.stdout.buffer.write(b'O' * 262144 + ' stdout tail \u03a9\n'.encode('utf-8'))
+    sys.stdout.buffer.flush()
+    sys.stderr.buffer.write(b'E' * 262144 + ' stderr tail \u03a9\n'.encode('utf-8'))
+    sys.stderr.buffer.flush()
+    raise SystemExit(0)
+if mode == 'closed-pipes':
+    os.close(1); os.close(2)
+    time.sleep(5)
+    raise SystemExit(0)
+if mode.startswith('bom-'):
+    encoding = mode[4:]
+    preamble = {'utf-8': codecs.BOM_UTF8, 'utf-16-le': codecs.BOM_UTF16_LE,
+                'utf-16-be': codecs.BOM_UTF16_BE, 'utf-32-le': codecs.BOM_UTF32_LE,
+                'utf-32-be': codecs.BOM_UTF32_BE}[encoding]
+    payload = preamble + 'SCRIPT ERROR: controlled BOM child failure\n'.encode(encoding)
+    Path(sys.argv[2]).write_bytes(payload)
+    target = sys.stderr.buffer if encoding.endswith('be') else sys.stdout.buffer
+    target.write(payload); target.flush()
+    raise SystemExit(0)
+sys.stdout.write('available stdout without newline'); sys.stdout.flush()
+sys.stderr.write('available stderr without newline'); sys.stderr.flush()
+if mode == 'late-wrapper':
+    time.sleep(.5)
+child = subprocess.Popen([sys.executable, __file__, 'leaf', '.9' if mode == 'late-wrapper' else '5'],
+                         stdout=subprocess.DEVNULL if mode == 'stderr-only' else None,
+                         stderr=subprocess.DEVNULL if mode == 'stdout-only' else None,
+                         close_fds=False)
+raise SystemExit(0)
+'@
+[System.IO.File]::WriteAllText($PipeChild, $PipeSource)
+$PipeObservations = [System.Collections.Generic.List[object]]::new()
+foreach ($Mode in @('stdout-only', 'stderr-only', 'late-wrapper')) {
+    $Prefix = Join-Path $OutputDirectory ('pipe-' + $Mode)
+    $Elapsed = [System.Diagnostics.Stopwatch]::StartNew()
+    $Result = Invoke-OwnerProcess -Executable $Python -Arguments @($PipeChild, $Mode) -WorkingDirectory $OutputDirectory -LogPrefix $Prefix -EngineLog ($Prefix + '-engine.log') -TimeoutSeconds 1
+    $ReturnedSeconds = $Elapsed.Elapsed.TotalSeconds
+    $PipeObservations.Add([pscustomobject]@{ mode = $Mode; result = $Result; returned_seconds = $ReturnedSeconds })
+    Assert-OwnerContract ($Result.timeout -and $Result.exit_code -eq 0 -and $Result.process_exited -and -not $Result.pipes_complete) "A zero-exit wrapper with inherited output misses the total deadline: $Mode"
+    Assert-OwnerContract ($ReturnedSeconds -lt 3) "Incomplete pipe drain returns within the bounded cleanup interval: $Mode"
+    Assert-OwnerContract ((Get-Content -Raw ($Prefix + '-stdout.log')) -eq 'available stdout without newline' -and (Get-Content -Raw ($Prefix + '-stderr.log')) -eq 'available stderr without newline') "Available unterminated output is retained on deadline failure: $Mode"
+    Assert-OwnerContract (-not $Result.tree_termination_attempted -and -not $Result.descendant_cleanup_verified) "An exited wrapper triggers no PID-tree kill or unsupported cleanup claim: $Mode"
+}
+$Prefix = Join-Path $OutputDirectory 'pipe-large-output'
+$Result = Invoke-OwnerProcess -Executable $Python -Arguments @($PipeChild, 'large-output') -WorkingDirectory $OutputDirectory -LogPrefix $Prefix -EngineLog ($Prefix + '-engine.log') -TimeoutSeconds 10
+$ExpectedOutput = ('O' * 262144) + ' stdout tail ' + [char]0x03A9 + "`n"
+$ExpectedError = ('E' * 262144) + ' stderr tail ' + [char]0x03A9 + "`n"
+Assert-OwnerContract ($Result.exit_code -eq 0 -and -not $Result.timeout -and $Result.pipes_complete -and $Result.stdout_complete -and $Result.stderr_complete) 'Concurrent incremental draining completes output larger than native pipe buffers'
+Assert-OwnerContract ([System.Text.Encoding]::UTF8.GetString([System.IO.File]::ReadAllBytes($Prefix + '-stdout.log')) -ceq $ExpectedOutput -and [System.Text.Encoding]::UTF8.GetString([System.IO.File]::ReadAllBytes($Prefix + '-stderr.log')) -ceq $ExpectedError) 'Large stdout and stderr retain exact bytes and split Unicode tails'
+$Prefix = Join-Path $OutputDirectory 'pipe-closed-process-alive'
+$Result = Invoke-OwnerProcess -Executable $Python -Arguments @($PipeChild, 'closed-pipes') -WorkingDirectory $OutputDirectory -LogPrefix $Prefix -EngineLog ($Prefix + '-engine.log') -TimeoutSeconds 1
+Assert-OwnerContract ($Result.timeout -and $Result.process_exited -and $Result.pipes_complete) 'Closed pipes cannot make a still-running process count as complete'
+foreach ($Encoding in @('utf-8', 'utf-16-le', 'utf-16-be', 'utf-32-le', 'utf-32-be')) {
+    $Prefix = Join-Path $OutputDirectory ('pipe-bom-' + $Encoding)
+    $ExpectedPath = $Prefix + '-expected.bin'
+    $Result = Invoke-OwnerProcess -Executable $Python -Arguments @($PipeChild, ('bom-' + $Encoding), $ExpectedPath) -WorkingDirectory $OutputDirectory -LogPrefix $Prefix -EngineLog ($Prefix + '-engine.log') -TimeoutSeconds 3
+    $LogPath = $Prefix + $(if ($Encoding.EndsWith('be')) { '-stderr.log' } else { '-stdout.log' })
+    Assert-OwnerContract ($Result.exit_code -eq 0 -and -not $Result.timeout -and $Result.pipes_complete -and $Result.engine_error) "BOM-encoded child diagnostics retain their failure meaning: $Encoding"
+    Assert-OwnerContract ((Get-FileHash -LiteralPath $LogPath -Algorithm SHA256).Hash -eq (Get-FileHash -LiteralPath $ExpectedPath -Algorithm SHA256).Hash) "BOM decoding preserves the exact retained output bytes: $Encoding"
+}
+
 $Receipt = [ordered]@{ schema = 'xenovection.owner-profile-contracts.v1'; checks = $script:Checks; failures = @($script:Failures.ToArray())
     powershell = $PSVersionTable.PSVersion.ToString(); platform = [Environment]::OSVersion.ToString()
+    inherited_pipe_observations = @($PipeObservations.ToArray())
     scope = 'Runner failure/freshness/condition contracts with synthetic measurement fixtures and real child process I/O; no GPU throughput claim' }
 Write-OwnerJson (Join-Path $OutputDirectory 'owner-profile-contracts.json') $Receipt
 Write-Host ('OWNER_PROFILE_CONTRACTS ' + ($Receipt | ConvertTo-Json -Compress -Depth 5))
