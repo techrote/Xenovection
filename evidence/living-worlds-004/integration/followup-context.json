@@ -1,0 +1,28 @@
+{
+  "schema": "xenovection.integration-followup-evidence.v1",
+  "scope": "Local development regressions. Exact exported Windows qualification is separate.",
+  "engine": "4.7.2.stable.official.ed1daf0bf",
+  "source_decoder_before_commit": "5b855b072627447cb75b465db02822018cf2255c",
+  "source_decoder_corrected_commit": "4d3afb84eeee3f7f5cf25be6be07e26c4c91c463",
+  "integrated_controls_commit": "9409631f26fff73c444a95d0ccf9db2282c93d30",
+  "source_decoder": {
+    "adverse": "A numeric sign prefix passed is_valid_hex_number(false). hex_decode returned an empty buffer with an engine error, decode_double returned zero with another engine error, and source import incorrectly accepted that fallback zero.",
+    "correction": "Require exactly 16 hexadecimal digits with no numeric sign prefix, then require exactly 8 decoded bytes before decoding binary64.",
+    "focused_checks": 136,
+    "core_checks": 71,
+    "historical_values": 11568,
+    "historical_mismatches": 0
+  },
+  "integrated_import_controls": {
+    "checks": 47,
+    "scope": "Actual Main scene/source/synthesis/clock mutation boundaries during a real import job, preserved world/tape identity, held shared clocks, cancelled import restoring the prior running transport; includes earlier replay checks."
+  },
+  "files": {
+    "source-hex-adverse-probe.gd": "828b96b3c1a32a365f7a1586673f3d6443651664a763cdaf157a8ca40f913b8b",
+    "source-hex-adverse.log": "7c734c1254bb1672044710804dad83b2dd00c848405bd8faa16f4fa2945f807e",
+    "source-hex-corrected.log": "f6762e4808ea0dfb40c46c42e4e270705c9426a9d95de6cb5a3c1ee63bd7ea74",
+    "source-hex-core.log": "7c4308ce6f2cc66b682f0f8c98bfbc5dbd1308a48272467825e555b3bd44f60e",
+    "source-hex-historical-exactness.json": "07e522dc96b7a7d3b87f539c0bbd0b46591f16724ff318da11f9ed2023bd60db",
+    "timeline-import-controls.log": "d8219c00ede6a0cc799771586be98b503cc6e1186c41b05828ef70e51a7899c0"
+  }
+}

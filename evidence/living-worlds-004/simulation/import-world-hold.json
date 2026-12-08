@@ -1,0 +1,179 @@
+{
+  "before_source_commit": "8cd4543608c42128aea6861f63d4321597065ead",
+  "before_main_blob": "91639328bd0ec8a069c39878eaa20eb474796696",
+  "after_source_commit": "233e215e94ce7469d78851921ea8c56007d768aa",
+  "after_main_blob": "24ac9e780752427dcf61e7c3fc03430cd38d4bfc",
+  "test_commit": "9eb80287cd616a9f8718d725bc58ad56cf834dc6",
+  "engine": "4.7.2.stable.official.ed1daf0bf",
+  "command": "godot --headless --path app --script ../tests/test_import_world_hold.gd",
+  "before_execution": "The same committed test was run on after source with only app/main.gd restored to the exact parent blob, then restored. The Main delta argument is the only production difference between these commits.",
+  "before": {
+    "checks": 62,
+    "failures": [
+      "Pending import holds exact particle positions, time, remainder and all time-accounting counters: running",
+      "Cancellation itself preserves the held world and clocks: running",
+      "Pending import holds exact particle positions, time, remainder and all time-accounting counters: eight-times",
+      "Cancellation itself preserves the held world and clocks: eight-times"
+    ],
+    "passed": 58,
+    "receipts": [
+      {
+        "condition": "running",
+        "entry_steps": 0,
+        "pending_particle_time": 1.0,
+        "pending_requested_seconds": 1.0,
+        "pending_steps": 60,
+        "post_cancel_progress_expected": true
+      },
+      {
+        "condition": "paused",
+        "entry_steps": 0,
+        "pending_particle_time": 0.0,
+        "pending_requested_seconds": 0.0,
+        "pending_steps": 0,
+        "post_cancel_progress_expected": false
+      },
+      {
+        "condition": "clock-paused",
+        "entry_steps": 0,
+        "pending_particle_time": 0.0,
+        "pending_requested_seconds": 0.0,
+        "pending_steps": 0,
+        "post_cancel_progress_expected": false
+      },
+      {
+        "condition": "zero-rate",
+        "entry_steps": 0,
+        "pending_particle_time": 0.0,
+        "pending_requested_seconds": 0.0,
+        "pending_steps": 0,
+        "post_cancel_progress_expected": false
+      },
+      {
+        "condition": "reverse",
+        "entry_steps": 0,
+        "pending_particle_time": 0.0,
+        "pending_requested_seconds": 0.0,
+        "pending_steps": 0,
+        "post_cancel_progress_expected": false
+      },
+      {
+        "condition": "eight-times",
+        "entry_steps": 0,
+        "pending_particle_time": 3.99999999999999,
+        "pending_requested_seconds": 8.00000000000001,
+        "pending_steps": 240,
+        "post_cancel_progress_expected": true
+      }
+    ],
+    "scope": "Actual Main and production import/Cancel callbacks; private result consumption is held to make the pending interval deterministic. Sixty accelerated updates per condition, not a wall-time or performance claim."
+  },
+  "after": {
+    "checks": 62,
+    "failures": [],
+    "passed": 62,
+    "receipts": [
+      {
+        "condition": "running",
+        "entry_steps": 0,
+        "pending_particle_time": 0.0,
+        "pending_requested_seconds": 0.0,
+        "pending_steps": 0,
+        "post_cancel_progress_expected": true
+      },
+      {
+        "condition": "paused",
+        "entry_steps": 0,
+        "pending_particle_time": 0.0,
+        "pending_requested_seconds": 0.0,
+        "pending_steps": 0,
+        "post_cancel_progress_expected": false
+      },
+      {
+        "condition": "clock-paused",
+        "entry_steps": 0,
+        "pending_particle_time": 0.0,
+        "pending_requested_seconds": 0.0,
+        "pending_steps": 0,
+        "post_cancel_progress_expected": false
+      },
+      {
+        "condition": "zero-rate",
+        "entry_steps": 0,
+        "pending_particle_time": 0.0,
+        "pending_requested_seconds": 0.0,
+        "pending_steps": 0,
+        "post_cancel_progress_expected": false
+      },
+      {
+        "condition": "reverse",
+        "entry_steps": 0,
+        "pending_particle_time": 0.0,
+        "pending_requested_seconds": 0.0,
+        "pending_steps": 0,
+        "post_cancel_progress_expected": false
+      },
+      {
+        "condition": "eight-times",
+        "entry_steps": 0,
+        "pending_particle_time": 0.0,
+        "pending_requested_seconds": 0.0,
+        "pending_steps": 0,
+        "post_cancel_progress_expected": true
+      }
+    ],
+    "scope": "Actual Main and production import/Cancel callbacks; private result consumption is held to make the pending interval deterministic. Sixty accelerated updates per condition, not a wall-time or performance claim."
+  },
+  "exploratory_adverse": {
+    "after": {
+      "busy": true,
+      "clock": 0.0,
+      "instrument_ticks": 0,
+      "particle_steps": 60,
+      "particle_time": 1.0,
+      "positions": "d29d1f8ca09715bb916f7f7b58d22e995ed749e7aa2b4ae9e7cfb2ec4043aeec"
+    },
+    "before": {
+      "clock": 0.0,
+      "instrument_ticks": 0,
+      "particle_steps": 0,
+      "particle_time": 0.0,
+      "positions": "7c3f7aec486b8e08e0c8b3c127a2dbe4f0048f7ba7c2438eef7ab3bb7933f6a4"
+    },
+    "cancelled": {
+      "busy": false,
+      "particle_steps": 60,
+      "particle_time": 1.0,
+      "paused": false
+    },
+    "entry": {
+      "busy": true,
+      "cancel_visible_in_tree": true,
+      "matter_active": true,
+      "paused": false
+    },
+    "scope": "Actual Main and production import callback, 60 accelerated 1/60-second updates. No frame-rate or wall-time claim."
+  },
+  "finding": "Pending asynchronous import stopped common clock/graph progression but originally passed frame delta into the separately scheduled Matter particles. At 1x, 60 updates advanced 60 steps and 1 second; at 8x, they advanced 240 steps and admitted 8 requested seconds under the existing catch-up cap. Cancel retained those unintended changes.",
+  "correction": "Main passes zero particle delta while timeline_busy, preserving ordinary frame-rate/catch-up policy and the pre-import global pause flag. Presentation continues, and eligible particles advance after cancellation.",
+  "scope": [
+    "Actual Main controller and production import/Cancel callbacks with the existing genuine Linux fixture, validation only.",
+    "All three region position arrays, particle time, accumulator, fixed/dropped steps and four accounting counters are compared by exact Variant bytes.",
+    "Six conditions cover running, global pause, clock pause, zero rate, reverse and supported 8x rate.",
+    "Private result consumption is deliberately held during 60 accelerated updates so scheduler speed cannot shorten the ownership interval.",
+    "The exploratory maximum-file case uses actual async validation; no numerical digest claim is made for that synthetic envelope.",
+    "No rendered-frame, throughput, device or long-wall-time claim is made."
+  ],
+  "sha256": {
+    "app/main.gd": "6542fd6e24ffb47197c98d374321df2f1f32dc4e24e2b3b3750129bb5bee41d7",
+    "app/matter/laboratory.gd": "48705115d5f4e750ecdeb5f3986089fac595d0cbe0478c7bd2b5d7cdb95cd8b9",
+    "app/matter/region.gd": "9a73418a5dd2202c8b66047d26d66653d95efa6d0753cb41b8827d8eebf2d25b",
+    "app/phenomena/runtime.gd": "2fec40642e75ffd44adff9e4276e701c85063f6ed21daee55f15bf73382016bf",
+    "app/phenomena/panel.gd": "79140ef9c935566529fb713078b980c9110da6e7b3a583d17564753503156f11",
+    "tests/test_import_world_hold.gd": "bf1dab0c0fb088c88f3d2ea2dc607a86d0f96efad6d5bb2455766a88c98bc879",
+    "evidence/living-worlds-004/simulation/import-world-hold-before.txt": "e0fbbd17174d29bc177266499fdb3e8ddfa1dfb48f285ec43a210c72474767de",
+    "evidence/living-worlds-004/simulation/import-world-hold-after.txt": "578ea7dedc9eb10c2d2917cd8a7f17dc5a5d153de615cdc43214a33f1e212326",
+    "evidence/living-worlds-004/simulation/import-matter-adverse.txt": "892c0eb1eb41f296a604bdee52b1ddf0ef8634887b27f8d3e2f2521eb14b7a6b",
+    "evidence/living-worlds-004/simulation/import_matter_review.gd": "061b81551ba5c674923c83e4830aa4ccacc39ee653e96a5678d36bce6e4b26b6"
+  }
+}

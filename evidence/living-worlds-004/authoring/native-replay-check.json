@@ -1,0 +1,21 @@
+{
+  "checks": 15,
+  "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+  "failures": [],
+  "input_events": 25,
+  "observations": {
+    "copy_usec": 300461,
+    "entry_input_usec": 32,
+    "frames_before_cancel": 2,
+    "frames_before_commit": 15,
+    "recorded_ticks": 30,
+    "validation_usec": 1716198
+  },
+  "passed": 15,
+  "platform": "Linux",
+  "renderer": "forward_plus",
+  "scope": "Native Replay, Cancel check and Cancel replay pointer input with the maximum retained envelope, then a genuine locally recorded take. Synthetic maximum trajectory not verified; software Vulkan, no physical owner acceptance or hard frame-time guarantee.",
+  "source_revision": "sha256:745d47fa3ebd6a91ce1c9bd11181688ce4237199bbbce11e2e330dc76d78947c",
+  "status": "PASS",
+  "suite": "graphical-timeline-replay-check"
+}

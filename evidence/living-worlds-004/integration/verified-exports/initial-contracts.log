@@ -1,0 +1,28 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS Export fixture uses a validated synthetic scientific source
+PASS Sample export fixture binds the exact source identity
+PASS Prior artifact exists before attempted source replacement
+PASS Complete source export exceeds the fault harness limit and succeeds normally
+PASS Completed source file has its original readable schema
+PASS An existing source artifact can be replaced successfully
+PASS Verified source export reimports with unchanged scientific identity
+PASS Missing-directory source export returns a failure without a purported receipt
+PASS Failed alternate destination leaves the prior source artifact untouched
+PASS Prior artifact exists before attempted samples replacement
+PASS Complete samples export exceeds the fault harness limit and succeeds normally
+PASS Completed samples file has its original readable schema
+PASS An existing samples artifact can be replaced successfully
+PASS Verified sample export reimports with the exact source binding and complete sample count
+PASS Missing-directory samples export returns a failure without a purported receipt
+PASS Failed alternate destination leaves the prior samples artifact untouched
+PASS Prior artifact exists before attempted performance replacement
+PASS Complete performance export exceeds the fault harness limit and succeeds normally
+PASS Completed performance file has its original readable schema
+PASS An existing performance artifact can be replaced successfully
+PASS Missing-directory performance export returns a failure without a purported receipt
+PASS Failed alternate destination leaves the prior performance artifact untouched
+PASS Successful and failed exports preserve all immutable source values
+PASS Successful and failed exports preserve the recorded sample overlay
+PASS All successful and failed export attempts clean their staging files
+VERIFIED_EXPORTS_RESULT {"checks":25,"failures":[],"scope":"Production export boundaries and retained user artifacts; no crash-durability or storage hardware claim","write_limit_expected":false}

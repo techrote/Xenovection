@@ -1,5 +1,6 @@
 extends RefCounted
 ## Read-only, versioned source snapshots. Visual state never lives in this object.
+const VerifiedFile = preload("res://core/verified_file.gd")
 
 const SCHEMA := "xenovection.source.v1"
 const MAX_NODES := 8192
@@ -434,11 +435,7 @@ func export_json(path: String) -> Error:
 		edge.weight_f64_le = _encode_exact(float(edge.weight))
 		edge.erase("a")
 		edge.erase("b")
-	var file := FileAccess.open(path, FileAccess.WRITE)
-	if file == null:
-		return FileAccess.get_open_error()
-	file.store_string(JSON.stringify(value, "", true, true))
-	return OK
+	return VerifiedFile.write(path, JSON.stringify(value, "", true, true).to_utf8_buffer())
 
 
 func _failure(message: String) -> Dictionary:
@@ -465,9 +462,14 @@ static func _encode_exact(value: float) -> String:
 
 
 static func _decode_exact(value):
-	if not value is String or value.length() != 16 or not value.is_valid_hex_number(false):
+	# A hexadecimal *number* may have a sign, but a byte encoding cannot. Godot
+	# otherwise accepts the sign here, rejects it in hex_decode(), and its empty
+	# buffer decode returns zero. Never turn malformed scientific data into 0.
+	if not value is String or value.length() != 16 or value.begins_with("+") or value.begins_with("-") or not value.is_valid_hex_number(false):
 		return null
-	return value.hex_decode().decode_double(0)
+	var bytes: PackedByteArray = value.hex_decode()
+	if bytes.size() != 8: return null
+	return bytes.decode_double(0)
 
 
 static func _whole_number(value, minimum: int, maximum: int) -> bool:

@@ -1,0 +1,18 @@
+{
+  "checks": 22,
+  "failures": [],
+  "passed": 22,
+  "receipts": [
+    {
+      "batched_initial_uploads": 2,
+      "batched_restore_usec": 1398899,
+      "case": "maximum-authored-restore",
+      "direct_initial_uploads": 2049,
+      "direct_restore_usec": 4487426,
+      "record_reset_usec": 1324987,
+      "samples": 2048,
+      "scope": "Direct control excludes scene construction while public batched restore includes it; timings are descriptive, not a normalized benchmark."
+    }
+  ],
+  "scope": "Exact continuation, authored ordering, raw state-image bytes and active MultiMesh parity against per-sample publication; shared-host descriptive CPU observations, no GPU or hard-latency guarantee."
+}

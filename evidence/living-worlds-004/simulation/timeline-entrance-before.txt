@@ -1,0 +1,3 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+TIMELINE_ENTRANCE_REVIEW_RESULT {"bytes":14760126,"error":"","events":20000,"export_usec":301296,"replay_entry_usec":1530631,"replay_events_applied_at_entry":0,"replay_initial_applied_at_entry":0,"replaying":true,"saved":true,"scope":"Public Runtime entry operations on a valid maximum-shape synthetic tape, whose numerical trajectory was not executed. Headless shared-host synchronous duration, not device FPS or verified replay evidence.","stop_usec":453253,"stopped":true}

@@ -6,6 +6,7 @@ const Optical = preload("res://phenomena/optical_environment.gd")
 const Scenes = preload("res://phenomena/scenes.gd")
 const EcoAudio = preload("res://phenomena/ecological_audio.gd")
 const Timeline = preload("res://phenomena/timeline_store.gd")
+const TimelineImportJob = preload("res://phenomena/timeline_import_job.gd")
 const AUDIO_QUEUE_CAP := 8
 const TIMELINE_CAP := Timeline.MAX_EVENTS
 const TIMELINE_SCHEMA := Timeline.SCHEMA
@@ -52,6 +53,16 @@ var audio_previous_flux := 0.0
 var timeline_data: Dictionary = {}
 var timeline_recording := false
 var timeline_replaying := false
+var timeline_importing := false
+var timeline_preparing_replay := false
+var timeline_import_validation_usec := 0
+var timeline_preparation_copy_usec := 0
+var _timeline_import_job
+var _timeline_import_ready: Dictionary = {}
+var _timeline_import_path := ""
+var _timeline_preparation_operation := ""
+var _timeline_import_generation := 0
+var _configuration_generation := 0
 var timeline_cursor := 0
 var timeline_initial_cursor := 0
 var timeline_initial_total := 0
@@ -72,6 +83,8 @@ func set_defaults(bus, preset: Dictionary) -> void:
 		bus.set_base("phenomena." + key, float(recipe.get("macros", {}).get(key, Scenes.MACROS[key][0])))
 
 func configure(data: Dictionary) -> void:
+	_configuration_generation += 1
+	_cancel_timeline_import_job()
 	timeline_data = {}
 	timeline_recording = false
 	timeline_replaying = false
@@ -140,7 +153,8 @@ func configure(data: Dictionary) -> void:
 
 func step(values: Dictionary, bus, force: bool = false) -> void:
 	_audio_tick_eligible = false
-	if not active or timeline_replaying or (bus.paused and not force): return
+	if not active or timeline_busy() or (bus.paused and not force): return
+	_mark_timeline_continued()
 	var p: Dictionary = {"tier": tier}
 	for key in Scenes.MACROS:
 		p[key] = float(values.get("phenomena." + key, bus.get_base("phenomena." + key)))
@@ -217,8 +231,145 @@ static func _timeline_hash(value: Array) -> String:
 func timeline_available() -> bool:
 	return active and not recipe.is_empty()
 
+func timeline_busy() -> bool:
+	return timeline_replaying or timeline_importing or timeline_preparing_replay
+
+func _mark_timeline_continued() -> void:
+	# The stored tape remains the verified take. A live tick or accepted edit
+	# changes the displayed world, so its old end-state match is no longer a
+	# verification of what the user is currently viewing.
+	if timeline_result == "match": timeline_result = "continued"
+
+func timeline_import_cleanup_pending() -> bool:
+	return not timeline_importing and not timeline_preparing_replay and _timeline_import_job != null
+
+func _can_begin_timeline_preparation() -> bool:
+	if timeline_recording or timeline_busy(): return false
+	# A cancelled job still owns its bounded input until it finishes. Reap it
+	# before accepting another, so repeated cancellation cannot spawn a queue.
+	_poll_timeline_import_job()
+	if _timeline_import_job != null:
+		timeline_error = "The previous timeline check is finishing; try again shortly."
+		return false
+	return true
+
+func _timeline_validation_context() -> Dictionary:
+	var catalogue: Dictionary = {}
+	var modes: Dictionary = {}
+	for preset in Scenes.all():
+		var candidate: Dictionary = preset.phenomena.duplicate(true)
+		catalogue[str(candidate.id)] = candidate
+		modes[str(candidate.id)] = str(candidate.get("living", {}).get("mode", ""))
+	return {"catalogue": catalogue, "modes": modes}
+
+func begin_timeline_import(path: String) -> bool:
+	if not _can_begin_timeline_preparation(): return false
+	var context := _timeline_validation_context()
+	_timeline_import_job = TimelineImportJob.new()
+	var error: Error = _timeline_import_job.start(path, context.catalogue, _valid_snapshot_with_modes.bind(context.modes))
+	if error != OK:
+		_timeline_import_job = null
+		timeline_error = "Could not start timeline file validation: " + error_string(error)
+		return false
+	timeline_importing = true
+	timeline_import_validation_usec = 0
+	timeline_preparation_copy_usec = 0
+	_timeline_import_generation = _configuration_generation
+	_timeline_import_path = ProjectSettings.globalize_path(path)
+	_timeline_preparation_operation = "import"
+	_timeline_import_ready = {}
+	timeline_error = ""
+	_stop_audio()
+	return true
+
+func begin_timeline_replay_check() -> bool:
+	if not _can_begin_timeline_preparation(): return false
+	if not timeline_available() or not timeline_data.has("digest") or bool(timeline_data.get("truncated", true)):
+		timeline_error = "Record or import a complete take before preparing a replay."
+		return false
+	# The UI's recorded/imported tape is bounded plain data. Isolate it before
+	# the worker starts; even a caller holding a mutable reference cannot race
+	# the check. The public synchronous replay API still validates separately.
+	var copied_at := Time.get_ticks_usec()
+	var snapshot := timeline_data.duplicate(true)
+	timeline_preparation_copy_usec = Time.get_ticks_usec() - copied_at
+	var context := _timeline_validation_context()
+	_timeline_import_job = TimelineImportJob.new()
+	var error: Error = _timeline_import_job.start_snapshot(snapshot, recipe.duplicate(true), _valid_snapshot_with_modes.bind(context.modes))
+	if error != OK:
+		_timeline_import_job = null
+		timeline_error = "Could not start replay validation: " + error_string(error)
+		return false
+	timeline_preparing_replay = true
+	timeline_import_validation_usec = 0
+	_timeline_import_generation = _configuration_generation
+	_timeline_import_path = timeline_path
+	_timeline_preparation_operation = "replay"
+	_timeline_import_ready = {}
+	timeline_error = ""
+	_stop_audio()
+	return true
+
+func cancel_timeline_import() -> bool:
+	if not timeline_importing: return false
+	return cancel_timeline_preparation()
+
+func cancel_timeline_preparation() -> bool:
+	if not timeline_importing and not timeline_preparing_replay: return false
+	var label := "import" if timeline_importing else "replay preparation"
+	_cancel_timeline_import_job()
+	timeline_error = "Timeline %s cancelled; the current world and previous tape were retained." % label
+	return true
+
+func _cancel_timeline_import_job() -> void:
+	timeline_importing = false
+	timeline_preparing_replay = false
+	_timeline_import_ready = {}
+	_timeline_import_path = ""
+	_timeline_preparation_operation = ""
+	if _timeline_import_job != null: _timeline_import_job.cancel()
+
+func _poll_timeline_import_job() -> void:
+	if _timeline_import_job == null or not _timeline_import_job.is_finished(): return
+	var result: Dictionary = _timeline_import_job.finish()
+	_timeline_import_job = null
+	if not (timeline_importing or timeline_preparing_replay) or _timeline_import_generation != _configuration_generation or bool(result.get("cancelled", false)):
+		return
+	timeline_import_validation_usec = int(result.get("validation_usec", 0))
+	result.path = _timeline_import_path
+	result.operation = _timeline_preparation_operation
+	_timeline_import_ready = result
+
+func _take_timeline_import_result() -> Dictionary:
+	# Internal main-thread transaction boundary. The worker's fully checked
+	# dictionary has not been exposed to callers or mutated since validation.
+	_poll_timeline_import_job()
+	if _timeline_import_ready.is_empty(): return {}
+	var result := _timeline_import_ready
+	_timeline_import_ready = {}
+	_timeline_import_path = ""
+	timeline_importing = false
+	timeline_preparing_replay = false
+	_timeline_preparation_operation = ""
+	return result
+
+func _process(_delta: float) -> void:
+	_poll_timeline_import_job()
+
+func _exit_tree() -> void:
+	_shutdown_timeline_import()
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_PREDELETE: _shutdown_timeline_import()
+
+func _shutdown_timeline_import() -> void:
+	_cancel_timeline_import_job()
+	if _timeline_import_job != null:
+		_timeline_import_job.shutdown()
+		_timeline_import_job = null
+
 func begin_timeline() -> bool:
-	if not timeline_available() or timeline_recording or timeline_replaying: return false
+	if not timeline_available() or timeline_recording or timeline_busy(): return false
 	# Existing gestures become reproducible initial conditions. Arbitrary elapsed
 	# state is never labelled as a seed or a portable snapshot.
 	restart()
@@ -261,7 +412,7 @@ static func prepare_timeline_file(path: String) -> Dictionary:
 	return Timeline.validate(data, candidate, valid_snapshot)
 
 func import_timeline(path: String) -> bool:
-	if timeline_recording or timeline_replaying:
+	if timeline_recording or timeline_busy():
 		timeline_error = "Stop recording or cancel replay before importing a timeline."
 		return false
 	var prepared := prepare_timeline_file(path)
@@ -271,36 +422,46 @@ func import_timeline(path: String) -> bool:
 	if str(prepared.recipe_id) != str(recipe.get("id", "")):
 		timeline_error = "Open the matching phenomenon before loading this timeline: " + str(prepared.recipe_id)
 		return false
-	if not import_prepared_timeline(prepared.data): return false
+	# The public file boundary just performed full validation on data that has
+	# not escaped this call. The public dictionary boundary remains separate.
+	_install_validated_timeline(prepared.data)
 	timeline_path = ProjectSettings.globalize_path(path)
 	return true
 
 func import_prepared_timeline(value: Dictionary) -> bool:
-	if timeline_recording or timeline_replaying: return false
+	if timeline_recording or timeline_busy(): return false
 	# Validate again at the public mutation boundary, even when a dialog already
 	# prepared the file. Callers cannot bypass the current recipe binding.
 	var checked := Timeline.validate(value, recipe, valid_snapshot)
 	if not checked.ok:
 		timeline_error = str(checked.error)
 		return false
-	timeline_data = checked.data
+	_install_validated_timeline(checked.data)
+	return true
+
+func _install_validated_timeline(value: Dictionary) -> void:
+	timeline_data = value
 	timeline_cursor = 0
 	timeline_initial_cursor = 0
 	timeline_initial_total = 0
 	timeline_result = "loaded"
 	timeline_error = ""
-	return true
 
 func replay_timeline() -> bool:
-	if timeline_recording or timeline_replaying: return false
+	if timeline_recording or timeline_busy(): return false
 	var checked := Timeline.validate(timeline_data, recipe, valid_snapshot)
 	if not checked.ok:
 		timeline_error = str(checked.error)
 		return false
-	var tape: Dictionary = checked.data
-	var original := recipe.duplicate(true)
-	var path := timeline_path
-	configure(original)
+	_start_validated_timeline(checked.data, timeline_path)
+	return true
+
+func _start_validated_timeline(tape: Dictionary, path: String, reset_world: bool = true) -> void:
+	# The panel may skip resetting only immediately after its canonical scene
+	# switch, with the private worker result. Public replay always resets.
+	if reset_world:
+		var original := recipe.duplicate(true)
+		configure(original)
 	_restore_domain_settings(tape.initial)
 	for gesture in tape.initial.gestures:
 		timeline_initial_total += gesture.points.size() if gesture.has("points") else 1
@@ -308,7 +469,6 @@ func replay_timeline() -> bool:
 	timeline_path = path
 	timeline_replaying = true
 	timeline_result = "replaying"
-	return true
 
 func cancel_timeline() -> bool:
 	if not timeline_replaying: return false
@@ -399,7 +559,7 @@ func _advance_timeline_initial() -> bool:
 	return true
 
 func export_timeline(path: String = "user://living-world-timeline.json") -> bool:
-	if timeline_recording or timeline_replaying or not timeline_data.has("digest"): return false
+	if timeline_recording or timeline_busy() or not timeline_data.has("digest"): return false
 	var saved := Timeline.write(path, timeline_data)
 	if not saved.ok:
 		timeline_error = str(saved.error)
@@ -412,7 +572,7 @@ func audio_available() -> bool:
 	return active and is_instance_valid(living) and not str(living.config.get("world_profile", "")).is_empty()
 
 func set_audio_enabled(value: bool) -> void:
-	if timeline_replaying: return
+	if timeline_busy(): return
 	if audio_enabled == value: return
 	_stop_audio()
 	audio_enabled = value
@@ -459,7 +619,7 @@ func _stop_audio() -> void:
 	audio_previous_flux = 0.0
 
 func present_audio(allowed: bool) -> void:
-	if not allowed or timeline_replaying or not _audio_tick_eligible or not audio_enabled or not audio_available() or frozen.living or not enabled.living or _reverse_frozen:
+	if not allowed or timeline_busy() or not _audio_tick_eligible or not audio_enabled or not audio_available() or frozen.living or not enabled.living or _reverse_frozen:
 		_stop_audio()
 		return
 	# Pure PCM blocks are still inspectable in headless contracts; no device is opened.
@@ -495,7 +655,7 @@ func _refresh_visibility() -> void:
 				living.set_presentation_enabled(nodes[i].visible)
 
 func set_tier(value: int) -> void:
-	if timeline_replaying: return
+	if timeline_busy(): return
 	_apply_tier(value)
 
 func _apply_tier(value: int) -> void:
@@ -504,13 +664,13 @@ func _apply_tier(value: int) -> void:
 		if is_instance_valid(node) and node.has_method("set_tier"): node.set_tier(tier)
 
 func select_domain(value: String) -> void:
-	if timeline_replaying: return
+	if timeline_busy(): return
 	if value in DOMAINS:
 		selected = value
 		_refresh_visibility()
 
 func set_isolated(value: bool) -> void:
-	if timeline_replaying: return
+	if timeline_busy(): return
 	isolated = value
 	_refresh_visibility()
 
@@ -523,10 +683,11 @@ func ray_to_plane(camera: Camera3D, point: Vector2) -> Dictionary:
 	return {"valid": distance > 0.0 and absf(hit.x) <= 9.0 and absf(hit.y) <= 6.0, "point": hit}
 
 func perform(operation: String, point: Vector3, strength: float = 0.8) -> bool:
-	if not active or timeline_replaying or operation not in TOOLS or operation == "navigate" or not point.is_finite() or not is_finite(strength): return false
+	if not active or timeline_busy() or operation not in TOOLS or operation == "navigate" or not point.is_finite() or not is_finite(strength): return false
 	if gestures.size() >= MAX_GESTURES: return false
 	var gesture := {"tool": operation, "point": [clampf(point.x, -9.0, 9.0), clampf(point.y, -6.0, 6.0), 0.0], "strength": clampf(strength, 0.0, 2.0)}
 	if not _apply_gesture(gesture): return false
+	_mark_timeline_continued()
 	history.append(gestures.duplicate(true))
 	if history.size() > 24: history.pop_front()
 	redo_history.clear()
@@ -538,11 +699,12 @@ func begin_stroke(operation: String, point: Vector3, strength: float = 0.8) -> b
 	# A point list is one bounded authored/undo unit. A new mouse-down finalizes
 	# any previous unit; it never reapplies its last sample.
 	end_stroke()
-	if not active or timeline_replaying or operation not in TOOLS or operation == "navigate" or not point.is_finite() or not is_finite(strength): return false
+	if not active or timeline_busy() or operation not in TOOLS or operation == "navigate" or not point.is_finite() or not is_finite(strength): return false
 	if gestures.size() >= MAX_GESTURES: return false
 	var sample := [clampf(point.x, -9.0, 9.0), clampf(point.y, -6.0, 6.0), 0.0]
 	var gesture := {"tool": operation, "point": sample, "points": [sample.duplicate()], "strength": clampf(strength, 0.0, 2.0)}
 	if not _apply_stroke_sample(operation, sample, float(gesture.strength)): return false
+	_mark_timeline_continued()
 	history.append(gestures.duplicate(true))
 	if history.size() > 24: history.pop_front()
 	redo_history.clear()
@@ -553,7 +715,7 @@ func begin_stroke(operation: String, point: Vector3, strength: float = 0.8) -> b
 
 
 func extend_stroke(point: Vector3) -> bool:
-	if not active or timeline_replaying or not point.is_finite() or not is_stroke_active(): return false
+	if not active or timeline_busy() or not point.is_finite() or not is_stroke_active(): return false
 	var gesture: Dictionary = gestures[_stroke_index]
 	var sample := [clampf(point.x, -9.0, 9.0), clampf(point.y, -6.0, 6.0), 0.0]
 	# Holding a stationary pointer does not consume the authored point budget.
@@ -563,6 +725,7 @@ func extend_stroke(point: Vector3) -> bool:
 		# the prior chunk and must not be duplicated in either state or replay.
 		return begin_stroke(str(gesture.tool), Vector3(float(sample[0]), float(sample[1]), 0.0), float(gesture.strength))
 	if not _apply_stroke_sample(str(gesture.tool), sample, float(gesture.strength)): return false
+	_mark_timeline_continued()
 	gesture.points.append(sample)
 	_timeline_event({"kind": "gesture", "gesture": {"tool": gesture.tool, "point": sample.duplicate(), "points": [sample.duplicate()], "strength": gesture.strength}, "index": _stroke_index, "extend": true})
 	return true
@@ -654,14 +817,14 @@ func _apply_gesture(gesture: Dictionary) -> bool:
 	return true
 
 func restart() -> void:
-	if timeline_replaying: return
+	if timeline_busy(): return
 	var saved := authored_snapshot()
 	var data := recipe.duplicate(true)
 	configure(data)
 	_restore_settings(saved)
 
 func undo(redo: bool = false) -> void:
-	if timeline_replaying: return
+	if timeline_busy(): return
 	var source: Array = redo_history if redo else history
 	var destination: Array = history if redo else redo_history
 	if source.is_empty(): return
@@ -682,6 +845,13 @@ func authored_snapshot() -> Dictionary:
 		"selected": selected, "isolated": isolated, "frozen": frozen.duplicate(), "enabled": enabled.duplicate(), "tool": tool, "gestures": gestures.duplicate(true)}
 
 static func valid_snapshot(value: Variant, expected_id: String = "") -> bool:
+	if _catalogue_living_modes.is_empty():
+		for preset in Scenes.all():
+			var candidate: Dictionary = preset.get("phenomena", {})
+			_catalogue_living_modes[str(candidate.get("id", ""))] = str(candidate.get("living", {}).get("mode", ""))
+	return _valid_snapshot_with_modes(value, expected_id, _catalogue_living_modes)
+
+static func _valid_snapshot_with_modes(value: Variant, expected_id: String, modes: Dictionary) -> bool:
 	if not value is Dictionary or value.get("schema", "") != SCHEMA or not value.get("active") is bool: return false
 	if not value.get("recipe_id") is String or str(value.recipe_id) != expected_id: return false
 	if value.active != (not expected_id.is_empty()) or (value.active and expected_id not in Scenes.IDS): return false
@@ -696,11 +866,7 @@ static func valid_snapshot(value: Variant, expected_id: String = "") -> bool:
 	if not value.active: return value.gestures.is_empty()
 	# Resolve the seeded living budget from the actual recipe. Recorded points
 	# are operations, so a stroke consumes the same donor slots as live painting.
-	if _catalogue_living_modes.is_empty():
-		for preset in Scenes.all():
-			var candidate: Dictionary = preset.get("phenomena", {})
-			_catalogue_living_modes[str(candidate.get("id", ""))] = str(candidate.get("living", {}).get("mode", ""))
-	var living_mode := str(_catalogue_living_modes.get(expected_id, ""))
+	var living_mode := str(modes.get(expected_id, ""))
 	var planted_count := 15 if living_mode == "dendritic_tide" else 0
 	var source_count := 4
 	for gesture in value.gestures:
@@ -747,6 +913,10 @@ func _restore_domain_settings(value: Dictionary) -> void:
 func _restore_settings(value: Dictionary) -> void:
 	_restore_domain_settings(value)
 	gestures = value.gestures.duplicate(true)
+	# This restore is synchronous: no intermediate sample can be presented.
+	# Keep every numerical intervention and causal observation in order, then
+	# publish the final living texture and instances once if the domain is shown.
+	if is_instance_valid(living): living.set_presentation_enabled(false)
 	for gesture in gestures: _apply_gesture(gesture)
 	_refresh_visibility()
 
@@ -766,6 +936,9 @@ func metrics() -> Dictionary:
 		"step_cpu": {"field": _timing(_timings.field), "living": _timing(_timings.living), "optical": _timing(_timings.optical)},
 		"timeline": {"state": timeline_result, "events": timeline_data.get("events", []).size(), "cursor": timeline_cursor,
 			"ticks": ticks, "recorded_ticks": timeline_data.get("ticks", 0),
+			"importing": timeline_importing, "preparing_replay": timeline_preparing_replay,
+			"import_cleanup_pending": timeline_import_cleanup_pending(), "validation_usec": timeline_import_validation_usec,
+			"preparation_copy_usec": timeline_preparation_copy_usec,
 			"initial_cursor": timeline_initial_cursor, "initial_total": timeline_initial_total, "error": timeline_error, "path": timeline_path},
 		"audio": {"enabled": audio_enabled, "available": audio_available(), "blocks": audio_blocks, "queued": audio_queue.size(), "dropped": audio_dropped, "device_skips": audio_skips, "playing": is_instance_valid(audio_player) and audio_player.playing},
 		"provenance": "Synthetic fields; donor ecology with explicit weather/deposition adapter; artistic optical mapping.",

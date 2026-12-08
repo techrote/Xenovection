@@ -1,0 +1,994 @@
+{
+	"application_update": {
+		"max_ms": 0.903,
+		"mean_ms": 0.056,
+		"p50_ms": 0.004,
+		"p95_ms": 0.312,
+		"p99_ms": 0.509
+	},
+	"build": {
+		"schema": "xenovection.build.v1",
+		"scope": "Local receipt-compatibility witness, Vulkan software renderer",
+		"source_sha": "0453a8e1290959f2abc12e99e916fd8011ae8032",
+		"status": "Draft/HOLD",
+		"tree_sha": "62e19dc464781f1557ef899843117835ce9e4cf7"
+	},
+	"canvas_render_scope": "Planar CanvasItem geometry; no 3D primitive count claim",
+	"configuration": {
+		"interactions": true,
+		"lfo": false,
+		"params": {
+			"alignment": 1.25,
+			"diffusion": 0.16,
+			"excitation": 1.0,
+			"growth": 1.0,
+			"interaction": 1.0,
+			"material": 1.0,
+			"mutation": 0.06,
+			"resource": 1.0
+		},
+		"plants": [],
+		"preset": 1,
+		"reproduce": false,
+		"schema": "xenovection.ecology.v1",
+		"seed": 7301,
+		"sources": [
+			[
+				0.24,
+				0.28,
+				1.0
+			],
+			[
+				0.75,
+				0.64,
+				0.8
+			],
+			[
+				0.52,
+				0.48,
+				-0.35
+			]
+		]
+	},
+	"digest": "64450e51db1180551f839a066aba38314ee8ac179953bc5f541152fc54f8b9fe",
+	"draw_calls_3d": 0,
+	"draw_calls_total": 889,
+	"draw_submission_us_last": 5009,
+	"dropped_catchup_steps": 0,
+	"duration_seconds": 35.643884,
+	"ecology_schema": "xenovection.ecology.observations.v1",
+	"engine_static_bytes": 157986954,
+	"engine_video_bytes": 33073120,
+	"field_step_hz": 10,
+	"fixed_step_hz": 30,
+	"fps_from_mean_frame": 16.8339904528268,
+	"gpu_timing_available": true,
+	"growth_step_hz": 5,
+	"history": [
+		{
+			"births": 0,
+			"consumed": 26.3569178938866,
+			"deaths": 0,
+			"energy_mean": 0.749772832070077,
+			"events": 258,
+			"excited_count": 0,
+			"family_counts": {
+				"1": 84
+			},
+			"field_us": 1038,
+			"growth_us": 28,
+			"lineages": 84,
+			"population": 84,
+			"queries": 610,
+			"resource_mean": 0.443684336438309,
+			"segments": 0,
+			"signal_mean": 0.0180466275806534,
+			"step_us": 3463,
+			"synchrony": 0.216309456598191,
+			"tick": 30
+		},
+		{
+			"births": 0,
+			"consumed": 52.7138357877732,
+			"deaths": 0,
+			"energy_mean": 0.907054281847816,
+			"events": 224,
+			"excited_count": 0,
+			"family_counts": {
+				"1": 84
+			},
+			"field_us": 823,
+			"growth_us": 32,
+			"lineages": 84,
+			"population": 84,
+			"queries": 570,
+			"resource_mean": 0.427851595770335,
+			"segments": 0,
+			"signal_mean": 0.0376091040631378,
+			"step_us": 3333,
+			"synchrony": 0.234958262670608,
+			"tick": 60
+		},
+		{
+			"births": 0,
+			"consumed": 79.0707536816597,
+			"deaths": 0,
+			"energy_mean": 0.964313311355454,
+			"events": 254,
+			"excited_count": 0,
+			"family_counts": {
+				"1": 84
+			},
+			"field_us": 819,
+			"growth_us": 21,
+			"lineages": 84,
+			"population": 84,
+			"queries": 582,
+			"resource_mean": 0.412487478177354,
+			"segments": 0,
+			"signal_mean": 0.0567551938988542,
+			"step_us": 3065,
+			"synchrony": 0.249583857400077,
+			"tick": 90
+		},
+		{
+			"births": 0,
+			"consumed": 105.427671575546,
+			"deaths": 0,
+			"energy_mean": 0.985974379777907,
+			"events": 254,
+			"excited_count": 0,
+			"family_counts": {
+				"1": 84
+			},
+			"field_us": 882,
+			"growth_us": 34,
+			"lineages": 84,
+			"population": 84,
+			"queries": 530,
+			"resource_mean": 0.397563670529053,
+			"segments": 0,
+			"signal_mean": 0.0736352473285109,
+			"step_us": 4242,
+			"synchrony": 0.287373588198707,
+			"tick": 120
+		},
+		{
+			"births": 0,
+			"consumed": 131.784589469433,
+			"deaths": 0,
+			"energy_mean": 0.995001668589456,
+			"events": 216,
+			"excited_count": 0,
+			"family_counts": {
+				"1": 84
+			},
+			"field_us": 809,
+			"growth_us": 24,
+			"lineages": 84,
+			"population": 84,
+			"queries": 492,
+			"resource_mean": 0.383006094234588,
+			"segments": 0,
+			"signal_mean": 0.0881040986786275,
+			"step_us": 2872,
+			"synchrony": 0.329089823223296,
+			"tick": 150
+		},
+		{
+			"births": 0,
+			"consumed": 158.14150736332,
+			"deaths": 0,
+			"energy_mean": 0.997206273368427,
+			"events": 278,
+			"excited_count": 0,
+			"family_counts": {
+				"1": 84
+			},
+			"field_us": 821,
+			"growth_us": 26,
+			"lineages": 84,
+			"population": 84,
+			"queries": 572,
+			"resource_mean": 0.368841432020417,
+			"segments": 0,
+			"signal_mean": 0.100292566960434,
+			"step_us": 3223,
+			"synchrony": 0.377459957486107,
+			"tick": 180
+		},
+		{
+			"births": 0,
+			"consumed": 184.498425257206,
+			"deaths": 0,
+			"energy_mean": 0.99891881531477,
+			"events": 312,
+			"excited_count": 0,
+			"family_counts": {
+				"1": 84
+			},
+			"field_us": 843,
+			"growth_us": 30,
+			"lineages": 84,
+			"population": 84,
+			"queries": 574,
+			"resource_mean": 0.354674537924438,
+			"segments": 0,
+			"signal_mean": 0.110509430863658,
+			"step_us": 3123,
+			"synchrony": 0.421067192440941,
+			"tick": 210
+		},
+		{
+			"births": 0,
+			"consumed": 210.855343151093,
+			"deaths": 0,
+			"energy_mean": 1.0,
+			"events": 280,
+			"excited_count": 0,
+			"family_counts": {
+				"1": 84
+			},
+			"field_us": 1005,
+			"growth_us": 28,
+			"lineages": 84,
+			"population": 84,
+			"queries": 548,
+			"resource_mean": 0.340694234586408,
+			"segments": 0,
+			"signal_mean": 0.119065741092527,
+			"step_us": 3361,
+			"synchrony": 0.450155303591774,
+			"tick": 240
+		},
+		{
+			"births": 0,
+			"consumed": 237.21226104498,
+			"deaths": 0,
+			"energy_mean": 1.0,
+			"events": 284,
+			"excited_count": 0,
+			"family_counts": {
+				"1": 84
+			},
+			"field_us": 844,
+			"growth_us": 29,
+			"lineages": 84,
+			"population": 84,
+			"queries": 550,
+			"resource_mean": 0.327169921638415,
+			"segments": 0,
+			"signal_mean": 0.126212607932757,
+			"step_us": 2964,
+			"synchrony": 0.4817229225522,
+			"tick": 270
+		},
+		{
+			"births": 0,
+			"consumed": 263.550383527317,
+			"deaths": 0,
+			"energy_mean": 1.0,
+			"events": 290,
+			"excited_count": 0,
+			"family_counts": {
+				"1": 84
+			},
+			"field_us": 846,
+			"growth_us": 29,
+			"lineages": 84,
+			"population": 84,
+			"queries": 520,
+			"resource_mean": 0.314080958436534,
+			"segments": 0,
+			"signal_mean": 0.132172325142164,
+			"step_us": 2864,
+			"synchrony": 0.499323890322731,
+			"tick": 300
+		},
+		{
+			"births": 0,
+			"consumed": 289.663336090009,
+			"deaths": 0,
+			"energy_mean": 0.999862656712603,
+			"events": 288,
+			"excited_count": 0,
+			"family_counts": {
+				"1": 84
+			},
+			"field_us": 974,
+			"growth_us": 25,
+			"lineages": 84,
+			"population": 84,
+			"queries": 594,
+			"resource_mean": 0.301792920074604,
+			"segments": 0,
+			"signal_mean": 0.137139898080932,
+			"step_us": 3201,
+			"synchrony": 0.52505552201044,
+			"tick": 330
+		},
+		{
+			"births": 0,
+			"consumed": 315.552958609654,
+			"deaths": 0,
+			"energy_mean": 0.999962035427921,
+			"events": 300,
+			"excited_count": 0,
+			"family_counts": {
+				"1": 84
+			},
+			"field_us": 948,
+			"growth_us": 31,
+			"lineages": 84,
+			"population": 84,
+			"queries": 580,
+			"resource_mean": 0.290474084869857,
+			"segments": 0,
+			"signal_mean": 0.141280470230413,
+			"step_us": 3605,
+			"synchrony": 0.527149927048456,
+			"tick": 360
+		},
+		{
+			"births": 0,
+			"consumed": 341.324793395541,
+			"deaths": 0,
+			"energy_mean": 1.0,
+			"events": 302,
+			"excited_count": 0,
+			"family_counts": {
+				"1": 84
+			},
+			"field_us": 903,
+			"growth_us": 28,
+			"lineages": 84,
+			"population": 84,
+			"queries": 616,
+			"resource_mean": 0.279651466294808,
+			"segments": 0,
+			"signal_mean": 0.144729706942599,
+			"step_us": 3450,
+			"synchrony": 0.539251645406087,
+			"tick": 390
+		},
+		{
+			"births": 0,
+			"consumed": 366.74698667463,
+			"deaths": 0,
+			"energy_mean": 0.999760892439955,
+			"events": 294,
+			"excited_count": 0,
+			"family_counts": {
+				"1": 84
+			},
+			"field_us": 1418,
+			"growth_us": 59,
+			"lineages": 84,
+			"population": 84,
+			"queries": 628,
+			"resource_mean": 0.269567732460416,
+			"segments": 0,
+			"signal_mean": 0.147607154362049,
+			"step_us": 5589,
+			"synchrony": 0.552754629225958,
+			"tick": 420
+		},
+		{
+			"births": 0,
+			"consumed": 391.735919158583,
+			"deaths": 0,
+			"energy_mean": 0.998917252600518,
+			"events": 254,
+			"excited_count": 0,
+			"family_counts": {
+				"1": 84
+			},
+			"field_us": 1232,
+			"growth_us": 33,
+			"lineages": 84,
+			"population": 84,
+			"queries": 590,
+			"resource_mean": 0.260098414628374,
+			"segments": 0,
+			"signal_mean": 0.149995106818096,
+			"step_us": 3302,
+			"synchrony": 0.562814485459101,
+			"tick": 450
+		},
+		{
+			"births": 0,
+			"consumed": 416.605241552018,
+			"deaths": 0,
+			"energy_mean": 0.998897309595824,
+			"events": 280,
+			"excited_count": 0,
+			"family_counts": {
+				"1": 84
+			},
+			"field_us": 806,
+			"growth_us": 29,
+			"lineages": 84,
+			"population": 84,
+			"queries": 602,
+			"resource_mean": 0.251125772001615,
+			"segments": 0,
+			"signal_mean": 0.151955222638207,
+			"step_us": 3149,
+			"synchrony": 0.558123452322824,
+			"tick": 480
+		},
+		{
+			"births": 0,
+			"consumed": 442.306984156954,
+			"deaths": 0,
+			"energy_mean": 0.999625801916664,
+			"events": 274,
+			"excited_count": 0,
+			"family_counts": {
+				"1": 84
+			},
+			"field_us": 844,
+			"growth_us": 80,
+			"lineages": 84,
+			"population": 84,
+			"queries": 576,
+			"resource_mean": 0.241621063342222,
+			"segments": 0,
+			"signal_mean": 0.153622025307413,
+			"step_us": 3488,
+			"synchrony": 0.555505434672038,
+			"tick": 510
+		},
+		{
+			"births": 0,
+			"consumed": 468.262124977884,
+			"deaths": 0,
+			"energy_mean": 0.999949488667629,
+			"events": 264,
+			"excited_count": 0,
+			"family_counts": {
+				"1": 84
+			},
+			"field_us": 1399,
+			"growth_us": 50,
+			"lineages": 84,
+			"population": 84,
+			"queries": 524,
+			"resource_mean": 0.23215429342963,
+			"segments": 0,
+			"signal_mean": 0.155024066616534,
+			"step_us": 5129,
+			"synchrony": 0.554053942362467,
+			"tick": 540
+		},
+		{
+			"births": 0,
+			"consumed": 494.270708237249,
+			"deaths": 0,
+			"energy_mean": 1.0,
+			"events": 240,
+			"excited_count": 0,
+			"family_counts": {
+				"1": 84
+			},
+			"field_us": 937,
+			"growth_us": 38,
+			"lineages": 84,
+			"population": 84,
+			"queries": 500,
+			"resource_mean": 0.222918681920447,
+			"segments": 0,
+			"signal_mean": 0.156195984922306,
+			"step_us": 3289,
+			"synchrony": 0.539629527500698,
+			"tick": 570
+		},
+		{
+			"births": 0,
+			"consumed": 519.600370772377,
+			"deaths": 0,
+			"energy_mean": 0.999095849508491,
+			"events": 258,
+			"excited_count": 0,
+			"family_counts": {
+				"1": 84
+			},
+			"field_us": 885,
+			"growth_us": 27,
+			"lineages": 84,
+			"population": 84,
+			"queries": 486,
+			"resource_mean": 0.214647264301675,
+			"segments": 0,
+			"signal_mean": 0.157167057088373,
+			"step_us": 3453,
+			"synchrony": 0.536421548752558,
+			"tick": 600
+		},
+		{
+			"births": 0,
+			"consumed": 543.640999542091,
+			"deaths": 0,
+			"energy_mean": 0.9981900173475,
+			"events": 244,
+			"excited_count": 0,
+			"family_counts": {
+				"1": 84
+			},
+			"field_us": 1334,
+			"growth_us": 45,
+			"lineages": 84,
+			"population": 84,
+			"queries": 476,
+			"resource_mean": 0.207849018423019,
+			"segments": 0,
+			"signal_mean": 0.157935359849944,
+			"step_us": 4571,
+			"synchrony": 0.531681424095517,
+			"tick": 630
+		},
+		{
+			"births": 0,
+			"consumed": 567.21334184709,
+			"deaths": 0,
+			"energy_mean": 0.996107975734503,
+			"events": 288,
+			"excited_count": 0,
+			"family_counts": {
+				"1": 84
+			},
+			"field_us": 810,
+			"growth_us": 54,
+			"lineages": 84,
+			"population": 84,
+			"queries": 538,
+			"resource_mean": 0.201683380063741,
+			"segments": 0,
+			"signal_mean": 0.158549018524354,
+			"step_us": 4148,
+			"synchrony": 0.539919716971261,
+			"tick": 660
+		},
+		{
+			"births": 0,
+			"consumed": 590.716220362194,
+			"deaths": 0,
+			"energy_mean": 0.995420485361306,
+			"events": 318,
+			"excited_count": 0,
+			"family_counts": {
+				"1": 84
+			},
+			"field_us": 912,
+			"growth_us": 46,
+			"lineages": 84,
+			"population": 84,
+			"queries": 628,
+			"resource_mean": 0.19601962352283,
+			"segments": 0,
+			"signal_mean": 0.159007876427495,
+			"step_us": 4078,
+			"synchrony": 0.570929799761091,
+			"tick": 690
+		},
+		{
+			"births": 0,
+			"consumed": 614.260794119268,
+			"deaths": 0,
+			"energy_mean": 0.993780672911643,
+			"events": 284,
+			"excited_count": 0,
+			"family_counts": {
+				"1": 84
+			},
+			"field_us": 900,
+			"growth_us": 28,
+			"lineages": 84,
+			"population": 84,
+			"queries": 594,
+			"resource_mean": 0.190473119996454,
+			"segments": 0,
+			"signal_mean": 0.159370988752926,
+			"step_us": 4581,
+			"synchrony": 0.591171355474563,
+			"tick": 720
+		},
+		{
+			"births": 0,
+			"consumed": 637.642937600826,
+			"deaths": 0,
+			"energy_mean": 0.993326564903094,
+			"events": 254,
+			"excited_count": 0,
+			"family_counts": {
+				"1": 84
+			},
+			"field_us": 829,
+			"growth_us": 32,
+			"lineages": 84,
+			"population": 84,
+			"queries": 532,
+			"resource_mean": 0.185232521353242,
+			"segments": 0,
+			"signal_mean": 0.159642671391339,
+			"step_us": 3112,
+			"synchrony": 0.567666190011161,
+			"tick": 750
+		},
+		{
+			"births": 0,
+			"consumed": 661.344407040851,
+			"deaths": 0,
+			"energy_mean": 0.994959629188086,
+			"events": 226,
+			"excited_count": 0,
+			"family_counts": {
+				"1": 84
+			},
+			"field_us": 862,
+			"growth_us": 30,
+			"lineages": 84,
+			"population": 84,
+			"queries": 460,
+			"resource_mean": 0.179870968936939,
+			"segments": 0,
+			"signal_mean": 0.159893427888164,
+			"step_us": 3087,
+			"synchrony": 0.52954641977946,
+			"tick": 780
+		},
+		{
+			"births": 0,
+			"consumed": 685.160348634675,
+			"deaths": 0,
+			"energy_mean": 0.995583265285134,
+			"events": 202,
+			"excited_count": 0,
+			"family_counts": {
+				"1": 84
+			},
+			"field_us": 826,
+			"growth_us": 27,
+			"lineages": 84,
+			"population": 84,
+			"queries": 468,
+			"resource_mean": 0.174786665233228,
+			"segments": 0,
+			"signal_mean": 0.160128323510435,
+			"step_us": 3102,
+			"synchrony": 0.488537470499674,
+			"tick": 810
+		},
+		{
+			"births": 0,
+			"consumed": 708.78869268185,
+			"deaths": 0,
+			"energy_mean": 0.991110471496862,
+			"events": 216,
+			"excited_count": 0,
+			"family_counts": {
+				"1": 84
+			},
+			"field_us": 4709,
+			"growth_us": 51,
+			"lineages": 84,
+			"population": 84,
+			"queries": 480,
+			"resource_mean": 0.170039859943813,
+			"segments": 0,
+			"signal_mean": 0.160272804714623,
+			"step_us": 9431,
+			"synchrony": 0.452926317850749,
+			"tick": 840
+		},
+		{
+			"births": 0,
+			"consumed": 731.111505230974,
+			"deaths": 0,
+			"energy_mean": 0.987685861291817,
+			"events": 242,
+			"excited_count": 0,
+			"family_counts": {
+				"1": 84
+			},
+			"field_us": 824,
+			"growth_us": 26,
+			"lineages": 84,
+			"population": 84,
+			"queries": 452,
+			"resource_mean": 0.166652775628123,
+			"segments": 0,
+			"signal_mean": 0.160271542896226,
+			"step_us": 2853,
+			"synchrony": 0.433206013270787,
+			"tick": 870
+		},
+		{
+			"births": 0,
+			"consumed": 752.333200003296,
+			"deaths": 0,
+			"energy_mean": 0.980281272160522,
+			"events": 248,
+			"excited_count": 0,
+			"family_counts": {
+				"1": 84
+			},
+			"field_us": 872,
+			"growth_us": 36,
+			"lineages": 84,
+			"population": 84,
+			"queries": 476,
+			"resource_mean": 0.164387848382809,
+			"segments": 0,
+			"signal_mean": 0.160136421582138,
+			"step_us": 3181,
+			"synchrony": 0.41055797395252,
+			"tick": 900
+		},
+		{
+			"births": 0,
+			"consumed": 772.442742012442,
+			"deaths": 0,
+			"energy_mean": 0.970764159092272,
+			"events": 232,
+			"excited_count": 0,
+			"family_counts": {
+				"1": 84
+			},
+			"field_us": 860,
+			"growth_us": 29,
+			"lineages": 84,
+			"population": 84,
+			"queries": 480,
+			"resource_mean": 0.163421665605938,
+			"segments": 0,
+			"signal_mean": 0.159784527888405,
+			"step_us": 3116,
+			"synchrony": 0.369535150982085,
+			"tick": 930
+		},
+		{
+			"births": 0,
+			"consumed": 793.870109486773,
+			"deaths": 0,
+			"energy_mean": 0.972460316764534,
+			"events": 228,
+			"excited_count": 0,
+			"family_counts": {
+				"1": 84
+			},
+			"field_us": 835,
+			"growth_us": 22,
+			"lineages": 84,
+			"population": 84,
+			"queries": 448,
+			"resource_mean": 0.161300751559509,
+			"segments": 0,
+			"signal_mean": 0.159350833451754,
+			"step_us": 3484,
+			"synchrony": 0.348975544884091,
+			"tick": 960
+		},
+		{
+			"births": 0,
+			"consumed": 815.728359601291,
+			"deaths": 0,
+			"energy_mean": 0.972365871783429,
+			"events": 236,
+			"excited_count": 0,
+			"family_counts": {
+				"1": 84
+			},
+			"field_us": 804,
+			"growth_us": 30,
+			"lineages": 84,
+			"population": 84,
+			"queries": 468,
+			"resource_mean": 0.158776763050753,
+			"segments": 0,
+			"signal_mean": 0.15906762366285,
+			"step_us": 3031,
+			"synchrony": 0.339884621756417,
+			"tick": 990
+		},
+		{
+			"births": 0,
+			"consumed": 837.481099586944,
+			"deaths": 0,
+			"energy_mean": 0.968788455102186,
+			"events": 298,
+			"excited_count": 0,
+			"family_counts": {
+				"1": 84
+			},
+			"field_us": 1238,
+			"growth_us": 61,
+			"lineages": 84,
+			"population": 84,
+			"queries": 554,
+			"resource_mean": 0.156372555495864,
+			"segments": 0,
+			"signal_mean": 0.158753227551642,
+			"step_us": 4612,
+			"synchrony": 0.344825767335438,
+			"tick": 1020
+		},
+		{
+			"births": 0,
+			"consumed": 859.323670540537,
+			"deaths": 0,
+			"energy_mean": 0.969328973353529,
+			"events": 294,
+			"excited_count": 0,
+			"family_counts": {
+				"1": 84
+			},
+			"field_us": 891,
+			"growth_us": 45,
+			"lineages": 84,
+			"population": 84,
+			"queries": 586,
+			"resource_mean": 0.15401407229426,
+			"segments": 0,
+			"signal_mean": 0.158441615167249,
+			"step_us": 3265,
+			"synchrony": 0.368255933125814,
+			"tick": 1050
+		},
+		{
+			"births": 0,
+			"consumed": 882.31482734332,
+			"deaths": 0,
+			"energy_mean": 0.980815452383,
+			"events": 352,
+			"excited_count": 0,
+			"family_counts": {
+				"1": 84
+			},
+			"field_us": 828,
+			"growth_us": 35,
+			"lineages": 84,
+			"population": 84,
+			"queries": 652,
+			"resource_mean": 0.150584779819539,
+			"segments": 0,
+			"signal_mean": 0.158382500972948,
+			"step_us": 3139,
+			"synchrony": 0.398958297002883,
+			"tick": 1080
+		}
+	],
+	"measurement_presentation": {
+		"consistent": true,
+		"current_matches_last_sample": true,
+		"scope": "Settings observed at each retained frame-sample boundary; final image readback occurs only when saving",
+		"segments": [
+			{
+				"first_sample": 0,
+				"settings": {
+					"available": true,
+					"logical_canvas": [
+						1440.0,
+						900.0
+					],
+					"msaa_3d": 0,
+					"output_image_pixels": [
+						0,
+						0
+					],
+					"output_image_readback": false,
+					"output_image_scope": "Final composited image, including UI and 3D upscaling; not inferred internal 3D texture dimensions",
+					"render_scale_3d": 1.0,
+					"scaling_mode_3d": 0,
+					"screen_space_aa": 1,
+					"taa": false,
+					"vsync_mode": 0,
+					"vsync_name": "Disabled",
+					"vsync_scope": "Engine-reported window mode; compositor and driver frame pacing require separate observation",
+					"vsync_source": "DisplayServer.window_get_vsync_mode",
+					"window_pixels": [
+						640,
+						360
+					]
+				}
+			}
+		]
+	},
+	"memory_scope": "Engine allocations/proxies, not process RSS or total driver VRAM",
+	"mode": "wall_clock",
+	"platform": {
+		"api": "1.4.305",
+		"cpu": "AMD EPYC 9V74 80-Core Processor",
+		"device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+		"display": "X11",
+		"driver": "vulkan",
+		"godot": "4.7.2-stable (official)",
+		"headless": false,
+		"logical_processors": 9,
+		"os": "Linux",
+		"rendering_method": "forward_plus",
+		"software_device": true,
+		"software_threads_environment": "4"
+	},
+	"presentation": {
+		"available": true,
+		"logical_canvas": [
+			1440.0,
+			900.0
+		],
+		"msaa_3d": 0,
+		"output_image_pixels": [
+			576,
+			360
+		],
+		"output_image_readback": true,
+		"output_image_scope": "Final composited image, including UI and 3D upscaling; not inferred internal 3D texture dimensions",
+		"render_scale_3d": 1.0,
+		"scaling_mode_3d": 0,
+		"screen_space_aa": 1,
+		"taa": false,
+		"vsync_mode": 0,
+		"vsync_name": "Disabled",
+		"vsync_scope": "Engine-reported window mode; compositor and driver frame pacing require separate observation",
+		"vsync_source": "DisplayServer.window_get_vsync_mode",
+		"window_pixels": [
+			640,
+			360
+		]
+	},
+	"primitive_count_scope": "Visible 3D viewport; UI canvas excluded",
+	"render_cpu": {
+		"max_ms": 22.3899998779297,
+		"mean_ms": 0.884215001605352,
+		"p50_ms": 0.667000004768372,
+		"p95_ms": 1.77999995517731,
+		"p99_ms": 3.81399990272522
+	},
+	"render_detail_stride": 1,
+	"render_gpu": {
+		"max_ms": 212.755996704102,
+		"mean_ms": 28.1210499763489,
+		"p50_ms": 26.1429996490479,
+		"p95_ms": 42.3959999084473,
+		"p99_ms": 67.004997253418
+	},
+	"render_target_pixels": [
+		576,
+		360
+	],
+	"rendered_primitives": 0,
+	"samples": 600,
+	"schema": "xenovection.performance.v1",
+	"simulation": {
+		"births": 0,
+		"consumed": 892.696975836821,
+		"deaths": 0,
+		"energy_mean": 0.982570129964383,
+		"events": 356,
+		"excited_count": 0,
+		"family_counts": {
+			"1": 84
+		},
+		"field_us": 825,
+		"growth_us": 0,
+		"lineages": 84,
+		"population": 84,
+		"queries": 626,
+		"resource_mean": 0.148081872351668,
+		"segments": 0,
+		"signal_mean": 0.160369965240534,
+		"step_us": 2055,
+		"synchrony": 0.426397141956148,
+		"tick": 1094
+	},
+	"spatial_digest": "8dd1009474196d8faf620f425297b44e2a7f451d1eecc08f094edb0096299bce",
+	"timestamp": "2026-12-08T02:59:45",
+	"total_frames": 600,
+	"wall_frame": {
+		"max_ms": 716.668,
+		"mean_ms": 59.4036216666666,
+		"p50_ms": 52.437,
+		"p95_ms": 100.838,
+		"p99_ms": 161.127
+	}
+}

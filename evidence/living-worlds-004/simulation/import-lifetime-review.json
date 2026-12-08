@@ -1,0 +1,48 @@
+{
+  "source_commit": "81e5f4030fe8be6ce03033b8f06f10a3881c4de4",
+  "qualification_code_commit": "efcbf19c62918d83fda43e944cda3236fc279e3a",
+  "source_status": "clean at execution; 81e5f40 adds documentation only after efcbf19",
+  "engine": "4.7.2.stable.official.ed1daf0bf",
+  "command": "godot --headless --path app --script ../evidence/living-worlds-004/simulation/import_lifetime_review.gd",
+  "review_scope": [
+    "Worker owns private copied catalogue and mode inputs; no live Node or static lazy-cache access during validation.",
+    "Cancellation changes only main-thread ownership; result is transferred after wait_to_finish and only once.",
+    "Reconfiguration generation invalidates stale results; exactly one outstanding job is admitted until cleanup completes.",
+    "Tree exit and predelete synchronously join the bounded outstanding job; cancellation itself does not interrupt the worker.",
+    "Parent main/panel mutation guards keep scene transactions on the main thread."
+  ],
+  "findings": "No concrete shared-state, stale-result, thread-lifetime or retained-owner defect reproduced.",
+  "result": {
+    "checks": 450,
+    "failures": [],
+    "passed": 450,
+    "receipts": [
+      {
+        "cancelled": 24,
+        "consumed": 12,
+        "cycles": 48,
+        "maximum_owned_jobs": 1,
+        "observed_frames": 61,
+        "reconfigured": 12
+      }
+    ],
+    "scope": "Repeated actual file validation and explicit WeakRef release checks on job, Thread and runtime. Bounded lifecycle evidence, not a five-hour soak or a responsiveness/performance claim."
+  },
+  "limitations": [
+    "This is a bounded repeated-lifecycle probe using the genuine Linux fixture, not an extended-duration soak.",
+    "The frame/check count can vary with worker scheduling because main-thread schema validation is also checked during each observed frame.",
+    "WeakRef release checks establish those observed object lifetimes; they are not a complete heap profiler.",
+    "Cancellation waits asynchronously for bounded validation to finish before admitting another job; destruction joins it and can block until it finishes.",
+    "No throughput, latency, GPU, device or five-hour soak claim is made."
+  ],
+  "sha256": {
+    "app/phenomena/timeline_import_job.gd": "1d0d15022a20278d1e7ffb09089ffc12816b675112b5d82a563099a1a7ed133a",
+    "app/phenomena/timeline_store.gd": "3c6f6c8e3924367add82f03fc6ca206a67c2dcca890e9da72ddd6108d3fb7588",
+    "app/phenomena/runtime.gd": "2fec40642e75ffd44adff9e4276e701c85063f6ed21daee55f15bf73382016bf",
+    "app/phenomena/panel.gd": "1579e8e0f698d3c6a82d2732840332b90c9273877b5774e20643f2a39a592165",
+    "app/main.gd": "2445e29fc035508501c18eebcf1f7ce8be24c133b187456331c76484858bcd21",
+    "tests/fixtures/living-worlds-004-linux.json": "71e2f03fde847bf8fde75e47d4a590f536ae342a7f74169913b7f921b431d9c7",
+    "evidence/living-worlds-004/simulation/import_lifetime_review.gd": "86f53b7c6e358074286c09dd0e4cf2444fa356c76facd990e5812b305165a274",
+    "evidence/living-worlds-004/simulation/import-lifetime-review.txt": "c48f3338aaf5d47d359bce1a2f671521a2cd0fcab4a800a7e406bbc094be1c4e"
+  }
+}

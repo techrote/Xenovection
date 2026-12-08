@@ -146,6 +146,18 @@ try {
     $env:VK_DRIVER_FILES = [string]$Tools.paths.icd
     $env:PATH = [string]$Tools.paths.mesa + ';' + $env:PATH
     $env:LP_NUM_THREADS = '4'
+    Invoke-Checked -Name 'owner-profile-launcher-contracts' -Executable 'python' -Arguments @(
+        (Join-Path $RepoRoot 'tests/test_owner_profile_packaging.py')
+    )
+    $OwnerContracts = Join-Path $Evidence 'owner-profile-contracts'
+    Invoke-Checked -Name 'owner-profile-stock-powershell-contracts' -Executable 'powershell.exe' -Arguments @(
+        '-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', (Join-Path $RepoRoot 'tests/test_owner_profiles.ps1'),
+        '-OutputDirectory', $OwnerContracts
+    )
+    $OwnerContractReceipt = Get-Content -Raw (Join-Path $OwnerContracts 'owner-profile-contracts.json') | ConvertFrom-Json
+    if ($OwnerContractReceipt.checks -lt 44 -or $OwnerContractReceipt.failures.Count -ne 0 -or
+        -not $OwnerContractReceipt.powershell.StartsWith('5.1.')) { throw 'Stock Windows PowerShell owner contracts incomplete' }
+    $Qualification.owner_profile_contracts = $OwnerContractReceipt
     # The recovered historical verifier is kept unchanged, including NumPy use.
     Invoke-Checked -Name 'numerical-dependency' -Executable 'python' -Arguments @('-m', 'pip', 'install', '--disable-pip-version-check', 'numpy==2.2.6')
     Invoke-Checked -Name 'historical-numerical' -Executable 'python' -Arguments @(
@@ -197,6 +209,16 @@ try {
         'living-habitat-contracts' = (Join-Path $RepoRoot 'tests/test_living_habitat.gd')
         'scene-library-contracts' = (Join-Path $RepoRoot 'tests/test_scene_library.gd')
         'scene-clock-boundary-contracts' = (Join-Path $RepoRoot 'tests/test_scene_clock_bounds.gd')
+        'particle-time-accounting' = (Join-Path $RepoRoot 'tests/test_particle_time_accounting.gd')
+        'exact-source-byte-validation' = (Join-Path $RepoRoot 'tests/test_source_exact_encoding.gd')
+        'timeline-background-import' = (Join-Path $RepoRoot 'tests/test_timeline_import.gd')
+        'performance-receipt-contracts' = (Join-Path $RepoRoot 'tests/test_frame_recorder.gd')
+        'timeline-import-world-hold' = (Join-Path $RepoRoot 'tests/test_import_world_hold.gd')
+        'timeline-verification-status' = (Join-Path $RepoRoot 'tests/test_timeline_verification.gd')
+        'verified-export-contracts' = (Join-Path $RepoRoot 'tests/test_verified_exports.gd')
+        'timeline-replay-preparation' = (Join-Path $RepoRoot 'tests/test_timeline_replay_check.gd')
+        'timeline-life-control-ownership' = (Join-Path $RepoRoot 'tests/test_timeline_life_controls.gd')
+        'authored-restore-publication' = (Join-Path $RepoRoot 'tests/test_authored_restore_publication.gd')
         'phenomena-compositing-contracts' = (Join-Path $RepoRoot 'tests/test_phenomena_compositing.gd')
         'filament-contracts' = 'res://rendering/filaments/verify_filaments.gd'
         'optical-contracts' = 'res://rendering/optical/verify_optical.gd'
@@ -214,6 +236,10 @@ try {
     Invoke-Checked -Name 'source-binary64-exactness' -Executable 'python' -Arguments @(
         (Join-Path $RepoRoot 'tests/verify_source_exact.py'), '--godot', $Editor,
         '--receipt', (Join-Path $Evidence 'source-binary64-exactness.json')
+    )
+    Invoke-Checked -Name 'source-profile-command-contracts' -Executable 'python' -Arguments @(
+        (Join-Path $RepoRoot 'tests/test_profile_cli.py'), '--engine', $Editor,
+        '--output', (Join-Path $Evidence 'source-profile-command-contracts')
     )
     Write-TreeEvidence -Stage 'after-tests'
     Invoke-Checked -Name 'package' -Executable 'python' -Arguments @(
@@ -280,6 +306,10 @@ try {
     )
     $Application = Join-Path $Payload 'Xenovection.exe'
     $Graphics = @('--rendering-method', 'forward_plus', '--rendering-driver', 'vulkan', '--audio-driver', 'Dummy', '--disable-vsync', '--windowed', '--resolution', '1000x650')
+    Invoke-Checked -Name 'extracted-profile-command-contracts' -Executable 'python' -Arguments @(
+        (Join-Path $RepoRoot 'tests/test_profile_cli.py'), '--application', $Application,
+        '--source-sha', $SourceSha, '--output', (Join-Path $Evidence 'extracted-profile-command-contracts')
+    )
     $Qualification.script_custody = Get-Content -Raw (Join-Path $Payload 'qualification/SOURCE.json') | ConvertFrom-Json -AsHashtable
     foreach ($Entry in $Qualification.script_custody.Values) {
         Assert-FileHash -Path (Join-Path $RepoRoot $Entry.source_path) -Expected $Entry.sha256
@@ -295,7 +325,11 @@ try {
         'test_convergence.gd', 'test_phenomena_fields.gd', 'test_phenomena_life.gd', 'test_phenomena_optics.gd',
         'test_phenomena.gd', 'test_phenomena_strokes.gd', 'test_field_sampling.gd', 'test_conservative_flux.gd',
         'test_cached_world.gd', 'test_living_recycling.gd', 'test_living_publication.gd', 'test_field_compositing.gd', 'test_replay_controls.gd', 'test_phenomena_timeline_setup.gd', 'test_phenomena_visibility.gd', 'test_phenomena_timeline.gd', 'test_living_habitat.gd',
-        'test_scene_library.gd', 'test_scene_clock_bounds.gd', 'test_phenomena_compositing.gd', 'verify_filaments.gd', 'verify_optical.gd')) {
+        'test_scene_library.gd', 'test_scene_clock_bounds.gd', 'test_phenomena_compositing.gd',
+        'test_particle_time_accounting.gd', 'test_source_exact_encoding.gd', 'test_timeline_import.gd', 'test_frame_recorder.gd', 'test_import_world_hold.gd',
+        'test_timeline_verification.gd', 'test_verified_exports.gd',
+        'test_timeline_replay_check.gd', 'test_timeline_life_controls.gd', 'test_authored_restore_publication.gd',
+        'verify_filaments.gd', 'verify_optical.gd')) {
         $ScriptTimeout = $(if ($Script -eq 'test_core.gd') { 60 } else { 600 })
         Invoke-ExtractedScript -Name ('extracted-' + $Script.Replace('.gd', '')) -ScriptName $Script -TimeoutSeconds $ScriptTimeout
     }
@@ -329,7 +363,7 @@ try {
     Assert-FileHash -Path (Join-Path $Payload 'data/synthetic_foundry.json') -Expected $EmbeddedBuild.specimen_sha256
     # New material/interaction gates run first so a meaningful new shader or
     # authoring failure is diagnosed before the expensive scene populations.
-    foreach ($Probe in @('scene_browser', 'timeline', 'phenomena', 'material', 'spatial_ecology', 'convergence')) {
+    foreach ($Probe in @('scene_browser', 'timeline', 'timeline_import', 'timeline_replay_check', 'phenomena', 'material', 'spatial_ecology', 'convergence')) {
         $ProbePrefix = Join-Path $Evidence ('gui-' + $Probe)
         $ProbeLog = $ProbePrefix + '-engine.log'
         Invoke-ExtractedScript -Name ('extracted-graphical-' + $Probe) -ScriptName ('gui_' + $Probe + '_probe.gd') -EngineArguments (
@@ -388,6 +422,39 @@ try {
         throw 'Extracted optical field-coupling/depth witness failed'
     }
     $Qualification.phenomena_optical_witness = $OpticalReceipt
+    $RecorderWitness = Join-Path $Evidence 'frame-recorder-witness'
+    $RecorderLog = Join-Path $Evidence 'frame-recorder-witness-engine.log'
+    Invoke-ExtractedScript -Name 'extracted-performance-presentation-graphics' -ScriptName 'test_frame_recorder.gd' -EngineArguments (
+        $Graphics + @('--log-file', $RecorderLog)
+    ) -UserArguments @('--recorder-graphics', "--recorder-output=$RecorderWitness") -TimeoutSeconds 300 -EngineLog $RecorderLog
+    $RecorderReceipt = Get-Content -Raw (Join-Path $RecorderWitness 'frame-recorder-contracts.json') | ConvertFrom-Json
+    if (-not $RecorderReceipt.graphical_qualification -or $RecorderReceipt.checks -lt 21 -or
+        $RecorderReceipt.failures.Count -ne 0 -or $RecorderReceipt.observations.Count -ne 2) {
+        throw 'Performance presentation witness incomplete'
+    }
+    $Qualification.performance_presentation_witness = $RecorderReceipt
+    # Exercise the actual new owner console/PowerShell path with its original
+    # 600-frame workload. The source archive remains unchanged; these files are
+    # created only inside the disposable extracted test copy and retained below.
+    $OwnerNativeRoot = Join-Path $Payload 'owner-performance'
+    try {
+        Invoke-Checked -Name 'extracted-owner-this-pc-profile' -Executable 'powershell.exe' -Arguments @(
+            '-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', (Join-Path $Payload 'Profile-Owner.ps1'),
+            '-Suite', 'This-PC', '-TimeoutSeconds', '900'
+        ) -TimeoutSeconds 960
+    }
+    finally {
+        if (Test-Path -LiteralPath $OwnerNativeRoot) {
+            Copy-Item -LiteralPath $OwnerNativeRoot -Destination (Join-Path $Evidence 'owner-native-this-pc') -Recurse -Force
+        }
+    }
+    $OwnerNativeRuns = @(Get-ChildItem -LiteralPath $OwnerNativeRoot -Directory -Filter 'run-*')
+    if ($OwnerNativeRuns.Count -ne 1) { throw 'Owner native qualification did not create exactly one fresh run' }
+    $OwnerNativeReceipt = Get-Content -Raw (Join-Path $OwnerNativeRuns[0].FullName 'status.json') | ConvertFrom-Json
+    if ($OwnerNativeReceipt.status -ne 'PASS' -or $OwnerNativeReceipt.jobs.Count -ne 1 -or
+        $OwnerNativeReceipt.jobs[0].measurement.samples -ne 600 -or
+        $OwnerNativeReceipt.build.source_sha -ne $SourceSha) { throw 'Owner native production profile incomplete' }
+    $Qualification.owner_native_profile = $OwnerNativeReceipt
     $FieldPrefix = Join-Path $Evidence 'phenomena-field-response'
     $FieldLog = Join-Path $Evidence 'phenomena-field-response-engine.log'
     Invoke-ExtractedScript -Name 'extracted-phenomena-field-response' -ScriptName 'test_phenomena_fields.gd' -EngineArguments (

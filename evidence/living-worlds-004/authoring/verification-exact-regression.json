@@ -1,0 +1,176 @@
+{
+  "checks": 167,
+  "failures": [],
+  "passed": 167,
+  "receipts": [
+    {
+      "case": "portable-roundtrip",
+      "digests": [
+        "ace0a5cdbbd53762b28c77d88dcefd0bf4fe86f190424db2036cf22744ea17c2",
+        "e2f9c2c74ec3d9841ccb9a0f41b8fd925549f957ed6627c8d3c4e9f313d59029",
+        "8b90293deb34e553b644cd208e969f54fc72af8b4867b2f1ce7b844b1a828262"
+      ],
+      "events": 13,
+      "file_bytes": 9012,
+      "replay_batches": 6,
+      "ticks": 10
+    },
+    {
+      "bytes": 11851902,
+      "case": "maximum-format-only",
+      "events": 20000,
+      "scope": "Validation cost witness; synthetic final digest is not executed or claimed as matching.",
+      "stroke_samples": 2048,
+      "validation_usec": 1381504
+    },
+    {
+      "case": "all-scenes-binary64-file-roundtrip",
+      "decimal_only_mismatches": 559,
+      "exact_sidecar_mismatches": 0,
+      "scalars": 4000,
+      "scenes": [
+        {
+          "after_future_input": "continued",
+          "batches": 8,
+          "id": "vortex_lattice",
+          "result": "match",
+          "scalars": 200
+        },
+        {
+          "after_future_input": "continued",
+          "batches": 5,
+          "id": "atmospheric_river",
+          "result": "match",
+          "scalars": 200
+        },
+        {
+          "after_future_input": "continued",
+          "batches": 12,
+          "id": "pressure_garden",
+          "result": "match",
+          "scalars": 200
+        },
+        {
+          "after_future_input": "continued",
+          "batches": 13,
+          "id": "dendritic_tide",
+          "result": "match",
+          "scalars": 200
+        },
+        {
+          "after_future_input": "continued",
+          "batches": 10,
+          "id": "glass_mycelium",
+          "result": "match",
+          "scalars": 200
+        },
+        {
+          "after_future_input": "continued",
+          "batches": 8,
+          "id": "signal_prairie",
+          "result": "match",
+          "scalars": 200
+        },
+        {
+          "after_future_input": "continued",
+          "batches": 10,
+          "id": "colony_front",
+          "result": "match",
+          "scalars": 200
+        },
+        {
+          "after_future_input": "continued",
+          "batches": 11,
+          "id": "spectral_reef",
+          "result": "match",
+          "scalars": 200
+        },
+        {
+          "after_future_input": "continued",
+          "batches": 7,
+          "id": "optical_bloom",
+          "result": "match",
+          "scalars": 200
+        },
+        {
+          "after_future_input": "continued",
+          "batches": 6,
+          "id": "fog_skeleton",
+          "result": "match",
+          "scalars": 200
+        },
+        {
+          "after_future_input": "continued",
+          "batches": 7,
+          "id": "defect_loom",
+          "result": "match",
+          "scalars": 200
+        },
+        {
+          "after_future_input": "continued",
+          "batches": 12,
+          "id": "luminous_estuary",
+          "result": "match",
+          "scalars": 200
+        },
+        {
+          "after_future_input": "continued",
+          "batches": 9,
+          "id": "estuary_succession",
+          "result": "match",
+          "scalars": 200
+        },
+        {
+          "after_future_input": "continued",
+          "batches": 10,
+          "id": "membrane_cathedral",
+          "result": "match",
+          "scalars": 200
+        },
+        {
+          "after_future_input": "continued",
+          "batches": 9,
+          "id": "spectral_reefs",
+          "result": "match",
+          "scalars": 200
+        },
+        {
+          "after_future_input": "continued",
+          "batches": 8,
+          "id": "dormant_basin",
+          "result": "match",
+          "scalars": 200
+        },
+        {
+          "after_future_input": "continued",
+          "batches": 10,
+          "id": "vortex_orchard",
+          "result": "match",
+          "scalars": 200
+        },
+        {
+          "after_future_input": "continued",
+          "batches": 10,
+          "id": "breathing_expanse",
+          "result": "match",
+          "scalars": 200
+        },
+        {
+          "after_future_input": "continued",
+          "batches": 11,
+          "id": "lantern_marsh",
+          "result": "match",
+          "scalars": 200
+        },
+        {
+          "after_future_input": "continued",
+          "batches": 9,
+          "id": "scar_archipelago",
+          "result": "match",
+          "scalars": 200
+        }
+      ]
+    }
+  ],
+  "scope": "Actual Godot JSON/file validation, independent runtime numerical reconstruction and audio lifecycle. Device playback and cross-engine identity are not claimed."
+}

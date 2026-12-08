@@ -1,0 +1,10 @@
+{
+  "scope": "Actual production source export with an inherited per-process 4096-byte file-write limit and ignored SIGXFSZ; isolated scratch destination previously contained valid JSON.",
+  "exit": 0,
+  "before_bytes": 106,
+  "after_bytes": 4096,
+  "previous_file_preserved": false,
+  "resulting_json_valid": false,
+  "before_sha256": "3435f3dd385abe4b3dd071a49d2ab6f66cbf36aa0c20ad71622047bc0cd132f8",
+  "after_sha256": "52b3306d3cd70a9fba3b554023dba9631c08227e957c5e4c4b778bb0f293ee5d"
+}

@@ -597,8 +597,10 @@ func stop_synth() -> void:
 	_sync_ui()
 
 func replay_controls_locked() -> bool:
-	if not is_instance_valid(phenomena) or not phenomena.timeline_replaying: return false
-	if is_instance_valid(ui): ui.show_message("Timeline replay is running. Cancel it in F8 before changing the world.", 5)
+	if not is_instance_valid(phenomena) or not phenomena.timeline_busy(): return false
+	if is_instance_valid(ui):
+		var operation: String = "import" if phenomena.timeline_importing else "replay"
+		ui.show_message("Timeline %s is running. Cancel it in F8 before changing the world." % operation, 5)
 	return true
 
 
@@ -659,7 +661,7 @@ func _process(delta: float) -> void:
 	_frame += 1
 	_refresh_target_availability()
 	var effective: Dictionary
-	if ecology.automated or phenomena.timeline_replaying:
+	if ecology.automated or phenomena.timeline_busy():
 		effective = bus.evaluate(0.0)
 	else:
 		effective = instrument_clock.advance(bus, synth, delta, scientific, _ecology_boundary)
@@ -689,7 +691,8 @@ func _process(delta: float) -> void:
 	var clocks: Dictionary = bus.get_clocks()
 	filaments.update_clocks(clocks)
 	optical.update_clocks(clocks)
-	matter.update(bus,effective,clocks,delta,scientific,_args.has("no-matter"),optical.get_environment_context())
+	var world_delta: float = 0.0 if phenomena.timeline_busy() else delta
+	matter.update(bus,effective,clocks,world_delta,scientific,_args.has("no-matter"),optical.get_environment_context())
 	spatial_ecology.visible = _spatial_requested and ecology.simulation_enabled and not scientific and workspace_mode != "planar"
 	var presentation_alpha: float = 1.0 if ecology.paused or not ecology.simulation_enabled else float(posmod(instrument_clock.ticks, 4)) / 4.0 + float(instrument_clock.accumulator) / EcologyWorld.DT
 	ecology.presentation_alpha = presentation_alpha
@@ -706,6 +709,10 @@ func _process(delta: float) -> void:
 		bus.paused = true
 		ui.set_transport(scientific, bus.paused)
 		phenomena_panel.refresh()
+		if phenomena.timeline_result == "match":
+			ui.show_message("Numerical replay verified · %d recorded ticks · result held paused" % int(phenomena.timeline_data.ticks), 6)
+		else:
+			ui.show_message("Replay finished without verification · see F8 for the result and details", 8)
 	phenomena.present_audio(phenomena.visible and not bus.paused and not bool(bus.clocks.displacement.paused) and float(bus.clocks.displacement.rate) > 0.0)
 	_hud_elapsed += delta
 	if _hud_elapsed > 0.5:
@@ -721,9 +728,12 @@ func _process(delta: float) -> void:
 		_captured = true
 		_capture(str(_args.capture))
 	if _args.has("profile") and _frame >= warmup + int(_args.get("profile-frames", 240)):
-		recorder.save(str(_args.profile), evidence_context())
-		print("XENOVECTION_PROFILE_SAVED ", str(_args.profile))
-		get_tree().quit(0)
+		var error: Error = recorder.save(str(_args.profile), evidence_context())
+		if error == OK:
+			print("XENOVECTION_PROFILE_SAVED ", str(_args.profile))
+		else:
+			push_error("XENOVECTION_PROFILE_FAILED %s: %s" % [str(_args.profile), error_string(error)])
+		get_tree().quit(0 if error == OK else 1)
 
 func evidence_context() -> Dictionary:
 	# Canvas stretching can make both visible_rect and ViewportTexture.size logical.
@@ -856,6 +866,9 @@ func _unhandled_input(event: InputEvent) -> void:
 			get_viewport().set_input_as_handled()
 			return
 		if not scientific and spatial_ecology.visible and life_panel.owns_spatial_pointer():
+			if ecology.tools.selected != 0 and replay_controls_locked():
+				get_viewport().set_input_as_handled()
+				return
 			var hit: Dictionary = spatial_ecology.ray_to_domain(camera, event.position)
 			if hit.valid:
 				ecology.intervene_at(hit.point)
@@ -908,6 +921,7 @@ func _input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 
 func _paint_phenomenon(screen: Vector2, first_sample: bool = false) -> bool:
+	if replay_controls_locked(): return false
 	if not phenomena.active or scientific or workspace_mode == "planar": return false
 	# Crossing the control rail suspends sampling without painting through UI.
 	if ui.owns_point(screen): return not first_sample
@@ -926,7 +940,7 @@ func handle_action(action: String) -> void:
 		if action == "scene_browser": scene_browser.open(Catalogue.stable_id(presets[preset_index]))
 		else: instrument_help.open(ui.root.theme)
 		return
-	if phenomena.timeline_replaying and not action in ["release", "panel", "clean", "profile", "screenshot", "focus", "phenomena_focus", "phenomena_workspace"]:
+	if phenomena.timeline_busy() and not action in ["release", "panel", "clean", "profile", "screenshot", "focus", "phenomena_focus", "phenomena_workspace"]:
 		replay_controls_locked()
 		return
 	if action in ["phenomena_next", "phenomena_previous"]:
@@ -1036,16 +1050,22 @@ func handle_action(action: String) -> void:
 		"import": _file_dialog.popup_centered_ratio(0.65)
 		"export_selection": _save_json("user://selection.json", selection.get_reference())
 		"export_source":
-			if source.export_json("user://source.json") == OK: ui.show_message("Saved source.json · " + OS.get_user_data_dir(), 8)
+			var error: Error = source.export_json("user://source.json")
+			if error == OK: ui.show_message("Saved source.json · " + OS.get_user_data_dir(), 8)
+			else: ui.show_message("Source not saved · " + error_string(error), 8)
 		"export_replay":
-			if replay.export_json("user://samples.json") == OK: ui.show_message("Saved samples.json · derived calibration samples", 6)
+			var error: Error = replay.export_json("user://samples.json")
+			if error == OK: ui.show_message("Saved samples.json · derived calibration samples", 6)
+			else: ui.show_message("Samples not saved · " + error_string(error), 8)
 		"save_scene": save_scene("user://scene.json")
 		"load_scene": load_scene("user://scene.json")
 		"save_scene_as": _open_composition_dialog(true)
 		"open_scene": _open_composition_dialog(false)
 		"recover_scene": load_scene("user://scene.json.bak")
 		"profile":
-			if recorder.save("user://performance.json", evidence_context()) == OK: ui.show_message("Saved performance.json · " + OS.get_user_data_dir(), 8)
+			var error: Error = recorder.save("user://performance.json", evidence_context())
+			if error == OK: ui.show_message("Saved performance.json · " + OS.get_user_data_dir(), 8)
+			else: ui.show_message("Performance report not saved · " + error_string(error), 8)
 		"screenshot": _capture("user://capture-%d.png" % Time.get_unix_time_from_system())
 	_sync_ui()
 

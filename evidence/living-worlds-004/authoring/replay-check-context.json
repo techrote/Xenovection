@@ -1,0 +1,84 @@
+{
+  "application_tree": "02761bfe06184925f45e51bb162c8dd003813599",
+  "artifacts": [
+    {
+      "path": "replay-check-lifecycle.log",
+      "sha256": "282d1ac4c6c35b2cd2f1d34849be5f2127aa4e645a59b3992f995e0199215c0c"
+    },
+    {
+      "path": "replay-check-lifecycle.json",
+      "sha256": "2c35a63fc8e975105692fded4ef51ad3f31235351cc3d220d3563285496e2cd3"
+    },
+    {
+      "path": "replay-check-controls.log",
+      "sha256": "6e1071a512cf0bbdba030e25b2f01a02240e7a59bb8b571d57fde887bf4da2d7"
+    },
+    {
+      "path": "replay-check-controls.json",
+      "sha256": "fa86344b4845bdcd99fcc8b77f90e7f296232f8ca131ace0af3d0e6806915f77"
+    },
+    {
+      "path": "replay-check-verification.log",
+      "sha256": "b4a17724778a15cae84720571b05901268fb332fd617333cec347f88ea86b635"
+    },
+    {
+      "path": "replay-check-verification.json",
+      "sha256": "866898fd883c77fb96563453b9d3be23904d64612ace22c4c58d2a2d8cceb276"
+    },
+    {
+      "path": "replay-check-import-regression.log",
+      "sha256": "734bcf26feb5fdd5142e9b0325e7eae708ff859ce45b504b7bb09481e1d5a60e"
+    },
+    {
+      "path": "replay-check-import-regression.json",
+      "sha256": "f4a7c9dfdc757c8cfb39a26f9aa86ff94ebcbeed09fbac51a39d2be4dd199636"
+    },
+    {
+      "path": "replay-check-exact-regression.log",
+      "sha256": "fdc07b92110a4f183f147fa75f01d6c85e7e949c61fedb2ba2dc278f7effc470"
+    },
+    {
+      "path": "replay-check-exact-regression.json",
+      "sha256": "10cae6b4de160852d621ea5aa0922c08e2d9bf796d1aac17eccd9985ff17100e"
+    },
+    {
+      "path": "native-replay-check.log",
+      "sha256": "4d66eacc9cdfdd2cafd1f76a1e119aeac5bba4ab8ad3c07463c11d90d241104e"
+    },
+    {
+      "path": "native-replay-check.json",
+      "sha256": "b49ad1f3368f45efd9df06cbed6727147acdcf3e20e7025cc39d6a049c494443"
+    },
+    {
+      "path": "native-replay-check-verified.png",
+      "sha256": "04c69466fa617c97b77aee2876ff444262133413389c0942111fe6284b73de95"
+    }
+  ],
+  "comparison": "The earlier 1.531-second synchronous public Replay validation witness is retained separately by integration. The new observations show background worker ownership and native cancellation, not a controlled hardware performance benchmark.",
+  "engine": "4.7.2.stable.official.ed1daf0bf",
+  "native_command": "python3 tools/run_graphical.py --icd /tmp/xeno-render-tools/mesa/usr/share/vulkan/icd.d/lvp_icd.json --library-path /tmp/xeno-render-tools/mesa/usr/lib/x86_64-linux-gnu --timeout 240 -- --path app --audio-driver Dummy --rendering-method forward_plus --rendering-driver vulkan --disable-vsync --script ../tests/gui_timeline_replay_check_probe.gd -- --preset=phenomena.estuary_succession --tier=0 --output-prefix=/tmp/xeno-native-replay-check",
+  "native_environment": "Hosted Xorg, Mesa llvmpipe LLVM 19.1.7, Forward+ Vulkan, Dummy audio; no owner physical GPU or device-audio acceptance.",
+  "observations": {
+    "fixture_scope": "Maximum 20,000-event envelope is structurally validated and deliberately cancelled; no matching numerical trajectory is claimed for it. The successful 30-tick take was actually recorded on this platform.",
+    "headless_maximum_copy_usec": 86761,
+    "headless_maximum_entry_usec": 88138,
+    "native_background_validation_usec": 1716198,
+    "native_entry_input_usec": "The raw native receipt field names the pointer event dispatch call only, not callback completion or total request latency. It is not used as a responsiveness result.",
+    "native_input_events": 25,
+    "native_maximum_copy_usec": 300461,
+    "native_validation_frames_before_commit": 15,
+    "synchronous_work": "One bounded deep copy occurs before validation owns the worker. Scene reconstruction setup and worker joining on shutdown also remain synchronous. These observations do not establish a universal frame-time limit.",
+    "visual_inspection": "The retained screenshot shows verified 30-tick status, an enabled Replay control and no Cancel button. The transient top toast still describes reconstruction until its old timeout; reported to Main owner as a separate UX finding."
+  },
+  "platform": "Linux x86_64",
+  "scope": "Managed background validation for a retained numerical take. Strict public dictionary and synchronous replay validation remain intact. No numerical model or tape-format changes.",
+  "source_commit": "d9d4044e6d134b961818f5602c488d7bbf33cddc",
+  "tested_scripts": [
+    "tests/test_timeline_replay_check.gd",
+    "tests/test_replay_controls.gd",
+    "tests/test_timeline_verification.gd",
+    "tests/test_timeline_import.gd",
+    "tests/test_phenomena_timeline.gd",
+    "tests/gui_timeline_replay_check_probe.gd"
+  ]
+}

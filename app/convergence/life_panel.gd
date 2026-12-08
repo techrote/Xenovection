@@ -14,6 +14,8 @@ var status: Label
 var inspector: Label
 var parameters: Dictionary = {}
 var syncing := false
+var _numerical_buttons: Array[Button] = []
+var _last_busy := false
 
 func setup(host) -> void:
 	application = host
@@ -28,7 +30,7 @@ func setup(host) -> void:
 	enabled_control.set_meta("target", "ecology.enabled")
 	add_child(enabled_control)
 	enabled_control.toggled.connect(func(value):
-		if not syncing: application.set_ecology_enabled(value))
+		if not syncing and _allow_mutation(): application.set_ecology_enabled(value))
 	edit_control = CheckButton.new()
 	edit_control.text = "Edit ecology in viewport"
 	edit_control.focus_mode = Control.FOCUS_NONE
@@ -39,7 +41,7 @@ func setup(host) -> void:
 	preset_picker = _option(World.NAMES)
 	preset_picker.set_meta("target", "ecology.preset")
 	preset_picker.item_selected.connect(func(index):
-		if not syncing:
+		if not syncing and _allow_mutation():
 			application.ecology._choose(index)
 			application.set_ecology_enabled(true)
 			refresh())
@@ -50,17 +52,17 @@ func setup(host) -> void:
 	seed_control.set_meta("target", "ecology.seed")
 	add_child(seed_control)
 	seed_control.value_changed.connect(func(value):
-		if not syncing: application.ecology.seed_box.value = value)
+		if not syncing and _allow_mutation(): application.ecology.seed_box.value = value)
 	var row := HBoxContainer.new()
 	add_child(row)
-	pause_control = _button("Pause ecology", func():
+	pause_control = _mutation_button("Pause ecology", func():
 		application.ecology._toggle_pause()
 		refresh(), row)
-	_button("Step ecology", func():
+	_mutation_button("Step ecology", func():
 		application.ecology.paused = true
 		application._step_ecology_manual()
 		refresh(), row)
-	_button("Reset ecology", func():
+	_mutation_button("Reset ecology", func():
 		application.ecology._reset()
 		refresh())
 	_note("Spatial tool · clicks use the visible domain boundary")
@@ -90,7 +92,7 @@ func setup(host) -> void:
 		slider.set_meta("target", "eco." + str(key))
 		add_child(slider)
 		slider.value_changed.connect(func(value):
-			if not syncing:
+			if not syncing and _allow_mutation():
 				application.ecology._parameter(value, str(key))
 				label.text = "%s  %.2f" % [str(key).capitalize(), value])
 		parameters[key] = {"input": slider, "label": label}
@@ -117,6 +119,26 @@ func _button(text_value: String, action: Callable, parent: Control = null) -> Bu
 	(parent if parent != null else self).add_child(button)
 	return button
 
+func _mutation_button(text_value: String, action: Callable, parent: Control = null) -> Button:
+	var button := _button(text_value, func():
+		if _allow_mutation(): action.call(), parent)
+	_numerical_buttons.append(button)
+	return button
+
+func _allow_mutation() -> bool:
+	# These older controls call the persistent ecology directly. They must
+	# share the same import/preparation/replay ownership as Main's controls.
+	if application.replay_controls_locked():
+		refresh()
+		return false
+	return true
+
+func _process(_delta: float) -> void:
+	if application == null or not is_instance_valid(application.phenomena): return
+	# Update only on the ownership edge, including when this page is hidden;
+	# opening Life during validation must show the held controls immediately.
+	if application.phenomena.timeline_busy() != _last_busy: refresh()
+
 func _option(values: Array) -> OptionButton:
 	var picker := OptionButton.new()
 	picker.focus_mode = Control.FOCUS_NONE
@@ -130,6 +152,12 @@ func refresh() -> void:
 		return
 	var ecology = application.ecology
 	syncing = true
+	var busy: bool = is_instance_valid(application.phenomena) and application.phenomena.timeline_busy()
+	_last_busy = busy
+	enabled_control.disabled = busy
+	preset_picker.disabled = busy
+	seed_control.editable = not busy
+	for button in _numerical_buttons: button.disabled = busy
 	enabled_control.set_pressed_no_signal(ecology.simulation_enabled)
 	preset_picker.select(int(ecology.world.config.preset))
 	seed_control.set_value_no_signal(float(ecology.seed_box.value))
@@ -138,6 +166,7 @@ func refresh() -> void:
 	family_picker.select(ecology.family.selected)
 	quality_picker.select([1, 2, 4].find(ecology.stride))
 	for key in parameters:
+		parameters[key].input.editable = not busy
 		parameters[key].input.set_value_no_signal(float(ecology.world.config.params[key]))
 		parameters[key].label.text = "%s  %.2f" % [str(key).capitalize(), float(ecology.world.config.params[key])]
 	var m: Dictionary = ecology.world.metrics()

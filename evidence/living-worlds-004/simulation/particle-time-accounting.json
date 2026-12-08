@@ -1,0 +1,377 @@
+{
+  "engine": "4.7.2.stable.official.ed1daf0bf",
+  "scope": "Next-checkpoint specialist component qualification; fixed/accelerated frame inputs are accounting witnesses, not a real-duration or performance claim. Parent cumulative and Windows qualification remain separate.",
+  "before_source_commit": "7eb2280d2ed659239c9f1525e2b8dab6a5364704",
+  "after_source_commit": "4f5e409284bf3c1c86ddb6ded53791435b7ce7f2",
+  "reference_commit": "fffcda35b5495cba3eab0f45c1eca065a35fcce9",
+  "reference_region_blob": "ad8d2b9fb0862fa99fc19b59c50319e5c0c7ac05",
+  "reference_region_sha256": "57821509a66afadae31d65014ec2981a929ed4b818b7d7ead34b3f516e2a61cc",
+  "test_sha256": "8d3cf7e3c86ae04b3dd5c18c55c4fce6a09f75445d8bfe51f9a3943ed164a6f0",
+  "command": "godot --headless --path app --script ../tests/test_particle_time_accounting.gd",
+  "issue": "The original dropped_steps counter measures catch-up within admitted time but does not disclose time rejected by the 250 ms admission cap. Supported 8x clocks can reach that cap at 30 Hz render updates; a stalled frame can reject much more.",
+  "change": "Add requested/admitted/admission-rejected/catch-up-discarded/total-discarded seconds, plus simulated/pending seconds and measured floating-point balance error. Keep the original physical state, admission cap, four-step work cap, accumulator operations and legacy dropped_steps counter unchanged.",
+  "before": {
+    "checks": 453,
+    "failures": [
+      "Requested positive domain time is complete: ordinary 60Hz",
+      "Admitted time retains the existing cap: ordinary 60Hz",
+      "Rejected admission retains fractional seconds: ordinary 60Hz",
+      "Catch-up ledger measures actual discarded accumulator time: ordinary 60Hz",
+      "Total loss includes admission and catch-up: ordinary 60Hz",
+      "Simulated and pending time match physical state: ordinary 60Hz",
+      "Ledger declares its domain-time scope: ordinary 60Hz",
+      "Requested positive domain time is complete: 8x at 60Hz",
+      "Admitted time retains the existing cap: 8x at 60Hz",
+      "Rejected admission retains fractional seconds: 8x at 60Hz",
+      "Catch-up ledger measures actual discarded accumulator time: 8x at 60Hz",
+      "Total loss includes admission and catch-up: 8x at 60Hz",
+      "Simulated and pending time match physical state: 8x at 60Hz",
+      "Ledger declares its domain-time scope: 8x at 60Hz",
+      "Requested positive domain time is complete: 8x at 30Hz",
+      "Admitted time retains the existing cap: 8x at 30Hz",
+      "Rejected admission retains fractional seconds: 8x at 30Hz",
+      "Catch-up ledger measures actual discarded accumulator time: 8x at 30Hz",
+      "Total loss includes admission and catch-up: 8x at 30Hz",
+      "Simulated and pending time match physical state: 8x at 30Hz",
+      "Ledger declares its domain-time scope: 8x at 30Hz",
+      "Requested positive domain time is complete: 8x one-second stalled frame",
+      "Admitted time retains the existing cap: 8x one-second stalled frame",
+      "Rejected admission retains fractional seconds: 8x one-second stalled frame",
+      "Catch-up ledger measures actual discarded accumulator time: 8x one-second stalled frame",
+      "Total loss includes admission and catch-up: 8x one-second stalled frame",
+      "Simulated and pending time match physical state: 8x one-second stalled frame",
+      "Ledger declares its domain-time scope: 8x one-second stalled frame",
+      "Requested positive domain time is complete: repeated fractional rejection",
+      "Admitted time retains the existing cap: repeated fractional rejection",
+      "Rejected admission retains fractional seconds: repeated fractional rejection",
+      "Catch-up ledger measures actual discarded accumulator time: repeated fractional rejection",
+      "Total loss includes admission and catch-up: repeated fractional rejection",
+      "Simulated and pending time match physical state: repeated fractional rejection",
+      "Ledger declares its domain-time scope: repeated fractional rejection",
+      "Requested positive domain time is complete: explicit reset",
+      "Admitted time retains the existing cap: explicit reset",
+      "Rejected admission retains fractional seconds: explicit reset",
+      "Catch-up ledger measures actual discarded accumulator time: explicit reset",
+      "Total loss includes admission and catch-up: explicit reset",
+      "Simulated and pending time match physical state: explicit reset",
+      "Ledger declares its domain-time scope: explicit reset",
+      "Requested positive domain time is complete: reintegrated reset",
+      "Admitted time retains the existing cap: reintegrated reset",
+      "Rejected admission retains fractional seconds: reintegrated reset",
+      "Catch-up ledger measures actual discarded accumulator time: reintegrated reset",
+      "Total loss includes admission and catch-up: reintegrated reset",
+      "Simulated and pending time match physical state: reintegrated reset",
+      "Ledger declares its domain-time scope: reintegrated reset"
+    ],
+    "receipts": [
+      {
+        "accounting": {},
+        "case": "ordinary 60Hz",
+        "expected_requested_seconds": 2.0,
+        "legacy_catchup_dropped_steps": 0,
+        "physical_steps": 120
+      },
+      {
+        "accounting": {},
+        "case": "8x at 60Hz",
+        "expected_requested_seconds": 16.0,
+        "legacy_catchup_dropped_steps": 480,
+        "physical_steps": 480
+      },
+      {
+        "accounting": {},
+        "case": "8x at 30Hz",
+        "expected_requested_seconds": 32.0,
+        "legacy_catchup_dropped_steps": 1320,
+        "physical_steps": 480
+      },
+      {
+        "accounting": {},
+        "case": "8x one-second stalled frame",
+        "expected_requested_seconds": 8.0,
+        "legacy_catchup_dropped_steps": 11,
+        "physical_steps": 4
+      },
+      {
+        "accounting": {},
+        "case": "repeated fractional rejection",
+        "expected_requested_seconds": 5.1,
+        "legacy_catchup_dropped_steps": 220,
+        "physical_steps": 80
+      },
+      {
+        "accounting": {},
+        "case": "explicit reset",
+        "expected_requested_seconds": 0.0,
+        "legacy_catchup_dropped_steps": 0,
+        "physical_steps": 0
+      },
+      {
+        "accounting": {},
+        "case": "reintegrated reset",
+        "expected_requested_seconds": 0.0,
+        "legacy_catchup_dropped_steps": 0,
+        "physical_steps": 0
+      }
+    ],
+    "reference_commit": "fffcda35b5495cba3eab0f45c1eca065a35fcce9",
+    "scope": "Exact CPU particle-state differential and supplied/admitted/discarded domain-seconds accounting; accelerated frame fixtures, no throughput or GPU claim."
+  },
+  "after": {
+    "checks": 453,
+    "failures": [],
+    "receipts": [
+      {
+        "accounting": {
+          "admission_rejected_seconds": 0.0,
+          "admitted_seconds": 2.0,
+          "balance_error_seconds": -2.22044604925031e-15,
+          "catchup_discarded_seconds": 0.0,
+          "discarded_seconds": 0.0,
+          "dropped_steps_scope": "Whole steps discarded from admitted catch-up; admission rejection is reported in seconds.",
+          "pending_seconds": 0.0,
+          "requested_seconds": 2.0,
+          "scope": "Positive particle-domain seconds after clock-rate scaling; hidden, paused, reversed and invalid updates do not request time.",
+          "simulated_seconds": 2.0
+        },
+        "case": "ordinary 60Hz",
+        "expected_requested_seconds": 2.0,
+        "legacy_catchup_dropped_steps": 0,
+        "physical_steps": 120
+      },
+      {
+        "accounting": {
+          "admission_rejected_seconds": 0.0,
+          "admitted_seconds": 16.0,
+          "balance_error_seconds": -8.88178419700125e-15,
+          "catchup_discarded_seconds": 7.99999999999999,
+          "discarded_seconds": 7.99999999999999,
+          "dropped_steps_scope": "Whole steps discarded from admitted catch-up; admission rejection is reported in seconds.",
+          "pending_seconds": 4.16333634234434e-17,
+          "requested_seconds": 16.0,
+          "scope": "Positive particle-domain seconds after clock-rate scaling; hidden, paused, reversed and invalid updates do not request time.",
+          "simulated_seconds": 8.0
+        },
+        "case": "8x at 60Hz",
+        "expected_requested_seconds": 16.0,
+        "legacy_catchup_dropped_steps": 480,
+        "physical_steps": 480
+      },
+      {
+        "accounting": {
+          "admission_rejected_seconds": 1.99999999999999,
+          "admitted_seconds": 30.0,
+          "balance_error_seconds": -4.9737991503207e-14,
+          "catchup_discarded_seconds": 22.0,
+          "discarded_seconds": 24.0,
+          "dropped_steps_scope": "Whole steps discarded from admitted catch-up; admission rejection is reported in seconds.",
+          "pending_seconds": 1.73472347597681e-17,
+          "requested_seconds": 32.0,
+          "scope": "Positive particle-domain seconds after clock-rate scaling; hidden, paused, reversed and invalid updates do not request time.",
+          "simulated_seconds": 8.0
+        },
+        "case": "8x at 30Hz",
+        "expected_requested_seconds": 32.0,
+        "legacy_catchup_dropped_steps": 1320,
+        "physical_steps": 480
+      },
+      {
+        "accounting": {
+          "admission_rejected_seconds": 7.75,
+          "admitted_seconds": 0.25,
+          "balance_error_seconds": 0.0,
+          "catchup_discarded_seconds": 0.183333333333333,
+          "discarded_seconds": 7.93333333333333,
+          "dropped_steps_scope": "Whole steps discarded from admitted catch-up; admission rejection is reported in seconds.",
+          "pending_seconds": 1.73472347597681e-17,
+          "requested_seconds": 8.0,
+          "scope": "Positive particle-domain seconds after clock-rate scaling; hidden, paused, reversed and invalid updates do not request time.",
+          "simulated_seconds": 0.0666666666666667
+        },
+        "case": "8x one-second stalled frame",
+        "expected_requested_seconds": 8.0,
+        "legacy_catchup_dropped_steps": 11,
+        "physical_steps": 4
+      },
+      {
+        "accounting": {
+          "admission_rejected_seconds": 0.1,
+          "admitted_seconds": 5.0,
+          "balance_error_seconds": 8.88178419700125e-16,
+          "catchup_discarded_seconds": 3.66666666666666,
+          "discarded_seconds": 3.76666666666666,
+          "dropped_steps_scope": "Whole steps discarded from admitted catch-up; admission rejection is reported in seconds.",
+          "pending_seconds": 1.73472347597681e-17,
+          "requested_seconds": 5.1,
+          "scope": "Positive particle-domain seconds after clock-rate scaling; hidden, paused, reversed and invalid updates do not request time.",
+          "simulated_seconds": 1.33333333333333
+        },
+        "case": "repeated fractional rejection",
+        "expected_requested_seconds": 5.1,
+        "legacy_catchup_dropped_steps": 220,
+        "physical_steps": 80
+      },
+      {
+        "accounting": {
+          "admission_rejected_seconds": 0.0,
+          "admitted_seconds": 0.0,
+          "balance_error_seconds": 0.0,
+          "catchup_discarded_seconds": 0.0,
+          "discarded_seconds": 0.0,
+          "dropped_steps_scope": "Whole steps discarded from admitted catch-up; admission rejection is reported in seconds.",
+          "pending_seconds": 0.0,
+          "requested_seconds": 0.0,
+          "scope": "Positive particle-domain seconds after clock-rate scaling; hidden, paused, reversed and invalid updates do not request time.",
+          "simulated_seconds": 0.0
+        },
+        "case": "explicit reset",
+        "expected_requested_seconds": 0.0,
+        "legacy_catchup_dropped_steps": 0,
+        "physical_steps": 0
+      },
+      {
+        "accounting": {
+          "admission_rejected_seconds": 0.0,
+          "admitted_seconds": 0.0,
+          "balance_error_seconds": 0.0,
+          "catchup_discarded_seconds": 0.0,
+          "discarded_seconds": 0.0,
+          "dropped_steps_scope": "Whole steps discarded from admitted catch-up; admission rejection is reported in seconds.",
+          "pending_seconds": 0.0,
+          "requested_seconds": 0.0,
+          "scope": "Positive particle-domain seconds after clock-rate scaling; hidden, paused, reversed and invalid updates do not request time.",
+          "simulated_seconds": 0.0
+        },
+        "case": "reintegrated reset",
+        "expected_requested_seconds": 0.0,
+        "legacy_catchup_dropped_steps": 0,
+        "physical_steps": 0
+      }
+    ],
+    "reference_commit": "fffcda35b5495cba3eab0f45c1eca065a35fcce9",
+    "scope": "Exact CPU particle-state differential and supplied/admitted/discarded domain-seconds accounting; accelerated frame fixtures, no throughput or GPU claim."
+  },
+  "actual_main_before": {
+    "receipts": [
+      {
+        "fixed_steps": 4,
+        "particles_visible": true,
+        "rate": 8.0,
+        "region_visible": true,
+        "remaining_seconds": 1.38777878078145e-17,
+        "render_delta": 0.0166666666666667,
+        "reported_dropped_steps": 4,
+        "supplied_domain_seconds": 0.133333333333333,
+        "unreported_seconds": -2.77555756156289e-17
+      },
+      {
+        "fixed_steps": 4,
+        "particles_visible": true,
+        "rate": 8.0,
+        "region_visible": true,
+        "remaining_seconds": 1.73472347597681e-17,
+        "render_delta": 0.0333333333333333,
+        "reported_dropped_steps": 11,
+        "supplied_domain_seconds": 0.266666666666667,
+        "unreported_seconds": 0.0166666666666667
+      },
+      {
+        "fixed_steps": 4,
+        "particles_visible": true,
+        "rate": 8.0,
+        "region_visible": true,
+        "remaining_seconds": 1.73472347597681e-17,
+        "render_delta": 1.0,
+        "reported_dropped_steps": 11,
+        "supplied_domain_seconds": 8.0,
+        "unreported_seconds": 7.75
+      }
+    ],
+    "scope": "Actual Main supported 8x particle clock; accelerated stalled-frame cases inspect accounting, not real-time performance."
+  },
+  "actual_main_after": {
+    "receipts": [
+      {
+        "accounting": {
+          "admission_rejected_seconds": 0.0,
+          "admitted_seconds": 0.133333333333333,
+          "balance_error_seconds": -1.38777878078145e-17,
+          "catchup_discarded_seconds": 0.0666666666666667,
+          "discarded_seconds": 0.0666666666666667,
+          "dropped_steps_scope": "Whole steps discarded from admitted catch-up; admission rejection is reported in seconds.",
+          "pending_seconds": 1.38777878078145e-17,
+          "requested_seconds": 0.133333333333333,
+          "scope": "Positive particle-domain seconds after clock-rate scaling; hidden, paused, reversed and invalid updates do not request time.",
+          "simulated_seconds": 0.0666666666666667
+        },
+        "fixed_steps": 4,
+        "legacy_unreported_seconds": -2.77555756156289e-17,
+        "particles_visible": true,
+        "rate": 8.0,
+        "region_visible": true,
+        "remaining_seconds": 1.38777878078145e-17,
+        "render_delta": 0.0166666666666667,
+        "reported_dropped_steps": 4,
+        "supplied_domain_seconds": 0.133333333333333
+      },
+      {
+        "accounting": {
+          "admission_rejected_seconds": 0.0166666666666667,
+          "admitted_seconds": 0.25,
+          "balance_error_seconds": 0.0,
+          "catchup_discarded_seconds": 0.183333333333333,
+          "discarded_seconds": 0.2,
+          "dropped_steps_scope": "Whole steps discarded from admitted catch-up; admission rejection is reported in seconds.",
+          "pending_seconds": 1.73472347597681e-17,
+          "requested_seconds": 0.266666666666667,
+          "scope": "Positive particle-domain seconds after clock-rate scaling; hidden, paused, reversed and invalid updates do not request time.",
+          "simulated_seconds": 0.0666666666666667
+        },
+        "fixed_steps": 4,
+        "legacy_unreported_seconds": 0.0166666666666667,
+        "particles_visible": true,
+        "rate": 8.0,
+        "region_visible": true,
+        "remaining_seconds": 1.73472347597681e-17,
+        "render_delta": 0.0333333333333333,
+        "reported_dropped_steps": 11,
+        "supplied_domain_seconds": 0.266666666666667
+      },
+      {
+        "accounting": {
+          "admission_rejected_seconds": 7.75,
+          "admitted_seconds": 0.25,
+          "balance_error_seconds": 0.0,
+          "catchup_discarded_seconds": 0.183333333333333,
+          "discarded_seconds": 7.93333333333333,
+          "dropped_steps_scope": "Whole steps discarded from admitted catch-up; admission rejection is reported in seconds.",
+          "pending_seconds": 1.73472347597681e-17,
+          "requested_seconds": 8.0,
+          "scope": "Positive particle-domain seconds after clock-rate scaling; hidden, paused, reversed and invalid updates do not request time.",
+          "simulated_seconds": 0.0666666666666667
+        },
+        "fixed_steps": 4,
+        "legacy_unreported_seconds": 7.75,
+        "particles_visible": true,
+        "rate": 8.0,
+        "region_visible": true,
+        "remaining_seconds": 1.73472347597681e-17,
+        "render_delta": 1.0,
+        "reported_dropped_steps": 11,
+        "supplied_domain_seconds": 8.0
+      }
+    ],
+    "scope": "Actual Main supported 8x particle clock; accelerated stalled-frame cases inspect accounting, not real-time performance."
+  },
+  "main_before_scope": "Exploratory integrated Main execution with the original Region implementation, identical to reference_region_blob; whole-head identity was not captured. The definitive frozen-component suite above has explicit before/after source commits.",
+  "additional_matter_suite": {
+    "checks": 30,
+    "failures": []
+  },
+  "limits": [
+    "Seconds are positive particle-domain time after clock-rate scaling, not wall-clock time.",
+    "Hidden, paused, reverse/nonpositive and nonfinite updates do not request particle time.",
+    "Integer dropped_steps retains its prior admitted-catch-up meaning; fractional admission loss is reported in seconds.",
+    "The small signed balance residual from binary64 accumulation is exposed rather than asserted as identically zero."
+  ]
+}

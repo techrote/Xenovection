@@ -1,0 +1,5 @@
+{
+  "checks": 48,
+  "failures": [],
+  "scope": "Integrated mutation boundaries and visible control state; graphical pointer coverage is separate"
+}

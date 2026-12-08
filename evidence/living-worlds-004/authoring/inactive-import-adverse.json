@@ -1,0 +1,11 @@
+{
+  "active": false,
+  "cancel_rect": "[P: (1126.0, 155.0), S: (119.0, 36.0)]",
+  "cancel_visible_in_tree": false,
+  "cancel_visible_property": true,
+  "importing": true,
+  "rail_rect": "[P: (1114.0, 86.0), S: (310.0, 738.0)]",
+  "rail_visible": true,
+  "recipe": "source.scientific",
+  "row_visible": false
+}

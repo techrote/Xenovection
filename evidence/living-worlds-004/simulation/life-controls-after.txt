@@ -1,0 +1,9 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+XENOVECTION_ECOLOGY_READY Mycelial Atlas
+XENOVECTION_READY {"build":{"source_sha":"working-tree","status":"Draft/HOLD"},"edges":11520,"nodes":288,"preset":"hybrid","source":"found-001-synthetic-foundry","source_revision":"sha256:745d47fa3ebd6a91ce1c9bd11181688ce4237199bbbce11e2e330dc76d78947c"}
+XENOVECTION_ECOLOGY_READY Mycelial Atlas
+XENOVECTION_READY {"build":{"source_sha":"working-tree","status":"Draft/HOLD"},"edges":11520,"nodes":288,"preset":"hybrid","source":"found-001-synthetic-foundry","source_revision":"sha256:745d47fa3ebd6a91ce1c9bd11181688ce4237199bbbce11e2e330dc76d78947c"}
+XENOVECTION_ECOLOGY_READY Mycelial Atlas
+XENOVECTION_READY {"build":{"source_sha":"working-tree","status":"Draft/HOLD"},"edges":11520,"nodes":288,"preset":"hybrid","source":"found-001-synthetic-foundry","source_revision":"sha256:745d47fa3ebd6a91ce1c9bd11181688ce4237199bbbce11e2e330dc76d78947c"}
+TIMELINE_LIFE_CONTROLS_RESULT {"checks":103,"failures":[],"passed":103,"receipts":[{"ecology_paused":false,"held_digest":"4ad686309ad5fe9710d0c50a1c5c22eb710deb332e0744c0f769aecdc91b59a6","held_tick":5,"parameter_count":8,"phase":"import","plants_before":0,"transport_paused":false},{"ecology_paused":false,"held_digest":"689c201af43cf7cd831e9be262ca66e758c6de47b4bf3653d5f46ab9b64d22f4","held_tick":5,"parameter_count":8,"phase":"preparation","plants_before":0,"transport_paused":false},{"ecology_paused":false,"held_digest":"689c201af43cf7cd831e9be262ca66e758c6de47b4bf3653d5f46ab9b64d22f4","held_tick":5,"parameter_count":8,"phase":"reconstruction","plants_before":0,"transport_paused":true}],"scope":"Actual Main, production Life widget signals, timeline import/Replay/Cancel callbacks and viewport input handlers. Worker result consumption is held to make ownership deterministic; no native OS pointer or throughput claim."}

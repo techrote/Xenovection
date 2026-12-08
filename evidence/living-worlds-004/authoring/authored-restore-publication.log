@@ -1,0 +1,25 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS The maximum 64-stroke, 2048-sample initial history is valid
+PASS Batched restore retains every accepted sample and authored setting
+PASS Maximum restore preserves complete numerical continuation exactly
+PASS Final maximum-history texture bytes and every active instance match the direct control
+PASS Direct control actually publishes every initial sample
+PASS Visible restore publishes initialization and one final complete state
+PASS Public Record/reset starts after the same complete authored reconstruction
+PASS Record/reset retains exact initial state and performs only the final living publication
+PASS Equal future ticks retain numerical and published-state parity
+PASS Mixed hosted strokes and a legacy point remain valid: dendritic_tide
+PASS Mixed operations and tier restore retain exact final state and presentation: dendritic_tide
+PASS Hidden authored restore defers publication while preserving all numerical interventions: dendritic_tide
+PASS Revealing the restored living domain flushes its latest complete state once: dendritic_tide
+PASS Mixed hosted strokes and a legacy point remain valid: colony_front
+PASS Mixed operations and tier restore retain exact final state and presentation: colony_front
+PASS Hidden authored restore defers publication while preserving all numerical interventions: colony_front
+PASS Revealing the restored living domain flushes its latest complete state once: colony_front
+PASS Mixed hosted strokes and a legacy point remain valid: estuary_succession
+PASS Mixed operations and tier restore retain exact final state and presentation: estuary_succession
+PASS Hidden authored restore defers publication while preserving all numerical interventions: estuary_succession
+PASS Revealing the restored living domain flushes its latest complete state once: estuary_succession
+PASS Inherited field-only scenes restore without requiring a living presentation owner
+AUTHORED_RESTORE_PUBLICATION_RESULT {"checks":22,"failures":[],"passed":22,"receipts":[{"batched_initial_uploads":2,"batched_restore_usec":1398899,"case":"maximum-authored-restore","direct_initial_uploads":2049,"direct_restore_usec":4487426,"record_reset_usec":1324987,"samples":2048,"scope":"Direct control excludes scene construction while public batched restore includes it; timings are descriptive, not a normalized benchmark."}],"scope":"Exact continuation, authored ordering, raw state-image bytes and active MultiMesh parity against per-sample publication; shared-host descriptive CPU observations, no GPU or hard-latency guarantee."}

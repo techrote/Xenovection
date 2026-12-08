@@ -1,0 +1,11 @@
+{
+  "instance_uploads": 2049,
+  "record_reset_usec": 5305419,
+  "recording_started": true,
+  "restore_usec": 4688235,
+  "restored_state_equal": true,
+  "samples": 2048,
+  "scope": "Actual valid maximum authored initial state and public Record/reset entry; shared-host descriptive observation, no GPU timing claim.",
+  "texture_uploads": 2049,
+  "valid_snapshot": true
+}

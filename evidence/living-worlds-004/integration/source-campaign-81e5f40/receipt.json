@@ -1,0 +1,248 @@
+{
+  "schema": "xenovection.local-source-campaign.v1",
+  "source_sha": "81e5f4030fe8be6ce03033b8f06f10a3881c4de4",
+  "engine": "4.7.2.stable.official.ed1daf0bf",
+  "scope": "Committed Linux source tests; Windows exported executable qualification is separate.",
+  "stages": [
+    {
+      "script": "../tests/test_core.gd",
+      "status": "PASS",
+      "exit": 0,
+      "seconds": 3.426,
+      "log_sha256": "7c4308ce6f2cc66b682f0f8c98bfbc5dbd1308a48272467825e555b3bd44f60e"
+    },
+    {
+      "script": "../tests/test_integration.gd",
+      "status": "PASS",
+      "exit": 0,
+      "seconds": 11.803,
+      "log_sha256": "5bcc2744b0c1f80304e0362f6be24520e2653a55e3e98144e46a78e4e8f30cf3"
+    },
+    {
+      "script": "../tests/test_matter.gd",
+      "status": "PASS",
+      "exit": 0,
+      "seconds": 6.774,
+      "log_sha256": "d8332064518638582fd65bd06a6673419fc09924e2f163b317ddc45456a56996"
+    },
+    {
+      "script": "../tests/test_synth.gd",
+      "status": "PASS",
+      "exit": 0,
+      "seconds": 9.764,
+      "log_sha256": "19d39cea77b4f4c429428fd8641be9de9bcd8c191307c7c55e433ece0ffd1050"
+    },
+    {
+      "script": "../tests/test_ecology.gd",
+      "status": "PASS",
+      "exit": 0,
+      "seconds": 12.921,
+      "log_sha256": "4328244af95191b599c0fdf5e3b01e475f99686b78239ffc4df7a6d99f181372"
+    },
+    {
+      "script": "../tests/test_compositions.gd",
+      "status": "PASS",
+      "exit": 0,
+      "seconds": 0.432,
+      "log_sha256": "8d150dba56788bcc0a21d0ea7b4e38e20689c783d47e9eb0450aaaf5029f03e1"
+    },
+    {
+      "script": "../tests/test_matter_optics.gd",
+      "status": "PASS",
+      "exit": 0,
+      "seconds": 0.437,
+      "log_sha256": "87fec9c4bbccc3d83bdb2c0e0b5c047bd72d904141ffab91dd4a756467bfe8a8"
+    },
+    {
+      "script": "../tests/test_convergence_ecology.gd",
+      "status": "PASS",
+      "exit": 0,
+      "seconds": 1.837,
+      "log_sha256": "7c313eb3a1d7a4796f991389ea149decb5381dab2029db809d8422cce5d5082d"
+    },
+    {
+      "script": "../tests/test_convergence.gd",
+      "status": "PASS",
+      "exit": 0,
+      "seconds": 14.424,
+      "log_sha256": "678fe75912124f6e4cc2fb02a6dd9449aa52733a8c957620f295f3542143ae46"
+    },
+    {
+      "script": "../tests/test_phenomena_fields.gd",
+      "status": "PASS",
+      "exit": 0,
+      "seconds": 0.254,
+      "log_sha256": "4a35307fc437e6918b1f75589b38a7b7769df0edf6b8839e40116cce738a6ca7"
+    },
+    {
+      "script": "../tests/test_phenomena_life.gd",
+      "status": "PASS",
+      "exit": 0,
+      "seconds": 45.429,
+      "log_sha256": "696a7136ee9230e5a8835330c8290170dd1edcb5d277ba07cce540f1e3a802f5"
+    },
+    {
+      "script": "../tests/test_phenomena_optics.gd",
+      "status": "PASS",
+      "exit": 0,
+      "seconds": 1.094,
+      "log_sha256": "030eb474421c5ec1eb50550026ae9e797625c51a14eff58fe63a3aa2902c1909"
+    },
+    {
+      "script": "../tests/test_phenomena.gd",
+      "status": "PASS",
+      "exit": 0,
+      "seconds": 30.475,
+      "log_sha256": "7197f368ba37dcad4275d701873c55a4b297422f404fbe59d80b207a935c99f2"
+    },
+    {
+      "script": "../tests/test_phenomena_strokes.gd",
+      "status": "PASS",
+      "exit": 0,
+      "seconds": 2.034,
+      "log_sha256": "79854fcc8913213853056af6b9f2ba7fd8f66a096fca006eb6669e885ff45b5d"
+    },
+    {
+      "script": "../tests/test_field_sampling.gd",
+      "status": "PASS",
+      "exit": 0,
+      "seconds": 1.485,
+      "log_sha256": "8fdfadb1f43be85bd883c275b848b36b9d66a4b942823c87e881b41555f3d81b"
+    },
+    {
+      "script": "../tests/test_conservative_flux.gd",
+      "status": "PASS",
+      "exit": 0,
+      "seconds": 4.451,
+      "log_sha256": "073fc29b88db569f9e3f778453f170539ebc6b6bf4124b10c33184055b49120a"
+    },
+    {
+      "script": "../tests/test_cached_world.gd",
+      "status": "PASS",
+      "exit": 0,
+      "seconds": 18.624,
+      "log_sha256": "0e4a0a383a7ef89b53c1aa6319205c3ecbc314c3f5caea85bc270dd0477bd5a8"
+    },
+    {
+      "script": "../tests/test_living_recycling.gd",
+      "status": "PASS",
+      "exit": 0,
+      "seconds": 0.453,
+      "log_sha256": "d3b5c5927a14616ea0a65106f248913fdcaef0232c9ad99d96a193fb5da3e5c5"
+    },
+    {
+      "script": "../tests/test_living_publication.gd",
+      "status": "PASS",
+      "exit": 0,
+      "seconds": 2.69,
+      "log_sha256": "edcc2c3c9f4bf0186602f34c9064cb8f0e35ecb7d9dfbc8ebe0fdc6d95443f16"
+    },
+    {
+      "script": "../tests/test_field_compositing.gd",
+      "status": "PASS",
+      "exit": 0,
+      "seconds": 0.275,
+      "log_sha256": "7b05ffa8b6568043195c0c6b002a9fa4f4e87acbb95ef9e5b4fc7d081d339ae9"
+    },
+    {
+      "script": "../tests/test_replay_controls.gd",
+      "status": "PASS",
+      "exit": 0,
+      "seconds": 3.231,
+      "log_sha256": "d8219c00ede6a0cc799771586be98b503cc6e1186c41b05828ef70e51a7899c0"
+    },
+    {
+      "script": "../tests/test_phenomena_timeline_setup.gd",
+      "status": "PASS",
+      "exit": 0,
+      "seconds": 10.226,
+      "log_sha256": "368a5d2b7944d7b87c5a369ad4a15e19affdfa76f34f1e20ff1bc33b2cd928d2"
+    },
+    {
+      "script": "../tests/test_phenomena_visibility.gd",
+      "status": "PASS",
+      "exit": 0,
+      "seconds": 1.005,
+      "log_sha256": "22be105772c7418e6b203c0baccb929e2dd4a673c4770a6acb235ba42efb0520"
+    },
+    {
+      "script": "../tests/test_phenomena_timeline.gd",
+      "status": "PASS",
+      "exit": 0,
+      "seconds": 22.136,
+      "log_sha256": "cb70e41a2b42578594044102b88f32856e7f5ced7defc19dfbcd9debef16888e"
+    },
+    {
+      "script": "../tests/test_timeline_cross_platform.gd",
+      "status": "PASS",
+      "exit": 0,
+      "seconds": 1.011,
+      "log_sha256": "af6e2d39a92ae7d295ab13eaec66e827e22ef5038b0b01c8102d57b6ab097043"
+    },
+    {
+      "script": "../tests/test_scene_clock_bounds.gd",
+      "status": "PASS",
+      "exit": 0,
+      "seconds": 1.84,
+      "log_sha256": "82b36da3465d7576b0a6bb8b141c88f320b75337ac5be010922a8dd067e52e62"
+    },
+    {
+      "script": "../tests/test_particle_time_accounting.gd",
+      "status": "PASS",
+      "exit": 0,
+      "seconds": 0.854,
+      "log_sha256": "08fcf6ed86c2de2b76e16b9a882aae5ed83b5601b82c35de4196789abd0e697e"
+    },
+    {
+      "script": "../tests/test_source_exact_encoding.gd",
+      "status": "PASS",
+      "exit": 0,
+      "seconds": 0.535,
+      "log_sha256": "f6762e4808ea0dfb40c46c42e4e270705c9426a9d95de6cb5a3c1ee63bd7ea74"
+    },
+    {
+      "script": "../tests/test_timeline_import.gd",
+      "status": "PASS",
+      "exit": 0,
+      "seconds": 12.614,
+      "log_sha256": "ba64069f19fc54f5662d2e68f50e6e1abb424aad59569b48d1106ba73546a7eb"
+    },
+    {
+      "script": "../tests/test_phenomena_compositing.gd",
+      "status": "PASS",
+      "exit": 0,
+      "seconds": 4.547,
+      "log_sha256": "90d8e8558f328296394fa4674fc3039b72a87215f12df2a4df0e6781d76924bd"
+    },
+    {
+      "script": "../tests/test_living_habitat.gd",
+      "status": "PASS",
+      "exit": 0,
+      "seconds": 0.383,
+      "log_sha256": "e7244d840520faea27fc20f01b4f60cb03490bac67bb1c12a6b876f1b473b9de"
+    },
+    {
+      "script": "../tests/test_scene_library.gd",
+      "status": "PASS",
+      "exit": 0,
+      "seconds": 0.96,
+      "log_sha256": "6a8c5223512ec7127fbb676cd0403ac7a9b08ec20dd53b98c2143867e77f3c33"
+    },
+    {
+      "script": "res://rendering/filaments/verify_filaments.gd",
+      "status": "PASS",
+      "exit": 0,
+      "seconds": 0.269,
+      "log_sha256": "750c78b3663f908b6d3516881dfd7c7c5282f4445d060beb7205f03d5805336c"
+    },
+    {
+      "script": "res://rendering/optical/verify_optical.gd",
+      "status": "PASS",
+      "exit": 0,
+      "seconds": 0.543,
+      "log_sha256": "95d772199906734e3fef579d05ba817d62f268417fb60a38039c1dc4fa6358a6"
+    }
+  ],
+  "status": "PASS",
+  "stage_count": 34
+}

@@ -1,0 +1,78 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+XENOVECTION_ECOLOGY_READY Mycelial Atlas
+XENOVECTION_READY {"build":{"source_sha":"working-tree","status":"Draft/HOLD"},"edges":11520,"nodes":288,"preset":"hybrid","source":"found-001-synthetic-foundry","source_revision":"sha256:745d47fa3ebd6a91ce1c9bd11181688ce4237199bbbce11e2e330dc76d78947c"}
+FAIL Active, preset and seed controls visibly disable on the real process ownership edge: import
+FAIL Pause, Step and Reset visibly disable while timeline work is pending: import
+FAIL Every shared numerical parameter visibly disables: import
+FAIL Refused active toggle retains the world and restores its visible state: import
+FAIL Refused preset callback retains the complete world and restores selection: import
+FAIL Refused seed callback retains the pending seed and restores the editor: import
+FAIL Refused parameter callback restores exact state, slider and caption: import / growth
+FAIL Refused parameter callback restores exact state, slider and caption: import / interaction
+FAIL Refused parameter callback restores exact state, slider and caption: import / diffusion
+FAIL Refused parameter callback restores exact state, slider and caption: import / resource
+FAIL Refused parameter callback restores exact state, slider and caption: import / alignment
+FAIL Refused parameter callback restores exact state, slider and caption: import / excitation
+FAIL Refused parameter callback restores exact state, slider and caption: import / mutation
+FAIL Refused parameter callback restores exact state, slider and caption: import / material
+FAIL Refused direct callback has no pause/reset/step side effects: import / Pause ecology
+FAIL Refused direct callback has no pause/reset/step side effects: import / Step ecology
+FAIL Refused direct callback has no pause/reset/step side effects: import / Reset ecology
+FAIL Actual Main viewport handler refuses a spatial Plant intervention: import
+FAIL Actual Main viewport handler still inspects an existing organism: import
+FAIL Representation detail can change without altering numerical or authored state: import
+FAIL The actual camera wheel handler still navigates while numerical controls are held: import
+FAIL Production Cancel releases ownership while retaining ecology and transport: import
+FAIL Ordinary ecology pause control resumes after Cancel: import
+XENOVECTION_ECOLOGY_READY Mycelial Atlas
+XENOVECTION_READY {"build":{"source_sha":"working-tree","status":"Draft/HOLD"},"edges":11520,"nodes":288,"preset":"hybrid","source":"found-001-synthetic-foundry","source_revision":"sha256:745d47fa3ebd6a91ce1c9bd11181688ce4237199bbbce11e2e330dc76d78947c"}
+FAIL Active, preset and seed controls visibly disable on the real process ownership edge: preparation
+FAIL Pause, Step and Reset visibly disable while timeline work is pending: preparation
+FAIL Every shared numerical parameter visibly disables: preparation
+FAIL Refused active toggle retains the world and restores its visible state: preparation
+FAIL Refused preset callback retains the complete world and restores selection: preparation
+FAIL Refused seed callback retains the pending seed and restores the editor: preparation
+FAIL Refused parameter callback restores exact state, slider and caption: preparation / growth
+FAIL Refused parameter callback restores exact state, slider and caption: preparation / interaction
+FAIL Refused parameter callback restores exact state, slider and caption: preparation / diffusion
+FAIL Refused parameter callback restores exact state, slider and caption: preparation / resource
+FAIL Refused parameter callback restores exact state, slider and caption: preparation / alignment
+FAIL Refused parameter callback restores exact state, slider and caption: preparation / excitation
+FAIL Refused parameter callback restores exact state, slider and caption: preparation / mutation
+FAIL Refused parameter callback restores exact state, slider and caption: preparation / material
+FAIL Refused direct callback has no pause/reset/step side effects: preparation / Pause ecology
+FAIL Refused direct callback has no pause/reset/step side effects: preparation / Step ecology
+FAIL Refused direct callback has no pause/reset/step side effects: preparation / Reset ecology
+FAIL Actual Main viewport handler refuses a spatial Plant intervention: preparation
+FAIL Actual Main viewport handler still inspects an existing organism: preparation
+FAIL Representation detail can change without altering numerical or authored state: preparation
+FAIL The actual camera wheel handler still navigates while numerical controls are held: preparation
+FAIL Production Cancel releases ownership while retaining ecology and transport: preparation
+FAIL Ordinary ecology pause control resumes after Cancel: preparation
+XENOVECTION_ECOLOGY_READY Mycelial Atlas
+XENOVECTION_READY {"build":{"source_sha":"working-tree","status":"Draft/HOLD"},"edges":11520,"nodes":288,"preset":"hybrid","source":"found-001-synthetic-foundry","source_revision":"sha256:745d47fa3ebd6a91ce1c9bd11181688ce4237199bbbce11e2e330dc76d78947c"}
+FAIL Active, preset and seed controls visibly disable on the real process ownership edge: reconstruction
+FAIL Pause, Step and Reset visibly disable while timeline work is pending: reconstruction
+FAIL Every shared numerical parameter visibly disables: reconstruction
+FAIL Refused active toggle retains the world and restores its visible state: reconstruction
+FAIL Refused preset callback retains the complete world and restores selection: reconstruction
+FAIL Refused seed callback retains the pending seed and restores the editor: reconstruction
+FAIL Refused parameter callback restores exact state, slider and caption: reconstruction / growth
+FAIL Refused parameter callback restores exact state, slider and caption: reconstruction / interaction
+FAIL Refused parameter callback restores exact state, slider and caption: reconstruction / diffusion
+FAIL Refused parameter callback restores exact state, slider and caption: reconstruction / resource
+FAIL Refused parameter callback restores exact state, slider and caption: reconstruction / alignment
+FAIL Refused parameter callback restores exact state, slider and caption: reconstruction / excitation
+FAIL Refused parameter callback restores exact state, slider and caption: reconstruction / mutation
+FAIL Refused parameter callback restores exact state, slider and caption: reconstruction / material
+FAIL Refused direct callback has no pause/reset/step side effects: reconstruction / Pause ecology
+FAIL Refused direct callback has no pause/reset/step side effects: reconstruction / Step ecology
+FAIL Refused direct callback has no pause/reset/step side effects: reconstruction / Reset ecology
+FAIL Actual Main viewport handler refuses a spatial Plant intervention: reconstruction
+FAIL Actual Main viewport handler still inspects an existing organism: reconstruction
+FAIL Representation detail can change without altering numerical or authored state: reconstruction
+FAIL The actual camera wheel handler still navigates while numerical controls are held: reconstruction
+FAIL Production Cancel releases ownership while retaining ecology and transport: reconstruction
+FAIL Ordinary ecology pause control resumes after Cancel: reconstruction
+TIMELINE_LIFE_CONTROLS_RESULT {"checks":103,"failures":["Active, preset and seed controls visibly disable on the real process ownership edge: import","Pause, Step and Reset visibly disable while timeline work is pending: import","Every shared numerical parameter visibly disables: import","Refused active toggle retains the world and restores its visible state: import","Refused preset callback retains the complete world and restores selection: import","Refused seed callback retains the pending seed and restores the editor: import","Refused parameter callback restores exact state, slider and caption: import / growth","Refused parameter callback restores exact state, slider and caption: import / interaction","Refused parameter callback restores exact state, slider and caption: import / diffusion","Refused parameter callback restores exact state, slider and caption: import / resource","Refused parameter callback restores exact state, slider and caption: import / alignment","Refused parameter callback restores exact state, slider and caption: import / excitation","Refused parameter callback restores exact state, slider and caption: import / mutation","Refused parameter callback restores exact state, slider and caption: import / material","Refused direct callback has no pause/reset/step side effects: import / Pause ecology","Refused direct callback has no pause/reset/step side effects: import / Step ecology","Refused direct callback has no pause/reset/step side effects: import / Reset ecology","Actual Main viewport handler refuses a spatial Plant intervention: import","Actual Main viewport handler still inspects an existing organism: import","Representation detail can change without altering numerical or authored state: import","The actual camera wheel handler still navigates while numerical controls are held: import","Production Cancel releases ownership while retaining ecology and transport: import","Ordinary ecology pause control resumes after Cancel: import","Active, preset and seed controls visibly disable on the real process ownership edge: preparation","Pause, Step and Reset visibly disable while timeline work is pending: preparation","Every shared numerical parameter visibly disables: preparation","Refused active toggle retains the world and restores its visible state: preparation","Refused preset callback retains the complete world and restores selection: preparation","Refused seed callback retains the pending seed and restores the editor: preparation","Refused parameter callback restores exact state, slider and caption: preparation / growth","Refused parameter callback restores exact state, slider and caption: preparation / interaction","Refused parameter callback restores exact state, slider and caption: preparation / diffusion","Refused parameter callback restores exact state, slider and caption: preparation / resource","Refused parameter callback restores exact state, slider and caption: preparation / alignment","Refused parameter callback restores exact state, slider and caption: preparation / excitation","Refused parameter callback restores exact state, slider and caption: preparation / mutation","Refused parameter callback restores exact state, slider and caption: preparation / material","Refused direct callback has no pause/reset/step side effects: preparation / Pause ecology","Refused direct callback has no pause/reset/step side effects: preparation / Step ecology","Refused direct callback has no pause/reset/step side effects: preparation / Reset ecology","Actual Main viewport handler refuses a spatial Plant intervention: preparation","Actual Main viewport handler still inspects an existing organism: preparation","Representation detail can change without altering numerical or authored state: preparation","The actual camera wheel handler still navigates while numerical controls are held: preparation","Production Cancel releases ownership while retaining ecology and transport: preparation","Ordinary ecology pause control resumes after Cancel: preparation","Active, preset and seed controls visibly disable on the real process ownership edge: reconstruction","Pause, Step and Reset visibly disable while timeline work is pending: reconstruction","Every shared numerical parameter visibly disables: reconstruction","Refused active toggle retains the world and restores its visible state: reconstruction","Refused preset callback retains the complete world and restores selection: reconstruction","Refused seed callback retains the pending seed and restores the editor: reconstruction","Refused parameter callback restores exact state, slider and caption: reconstruction / growth","Refused parameter callback restores exact state, slider and caption: reconstruction / interaction","Refused parameter callback restores exact state, slider and caption: reconstruction / diffusion","Refused parameter callback restores exact state, slider and caption: reconstruction / resource","Refused parameter callback restores exact state, slider and caption: reconstruction / alignment","Refused parameter callback restores exact state, slider and caption: reconstruction / excitation","Refused parameter callback restores exact state, slider and caption: reconstruction / mutation","Refused parameter callback restores exact state, slider and caption: reconstruction / material","Refused direct callback has no pause/reset/step side effects: reconstruction / Pause ecology","Refused direct callback has no pause/reset/step side effects: reconstruction / Step ecology","Refused direct callback has no pause/reset/step side effects: reconstruction / Reset ecology","Actual Main viewport handler refuses a spatial Plant intervention: reconstruction","Actual Main viewport handler still inspects an existing organism: reconstruction","Representation detail can change without altering numerical or authored state: reconstruction","The actual camera wheel handler still navigates while numerical controls are held: reconstruction","Production Cancel releases ownership while retaining ecology and transport: reconstruction","Ordinary ecology pause control resumes after Cancel: reconstruction"],"passed":34,"receipts":[{"ecology_paused":false,"held_digest":"4ad686309ad5fe9710d0c50a1c5c22eb710deb332e0744c0f769aecdc91b59a6","held_tick":5,"parameter_count":8,"phase":"import","plants_before":0,"transport_paused":false},{"ecology_paused":false,"held_digest":"689c201af43cf7cd831e9be262ca66e758c6de47b4bf3653d5f46ab9b64d22f4","held_tick":5,"parameter_count":8,"phase":"preparation","plants_before":0,"transport_paused":false},{"ecology_paused":false,"held_digest":"689c201af43cf7cd831e9be262ca66e758c6de47b4bf3653d5f46ab9b64d22f4","held_tick":5,"parameter_count":8,"phase":"reconstruction","plants_before":0,"transport_paused":true}],"scope":"Actual Main, production Life widget signals, timeline import/Replay/Cancel callbacks and viewport input handlers. Worker result consumption is held to make ownership deterministic; no native OS pointer or throughput claim."}

@@ -1,0 +1,77 @@
+{
+  "phases": [
+    {
+      "phase": "before_cycles",
+      "cycle": -1,
+      "nearest_rss_time_offset_seconds": 0.19052624702453613,
+      "elapsed_seconds": 6.007802947000528,
+      "rss_kB": 855748,
+      "anon_kB": 746352,
+      "nodes": 1839,
+      "objects": 6182,
+      "static_bytes": 154664743,
+      "video_bytes": 41586448
+    },
+    {
+      "phase": "transition",
+      "cycle": 0,
+      "nearest_rss_time_offset_seconds": 0.15427207946777344,
+      "elapsed_seconds": 62.65360922899981,
+      "rss_kB": 1373216,
+      "anon_kB": 1250232,
+      "nodes": 1863,
+      "objects": 6313,
+      "static_bytes": 165051492,
+      "video_bytes": 54360112
+    },
+    {
+      "phase": "transition",
+      "cycle": 1,
+      "nearest_rss_time_offset_seconds": 0.21612215042114258,
+      "elapsed_seconds": 119.22936912000023,
+      "rss_kB": 1630752,
+      "anon_kB": 1502328,
+      "nodes": 1863,
+      "objects": 6313,
+      "static_bytes": 165054908,
+      "video_bytes": 54360112
+    },
+    {
+      "phase": "before_free",
+      "cycle": -1,
+      "nearest_rss_time_offset_seconds": 0.22983074188232422,
+      "elapsed_seconds": 121.2306377949999,
+      "rss_kB": 1630384,
+      "anon_kB": 1502072,
+      "nodes": 1863,
+      "objects": 6312,
+      "static_bytes": 165054952,
+      "video_bytes": 54360112
+    },
+    {
+      "phase": "after_free_initial",
+      "cycle": -1,
+      "nearest_rss_time_offset_seconds": 0.10869073867797852,
+      "elapsed_seconds": 121.2306377949999,
+      "rss_kB": 1630384,
+      "anon_kB": 1502072,
+      "nodes": 1,
+      "objects": 1569,
+      "static_bytes": 96850840,
+      "video_bytes": 49266752
+    },
+    {
+      "phase": "after_free_10_seconds",
+      "cycle": -1,
+      "nearest_rss_time_offset_seconds": 0.11524224281311035,
+      "elapsed_seconds": 131.25298929499968,
+      "rss_kB": 1619644,
+      "anon_kB": 1491080,
+      "nodes": 1,
+      "objects": 1569,
+      "static_bytes": 96851948,
+      "video_bytes": 49266752
+    }
+  ],
+  "scope": "Nearest external process sample to each explicit engine phase. Offsets are retained; RSS is Linux /proc kB (KiB units). No causal driver/app attribution."
+}

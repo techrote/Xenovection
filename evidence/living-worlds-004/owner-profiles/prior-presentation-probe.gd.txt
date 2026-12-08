@@ -1,0 +1,25 @@
+extends SceneTree
+const Main = preload("res://main.gd")
+func _initialize() -> void:
+	_run.call_deferred()
+func _run() -> void:
+	root.size = Vector2i(1000,650)
+	root.content_scale_size = Vector2i(1000,650)
+	var app := Main.new()
+	root.add_child(app)
+	app.set_process(false)
+	app.ecology.set_process(false)
+	app.bus.paused = true
+	var records: Array = []
+	for config in [[1.0, DisplayServer.VSYNC_DISABLED], [0.5, DisplayServer.VSYNC_ENABLED]]:
+		root.scaling_3d_scale = config[0]
+		DisplayServer.window_set_vsync_mode(config[1])
+		for frame in range(5):
+			await process_frame
+			await RenderingServer.frame_post_draw
+		var receipt: Dictionary = app.recorder.snapshot(app.evidence_context())
+		records.append({"observed": {"scaling_3d_scale":root.scaling_3d_scale,"effective_vsync":DisplayServer.window_get_vsync_mode(),"window_pixels":[DisplayServer.window_get_size().x,DisplayServer.window_get_size().y]},"receipt":receipt})
+	var file := FileAccess.open("/tmp/xeno-owner-presentation-audit.json", FileAccess.WRITE)
+	file.store_string(JSON.stringify({"records":records,"main_sha256":FileAccess.get_sha256("res://main.gd"),"recorder_sha256":FileAccess.get_sha256("res://diagnostics/frame_recorder.gd")},"\t"))
+	app.free()
+	quit()

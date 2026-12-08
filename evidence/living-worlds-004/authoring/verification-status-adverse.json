@@ -1,0 +1,8 @@
+{
+  "after": "Verified numerical replay \u00b7 31 ticks \u00b7 all three state digests match\n/workspace/scratch/2db1e5637e44/xeno-authoring/app/../tests/fixtures/living-worlds-004-linux.json",
+  "before": "Verified numerical replay \u00b7 30 ticks \u00b7 all three state digests match\n/workspace/scratch/2db1e5637e44/xeno-authoring/app/../tests/fixtures/living-worlds-004-linux.json",
+  "current_digest_matches": false,
+  "current_ticks": 31,
+  "recorded_ticks": 30,
+  "stored_result": "match"
+}

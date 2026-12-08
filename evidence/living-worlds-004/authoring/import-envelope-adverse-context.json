@@ -1,0 +1,12 @@
+{
+  "source_commit": "f9656116f761cca869d17ed411dc60c408fde7d8",
+  "app_tree_sha1": "13008cc11bea70b3487dbc4f18ed7d1c9fc38880",
+  "engine": "4.7.2.stable.official.ed1daf0bf",
+  "platform": "Linux x86_64",
+  "probe": "import-envelope-adverse-probe.gd",
+  "probe_sha256": "a81c203e1304476e625a6cf762f017ec0ca664fd266e2635dd96fcacff8de30c",
+  "command": "godot --headless --path app --script /tmp/xeno-import-envelope-probe.gd -- --preset=phenomena.vortex_lattice --tier=0",
+  "reproduction": "Run the retained probe against the identified predecessor checkout; it intentionally measures that synchronous API, not the later async replacement.",
+  "outcome": "A valid 20,000-event, 14,760,126-byte envelope blocked the production panel callback for 7,288,222 microseconds before replay advanced any event. Separate public prepare/import/replay phases totaled 6,310,478 microseconds. A 4096-character incompatible engine identifier produced a 4120-character error and a 1648.874-pixel timeline note.",
+  "scope": "Actual production callback/API in headless Godot; descriptive same-host blocking witness, not GPU performance or a numerical match claim for the synthetic maximum envelope. All malformed/oversized/long-engine cases preserved scene, numerical state, authored settings, prior tape and pause state."
+}

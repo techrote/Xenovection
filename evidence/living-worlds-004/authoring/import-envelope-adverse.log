@@ -1,0 +1,11 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS Maximum envelope writes actual JSON
+PASS Maximum envelope passes every public import/replay boundary
+XENOVECTION_ECOLOGY_READY Mycelial Atlas
+XENOVECTION_READY {"build":{"source_sha":"working-tree","status":"Draft/HOLD"},"edges":11520,"nodes":288,"preset":"phenomena_vortex_lattice","source":"found-001-synthetic-foundry","source_revision":"sha256:745d47fa3ebd6a91ce1c9bd11181688ce4237199bbbce11e2e330dc76d78947c"}
+PASS Refused file retains current world,tape and transport: malformed
+PASS Refused file retains current world,tape and transport: oversized
+PASS Refused file retains current world,tape and transport: long-engine
+PASS Production panel callback opens maximum valid tape and starts paused replay
+TIMELINE_IMPORT_ENVELOPE_REVIEW {"checks":6,"failures":[],"receipts":[{"bytes":14760126,"case":"isolated-public-chain","events":20000,"import_usec":1953184,"prepare_usec":2157057,"replay_setup_usec":2200237,"sum_usec":6310478},{"callback_usec":162,"case":"malformed","error_characters":73,"note_height":52.0625,"toast_characters":92},{"callback_usec":241,"case":"oversized","error_characters":48,"note_height":33.7083740234375,"toast_characters":67},{"callback_usec":3971,"case":"long-engine","error_characters":4120,"note_height":1648.8740234375,"toast_characters":4139},{"callback_usec":7288222,"case":"production-panel-callback","cursor":0,"events":20000,"scene_prepare_usec":940563,"scope":"Full production file-selection callback including read,three validation boundaries,scene switch,and replay setup. Synthetic digest not executed."}]}

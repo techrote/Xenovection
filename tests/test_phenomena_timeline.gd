@@ -372,11 +372,13 @@ func _binary64_matrix() -> void:
 		var batches := replay_to_end(restored) if started else 0
 		check(started and restored.timeline_result == "match" and restored.timeline_digest() == expected,
 			"Random clocks, macros and intervention strength reconstruct exact continuation state: " + id)
+		var verified_result: String = restored.timeline_result
 		for future in range(7):
 			original.step({}, controls)
 			restored.step({}, controls)
 		check(original.timeline_digest() == restored.timeline_digest(), "Equal future input continues identically after file replay: " + id)
-		matrix.append({"id": id, "scalars": numbers.size(), "batches": batches, "result": restored.timeline_result})
+		matrix.append({"id": id, "scalars": numbers.size(), "batches": batches, "result": verified_result,
+			"after_future_input": restored.timeline_result})
 		original.free()
 		restored.free()
 	check(decimal_mismatches > 0, "Independent decimal-only control reproduces the engine's binary64 JSON loss")

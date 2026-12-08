@@ -1,0 +1,51 @@
+extends SceneTree
+const Main = preload("res://main.gd")
+var report: Array = []
+var failures: Array = []
+var checkpoint: FileAccess
+func _initialize() -> void:
+	_run.call_deferred()
+func _settle() -> void:
+	for i in range(4):
+		await process_frame
+		await RenderingServer.frame_post_draw
+func _sample(cycle: int, phase: String) -> Dictionary:
+	return {"cycle":cycle,"phase":phase,"objects":int(Performance.get_monitor(Performance.OBJECT_COUNT)),"nodes":int(Performance.get_monitor(Performance.OBJECT_NODE_COUNT)),"resources":int(Performance.get_monitor(Performance.OBJECT_RESOURCE_COUNT)),"orphans":int(Performance.get_monitor(Performance.OBJECT_ORPHAN_NODE_COUNT)),"static_bytes":int(Performance.get_monitor(Performance.MEMORY_STATIC)),"video_bytes":RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_VIDEO_MEM_USED)}
+func _run() -> void:
+	checkpoint = FileAccess.open("/tmp/xeno-scene-switch-checkpoints.jsonl", FileAccess.WRITE)
+	root.size = Vector2i(800,600)
+	root.content_scale_size = Vector2i(800,600)
+	var app := Main.new()
+	root.add_child(app)
+	app.set_process(false)
+	app.ecology.set_process(false)
+	var source_hash := FileAccess.get_sha256("res://data/synthetic_foundry.json")
+	for cycle in range(4):
+		for index in range(app.presets.size()):
+			var old_children: Array = []
+			for child in app.phenomena.get_children(): old_children.append(child.get_instance_id())
+			app.apply_preset(index)
+			app.bus.paused = false
+			app._process(1.0/30.0)
+			app.bus.paused = true
+			app.ui.clean_view = true
+			app.ui.root.hide()
+			app._frame_canvas()
+			app._process(0.0)
+			for old in old_children:
+				if is_instance_id_valid(old): failures.append("Retained obsolete phenomenon node at cycle %d index %d" % [cycle,index])
+			await _settle()
+			var current := _sample(cycle, "transition")
+			current.scene = str(app.presets[index].id)
+			current.index = index
+			checkpoint.store_line(JSON.stringify(current))
+			checkpoint.flush()
+			print("SWITCHED ",cycle," ",index," ",current.scene)
+			if index == app.presets.size()-1: report.append(_sample(cycle,"same_final_scene"))
+		print("SCENE_CYCLE ",cycle," ",JSON.stringify(report.back()))
+	var specimen_unchanged := source_hash == FileAccess.get_sha256("res://data/synthetic_foundry.json")
+	app.free()
+	await _settle()
+	var file := FileAccess.open("/tmp/xeno-scene-switch-audit.json",FileAccess.WRITE)
+	file.store_string(JSON.stringify({"scene_count":45,"cycles":4,"transitions":180,"samples":report,"after_app_free":_sample(4,"after_app_free"),"failures":failures,"specimen_unchanged":specimen_unchanged,"renderer":RenderingServer.get_current_rendering_method(),"device":RenderingServer.get_video_adapter_name(),"scope":"Native scene-switch lifetime audit; tracked engine allocations, not process RSS or physical GPU memory"},"\t"))
+	quit(0 if failures.is_empty() and specimen_unchanged else 1)

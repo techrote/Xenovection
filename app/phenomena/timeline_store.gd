@@ -30,11 +30,16 @@ static func read(path: String) -> Dictionary:
 	if length < 2 or length > MAX_BYTES:
 		file.close()
 		return _fail("Timeline must contain between 2 bytes and 16 MiB")
-	var text := file.get_as_text()
+	# Read no more than the size already admitted. A file growing concurrently
+	# must not bypass the advertised allocation bound while a worker reads it.
+	var bytes := file.get_buffer(length)
 	var read_error := file.get_error()
+	var stable_length := file.get_length() == length and bytes.size() == length
 	file.close()
 	if read_error != OK and read_error != ERR_FILE_EOF:
 		return _fail("Could not read the complete timeline")
+	if not stable_length: return _fail("Timeline size changed while reading; choose the file again")
+	var text := bytes.get_string_from_utf8()
 	var parser := JSON.new()
 	if parser.parse(text) != OK:
 		return _fail("Invalid JSON at line %d: %s" % [parser.get_error_line(), parser.get_error_message()])
@@ -77,7 +82,8 @@ static func _validate_decoded(value: Variant, recipe: Dictionary, snapshot_valid
 	if not _keys(value, ["schema", "model", "engine", "recipe_hash", "seed", "initial", "events", "truncated", "final", "digest", "ticks", "f64_le"]):
 		return _fail("Timeline fields are missing or unknown")
 	if value.model != MODEL: return _fail("Timeline belongs to a different numerical model version")
-	if value.engine != engine_version(): return _fail("Timeline requires Godot " + str(value.engine))
+	if value.engine != engine_version():
+		return _fail("Timeline requires a different Godot build; this build is " + engine_version())
 	if recipe.is_empty() or value.recipe_hash != recipe_fingerprint(recipe):
 		return _fail("Timeline recipe differs from this application's catalogue")
 	if not _integer(value.seed, 0, 2147483647) or int(value.seed) != int(recipe.get("seed", -1)):
@@ -292,4 +298,6 @@ static func _event_fail(index: int, message: String) -> Dictionary:
 	return _fail("Event %d: %s" % [index + 1, message])
 
 static func _fail(message: String) -> Dictionary:
-	return {"ok": false, "error": message}
+	# Imported identifiers and parser diagnostics must never create an
+	# unbounded UI label or toast, even inside an otherwise bounded JSON file.
+	return {"ok": false, "error": message.substr(0, 384)}

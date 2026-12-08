@@ -1,0 +1,32 @@
+{
+  "checks": 112,
+  "failures": [],
+  "passed": 112,
+  "receipts": [
+    {
+      "chunks": 4,
+      "living_standalone_operations": 1,
+      "long_stroke_points": 101
+    },
+    {
+      "imported_field_only_recipes": 5,
+      "imported_living_recipes": 7,
+      "resources_available_after_seed": 12
+    },
+    {
+      "colony_replay": {
+        "accepted_plants": 32,
+        "initial_population": 69,
+        "population_after_replay": 101,
+        "seed": 21099,
+        "warmup_ticks": 240
+      }
+    },
+    {
+      "history_entries": 24,
+      "maximum_points": 2048,
+      "snapshot_bytes": 93872
+    }
+  ],
+  "scope": "Headless bounded authoring and same-engine numerical replay; native input is separately probed."
+}

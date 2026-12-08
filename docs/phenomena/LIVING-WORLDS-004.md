@@ -22,6 +22,12 @@ Replay processes bounded batches under a per-frame CPU budget, including the ini
 
 The format is limited to 20,000 events and 16 MiB. Truncation cannot be presented as successful replay. Numerical history is distinct from F5/F6 composition recall: F5/F6 restores authored initial conditions, while a compatible timeline reconstructs elapsed recorded evolution. Camera movement, modulation graph history and device PCM output are outside the tape. Matching engine/model metadata permits reconstruction; the final signatures establish whether the numerical result actually matches on the current build and platform.
 
+File parsing and full validation now run in a single bounded background job using copied plain data. The main thread keeps drawing and accepts Cancel import; cancellation retains the previous world, tape and pause state. Shared clocks and world-changing controls stay held while validation owns the request. Only a completed, still-current result can select and configure its canonical scene on the main thread. A cancelled worker finishes its current bounded validation before another import starts, and application shutdown joins it. The scene setup itself remains synchronous. In the native maximum-file witness, the former production callback blocked for 7.29 seconds; the new request returned in about 1.4 milliseconds while visible frames continued during validation. These are development observations on the shared host, not a responsiveness guarantee for every machine.
+
+Retained-take Replay now uses the same managed validation job before resetting numerical domains. Cancel check preserves the live world, camera, graph, original tape and transport state. A bounded private copy is still made synchronously: the native maximum-envelope witness observed about 300 milliseconds for that copy. Completion replaces the reconstruction prompt with an explicit verified or unmatched result. Resuming, stepping or intervening clears the current-world verification label while retaining the original recorded take. The older Life controls and spatial Plant route now obey the same numerical ownership guard as the main controls. Inspection and camera movement remain available.
+
+Record/reset still reconstructs authored initial conditions synchronously. The restore now defers living texture and instance publication until the final state, reducing a maximum 2,048-sample witness from 2,049 uploads to two. Full numerical continuation, texture bytes and active instance buffers match. The observed reset fell from about 5.305 to 1.325 seconds on this host, so large histories still have a visible synchronous cost.
+
 See [TIMELINES.md](TIMELINES.md) for the format and controls. Native tests use real recording, drawing, file dialogs, replay, cancellation and different-scene import. The random binary64 matrix covers all 20 scene types and continued evolution after replay.
 
 ## Numerical and rendering corrections
@@ -42,6 +48,18 @@ Audio remains opt-in for the eight living-world profiles. The application alread
 
 Saved-scene clock validation and recall now use the same ±1,000,000,000 time bound as live clock advancement. Previously, the live bus could pass ±86,400 while F5 still wrote a file that F6 refused. The threshold is reachable just after three hours at the supported 8× rate. Actual Main save/load boundary probes reproduce the old refusal and verify forward/reverse recall, saturation and atomic rejection of invalid files. These are accelerated boundary tests, not claims of a three-hour wall-clock soak.
 
+Procedural particle receipts now account for both time rejected by the admission clamp and time discarded by the bounded catch-up loop. Requested, admitted, simulated, pending and discarded seconds have explicit scopes. The former dropped-step counter covered only the catch-up stage and understated loss at high clock rates or after stalls. Frozen-reference tests preserve the existing stepping policy and particle bytes while checking the complete time balance.
+
+Scientific source imports now require an exact eight-byte hexadecimal binary64 encoding. A leading numeric sign previously passed the engine's numeric-hex predicate, failed byte decoding and was incorrectly accepted as fallback zero. Malformed encodings are now refused before mutation, while supported finite values, uppercase digits and signed zero keep their original bits. Independent historical-source verification still matches all 11,568 values.
+
+## Checked exports and owner measurements
+
+Scientific source, sample replay and performance receipts now use a shared checked file writer. It writes a sibling staging file, flushes it, verifies its exact bytes and only then replaces the target. A reproduced disk-write limit formerly returned success after truncating an existing source export; the corrected path reports failure, preserves the previous target exactly and removes the incomplete stage. A short staging basename preserves valid long output names. This protects against observed write failures; it is not a power-loss durability guarantee.
+
+Performance receipts distinguish logical canvas size, native window dimensions and actual image dimensions. They record render scale, anti-aliasing and effective VSync directly, track presentation changes inside the retained sample window, and identify whether a measurement stayed consistent. Requested settings are retained separately by the owner launcher.
+
+All owner profile launchers now use one stock Windows PowerShell 5.1-compatible helper. Every invocation creates a fresh timestamped folder and retains a run status, exact requests, receipts and logs, including partial failures. It validates source and tree identity, 600 samples, native Vulkan and stable presentation. The frozen volume comparison also checks equal numerical state and camera. The original workloads and requested settings are unchanged. Windows qualification exercises both the failure-path contracts and the real extracted 600-frame This-PC path. Physical owner performance and visual acceptance remain separate.
+
 ## Measurements and evidence scope
 
 Local differential tests run with Godot `4.7.2.stable.official.ed1daf0bf`. Native graphics use Forward+ on Mesa llvmpipe software Vulkan. These checks establish numerical parity, rendered effects and UI operation on the reported software device. They do not establish physical TITAN RTX frame rates, monitor appearance, auditory quality or owner acceptance.
@@ -58,6 +76,14 @@ Local differential tests run with Godot `4.7.2.stable.official.ed1daf0bf`. Nativ
 | Hidden publication | 299 standalone and 15 integrated assertions verify identical evolution, zero bulk uploads while hidden and one complete reveal flush. This is a work-count result, not a GPU frame-rate measurement. |
 | Complete compositing | 84 native checks cover two hosted compositions, eleven nonzero layer-removal controls, exact visibility/camera/diagnostic returns and opaque foreground occlusion. |
 | Long-session scene recall | 46 actual Main assertions pass after correcting 12 failing forward/reverse boundary and saturation cases. |
+| Background timeline import | 37 lifecycle assertions and 22 native input checks cover maximum files, cancellation, stale results, scene setup and bounded error display. The integrated Main mutation/control suite passes 48 checks; 62 further checks cover the held Matter clock and 103 cover Life controls. |
+| Retained Replay preparation | 27 managed-lifecycle checks and 15 native pointer checks cover maximum-envelope validation, cancellation and a genuine locally recorded replay. The bounded copy and disposal of large results can still delay the main thread. |
+| Verified result status | 41 actual Main checks cover resume, Step, viewport and legacy interventions, unchanged tape export, verified recovery and an explicitly unmatched completion. |
+| Authored reset publication | 22 maximum-history and fallback checks retain exact continuation and presentation with two uploads; the original 112 stroke checks still pass. |
+| Checked output files | 27 normal Linux checks and 20 POSIX write-limit checks cover exact replacement and failure preservation. The native filename boundary may reject the longest filename on another platform. |
+| Owner profiling | Three launcher-generation checks and 44 helper contracts pass locally. The stock PowerShell and real extracted native workload are required Windows gates. |
+| Particle time balance | 453 checks pass against the frozen numerical trajectory, including 49 cases that failed under the former accounting. |
+| Exact source byte validation | 136 checks cover malformed node/edge payloads, atomic real-file refusal and valid bit-preserving round trips; the original 71 core checks still pass. |
 
 Raw local measurements and adverse/no-improvement outcomes are retained under [`evidence/living-worlds-004/`](../../evidence/living-worlds-004/). Individual receipts identify their own context; pre-commit exploratory captures do not claim exact-head package qualification. Timing samples are descriptive, not portable performance thresholds.
 
@@ -68,5 +94,7 @@ The successor Windows workflow retains inherited source, extracted executable, s
 ## Remaining limits
 
 Extinction and failure to germinate remain valid outcomes. An exploratory 90-second unassisted Dormant Basin trajectory reached zero active organisms, zero dormant bank and zero living geometry; it was retained without a survival or visibility workaround. Synthetic rules, artistically mapped signals and normalized habitat views are not calibrated biological measurements.
+
+A bounded native 90-transition catalogue run completed without orphaned scene nodes or numerical/source failures, but process RSS remained elevated after the scene was released. A longer sweep crossed an explicit investigation memory budget and was terminated with that result retained. Focused headless and native comparisons are still narrowing this finding; the current evidence does not establish an unlimited-session memory plateau or identify a driver leak.
 
 The inherited finite gesture, source, population, history and queue budgets remain. Replay cancellation is between bounded events; a single numerical step is indivisible. An imported tape must pass compatibility and numerical verification before being described as a matched history. Physical-device graphics, sustained audio playback and owner aesthetic acceptance remain separate evaluation tasks.

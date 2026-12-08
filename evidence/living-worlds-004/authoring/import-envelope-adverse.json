@@ -1,0 +1,44 @@
+{
+  "checks": 6,
+  "failures": [],
+  "receipts": [
+    {
+      "bytes": 14760126,
+      "case": "isolated-public-chain",
+      "events": 20000,
+      "import_usec": 1953184,
+      "prepare_usec": 2157057,
+      "replay_setup_usec": 2200237,
+      "sum_usec": 6310478
+    },
+    {
+      "callback_usec": 162,
+      "case": "malformed",
+      "error_characters": 73,
+      "note_height": 52.0625,
+      "toast_characters": 92
+    },
+    {
+      "callback_usec": 241,
+      "case": "oversized",
+      "error_characters": 48,
+      "note_height": 33.7083740234375,
+      "toast_characters": 67
+    },
+    {
+      "callback_usec": 3971,
+      "case": "long-engine",
+      "error_characters": 4120,
+      "note_height": 1648.8740234375,
+      "toast_characters": 4139
+    },
+    {
+      "callback_usec": 7288222,
+      "case": "production-panel-callback",
+      "cursor": 0,
+      "events": 20000,
+      "scene_prepare_usec": 940563,
+      "scope": "Full production file-selection callback including read,three validation boundaries,scene switch,and replay setup. Synthetic digest not executed."
+    }
+  ]
+}

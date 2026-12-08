@@ -39,6 +39,11 @@ REQUIRED_QUALIFICATION = {
     "test_phenomena_timeline.gd", "test_living_habitat.gd",
     "test_scene_library.gd", "gui_scene_browser_probe.gd", "gui_timeline_probe.gd",
     "test_timeline_cross_platform.gd", "test_scene_clock_bounds.gd", "test_phenomena_compositing.gd",
+    "test_particle_time_accounting.gd", "test_source_exact_encoding.gd", "test_timeline_import.gd", "gui_timeline_import_probe.gd",
+    "test_frame_recorder.gd",
+    "test_import_world_hold.gd",
+    "test_timeline_verification.gd", "test_verified_exports.gd",
+    "test_timeline_replay_check.gd", "gui_timeline_replay_check_probe.gd", "test_timeline_life_controls.gd", "test_authored_restore_publication.gd",
 }
 REQUIRED_FIXTURES = {
     "living-worlds-004-linux.json", "living-worlds-004-linux.origin.json",
@@ -207,6 +212,8 @@ def verify(path: Path, source_sha: str | None, tree_sha: str | None) -> dict:
         required = {
             "BUILD.json", "SHA256SUMS.json", "Xenovection.exe", "Xenovection.console.exe",
             "Xenovection.pck", "data/synthetic_foundry.json", "qualification/SOURCE.json", "qualification/FIXTURES.json", "samples/INDEX.json",
+            "Profile-Owner.ps1", "Profile-This-PC.cmd", "Profile-Ecosystem.cmd", "Profile-Integrated.cmd",
+            "Profile-Phenomena.cmd", "Profile-Volumes.cmd", "Launch-Living-Worlds.cmd",
         }
         require(required.issubset(entries),
                 "Missing evaluator files: " + ", ".join(sorted(required - entries.keys())))

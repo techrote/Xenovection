@@ -70,6 +70,9 @@ func _run() -> void:
 	var replay: Button = app.phenomena_panel.timeline_replay
 	check(await expose(replay), "Replay action remains accessible after export")
 	await click(replay.get_global_rect().get_center())
+	var preparation_deadline := Time.get_ticks_msec() + 30000
+	while app.phenomena.timeline_preparing_replay and Time.get_ticks_msec() < preparation_deadline:
+		await frames(1)
 	check(app.phenomena.timeline_replaying and app.bus.paused, "Replay pointer click starts bounded reconstruction with transport held")
 	check(app.phenomena_panel.gallery.disabled and app.phenomena_panel.tools.disabled,
 		"Conflicting scene and authoring controls are visibly disabled during replay")
@@ -87,6 +90,9 @@ func _run() -> void:
 	await click(import_button.get_global_rect().get_center())
 	check(dialog.visible and dialog.file_mode == FileDialog.FILE_MODE_OPEN_FILE, "Import opens a real open-file dialog")
 	await filename(dialog, saved_path)
+	var import_deadline := Time.get_ticks_msec() + 30000
+	while app.phenomena.timeline_importing and Time.get_ticks_msec() < import_deadline:
+		await frames(1)
 	check(not dialog.visible and app.phenomena.recipe.id == "estuary_succession", "Keyboard file import selects the recorded catalogue composition")
 	var max_frames: int = app.phenomena.timeline_data.get("events", []).size() + 8
 	for index in range(max_frames):

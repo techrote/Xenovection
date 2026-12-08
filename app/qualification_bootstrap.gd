@@ -17,6 +17,11 @@ const ALLOWED_SCRIPTS := [
 	"test_phenomena_timeline.gd", "test_living_habitat.gd", "test_scene_library.gd",
 	"gui_scene_browser_probe.gd", "gui_timeline_probe.gd",
 	"test_timeline_cross_platform.gd", "test_scene_clock_bounds.gd", "test_phenomena_compositing.gd",
+	"test_particle_time_accounting.gd", "test_source_exact_encoding.gd", "test_timeline_import.gd", "gui_timeline_import_probe.gd",
+	"test_frame_recorder.gd",
+	"test_import_world_hold.gd",
+	"test_timeline_verification.gd", "test_verified_exports.gd",
+	"test_timeline_replay_check.gd", "gui_timeline_replay_check_probe.gd", "test_timeline_life_controls.gd", "test_authored_restore_publication.gd",
 ]
 
 func _ready() -> void:

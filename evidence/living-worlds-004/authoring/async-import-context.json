@@ -1,0 +1,26 @@
+{
+  "source_commit": "652d84cb36abac7c797305cdf5c134dea99dbf5d",
+  "app_tree_sha1": "4605b660058ea06b9e3b4f73a416bd233c449f24",
+  "engine": "4.7.2.stable.official.ed1daf0bf",
+  "platform": "Linux x86_64",
+  "receipts": [
+    {
+      "file": "async-import-lifecycle.json",
+      "command": "godot --headless --path app --script ../tests/test_timeline_import.gd -- --preset=phenomena.vortex_lattice --tier=0",
+      "execution_context": "Executed from the identical prepared source bytes immediately before this source commit.",
+      "outcome": "31/31 worker, cancellation, public boundary, scene replacement, destruction, exact reconstruction and bounded refusal checks. Maximum production file callback1191us; cancellation7us; bounded shutdown join1,804,705us."
+    },
+    {
+      "file": "native-async-import.json",
+      "screenshot": "native-async-import.png",
+      "command": "python3 tools/run_graphical.py --icd /tmp/xeno-render-tools/mesa/usr/share/vulkan/icd.d/lvp_icd.json --library-path /tmp/xeno-render-tools/mesa/usr/lib/x86_64-linux-gnu --timeout 240 -- --path app --audio-driver Dummy --rendering-method forward_plus --rendering-driver vulkan --disable-vsync --script ../tests/gui_timeline_import_probe.gd -- --preset=phenomena.vortex_lattice --tier=0 --output-prefix=/tmp/xeno-native-async-import-final",
+      "outcome": "22/22 checks;43 native input events. Maximum file validation remains cancellable with14 visible frames before successful commit. Main-thread canonical scene setup remains synchronous. Long incompatible engine error103 characters and rail note88.771 pixels."
+    },
+    {
+      "file": "async-import-exact-regression.json",
+      "command": "godot --headless --path app --script ../tests/test_phenomena_timeline.gd",
+      "outcome": "167/167 checks, all20 scenes exact through actual JSON files and equal future continuation."
+    }
+  ],
+  "scope": "Source execution before parent main-wide import control guards are integrated. Native files used Mesa llvmpipe software Vulkan. These are functional ownership, bounded text and responsiveness witnesses, not owner-GPU or hard frame-time guarantees. Native and exact source checks ran concurrently; descriptive timings are not matched CPU/GPU performance claims."
+}

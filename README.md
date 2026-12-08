@@ -1,66 +1,5 @@
 # Xenovection
 
-## MAINLINE-MERGEDOWN-002 — cumulative candidate / Draft/HOLD
-
-[PR #20](https://github.com/techrote/Xenovection/pull/20) is the proposed
-single cumulative admission vehicle. Accepted main remains FOUND-002 until
-explicit physical owner acceptance and authorised promotion. All six
-unaccepted constituent/intermediate heads (#11, #12, #15, #16, #18, #19)
-are preserved in its ancestry; do not replay their overlapping changes.
-
-The previously qualified exact application
-[4b2097b594a1](https://github.com/techrote/Xenovection/commit/4b2097b594a16f7506094ddc60c70e84f4325444)
-passed 133/133 hosted Windows stages. The independently downloaded
-[Windows evaluator](https://github.com/techrote/Xenovection/actions/runs/46776387141/artifacts/15559826146)
-contains 37 scenes and 24 patches; all 108 payload hashes and 104 capture
-hashes were recomputed. Extract the inner ZIP and run Launch-Xenovection.cmd.
-This is software-device qualification, not TITAN RTX acceptance.
-
-The successor adds unassisted paired-seed numerical recovery coverage,
-per-sample bank accounting in the application soak and matched physical
-volume profiling. Exact source [7590d71ec3f9](https://github.com/techrote/Xenovection/commit/7590d71ec3f97a28fe8ef773ded1a83a507dc6d3)
-passed **133/133 fresh hosted Windows stages** on 2 December 2026.
-[Download the independently verified cumulative evaluator](https://github.com/techrote/Xenovection/actions/runs/46980094561/artifacts/15663356615)
-and extract the inner ZIP. All 109 payload and 104 capture hashes match.
-The new 116 living assertions passed in source and extracted execution.
-See [final delivery closure](evidence/mainline-mergedown-002/DELIVERY.md)
-and [historical recovery record](evidence/mainline-mergedown-002/REPORT.md).
-Physical owner acceptance remains pending.
-The six planned additional compositions remain successor work, not a reason
-to replay the already integrated lineage.
-
-## Historical PHENOMENA-RENAISSANCE-001 — Draft/HOLD
-
-This branch adds **twelve coupled phenomena** to the inherited 25-scene
-instrument: coherent vortices and weather, persistent living landscapes,
-evolving spectral matter, bounded atmosphere and two LAB experiments.
-Start with **Launch-Phenomena.cmd** in the Windows evaluator, or run
-Godot 4.7.2 with `--path app -- --preset=phenomena.vortex_lattice`.
-Press **F8** for the gallery and direct spatial tools; **F7** opens its existing
-typed synthesis patch and XY performance controls.
-
-The [20-minute owner tour](packaging/START-HERE.txt) prioritises seeing and
-disturbing the scenes. [Implementation, dispositions and source boundaries](docs/phenomena/README.md)
-describe the coupling, bounded GPU presentation and honest temporal behaviour.
-The evaluator archive is
-`Xenovection-PHENOMENA-RENAISSANCE-001-Windows-<revision>.zip`.
-[Draft PR #19](https://github.com/techrote/Xenovection/pull/19) is stacked on
-the unaccepted unified candidate in PR #18; accepted main remains FOUND-002.
-The exact application [`ab7cc9df4a93`](https://github.com/techrote/Xenovection/commit/ab7cc9df4a9349252b798e9b726e081acdc32f28)
-passed **132/132 hosted Windows qualification stages**; independent inspection
-verified all **106 payload hashes**. [Download the qualified Windows evaluator](https://github.com/techrote/Xenovection/actions/runs/46557504481/artifacts/15447832891),
-then extract its inner `Xenovection-PHENOMENA-RENAISSANCE-001-Windows-ab7cc9df4a93.zip`.
-The [final report](docs/phenomena/REPORT.md) and [native captures and receipts](evidence/phenomena-renaissance-001/windows-attempt-3/)
-record exact source identity, scene curation, measured software costs and limits.
-Owner Windows 11 / TITAN RTX visual, interaction and performance acceptance
-remains **pending**; no mainline merge or promotion is implied.
-
-The sections below retain the predecessor instrument and founding context.
-
-## SYNTH-002 — modular visual instrument (Draft/HOLD)
-
-Press **F7** to open the Synth rail. Recall an example, choose **Perform** for XY and macros or **Patch** to wire sources and destinations. The seven original presets remain available. See [SYNTH-002 controls and contract](docs/13_SYNTH_002_INSTRUMENT.md). The branch evaluator archive is named `Xenovection-SYNTH-002-Windows-<revision>.zip`; extract the complete folder and run `Launch-Xenovection.cmd`. Qualification and physical TITAN RTX acceptance are separate.
-
 **A native-GPU playground for procedural visual synthesis, dense spatial information and direct, game-like interaction.**
 
 Xenovection is an **independent visual instrument and experimental art engine**, not an LLM model editor and not an ANN-specific visualiser. It must be impressive and useful with synthetic, recorded or arbitrary live data, or with no data connected. Its founding visual vocabulary includes ultra-fine filaments, oscillating fields, animated environment illumination, continuous colour LUTs, reflectance/refraction, mesh displacement, translucent membranes and volumetric phenomena. The implemented subset is identified below.
@@ -72,6 +11,10 @@ The implementation uses **Godot 4.7.2 / native Vulkan Forward+**. The founding a
 ## Current development candidate
 
 The `renaissance/living-worlds-004` branch, reviewed in [draft PR #22](https://github.com/techrote/Xenovection/pull/22), continues the cumulative [living-worlds predecessor](https://github.com/techrote/Xenovection/pull/21). Its 45 scenes include the original source instrument, procedural matter and optical studies, integrated compositions, and 20 field/living phenomena. The eight newest worlds add seasonal supply, conservative transport, finite dormancy, recycling and optional ecological audio. Their populations may flourish or become empty; survival is not forced.
+
+![Pressure Garden and Spectral Reefs rendered by the native application](evidence/living-worlds-004/rendering/hosted-compositing-montage.png)
+
+Pressure Garden and Spectral Reefs in the native application. These retained development captures use Forward+ on llvmpipe software Vulkan; their [rendering record](evidence/living-worlds-004/rendering/README.md) includes the exact visibility-return and occlusion checks.
 
 Press **B** for a searchable catalogue with categories and saved favourites, or **F1** for the in-app controls guide. **F8** exposes living habitat views, authored interventions, independent domain freezes, graphics controls and numerical timelines. A timeline can be exported, imported and replayed with exact binary64 inputs and verified continuation state. It does not record camera motion or audio-device output. See [the current implementation and qualification record](docs/phenomena/LIVING-WORLDS-004.md) and [timeline format and controls](docs/phenomena/TIMELINES.md).
 
@@ -171,3 +114,66 @@ The repository began with research and design documentation. FOUND-001 was a sta
 ## FOUND-003 procedural laboratory (Draft/HOLD)
 
 Six additional procedural presets, generated-region editing and a geometric strand-to-film domain are described in [the FOUND-003 controls and limitations](docs/13_FOUND_003_MATTER.md). The candidate package name is `Xenovection-FOUND-003-Windows-<revision>.zip`. Qualification and owner physical acceptance are pending; original FOUND-002 evidence above retains its exact scope.
+
+## Earlier candidate records
+
+The records below retain their original source revisions, package identities and acceptance scope. Use the current development and run sections above for this branch.
+
+## Historical MAINLINE-MERGEDOWN-002 — cumulative candidate / Draft/HOLD
+
+[PR #20](https://github.com/techrote/Xenovection/pull/20) is the proposed
+single cumulative admission vehicle. Accepted main remains FOUND-002 until
+explicit physical owner acceptance and authorised promotion. All six
+unaccepted constituent/intermediate heads (#11, #12, #15, #16, #18, #19)
+are preserved in its ancestry; do not replay their overlapping changes.
+
+The previously qualified exact application
+[4b2097b594a1](https://github.com/techrote/Xenovection/commit/4b2097b594a16f7506094ddc60c70e84f4325444)
+passed 133/133 hosted Windows stages. The independently downloaded
+[Windows evaluator](https://github.com/techrote/Xenovection/actions/runs/46776387141/artifacts/15559826146)
+contains 37 scenes and 24 patches; all 108 payload hashes and 104 capture
+hashes were recomputed. Extract the inner ZIP and run Launch-Xenovection.cmd.
+This is software-device qualification, not TITAN RTX acceptance.
+
+The successor adds unassisted paired-seed numerical recovery coverage,
+per-sample bank accounting in the application soak and matched physical
+volume profiling. Exact source [7590d71ec3f9](https://github.com/techrote/Xenovection/commit/7590d71ec3f97a28fe8ef773ded1a83a507dc6d3)
+passed **133/133 fresh hosted Windows stages** on 2 December 2026.
+[Download the independently verified cumulative evaluator](https://github.com/techrote/Xenovection/actions/runs/46980094561/artifacts/15663356615)
+and extract the inner ZIP. All 109 payload and 104 capture hashes match.
+The new 116 living assertions passed in source and extracted execution.
+See [final delivery closure](evidence/mainline-mergedown-002/DELIVERY.md)
+and [historical recovery record](evidence/mainline-mergedown-002/REPORT.md).
+Physical owner acceptance remains pending.
+The six planned additional compositions remain successor work, not a reason
+to replay the already integrated lineage.
+
+## Historical PHENOMENA-RENAISSANCE-001 — Draft/HOLD
+
+This branch adds **twelve coupled phenomena** to the inherited 25-scene
+instrument: coherent vortices and weather, persistent living landscapes,
+evolving spectral matter, bounded atmosphere and two LAB experiments.
+Start with **Launch-Phenomena.cmd** in the Windows evaluator, or run
+Godot 4.7.2 with `--path app -- --preset=phenomena.vortex_lattice`.
+Press **F8** for the gallery and direct spatial tools; **F7** opens its existing
+typed synthesis patch and XY performance controls.
+
+The [20-minute owner tour](packaging/START-HERE.txt) prioritises seeing and
+disturbing the scenes. [Implementation, dispositions and source boundaries](docs/phenomena/README.md)
+describe the coupling, bounded GPU presentation and honest temporal behaviour.
+The evaluator archive is
+`Xenovection-PHENOMENA-RENAISSANCE-001-Windows-<revision>.zip`.
+[Draft PR #19](https://github.com/techrote/Xenovection/pull/19) is stacked on
+the unaccepted unified candidate in PR #18; accepted main remains FOUND-002.
+The exact application [`ab7cc9df4a93`](https://github.com/techrote/Xenovection/commit/ab7cc9df4a9349252b798e9b726e081acdc32f28)
+passed **132/132 hosted Windows qualification stages**; independent inspection
+verified all **106 payload hashes**. [Download the qualified Windows evaluator](https://github.com/techrote/Xenovection/actions/runs/46557504481/artifacts/15447832891),
+then extract its inner `Xenovection-PHENOMENA-RENAISSANCE-001-Windows-ab7cc9df4a93.zip`.
+The [final report](docs/phenomena/REPORT.md) and [native captures and receipts](evidence/phenomena-renaissance-001/windows-attempt-3/)
+record exact source identity, scene curation, measured software costs and limits.
+Owner Windows 11 / TITAN RTX visual, interaction and performance acceptance
+remains **pending**; no mainline merge or promotion is implied.
+
+## Historical SYNTH-002 — modular visual instrument (Draft/HOLD)
+
+Press **F7** to open the Synth rail. Recall an example, choose **Perform** for XY and macros or **Patch** to wire sources and destinations. The seven original presets remain available. See [SYNTH-002 controls and contract](docs/13_SYNTH_002_INSTRUMENT.md). The branch evaluator archive is named `Xenovection-SYNTH-002-Windows-<revision>.zip`; extract the complete folder and run `Launch-Xenovection.cmd`. Qualification and physical TITAN RTX acceptance are separate.

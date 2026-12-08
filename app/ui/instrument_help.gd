@@ -46,7 +46,7 @@ Choose Disturb, Vortex, Plant, Feed or Carve in F8, then drag across the world. 
 
 [b]Keep your work[/b]
 [color=#66e0d4]F5 / F6[/color] save and recall the authored composition: sources, camera, macros and initial conditions. The Scenes page offers named files. Recall restarts numerical history. [color=#66e0d4]R[/color] resets to the original preset; save first to keep authored changes.
-F8's numerical timeline records seeded evolution and accepted interventions. Import replays a compatible tape and checks its final numerical digests. Camera motion, modulation graph history and audio-device output are outside that replay. Cancel stops replay at its current state.
+F8's numerical timeline records seeded evolution and accepted interventions. Import checks a compatible tape while keeping the interface responsive, then reconstructs it and verifies its final numerical digests. Cancel import retains the previous world and recording; Cancel replay holds a labelled partial state paused. Camera motion, modulation graph history and audio-device output are outside that replay.
 
 [b]See and measure[/b]
 [color=#66e0d4]H[/color] hides the interface; [color=#66e0d4]Tab[/color] toggles the rail. [color=#66e0d4]F10[/color] writes a performance receipt and [color=#66e0d4]F12[/color] saves a screenshot. The application shows their location.

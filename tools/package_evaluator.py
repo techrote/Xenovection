@@ -29,6 +29,35 @@ def run(command: list[str], *, cwd: Path) -> None:
         raise RuntimeError(f"Command failed: {command[0]} (exit {result.returncode})")
 
 
+def evaluator_launchers() -> dict[str, str]:
+    """Keep entry points stable while routing profiles through fresh checked runs."""
+    commands = {
+        "Launch-Original-Instrument.cmd": 'start "" "Xenovection.exe" --rendering-method forward_plus --rendering-driver vulkan %*',
+        "Launch-Compatibility.cmd": 'start "" "Xenovection.exe" --rendering-method gl_compatibility --rendering-driver opengl3 %*',
+        "Launch-Ecosystem.cmd": 'start "" "Xenovection.exe" --rendering-method forward_plus --rendering-driver vulkan -- --ecosystem=0',
+        "Launch-Integrated.cmd": 'start "" "Xenovection.exe" --rendering-method forward_plus --rendering-driver vulkan -- --preset=composition.spectral_vortex',
+        "Launch-Phenomena.cmd": 'start "" "Xenovection.exe" --rendering-method forward_plus --rendering-driver vulkan -- --preset=phenomena.vortex_lattice',
+        "Launch-Living-Worlds.cmd": 'start "" "Xenovection.exe" --rendering-method forward_plus --rendering-driver vulkan -- --preset=phenomena.estuary_succession',
+    }
+    commands["Launch-Xenovection.cmd"] = commands["Launch-Phenomena.cmd"]
+    launchers = {name: '@echo off\r\ncd /d "%~dp0"\r\n' + command + '\r\n' for name, command in commands.items()}
+    for suite in ("This-PC", "Ecosystem", "Integrated", "Phenomena", "Volumes"):
+        launchers[f"Profile-{suite}.cmd"] = "\r\n".join((
+            "@echo off", "setlocal", 'cd /d "%~dp0"',
+            f'powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%~dp0Profile-Owner.ps1" -Suite "{suite}"',
+            'set "profile_exit=%errorlevel%"',
+            'if not defined XENOVECTION_NO_PAUSE pause',
+            'exit /b %profile_exit%', "",
+        ))
+    return launchers
+
+
+def write_launchers(root: Path, package: Path) -> None:
+    shutil.copy2(root / "packaging" / "Profile-Owner.ps1", package / "Profile-Owner.ps1")
+    for filename, content in evaluator_launchers().items():
+        (package / filename).write_bytes(content.encode("utf-8"))
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--godot", default="godot")
@@ -133,6 +162,16 @@ def main() -> int:
                 '../tests/test_phenomena_timeline.gd',
                 '../tests/test_timeline_cross_platform.gd',
                 '../tests/test_scene_clock_bounds.gd',
+                '../tests/test_particle_time_accounting.gd',
+                '../tests/test_source_exact_encoding.gd',
+                '../tests/test_timeline_import.gd',
+                '../tests/test_frame_recorder.gd',
+                '../tests/test_import_world_hold.gd',
+                '../tests/test_timeline_verification.gd',
+                '../tests/test_verified_exports.gd',
+                '../tests/test_timeline_replay_check.gd',
+                '../tests/test_timeline_life_controls.gd',
+                '../tests/test_authored_restore_publication.gd',
                 '../tests/test_phenomena_compositing.gd',
                 '../tests/test_living_habitat.gd',
                 '../tests/test_scene_library.gd',
@@ -142,6 +181,9 @@ def main() -> int:
                 run([options.godot, "--headless", "--path", str(app), "--script", test], cwd=root)
             import sys
             run([sys.executable, str(root / "tests" / "verify_source_exact.py"), "--godot", options.godot], cwd=root)
+            run([sys.executable, str(root / "tests" / "test_profile_cli.py"), "--engine", options.godot,
+                 "--output", str(output / "profile-cli-contracts")], cwd=root)
+            run([sys.executable, str(root / "tests" / "test_owner_profile_packaging.py")], cwd=root)
         run([options.godot, "--headless", "--path", str(app), "--script", str(root / "tools/export_examples.gd"), "--", "--output-directory=" + str(package / "samples")], cwd=root)
         run([options.godot, "--headless", "--path", str(app), "--export-release", "Windows Desktop", str(package / "Xenovection.exe")], cwd=root)
     finally:
@@ -162,50 +204,7 @@ def main() -> int:
     for name in QUALIFICATION_FIXTURES:
         shutil.copy2(root / "tests" / "fixtures" / name, package / "qualification/fixtures" / name)
     shutil.copytree(root / "docs", package / "documentation", dirs_exist_ok=True)
-    launchers = {
-        "Launch-Xenovection.cmd": '@echo off\r\ncd /d "%~dp0"\r\nstart "" "Xenovection.exe" --rendering-method forward_plus --rendering-driver vulkan %*\r\n',
-        "Launch-Compatibility.cmd": '@echo off\r\ncd /d "%~dp0"\r\nstart "" "Xenovection.exe" --rendering-method gl_compatibility --rendering-driver opengl3 %*\r\n',
-        "Profile-This-PC.cmd": '@echo off\r\ncd /d "%~dp0"\r\n"Xenovection.console.exe" --rendering-method forward_plus --rendering-driver vulkan --disable-vsync -- --preset=hybrid --warmup=120 --profile-frames=600 --profile="%~dp0owner-performance.json"\r\necho Performance receipt: owner-performance.json\r\npause\r\n',
-    }
-    launchers["Launch-Ecosystem.cmd"] = '@echo off\r\ncd /d "%~dp0"\r\nstart "" "Xenovection.exe" --rendering-method forward_plus --rendering-driver vulkan -- --ecosystem=0\r\n'
-    launchers["Profile-Ecosystem.cmd"] = '@echo off\r\ncd /d "%~dp0"\r\n"Xenovection.console.exe" --rendering-method forward_plus --rendering-driver vulkan --disable-vsync -- --ecosystem=1 --eco-frames=600 --eco-profile="%~dp0owner-ecosystem-performance.json"\r\necho Performance receipt: owner-ecosystem-performance.json\r\npause\r\n'
-    launchers["Launch-Integrated.cmd"] = '@echo off\r\ncd /d "%~dp0"\r\nstart "" "Xenovection.exe" --rendering-method forward_plus --rendering-driver vulkan -- --preset=composition.spectral_vortex\r\n'
-    launchers["Profile-Integrated.cmd"] = '@echo off\r\ncd /d "%~dp0"\r\n"Xenovection.console.exe" --rendering-method forward_plus --rendering-driver vulkan --disable-vsync -- --preset=composition.matter_orchestra --warmup=120 --profile-frames=600 --profile="%~dp0owner-integrated-performance.json"\r\necho Performance receipt: owner-integrated-performance.json\r\npause\r\n'
-    launchers["Launch-Original-Instrument.cmd"] = launchers["Launch-Xenovection.cmd"]
-    launchers["Launch-Phenomena.cmd"] = '@echo off\r\ncd /d "%~dp0"\r\nstart "" "Xenovection.exe" --rendering-method forward_plus --rendering-driver vulkan -- --preset=phenomena.vortex_lattice\r\n'
-    launchers["Launch-Living-Worlds.cmd"] = '@echo off\r\ncd /d "%~dp0"\r\nstart "" "Xenovection.exe" --rendering-method forward_plus --rendering-driver vulkan -- --preset=phenomena.estuary_succession\r\n'
-    launchers["Launch-Xenovection.cmd"] = launchers["Launch-Phenomena.cmd"]
-    profile_lines = ['@echo off', 'cd /d "%~dp0"', 'if not exist owner-phenomena mkdir owner-phenomena']
-    for scene, tier in (("luminous_estuary", 1), ("fog_skeleton", 0), ("fog_skeleton", 1), ("fog_skeleton", 2)):
-        profile_lines.append(f'"Xenovection.console.exe" --rendering-method forward_plus --rendering-driver vulkan --disable-vsync -- --preset=phenomena.{scene} --tier={tier} --warmup=120 --profile-frames=600 --profile="%~dp0owner-phenomena/{scene}-tier{tier}.json"')
-    profile_lines += ['echo Retain the owner-phenomena folder with your visual notes.', 'pause']
-    launchers["Profile-Phenomena.cmd"] = '\r\n'.join(profile_lines) + '\r\n'
-    # Match the hosted Fog Skeleton fixed/adaptive experiment on the owner GPU.
-    # Keep scene/field tier, frozen ticks, warmup and measurement length constant.
-    # Refuse to overwrite previous measurements or accept stale/missing receipts.
-    volume_lines = ['@echo off', 'cd /d "%~dp0"',
-                    'if exist "owner-volume-comparison" goto existing',
-                    'mkdir "owner-volume-comparison"', 'if errorlevel 1 goto failed']
-    for name, budget, extra in (
-        ("disabled", 0, "--no-volume"), ("fixed16", 0, ""),
-        ("fixed28", 1, ""), ("fixed40", 2, ""), ("adaptive28", 1, "--adaptive-volume"),
-    ):
-        receipt = f'owner-volume-comparison/{name}.json'
-        engine_log = f'owner-volume-comparison/{name}-engine.log'
-        volume_lines += [
-            f'echo Profiling {name}',
-            f'"Xenovection.console.exe" --rendering-method forward_plus --rendering-driver vulkan --resolution 1920x1080 --disable-vsync --log-file "%~dp0{engine_log}" -- --preset=phenomena.fog_skeleton --clean --tier=1 --volume-tier={budget} --phenomena-prewarm=120 --hold-phenomena --warmup=120 --profile-frames=600 --profile="%~dp0{receipt}" {extra}',
-            'if errorlevel 1 goto failed', f'if not exist "{receipt}" goto failed',
-        ]
-    volume_lines += ['echo Retain all receipts and engine logs in owner-volume-comparison.',
-                     'pause', 'exit /b 0', ':existing',
-                     'echo Rename the existing owner-volume-comparison folder before rerunning.',
-                     'pause', 'exit /b 1', ':failed',
-                     'echo Profiling stopped. Retain partial receipts and logs; do not treat them as a complete comparison.',
-                     'pause', 'exit /b 1']
-    launchers["Profile-Volumes.cmd"] = '\r\n'.join(volume_lines) + '\r\n'
-    for filename, content in launchers.items():
-        (package / filename).write_bytes(content.encode("utf-8"))
+    write_launchers(root, package)
     hashes = {}
     for path in sorted(package.rglob("*")):
         if path.is_file() and path.name != "SHA256SUMS.json":

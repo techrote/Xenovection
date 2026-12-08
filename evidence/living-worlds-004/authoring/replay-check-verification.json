@@ -1,0 +1,6 @@
+{
+  "checks": 33,
+  "failures": [],
+  "passed": 33,
+  "scope": "Actual Main Step, transport resume and viewport authoring routing, retained file contents, visible status and Replay recovery; numerical algorithms and tape format unchanged."
+}

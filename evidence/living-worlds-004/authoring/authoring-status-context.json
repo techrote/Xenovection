@@ -1,0 +1,59 @@
+{
+  "engine": "4.7.2.stable.official.ed1daf0bf",
+  "platform": "Linux x86_64",
+  "receipts": [
+    {
+      "file": "native-main-import.json",
+      "source_commit": "f2dfac71e4b4cb44edd6b856200986fae54e4371",
+      "source_app_tree": "f0eeca7ba489068e002da29bcafa56299421cbbf"
+    },
+    {
+      "file": "native-source-import.json",
+      "source_commit": "51d4ba7bdc8c9b209e8e85a649e26d133de383af",
+      "source_app_tree": "200048470c557616b08e8e2c7efb9678c1cf6d51"
+    },
+    {
+      "file": "native-verification-status.json",
+      "source_commit": "646e85b0bbd32f8c7911c2408d789883f2537ebb",
+      "source_app_tree": "e5dcd9b2a0e8063178bab5f945cc56f80354b42d"
+    },
+    {
+      "file": "main-import-controls.json",
+      "source_commit": "f2dfac71e4b4cb44edd6b856200986fae54e4371",
+      "source_app_tree": "f0eeca7ba489068e002da29bcafa56299421cbbf"
+    },
+    {
+      "file": "inactive-import-adverse.json",
+      "source_commit": "f2dfac71e4b4cb44edd6b856200986fae54e4371",
+      "source_app_tree": "f0eeca7ba489068e002da29bcafa56299421cbbf"
+    },
+    {
+      "file": "verification-status-adverse.json",
+      "source_commit": "51d4ba7bdc8c9b209e8e85a649e26d133de383af",
+      "source_app_tree": "200048470c557616b08e8e2c7efb9678c1cf6d51"
+    },
+    {
+      "file": "local-import-lifecycle.json",
+      "source_commit": "646e85b0bbd32f8c7911c2408d789883f2537ebb",
+      "source_app_tree": "e5dcd9b2a0e8063178bab5f945cc56f80354b42d"
+    },
+    {
+      "file": "verification-status.json",
+      "source_commit": "646e85b0bbd32f8c7911c2408d789883f2537ebb",
+      "source_app_tree": "e5dcd9b2a0e8063178bab5f945cc56f80354b42d"
+    },
+    {
+      "file": "verification-exact-regression.json",
+      "source_commit": "646e85b0bbd32f8c7911c2408d789883f2537ebb",
+      "source_app_tree": "e5dcd9b2a0e8063178bab5f945cc56f80354b42d"
+    }
+  ],
+  "execution_note": "Where execution preceded the small source commit, the identified application and test bytes were already prepared and match that commit. Main guard integration corresponds to root9409631. Later root rendering/source-validation changes were not present in this authoring worktree.",
+  "commands": {
+    "native_main": "python3 tools/run_graphical.py --icd /tmp/xeno-render-tools/mesa/usr/share/vulkan/icd.d/lvp_icd.json --library-path /tmp/xeno-render-tools/mesa/usr/lib/x86_64-linux-gnu --timeout 240 -- --path app --audio-driver Dummy --rendering-method forward_plus --rendering-driver vulkan --disable-vsync --script ../tests/gui_timeline_import_probe.gd -- --preset=phenomena.vortex_lattice --tier=0 --output-prefix=/tmp/xeno-native-async-import-integrated",
+    "native_source": "Same graphical command with --preset=source.scientific and --output-prefix=/tmp/xeno-native-source-import",
+    "native_verification": "Same graphical command with --script ../tests/gui_timeline_probe.gd --preset=phenomena.estuary_succession and --output-prefix=/tmp/xeno-native-verification-status",
+    "headless": "godot --headless --path app --script ../tests/<identified-suite>.gd -- --preset=phenomena.vortex_lattice --tier=0"
+  },
+  "scope": "Native receipts are real input/file-dialog controls on hosted Mesa llvmpipe, not physical owner acceptance or hard frame-time promises. Maximum tapes are validated and cancelled, without an executed numerical-match claim. Functional exact suites use locally recorded takes; the separate Linux-origin cross-platform fixture is unchanged."
+}

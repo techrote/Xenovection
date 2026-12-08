@@ -1,5 +1,6 @@
 extends RefCounted
 ## Bounded, read-only sample overlay. These samples never overwrite source values.
+const VerifiedFile = preload("res://core/verified_file.gd")
 
 const SCHEMA := "xenovection.samples.v1"
 const MAX_SAMPLES := 8192
@@ -153,12 +154,8 @@ func reset() -> void:
 
 
 func export_json(path: String) -> Error:
-	var file := FileAccess.open(path, FileAccess.WRITE)
-	if file == null:
-		return FileAccess.get_open_error()
-	file.store_string(JSON.stringify({"schema": SCHEMA, "source_id": source_id,
-		"source_revision": source_revision, "samples": _samples}, "", true, true))
-	return OK
+	return VerifiedFile.write(path, JSON.stringify({"schema": SCHEMA, "source_id": source_id,
+		"source_revision": source_revision, "samples": _samples}, "", true, true).to_utf8_buffer())
 
 
 func _upper_bound(time: float) -> int:

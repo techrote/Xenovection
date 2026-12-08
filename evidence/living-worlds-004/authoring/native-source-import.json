@@ -1,0 +1,24 @@
+{
+	"checks": 22,
+	"device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+	"failures": [],
+	"input_events": 43,
+	"observations": {
+		"error_characters": 103,
+		"file_bytes": 14760126,
+		"frames_before_cancel": 2,
+		"frames_before_commit": 13,
+		"initial_composition": "source.scientific",
+		"initial_phenomena_active": false,
+		"note_height": 88.7708740234375,
+		"scene_prepare_usec": 568705,
+		"validation_usec": 1521828
+	},
+	"passed": 22,
+	"platform": "Linux",
+	"renderer": "forward_plus",
+	"scope": "Native file-dialog keyboard entry and Cancel pointer controls with maximum bounded file. Synthetic maximum digest not executed; software Vulkan, no physical owner acceptance or hard frame-time guarantee.",
+	"source_revision": "sha256:745d47fa3ebd6a91ce1c9bd11181688ce4237199bbbce11e2e330dc76d78947c",
+	"status": "PASS",
+	"suite": "graphical-timeline-import"
+}

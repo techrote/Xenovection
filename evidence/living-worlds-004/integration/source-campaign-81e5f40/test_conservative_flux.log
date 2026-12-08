@@ -1,0 +1,3 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+CONSERVATIVE_FLUX_RESULT {"checks":2311,"failures":[],"max_roundoff":0.00000752508640289307,"paired_sweep_timings":{"cached_usec":[1072.8,1114.5,1098.8,1078.7,1086.7,1064.2,1138.8,1115.2,1081.9,1096.4,1107.1,1109.6,1097.2,1085.8,1075.5,1087.3,1074.8,1062.5,1067.7,1070.5,1064.6,1061.9],"reference_usec":[1741.0,1761.0,1818.6,1710.5,1699.3,1713.6,1763.0,1703.6,1718.7,1852.6,1791.1,1750.2,1743.7,1809.2,2047.1,1702.4,1708.0,1705.7,1697.2,1707.2,1689.4,1696.7]},"reference_commit":"2797cd50aedac390d70367c62e477795d587cc51","schema":"xenovection.flux.differential.v1"}

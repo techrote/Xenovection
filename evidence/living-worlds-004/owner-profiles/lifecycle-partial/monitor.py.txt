@@ -1,0 +1,16 @@
+#!/usr/bin/env python3
+import json,subprocess,sys,time
+from pathlib import Path
+p=subprocess.Popen(['/usr/local/bin/godot',*sys.argv[1:]])
+with open('/tmp/xeno-scene-switch-rss.jsonl','w') as out:
+ while p.poll() is None:
+  try:
+   values={}
+   for line in Path(f'/proc/{p.pid}/status').read_text().splitlines():
+    key,_,val=line.partition(':')
+    if key in ['VmRSS','VmHWM','VmSize','RssAnon','RssFile']: values[key]=val.strip()
+   values['monotonic']=time.monotonic();out.write(json.dumps(values)+'\n');out.flush()
+  except FileNotFoundError: pass
+  time.sleep(1)
+ print('MONITORED_GODOT_EXIT',p.returncode,flush=True)
+sys.exit(p.returncode)
