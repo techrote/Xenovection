@@ -88,6 +88,17 @@ The focused controls therefore reconstruct Scientific and Stress eight times eac
 
 The [plot generator](lifecycle-controls/plot_memory.py) reads only the retained observations. Native runs request an 800×600 window and use llvmpipe Forward+; the headless comparison has no graphical-device qualification. Different process runs and workloads are shown explicitly, with no throughput or hardware-performance comparison.
 
+The [launcher-condition review](lifecycle-controls/launch-conditions.json) records
+an additional limitation: `tools/run_graphical.py` selects a fresh display, the
+explicit software Vulkan device and four renderer threads, but it does not reset
+disk caches or configure separate Godot/Mesa cache locations for each process.
+Cold/warm cache equivalence was therefore **not established** across the memory
+runs. Equal tracked application bytes do not imply equal initial cache or
+allocator state. Each completion and RSS trace remains an observation of its own
+process; peak differences are not matched performance trials and do not identify
+a leak or the cause of process termination.
+
+
 ## Completed three-cycle counterexample and pipeline counters
 
 The next independent native process **completed all 135 transitions across three

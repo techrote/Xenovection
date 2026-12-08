@@ -1,0 +1,29 @@
+{
+  "schema": "xenovection.documented-controls-adverse-context.v1",
+  "source_sha": "40b646b0b298086b8e6dd568b7c45a669130cb2f",
+  "application_tree_sha1": "7a38b3f4d99182c15adfe1d95efc7a3afd27132d",
+  "same_app_candidate": "287868fa40e9d316786301b00ba9c5feedf8b818",
+  "probe": "tests/gui_documented_controls_audit.gd",
+  "probe_sha256": "051e668807b27594ddd888c425ac7b54de2e9de33a2ab09f55237bf6418caacb",
+  "command": "env XDG_DATA_HOME=/tmp/xeno-doc-controls-user python3 tools/run_graphical.py --icd /tmp/xeno-render-tools/mesa/usr/share/vulkan/icd.d/lvp_icd.json --library-path /tmp/xeno-render-tools/mesa/usr/lib/x86_64-linux-gnu --timeout 90 -- --path app --audio-driver Dummy --rendering-method forward_plus --rendering-driver vulkan --disable-vsync --script ../tests/gui_documented_controls_audit.gd -- --preset=phenomena.vortex_lattice --tier=0 --output-prefix=/tmp/xeno-doc-controls",
+  "product_changes": false,
+  "scope": "Observed native guidance and screenshot-feedback defects. Eight probe checks validate the reproduction; they are not eight product acceptance assertions. Linux software Vulkan only.",
+  "filesystem_fault": "Only the process-isolated XDG user directory was temporarily renamed. Actual F12 returned error 7, then the directory was restored. No normal user directory or repository artifact was moved.",
+  "visually_reviewed": [
+    "planar-help.png"
+  ],
+  "artifacts": {
+    "native.json": {
+      "bytes": 1343,
+      "sha256": "a0e282464ddeca6a5770372a1ddfcbcbf2e0955f3a9ca8fb79e1814c9ca68860"
+    },
+    "native.log": {
+      "bytes": 2551,
+      "sha256": "2f21e4aacd4dc8e6745fa3a0cc6046832632cf7b00cb3f5539f8b74c815f795e"
+    },
+    "planar-help.png": {
+      "bytes": 210792,
+      "sha256": "4ebdda133d227900a8b816b8b51e12ea8e55624f34a7840f281aef863a226724"
+    }
+  }
+}

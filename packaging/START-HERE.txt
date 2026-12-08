@@ -10,6 +10,10 @@ instrument. All 37 predecessor scenes remain alongside eight new living worlds.
 Press B to search all 45 scenes, filter categories or save favourites. Select a
 result to read about it; Enter or double-click opens it. F1 opens the controls
 guide. Escape closes either overlay without resetting the current scene.
+The tour and F8/F12 controls below apply to the 3D instrument. The separate
+planar ecology workspace has its own F1 guide: F5/F6 save/recall its initial
+configuration, F10 exports observations, and Escape returns to the instrument
+when its panel is visible. B can also open any 3D scene from that workspace.
 
 SEE FIRST — A 20-MINUTE OWNER TOUR
 Use the main scene picker for the two references, then F8 for the new gallery.
@@ -133,7 +137,7 @@ fixed 16/28/40 steps and adaptive 28-step ceiling. Each uses full field detail,
 1920x1080 and disabled VSync. Retain all JSON receipts and engine logs; compare
 actual render-target dimensions and effective VSync before comparing percentiles.
 Every profile creates a fresh run-UTC-GUID subfolder in its owner folder.
-Earlier runs remain intact. A run-status.json records PASS or FAIL, each job,
+Earlier runs remain intact. A status.json records PASS or FAIL, each job,
 requested arguments and any retained partial output. A failed run stops the
 suite and is not a completed benchmark. Compare the recorded image dimensions,
 render scale, anti-aliasing and effective VSync across runs. The helper checks

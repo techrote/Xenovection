@@ -71,7 +71,7 @@
     "lifecycle-controls/headless-pairs/control.json": "b1f8d2138ddce13acfb1f9a2b0e920a31263adc5498b3a3576b5f6734385cf2b",
     "lifecycle-controls/headless-pairs/transitions.jsonl": "0e15830649b3f427328dfea362e9bf248e94573a09e2fd0934005a8195b91ce9",
     "lifecycle-controls/headless-pairs/probe.gd.txt": "a804cb483b803d7ec3ebacc3454191fd827c72b68a26c19ef118a7f97b7fdcc3",
-    "README.md": "b6cee686ba8f25618090ff77e92c2ad27afd3a6af2dc7a32bf14421eef6c705a",
+    "README.md": "9699934e8ba75f4dcab3d190dda70c994beeb2b25fefa4a3ca3bb7d6649af484",
     "lifecycle-controls/allocator-attempt-incomplete/allocator_probe.c": "a8dfda8a09e1e4d3f096f76abf145e29fd79e451d856469473a5f9f1608882d8",
     "lifecycle-controls/allocator-attempt-incomplete/helper-smoke/allocator-result.json": "20b5ea339565b48821cb5362d33e307fa631bb5903cda6245049a65b411bb4df",
     "lifecycle-controls/allocator-attempt-incomplete/helper-smoke/allocator-trim.request": "d714623cd7f3cff8f70a8440b470caa719d36d0646481b70f8d17434835bb33d",
@@ -96,7 +96,17 @@
     "lifecycle-controls/native-pipeline-counterexample/source-after.json": "68f9b713627aad6757132afef182f32a61dcebf8dcf002a4f5037e7a957a340b",
     "lifecycle-controls/native-pipeline-counterexample/source-before.json": "1827fcbd03d071475a8e42e6f415050f0752a0f821c590b7ec33ad6f850b8828",
     "lifecycle-controls/native-pipeline-counterexample/summary.json": "3320b2d7fc1ac24284dc92aa320329a8738536eaf84984e5839d6b3930e96375",
-    "lifecycle-controls/native-pipeline-counterexample/transitions.jsonl": "ba669fb70ad4f661c8b3bc084e8f43aa3d9175909533ec9121d8edd8da226fb7"
+    "lifecycle-controls/native-pipeline-counterexample/transitions.jsonl": "ba669fb70ad4f661c8b3bc084e8f43aa3d9175909533ec9121d8edd8da226fb7",
+    "lifecycle-controls/launch-conditions.json": "ca0c2335d9d3d76e716fbe4bb80144a5ddde6ae3a98ba674d12d15367b861741",
+    "powershell-module-path/README.md": "75419ca4ab95825d092677beb96426d96afe6c8d79c95254a7751601d45f3645",
+    "powershell-module-path/context.json": "8e93e6a4abe79134785baca4fdf77c634d3c47c552678331a4bcef88c90b7a71",
+    "powershell-module-path/current-launcher.json": "3d2fd93a1decfc6edcfce44d20a7beb218fca12e6da2849c896cdb22a4cd4f08",
+    "powershell-module-path/current-launcher.log": "7d05b563432982aff34a6916b2e30fad151a097c6b2237855bcd650738792158",
+    "powershell-module-path/owner-contracts.json": "7714544ec4ffc29a3c8a3b2720cac1346882199c2983d33a9a575257b46c631d",
+    "powershell-module-path/owner-contracts.log": "c1871d2132d9b1db464ec112ec9165ed53e2c8c6d3b1c1713e4f232389d1d903",
+    "powershell-module-path/packaging-contracts.log": "7a7f3b30bb7afc2392e24221ea9bc1c6659a93b633b235a13be712bd41abb4a2",
+    "powershell-module-path/prior-launcher-adverse.json": "37d9d6185cbc45b4e4c2e5ed6a505eeb3f1cd64b4cfc7fe89c1a6a228ac90e66",
+    "powershell-module-path/prior-launcher-adverse.log": "a30bf883d6152e6e4536805b0307ae6840c07218e2bf6c1fd34bacd0b7d25192"
   },
   "later_investigation_checkpoint": "b3242b7"
 }

@@ -1,0 +1,39 @@
+PASS This-PC retains its workload count
+Profiling hybrid
+Profiling failed: The term 'Get-FileHash' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+Retain this run, including partial receipts and logs: D:\a\Xenovection\Xenovection\build\windows-evidence\owner-profile-contracts\package with spaces\owner-performance\run-20261208T040141739Z-ce8ea852
+FAIL This-PC accepts complete checked receipts for each job
+PASS Ecosystem retains its workload count
+Profiling ecosystem
+Profiling failed: The term 'Get-FileHash' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+Retain this run, including partial receipts and logs: D:\a\Xenovection\Xenovection\build\windows-evidence\owner-profile-contracts\package with spaces\owner-ecosystem\run-20261208T040141986Z-d954becc
+FAIL Ecosystem accepts complete checked receipts for each job
+PASS Integrated retains its workload count
+Profiling matter-orchestra
+Profiling failed: The term 'Get-FileHash' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+Retain this run, including partial receipts and logs: D:\a\Xenovection\Xenovection\build\windows-evidence\owner-profile-contracts\package with spaces\owner-integrated\run-20261208T040142008Z-25472d04
+FAIL Integrated accepts complete checked receipts for each job
+PASS Phenomena retains its workload count
+Profiling luminous_estuary-tier1
+Profiling failed: The term 'Get-FileHash' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+Retain this run, including partial receipts and logs: D:\a\Xenovection\Xenovection\build\windows-evidence\owner-profile-contracts\package with spaces\owner-phenomena\run-20261208T040142027Z-3166fc54
+FAIL Phenomena accepts complete checked receipts for each job
+PASS Volumes retains its workload count
+Profiling disabled
+Profiling failed: The term 'Get-FileHash' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+Retain this run, including partial receipts and logs: D:\a\Xenovection\Xenovection\build\windows-evidence\owner-profile-contracts\package with spaces\owner-volume-comparison\run-20261208T040142045Z-37be6401
+FAIL Volumes accepts complete checked receipts for each job
+PASS The five original volume variants retain their order and budgets
+PASS Frozen volume field tier, prewarm ticks, clean view and sample lengths are unchanged
+PASS Ecology retains its wall-clock preset and 600-frame request
+Profiling hybrid
+Profiling failed: The term 'Get-FileHash' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+Retain this run, including partial receipts and logs: D:\a\Xenovection\Xenovection\build\windows-evidence\owner-profile-contracts\package with spaces\owner-performance\run-20261208T040142080Z-1cf4942c
+D:\a\Xenovection\Xenovection\tests\test_owner_profiles.ps1 : The term 'Get-FileHash' is not recognized as the name of 
+a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a path was included, 
+verify that the path is correct and try again.
+    + CategoryInfo          : ObjectNotFound: (Get-FileHash:String) [test_owner_profiles.ps1], CommandNotFoundExceptio 
+   n
+    + FullyQualifiedErrorId : CommandNotFoundException,test_owner_profiles.ps1
+ 
+

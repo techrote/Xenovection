@@ -1,0 +1,99 @@
+{
+	"checks": 99,
+	"engine": {
+		"build": "official",
+		"hash": "ed1daf0bf001b61586d9930840f2f1394092c079",
+		"hex": 263938,
+		"major": 4,
+		"minor": 7,
+		"patch": 2,
+		"status": "stable",
+		"string": "4.7.2-stable (official)",
+		"timestamp": 0
+	},
+	"failures": [],
+	"passed": 99,
+	"receipts": [
+		{
+			"case": "favourite-save-refused",
+			"disk_sha256": "50cf2da5875467bead6abc45272b92dba2f1426ecd6accc8e98b8b2f5122e7f7",
+			"session_favourites": [],
+			"status": "Favourites changed for this session; the file could not be saved.",
+			"toast": "Favourites changed for this session; the file could not be saved."
+		},
+		{
+			"case": "configuration-save-refused",
+			"disk_sha256": "ea7946aa8dd70841f1dcc9d88d6119a982c900c468a66f8b1f362d48528c7a15",
+			"message": "Configuration write failed; previous save retained for recovery",
+			"pending_seed": 9982.0,
+			"world_seed": 7301,
+			"world_tick": 61
+		},
+		{
+			"case": "configuration-recall-invalid",
+			"digest": "0364c1a0a6e58b6b3b924a27d6dff8179dbeb9340044a0bb39b09b0530d492d1",
+			"kind": "malformed JSON",
+			"message": "Invalid configuration; current ecology preserved",
+			"world_tick": 61
+		},
+		{
+			"case": "configuration-recall-invalid",
+			"digest": "0364c1a0a6e58b6b3b924a27d6dff8179dbeb9340044a0bb39b09b0530d492d1",
+			"kind": "non-object JSON",
+			"message": "Invalid configuration; current ecology preserved",
+			"world_tick": 61
+		},
+		{
+			"case": "configuration-recall-invalid",
+			"digest": "0364c1a0a6e58b6b3b924a27d6dff8179dbeb9340044a0bb39b09b0530d492d1",
+			"kind": "wrong schema",
+			"message": "Invalid configuration; current ecology preserved",
+			"world_tick": 61
+		},
+		{
+			"case": "configuration-recall-invalid",
+			"digest": "0364c1a0a6e58b6b3b924a27d6dff8179dbeb9340044a0bb39b09b0530d492d1",
+			"kind": "oversized",
+			"message": "Configuration unreadable or exceeds 64 KiB",
+			"world_tick": 61
+		},
+		{
+			"case": "configuration-recall-invalid",
+			"digest": "0364c1a0a6e58b6b3b924a27d6dff8179dbeb9340044a0bb39b09b0530d492d1",
+			"kind": "invalid seed",
+			"message": "Invalid configuration; current ecology preserved",
+			"world_tick": 61
+		},
+		{
+			"case": "configuration-recall-invalid",
+			"digest": "0364c1a0a6e58b6b3b924a27d6dff8179dbeb9340044a0bb39b09b0530d492d1",
+			"kind": "invalid parameter",
+			"message": "Invalid configuration; current ecology preserved",
+			"world_tick": 61
+		},
+		{
+			"case": "configuration-recall-invalid",
+			"digest": "0364c1a0a6e58b6b3b924a27d6dff8179dbeb9340044a0bb39b09b0530d492d1",
+			"kind": "invalid source",
+			"message": "Invalid configuration; current ecology preserved",
+			"world_tick": 61
+		},
+		{
+			"case": "configuration-recall-invalid",
+			"digest": "0364c1a0a6e58b6b3b924a27d6dff8179dbeb9340044a0bb39b09b0530d492d1",
+			"kind": "invalid plant",
+			"message": "Invalid configuration; current ecology preserved",
+			"world_tick": 61
+		},
+		{
+			"case": "observation-export-refused",
+			"digest": "f740c2413142af56a30cfbc85b365ecc9db0e0ad77a0a388b177122426af0bf4",
+			"message": "Export failed",
+			"retained_control_sha256": "8d64be9ac3834c656eac41b28ab0039d8d9ed63345bbd1523eb162369f412dd1",
+			"world_tick": 61
+		}
+	],
+	"scope": "Headless actual Main and production button signals; no native input/rendering, disk-full matrix, performance or soak claim. Source frozen in detached worktree.",
+	"source": "25140922c48eadcb0297c42e4ae96dc8701a7fcb",
+	"user_directory": "/tmp/xeno-persistence-ui-review/xdg/after-bound/godot/app_userdata/Xenovection"
+}

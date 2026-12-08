@@ -16,3 +16,5 @@ evidence/phenomena-renaissance-001/** -text
 # Retain downloaded Windows evidence byte-for-byte, including native newlines.
 evidence/living-worlds-004/integration/first-windows-candidate/*.json -text
 evidence/living-worlds-004/integration/first-windows-candidate/*.log -text
+evidence/living-worlds-004/integration/second-windows-candidate/*.json -text
+evidence/living-worlds-004/integration/second-windows-candidate/*.log -text

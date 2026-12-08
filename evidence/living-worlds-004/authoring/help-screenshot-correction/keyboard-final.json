@@ -1,0 +1,35 @@
+{
+	"checks": 38,
+	"device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+	"failures": [],
+	"input_events": 148,
+	"observations": {
+		"help_keyboard": {
+			"after_page_down": 196,
+			"before_scroll": 0,
+			"end_position": 196,
+			"focus_owner": "@ScrollContainer@1872:<ScrollContainer#164735490826>",
+			"scroll_focus_mode": 2,
+			"scroll_max": 680.0,
+			"scroll_page": 484.0,
+			"scrollbar_focus_mode": 0
+		},
+		"logical_viewport": [
+			1440.0,
+			900.0
+		],
+		"physical_window": [
+			1000,
+			650
+		],
+		"popup_size": [
+			900,
+			620
+		]
+	},
+	"passed": 38,
+	"renderer": "forward_plus",
+	"scope": "Actual keyboard search, category, favourites, result navigation and activation at 1000×650 physical window size, plus focused guide Page Up/Down, Home/End, arrows, Tab cycle and Escape.",
+	"status": "PASS",
+	"suite": "graphical-scene-browser-keyboard"
+}

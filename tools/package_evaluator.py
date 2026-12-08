@@ -45,6 +45,8 @@ def evaluator_launchers() -> dict[str, str]:
     for suite in ("This-PC", "Ecosystem", "Integrated", "Phenomena", "Volumes"):
         launchers[f"Profile-{suite}.cmd"] = "\r\n".join((
             "@echo off", "setlocal", 'cd /d "%~dp0"',
+            'rem Rebuild stock Windows PowerShell module paths for this child only.',
+            'set "PSModulePath="',
             f'powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%~dp0Profile-Owner.ps1" -Suite "{suite}"',
             'set "profile_exit=%errorlevel%"',
             'if not defined XENOVECTION_NO_PAUSE pause',
@@ -174,6 +176,7 @@ def main() -> int:
                 '../tests/test_import_world_hold.gd',
                 '../tests/test_timeline_verification.gd',
                 '../tests/test_verified_exports.gd',
+                '../tests/test_screenshot_write.gd',
                 '../tests/test_timeline_replay_check.gd',
                 '../tests/test_timeline_life_controls.gd',
                 '../tests/test_authored_restore_publication.gd',

@@ -75,6 +75,7 @@ var _hud_elapsed: float = 0.0
 var _frame: int = 0
 var _args: Dictionary = {}
 var _captured: bool = false
+var _screenshot_name_tick := 0
 var _source_sha: String = ""
 var _file_dialog: FileDialog
 var _composition_dialog: FileDialog
@@ -945,7 +946,7 @@ func handle_action(action: String) -> void:
 	if action in ["scene_browser", "help"]:
 		handle_action("release")
 		if action == "scene_browser": scene_browser.open(Catalogue.stable_id(presets[preset_index]))
-		else: instrument_help.open(ui.root.theme)
+		else: instrument_help.open(ui.root.theme, workspace_mode)
 		return
 	if phenomena.timeline_busy() and not action in ["release", "panel", "clean", "profile", "screenshot", "focus", "phenomena_focus", "phenomena_workspace"]:
 		replay_controls_locked()
@@ -1075,7 +1076,7 @@ func handle_action(action: String) -> void:
 			var error: Error = recorder.save("user://performance.json", evidence_context())
 			if error == OK: ui.show_message("Saved performance.json · " + OS.get_user_data_dir(), 8)
 			else: ui.show_message("Performance report not saved · " + error_string(error), 8)
-		"screenshot": _capture("user://capture-%d.png" % Time.get_unix_time_from_system())
+		"screenshot": _capture(_new_screenshot_path())
 	_sync_ui()
 
 func _sync_ui() -> void:
@@ -1293,11 +1294,30 @@ func _capture(path: String) -> void:
 		return
 	await RenderingServer.frame_post_draw
 	var screenshot: Image = get_viewport().get_texture().get_image()
-	var error: Error = screenshot.save_png(path)
+	var error: Error = _write_screenshot(path, screenshot)
 	print("XENOVECTION_CAPTURE ", path, " result=", error)
-	if error == OK: ui.show_message("Saved " + path.get_file())
+	var absolute := ProjectSettings.globalize_path(path)
+	if error == OK: ui.show_message("Saved screenshot · " + absolute, 8)
+	else: ui.show_message("Screenshot not saved · %s · %s" % [error_string(error), absolute], 10)
 	if _args.has("exit-after-capture"):
 		get_tree().quit(0 if error == OK else 1)
+
+func _new_screenshot_path() -> String:
+	# Pending captures can share the same draw and wall-clock second. A local
+	# monotonic name keeps each request distinct without touching simulation RNG.
+	var seconds := int(Time.get_unix_time_from_system())
+	_screenshot_name_tick = maxi(Time.get_ticks_usec(), _screenshot_name_tick + 1)
+	var path := "user://capture-%d-%d-%d.png" % [seconds, OS.get_process_id(), _screenshot_name_tick]
+	while FileAccess.file_exists(path) or DirAccess.dir_exists_absolute(ProjectSettings.globalize_path(path)):
+		_screenshot_name_tick += 1
+		path = "user://capture-%d-%d-%d.png" % [seconds, OS.get_process_id(), _screenshot_name_tick]
+	return path
+
+static func _write_screenshot(path: String, screenshot: Image) -> Error:
+	if screenshot == null or screenshot.is_empty(): return ERR_INVALID_DATA
+	var encoded: PackedByteArray = screenshot.save_png_to_buffer()
+	if encoded.is_empty(): return ERR_INVALID_DATA
+	return VerifiedFile.write(path, encoded)
 
 func _load_build_info() -> void:
 	if FileAccess.file_exists("res://build_info.json"):

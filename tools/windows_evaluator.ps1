@@ -42,6 +42,11 @@ function Invoke-Checked {
     $Start.UseShellExecute = $false
     $Start.RedirectStandardOutput = $true
     $Start.RedirectStandardError = $true
+    if ([System.IO.Path]::GetFileName($Executable) -ieq 'powershell.exe') {
+        # ProcessStartInfo bypasses pwsh's native-command PSModulePath rewrite.
+        # Let stock Windows PowerShell rebuild its own compatible module path.
+        [void]$Start.Environment.Remove('PSModulePath')
+    }
     foreach ($Argument in $Arguments) { $Start.ArgumentList.Add($Argument) }
     $Process = [System.Diagnostics.Process]::new()
     $Process.StartInfo = $Start
@@ -149,6 +154,18 @@ try {
     Invoke-Checked -Name 'owner-profile-launcher-contracts' -Executable 'python' -Arguments @(
         (Join-Path $RepoRoot 'tests/test_owner_profile_packaging.py')
     )
+    $OwnerEnvironment = Join-Path $Evidence 'owner-powershell-environment'
+    Invoke-Checked -Name 'owner-powershell-environment-contracts' -Executable (Join-Path $PSHOME 'pwsh.exe') -Arguments @(
+        '-NoProfile', '-File', (Join-Path $RepoRoot 'tests/test_windows_powershell_environment.ps1'),
+        '-OutputDirectory', $OwnerEnvironment
+    )
+    $OwnerEnvironmentReceipt = Get-Content -Raw (Join-Path $OwnerEnvironment 'powershell-environment-contracts.json') | ConvertFrom-Json
+    if ($OwnerEnvironmentReceipt.checks -lt 11 -or $OwnerEnvironmentReceipt.failures.Count -ne 0 -or
+        -not $OwnerEnvironmentReceipt.native_windows_powershell -or
+        -not $OwnerEnvironmentReceipt.stock_shell.powershell.StartsWith('5.1.')) {
+        throw 'Native stock PowerShell environment contracts incomplete'
+    }
+    $Qualification.owner_powershell_environment = $OwnerEnvironmentReceipt
     $OwnerContracts = Join-Path $Evidence 'owner-profile-contracts'
     Invoke-Checked -Name 'owner-profile-stock-powershell-contracts' -Executable 'powershell.exe' -Arguments @(
         '-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', (Join-Path $RepoRoot 'tests/test_owner_profiles.ps1'),
@@ -216,6 +233,7 @@ try {
         'timeline-import-world-hold' = (Join-Path $RepoRoot 'tests/test_import_world_hold.gd')
         'timeline-verification-status' = (Join-Path $RepoRoot 'tests/test_timeline_verification.gd')
         'verified-export-contracts' = (Join-Path $RepoRoot 'tests/test_verified_exports.gd')
+        'screenshot-write-contracts' = (Join-Path $RepoRoot 'tests/test_screenshot_write.gd')
         'timeline-replay-preparation' = (Join-Path $RepoRoot 'tests/test_timeline_replay_check.gd')
         'timeline-life-control-ownership' = (Join-Path $RepoRoot 'tests/test_timeline_life_controls.gd')
         'authored-restore-publication' = (Join-Path $RepoRoot 'tests/test_authored_restore_publication.gd')
@@ -343,7 +361,7 @@ try {
         'test_cached_world.gd', 'test_living_recycling.gd', 'test_living_publication.gd', 'test_field_compositing.gd', 'test_replay_controls.gd', 'test_phenomena_timeline_setup.gd', 'test_phenomena_visibility.gd', 'test_phenomena_timeline.gd', 'test_living_habitat.gd',
         'test_scene_library.gd', 'test_scene_clock_bounds.gd', 'test_phenomena_compositing.gd',
         'test_particle_time_accounting.gd', 'test_source_exact_encoding.gd', 'test_timeline_import.gd', 'test_frame_recorder.gd', 'test_import_world_hold.gd',
-        'test_timeline_verification.gd', 'test_verified_exports.gd',
+        'test_timeline_verification.gd', 'test_verified_exports.gd', 'test_screenshot_write.gd',
         'test_timeline_replay_check.gd', 'test_timeline_life_controls.gd', 'test_authored_restore_publication.gd', 'test_phenomena_edit_feedback.gd', 'test_capture_audit.gd',
         'verify_filaments.gd', 'verify_optical.gd')) {
         $ScriptTimeout = $(if ($Script -eq 'test_core.gd') { 60 } else { 600 })
@@ -379,8 +397,8 @@ try {
     Assert-FileHash -Path (Join-Path $Payload 'data/synthetic_foundry.json') -Expected $EmbeddedBuild.specimen_sha256
     # New material/interaction gates run first so a meaningful new shader or
     # authoring failure is diagnosed before the expensive scene populations.
-    $ProbeMinimumChecks = @{ timeline_status = 12; timeline_record_reset = 11 }
-    foreach ($Probe in @('scene_browser', 'scene_browser_keyboard', 'timeline', 'timeline_import', 'timeline_replay_check', 'timeline_status', 'timeline_record_reset', 'phenomena', 'material', 'spatial_ecology', 'convergence')) {
+    $ProbeMinimumChecks = @{ timeline_status = 12; timeline_record_reset = 11; help_screenshot = 17 }
+    foreach ($Probe in @('scene_browser', 'scene_browser_keyboard', 'help_screenshot', 'timeline', 'timeline_import', 'timeline_replay_check', 'timeline_status', 'timeline_record_reset', 'phenomena', 'material', 'spatial_ecology', 'convergence')) {
         $ProbePrefix = Join-Path $Evidence ('gui-' + $Probe)
         $ProbeLog = $ProbePrefix + '-engine.log'
         Invoke-ExtractedScript -Name ('extracted-graphical-' + $Probe) -ScriptName ('gui_' + $Probe + '_probe.gd') -EngineArguments (

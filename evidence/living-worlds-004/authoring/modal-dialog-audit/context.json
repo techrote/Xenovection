@@ -1,0 +1,54 @@
+{
+  "schema": "xenovection.modal-dialog-audit-context.v1",
+  "source_sha": "40b646b0b298086b8e6dd568b7c45a669130cb2f",
+  "application_tree_sha1": "7a38b3f4d99182c15adfe1d95efc7a3afd27132d",
+  "second_candidate": "287868fa40e9d316786301b00ba9c5feedf8b818",
+  "same_application_tree_as_second_candidate": true,
+  "godot": "4.7.2.stable.official.ed1daf0bf",
+  "native_command": "env XDG_DATA_HOME=/tmp/xeno-modal-user python3 tools/run_graphical.py --icd /tmp/xeno-render-tools/mesa/usr/share/vulkan/icd.d/lvp_icd.json --library-path /tmp/xeno-render-tools/mesa/usr/lib/x86_64-linux-gnu --timeout 180 -- --path app --audio-driver Dummy --rendering-method forward_plus --rendering-driver vulkan --disable-vsync --script ../tests/gui_modal_isolation_audit.gd -- --preset=phenomena.estuary_succession --tier=0 --output-prefix=/tmp/xeno-modal-isolation",
+  "callback_command": "env XDG_DATA_HOME=/tmp/xeno-dialog-audit-user godot --headless --path app --script ../tests/test_dialog_status_audit.gd -- --preset=phenomena.estuary_succession --tier=0 --output-prefix=/tmp/xeno-dialog-status",
+  "product_changes": false,
+  "native_scope": "Hosted Linux software Vulkan input dispatch into seven production modal focus contexts. Programmatic setup and explicit focus isolate event propagation. This is not a physical hardware, Windows or final extracted-package result.",
+  "clock_scope": "Paused world/transport clocks and exact state are compared after every key. The instrument scheduler continues ordinary presentation scheduling while paused and is recorded rather than incorrectly required to stop.",
+  "late_callback_scope": "Actual native Escape produced cancellation without file_selected. Separate manually emitted late file_selected signals are artificial fault injection and do not demonstrate an engine callback race.",
+  "artifacts": {
+    "callback-fixture-adverse.json": {
+      "bytes": 1456,
+      "sha256": "b7c13befe6297e4d577f5c390ba09e17333edff28894d3feb0b8ffe885ce6112"
+    },
+    "callback-fixture-adverse.log": {
+      "bytes": 2706,
+      "sha256": "6e2f5c4ee3eab3c4118b2de68b509fb4db66b42bb2e467559aeae12ad8829b6d"
+    },
+    "callback-status.json": {
+      "bytes": 1401,
+      "sha256": "62aa7c646069c865db6abb7bf70023680b0b1bae5533a295c09b8963cd3aa736"
+    },
+    "callback-status.log": {
+      "bytes": 2656,
+      "sha256": "fefedc0eafb213cb934287843bfeb4adcdaf9120f90f0610a5f2f7a5f1b57d76"
+    },
+    "native-modal.json": {
+      "bytes": 42149,
+      "sha256": "e2349f007b74edeca62239337483b19c490320273c18407919cd7f0ed19d8ea1"
+    },
+    "native-modal.log": {
+      "bytes": 65207,
+      "sha256": "22cc44b5325cb88bf099920bedee602e7fceca0a627843374f5ab4fabcf0a2f0"
+    }
+  },
+  "probes": {
+    "tests/gui_modal_isolation_audit.gd": {
+      "bytes": 7724,
+      "sha256": "72b61c86515d7340ffbd9747a3f46e707a6e93ed9c207fc1fb493af5be83c133"
+    },
+    "tests/test_dialog_status_audit.gd": {
+      "bytes": 7923,
+      "sha256": "7eeb4341fa5d33bf4e8d34347a976d6542301165ebb59d798770cee0dc664024"
+    },
+    "tests/gui_scene_browser_probe.gd": {
+      "bytes": 8333,
+      "sha256": "100ea40e00f2e031f600025181c0603126ff0a907bce1017bfdae3592814a019"
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "schema": "xenovection.memory-launch-conditions.v1",
+  "reviewed_launcher": "tools/run_graphical.py",
+  "launcher_checkpoint": "8c280332993a978bb6761ae634b069cac01958a8",
+  "launcher_sha256": "79e00bb8306975dce344b5bffd15be509f65cfe4d3980a1d3b8a8c10a1935136",
+  "reviewed_at_utc": "2026-12-08T04:01:57.457820+00:00",
+  "fixed_environment": {
+    "LIBGL_ALWAYS_SOFTWARE": "1",
+    "LP_NUM_THREADS": "4"
+  },
+  "display_scope": "A separately started dummy X11 display per invocation",
+  "vulkan_scope": "Explicit Mesa software ICD and matching library path supplied by the retained reproduction commands",
+  "disk_cache_scope": "The launcher inherits other environment values and neither resets disk-cache contents nor configures a fresh per-run Godot/Mesa cache location. Cold/warm equivalence was not measured.",
+  "interpretation": "Recorded completion and process RSS are valid individual observations. Same application bytes do not establish identical initial allocator/cache conditions, matched memory-performance trials, a bounded plateau or a leak/termination cause.",
+  "scope": "Evidence-only review of the retained launch procedure; no runtime, cache, allocator or environment policy change."
+}

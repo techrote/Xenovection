@@ -39,6 +39,9 @@ func _run() -> void:
 			"Catalogue control fits within the minimum-width popup: " + str(control.get_meta("target", control.get_class())))
 	await type_text("estuary", browser)
 	check(browser.results.item_count == 2, "Keyboard search finds both estuary scenes")
+	# Filtering preserves the current scene when it matches. A launcher may
+	# start on the second estuary, so normalize through real keyboard input.
+	await key(KEY_UP, browser)
 	var first: String = browser.selected_entry().id
 	await key(KEY_DOWN, browser)
 	check(browser.search.has_focus() and browser.selected_entry().id != first,

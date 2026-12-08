@@ -1,6 +1,24 @@
 extends PopupPanel
 ## Discoverable controls stay in the application, including the history scope.
 var _scroll: ScrollContainer
+var _guide: RichTextLabel
+var _heading: Label
+var _instrument_text := ""
+const PLANAR_TEXT := """[b]Explore planar Ecology[/b]
+This workspace shows the artificial-life simulation on its numerical plane. Choose a preset and seed in the Ecology panel. Select Inspect, Plant, Resource source, Resource sink, Excite or Inhibit, then click the canvas. The family selector chooses the kind of organism to plant.
+[color=#66e0d4]B[/color] opens the scene catalogue. [color=#66e0d4]F1[/color] opens this guide.
+
+[b]Pause and restart[/b]
+[color=#66e0d4]Space[/color] pauses or resumes ecology. Step advances one numerical tick. [color=#66e0d4]R[/color] restarts the current authored ecology configuration with the displayed seed, retaining its placed plants, resource sources and parameters. Choose a preset to start a different configuration.
+
+[b]Keep your configuration[/b]
+[color=#66e0d4]F5 / F6[/color] save and recall ecosystem-configuration.json: the authored ecology configuration, not its elapsed simulation history. These planar shortcuts do not save the instrument's camera or complete synthesis graph. Return to the instrument to save or recall a full composition there.
+[color=#66e0d4]F10[/color] writes ecosystem-observations.json with the bounded observation trace and measured frame counters.
+
+[b]Return to the instrument[/b]
+[color=#66e0d4]Tab[/color] hides or shows the Ecology panel. [color=#66e0d4]Esc[/color] first reveals a hidden panel; when the panel is visible, Esc returns to the 3D instrument.
+The instrument's [color=#66e0d4]F8[/color] Phenomena panel and [color=#66e0d4]F12[/color] screenshot shortcut are inactive in this planar workspace. Return to the instrument to use them. Its 3D camera shortcuts also belong to that workspace.
+"""
 
 
 func _ready() -> void:
@@ -15,6 +33,7 @@ func _ready() -> void:
 	var heading := HBoxContainer.new()
 	content.add_child(heading)
 	var title := Label.new()
+	_heading = title
 	title.text = "PLAY THE INSTRUMENT"
 	title.add_theme_font_size_override("font_size", 22)
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -32,6 +51,7 @@ func _ready() -> void:
 	scroll.gui_input.connect(_scroll_key)
 	content.add_child(scroll)
 	var text := RichTextLabel.new()
+	_guide = text
 	text.bbcode_enabled = true
 	text.fit_content = true
 	text.scroll_active = false
@@ -56,6 +76,7 @@ F8's numerical timeline records seeded evolution and accepted interventions. Imp
 [color=#66e0d4]H[/color] hides the interface; [color=#66e0d4]Tab[/color] toggles the rail. [color=#66e0d4]F10[/color] writes a performance receipt and [color=#66e0d4]F12[/color] saves a screenshot. The application shows their location.
 F8's volume, render scale and VSync controls remain available while exploring. Ecological audio is opt-in. Empty populations are possible: Plant reseeds; Feed alone cannot create organisms.
 """
+	_instrument_text = text.text
 	scroll.add_child(text)
 	var keys := Label.new()
 	# Keep this short line unwrapped: a PopupPanel may measure a wrapping
@@ -69,8 +90,12 @@ F8's volume, render scale and VSync controls remain available while exploring. E
 			set_input_as_handled())
 
 
-func open(theme_value: Theme) -> void:
+func open(theme_value: Theme, workspace: String = "instrument") -> void:
 	theme = theme_value
+	var planar := workspace == "planar"
+	_heading.text = "PLANAR ECOLOGY" if planar else "PLAY THE INSTRUMENT"
+	_guide.text = PLANAR_TEXT if planar else _instrument_text
+	_scroll.scroll_vertical = 0
 	popup_centered_clamped(Vector2i(780, 620), 0.92)
 	_scroll.grab_focus()
 

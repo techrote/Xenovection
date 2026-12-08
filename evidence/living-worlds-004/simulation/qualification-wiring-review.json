@@ -1,0 +1,231 @@
+{
+  "schema": "xenovection.qualification-wiring-review.v1",
+  "candidate_source": "287868fa40e9d316786301b00ba9c5feedf8b818",
+  "candidate_tree": "202e5a54a5e682e15517072ea42d20caa1668c96",
+  "method": "Read-only source review and structural consistency checks; no engine matrix rerun and no current Windows execution result claimed.",
+  "checks": 27,
+  "passed": 27,
+  "assertions": [
+    {
+      "passed": true,
+      "description": "Working file equals reviewed candidate: .github/workflows/evaluator.yml"
+    },
+    {
+      "passed": true,
+      "description": "Working file equals reviewed candidate: app/qualification_bootstrap.gd"
+    },
+    {
+      "passed": true,
+      "description": "Working file equals reviewed candidate: app/export_presets.cfg"
+    },
+    {
+      "passed": true,
+      "description": "Working file equals reviewed candidate: tools/package_evaluator.py"
+    },
+    {
+      "passed": true,
+      "description": "Working file equals reviewed candidate: tools/windows_evaluator.ps1"
+    },
+    {
+      "passed": true,
+      "description": "Working file equals reviewed candidate: tools/verify_phenomena_package.py"
+    },
+    {
+      "passed": true,
+      "description": "Working file equals reviewed candidate: tools/prepare_runtime.py"
+    },
+    {
+      "passed": true,
+      "description": "Working file equals reviewed candidate: tests/test_authored_save_limits.py"
+    },
+    {
+      "passed": true,
+      "description": "Working file equals reviewed candidate: tests/test_authored_save_limits.gd"
+    },
+    {
+      "passed": true,
+      "description": "Working file equals reviewed candidate: tests/test_verified_exports.gd"
+    },
+    {
+      "passed": true,
+      "description": "Working file equals reviewed candidate: tests/test_timeline_cross_platform.gd"
+    },
+    {
+      "passed": true,
+      "description": "Working file equals reviewed candidate: tests/fixtures/living-worlds-004-linux.json"
+    },
+    {
+      "passed": true,
+      "description": "Working file equals reviewed candidate: tests/fixtures/living-worlds-004-linux.origin.json"
+    },
+    {
+      "passed": true,
+      "description": "Working file equals reviewed candidate: docs/phenomena/LIVING-WORLDS-004.md"
+    },
+    {
+      "passed": true,
+      "description": "Working file equals reviewed candidate: docs/phenomena/TIMELINES.md"
+    },
+    {
+      "passed": true,
+      "description": "Working file equals reviewed candidate: app/ecology/world.gd"
+    },
+    {
+      "passed": true,
+      "description": "Working file equals reviewed candidate: app/phenomena/timeline_store.gd"
+    },
+    {
+      "passed": true,
+      "description": "Qualification staging has no colliding script basenames"
+    },
+    {
+      "passed": true,
+      "description": "Every ordinary Windows source contract is also in the extracted contract loop"
+    },
+    {
+      "passed": true,
+      "description": "Every extracted contract loop entry is explicitly bootstrap allowlisted"
+    },
+    {
+      "passed": true,
+      "description": "Every bootstrap allowlisted script has an exact staged source"
+    },
+    {
+      "passed": true,
+      "description": "Authored-save child helper is both staged and explicitly allowlisted"
+    },
+    {
+      "passed": true,
+      "description": "Python authored-save driver is included in the package and source-custody manifest"
+    },
+    {
+      "passed": true,
+      "description": "Independent archive inspection requires both authored-save helper and driver custody"
+    },
+    {
+      "passed": true,
+      "description": "Fixed Linux-origin timeline bytes match the committed provenance SHA256"
+    },
+    {
+      "passed": true,
+      "description": "Fixed Linux-origin timeline length matches its provenance"
+    },
+    {
+      "passed": true,
+      "description": "Protected donor world is byte-identical to starting Living Worlds head"
+    }
+  ],
+  "ordinary_windows_source_contracts": [
+    "test_authored_restore_publication.gd",
+    "test_cached_world.gd",
+    "test_capture_audit.gd",
+    "test_compositions.gd",
+    "test_conservative_flux.gd",
+    "test_convergence.gd",
+    "test_convergence_ecology.gd",
+    "test_core.gd",
+    "test_ecology.gd",
+    "test_field_compositing.gd",
+    "test_field_sampling.gd",
+    "test_frame_recorder.gd",
+    "test_import_world_hold.gd",
+    "test_integration.gd",
+    "test_living_habitat.gd",
+    "test_living_publication.gd",
+    "test_living_recycling.gd",
+    "test_matter.gd",
+    "test_matter_optics.gd",
+    "test_particle_time_accounting.gd",
+    "test_phenomena.gd",
+    "test_phenomena_compositing.gd",
+    "test_phenomena_edit_feedback.gd",
+    "test_phenomena_fields.gd",
+    "test_phenomena_life.gd",
+    "test_phenomena_optics.gd",
+    "test_phenomena_strokes.gd",
+    "test_phenomena_timeline.gd",
+    "test_phenomena_timeline_setup.gd",
+    "test_phenomena_visibility.gd",
+    "test_replay_controls.gd",
+    "test_scene_clock_bounds.gd",
+    "test_scene_library.gd",
+    "test_source_exact_encoding.gd",
+    "test_synth.gd",
+    "test_timeline_import.gd",
+    "test_timeline_life_controls.gd",
+    "test_timeline_replay_check.gd",
+    "test_timeline_verification.gd",
+    "test_verified_exports.gd",
+    "verify_filaments.gd",
+    "verify_optical.gd"
+  ],
+  "ordinary_windows_extracted_contracts": [
+    "test_authored_restore_publication.gd",
+    "test_cached_world.gd",
+    "test_capture_audit.gd",
+    "test_compositions.gd",
+    "test_conservative_flux.gd",
+    "test_convergence.gd",
+    "test_convergence_ecology.gd",
+    "test_core.gd",
+    "test_ecology.gd",
+    "test_field_compositing.gd",
+    "test_field_sampling.gd",
+    "test_frame_recorder.gd",
+    "test_import_world_hold.gd",
+    "test_integration.gd",
+    "test_living_habitat.gd",
+    "test_living_publication.gd",
+    "test_living_recycling.gd",
+    "test_matter.gd",
+    "test_matter_optics.gd",
+    "test_particle_time_accounting.gd",
+    "test_phenomena.gd",
+    "test_phenomena_compositing.gd",
+    "test_phenomena_edit_feedback.gd",
+    "test_phenomena_fields.gd",
+    "test_phenomena_life.gd",
+    "test_phenomena_optics.gd",
+    "test_phenomena_strokes.gd",
+    "test_phenomena_timeline.gd",
+    "test_phenomena_timeline_setup.gd",
+    "test_phenomena_visibility.gd",
+    "test_replay_controls.gd",
+    "test_scene_clock_bounds.gd",
+    "test_scene_library.gd",
+    "test_source_exact_encoding.gd",
+    "test_synth.gd",
+    "test_timeline_import.gd",
+    "test_timeline_life_controls.gd",
+    "test_timeline_replay_check.gd",
+    "test_timeline_verification.gd",
+    "test_verified_exports.gd",
+    "verify_filaments.gd",
+    "verify_optical.gd"
+  ],
+  "bootstrap_allowlist_count": 62,
+  "staged_script_count": 67,
+  "qualification_drivers": [
+    "test_authored_save_limits.py"
+  ],
+  "source_sha256": {
+    ".github/workflows/evaluator.yml": "320922c847700945fcf3ea7a069518f03f9000378a1a7188b73d2e75cfc35aec",
+    "app/qualification_bootstrap.gd": "3201d071234a6a4f9145d9d2e6dfc2996bc45ab736f63f04d18cb2a9694f2103",
+    "app/export_presets.cfg": "3fedaa01980ab29f726457a14c1c1007fde3bbbb94b54e0868ffe81589c805e7",
+    "tools/package_evaluator.py": "c166e6d55f1a4393108634bc855b040a1f8254b511cdb3f01605a3e1bbf05e61",
+    "tools/windows_evaluator.ps1": "495adc376c5ef0ffbee61893afb0133f4b8ddac5ec4d44e36eee0d962cb46f61",
+    "tools/verify_phenomena_package.py": "bd1e0efc950e5daa13bcc61217247b9af6b525e5e0186f0cb673b4a31bc421ab",
+    "tools/prepare_runtime.py": "92d0ae299daa3b77b4d010d2162839ccee8b7a60db9c3663830921d6eccda58b",
+    "tests/test_authored_save_limits.py": "d2f290b16dd63209049eb24c2a31027b2f6d6271773d14e27f521eacc484e846",
+    "tests/test_authored_save_limits.gd": "0cc044e2e9dc24126975420121910c764b5d8729fc5710c83fcb23fd8e19e53d",
+    "tests/test_verified_exports.gd": "b4143bf9240a2b2fad696b684bbc6993d49b14e25bf610682197ebb4c1c6791c",
+    "tests/test_timeline_cross_platform.gd": "096c7ab68996d8f4896c2bc65cb3fa058b127f307ab709458ac91c03ae2ec826",
+    "tests/fixtures/living-worlds-004-linux.json": "71e2f03fde847bf8fde75e47d4a590f536ae342a7f74169913b7f921b431d9c7",
+    "tests/fixtures/living-worlds-004-linux.origin.json": "3db18b2682bc5960b6f3b5a7025a6527a5f55dcc79d7d8cf6f717ec80855ba19",
+    "docs/phenomena/LIVING-WORLDS-004.md": "cb39a373d24775e7f82af6425a8be40559cf78d8533ed2cdd9e07f5df09f2ff9",
+    "docs/phenomena/TIMELINES.md": "70b699ca7bab119d9b920d812bd1f074bb5e35617d3e8124ab6f4d4d28fc307a",
+    "app/ecology/world.gd": "d090c6bbf18819d686e937cb252101ccc30f5e4aaa7cb60fdec622b0cb28fda4",
+    "app/phenomena/timeline_store.gd": "4e2792b0400418be9946f37cf1e3df0da0a6ef175f04fe001085ab28bbf47203"
+  },
+  "pending": "Inspect the actual new extracted package, child logs, source/extracted save receipts and fixed-fixture numerical comparison when this Windows campaign completes."
+}

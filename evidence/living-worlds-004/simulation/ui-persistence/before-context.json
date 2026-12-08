@@ -1,0 +1,26 @@
+{
+  "source_sha": "6732679da2657edf28fe97a6b1b1cfe134e478f6",
+  "tree": "336adf3947c8bd286ad456322fdad026786f4857",
+  "engine": "4.7.2.stable.official.ed1daf0bf",
+  "files": {
+    "app/main.gd": "30191ee986378c52d582ee2838d5446d93a3a52821afd1f7ceeaec77a7368a9e",
+    "app/ui/scene_browser.gd": "f36a3f39a4a157e34b9bdaf2ed20c8c84e647974da734790a1df0a3fb60338e4",
+    "app/convergence/scene_library.gd": "10c5d1b66907959587babad3062c3bb7e564c52ca8d2c5bfd7f0aed3e07e3bf1",
+    "app/ecology/workspace.gd": "da24b361946d863f0f5e707555e4f34740df356dc2a0f91fbda006334c1c05fc",
+    "app/ecology/world.gd": "d090c6bbf18819d686e937cb252101ccc30f5e4aaa7cb60fdec622b0cb28fda4",
+    "app/ecology/snapshot.gd": "f892dab35fe7943ef6751ae4642114951eddcb94bd7d4364ded6b44f37c6a2bf",
+    "app/convergence/composition_store.gd": "5b9e0221e36007cb74b44dae0ba2136aaf0180da3f014fe9541d705e42bc167c",
+    "app/core/verified_file.gd": "8478d31920cb42423b32ae8c3b76d272ae65a6958b8e3566eb5ce22c4de5b13e",
+    "app/diagnostics/frame_recorder.gd": "d79a69e125dd7362f708d44c710e874c33be8962bd9c8adc6ce97f8fa23c3f06"
+  },
+  "source_worktree_status": "",
+  "execution": "XDG_DATA_HOME=/tmp/xeno-persistence-ui-review/xdg/before-repeat /usr/local/bin/godot --headless --path /workspace/scratch/2db1e5637e44/xeno-persistence-review/app --script /tmp/xeno-persistence-ui-review/ui_persistence_review.gd --log-file /tmp/xeno-persistence-ui-review/review.log",
+  "expected_engine_diagnostic": "Before fix only: JSON.parse_string logs ERROR for the intentionally malformed one-byte { input. No unexpected script/parse/leak errors.",
+  "fixture_bytes": {
+    "malformed_json": "{",
+    "oversized_length": 65537,
+    "oversized_ascii": "x"
+  },
+  "scope": "Actual Main production button signals and state reads; Linux headless. No native input, rendering, performance, soak, disk-full, or cross-platform claim.",
+  "probe_sha256": "ae1315e9d90eb248b15caf39d91eb8def5bcccdcea8d136a9b065bd4425210a6"
+}
