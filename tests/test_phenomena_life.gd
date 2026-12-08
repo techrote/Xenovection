@@ -395,7 +395,7 @@ func _living_world_contracts(wind) -> void:
 		var ledger: Dictionary = node.world_ledger
 		check(finite_state(node) and ledger.flux_steps == 50 and ledger.resource_moved > 0.0, "Profile executes bounded actual transport")
 		check(ledger.max_resource_error < 0.0001 and ledger.max_signal_error < 0.0001, "Every profile flux sweep has bounded roundoff")
-		check(ledger.deposit_decay > 0.0 and ledger.recycle_accepted > 0.0 and absf(ledger.recycle_accepted + ledger.recycle_rejected - ledger.recycle_potential) < 0.00001, "Recycling source and saturation are accounted")
+		check(ledger.deposit_decay > 0.0 and ledger.recycle_accepted > 0.0 and absf(ledger.recycle_accepted + ledger.recycle_rejected - ledger.recycle_potential - ledger.recycle_roundoff) < 0.00001, "Recycling source, saturation and Float32 rounding are accounted")
 		digests.append(node.state_digest())
 		receipts.append({"living_world_profile": cfg.world_profile, "ledger": ledger.duplicate(true), "state_digest": node.state_digest()})
 		node.free()

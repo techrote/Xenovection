@@ -1,0 +1,138 @@
+{
+  "engine": "4.7.2.stable.official.ed1daf0bf",
+  "scope": "Isolated actual Float32 recycling inventory, then inherited full life contracts",
+  "before": {
+    "checks": 203,
+    "failures": [
+      "Actual resource inventory matches accepted ledger: 0",
+      "Actual resource inventory matches accepted ledger: 1",
+      "Actual resource inventory matches accepted ledger: 2",
+      "Actual resource inventory matches accepted ledger: 3",
+      "Actual resource inventory matches accepted ledger: 4",
+      "Actual resource inventory matches accepted ledger: 5",
+      "Actual resource inventory matches accepted ledger: 6",
+      "Actual resource inventory matches accepted ledger: 7",
+      "Actual resource inventory matches accepted ledger: 8",
+      "Actual resource inventory matches accepted ledger: 9",
+      "Actual resource inventory matches accepted ledger: 10",
+      "Actual resource inventory matches accepted ledger: 11",
+      "Actual resource inventory matches accepted ledger: 12",
+      "Actual resource inventory matches accepted ledger: 13",
+      "Actual resource inventory matches accepted ledger: 14",
+      "Actual resource inventory matches accepted ledger: 15",
+      "Actual resource inventory matches accepted ledger: 16",
+      "Actual resource inventory matches accepted ledger: 17",
+      "Actual resource inventory matches accepted ledger: 18",
+      "Actual resource inventory matches accepted ledger: 19",
+      "Actual resource inventory matches accepted ledger: 20",
+      "Actual resource inventory matches accepted ledger: 21",
+      "Actual resource inventory matches accepted ledger: 22",
+      "Actual resource inventory matches accepted ledger: 23",
+      "Actual resource inventory matches accepted ledger: 24",
+      "Actual resource inventory matches accepted ledger: 25",
+      "Actual resource inventory matches accepted ledger: 26",
+      "Actual resource inventory matches accepted ledger: 27",
+      "Actual resource inventory matches accepted ledger: 28",
+      "Actual resource inventory matches accepted ledger: 29",
+      "Actual resource inventory matches accepted ledger: 30",
+      "Actual resource inventory matches accepted ledger: 31",
+      "Actual resource inventory matches accepted ledger: 32",
+      "Actual resource inventory matches accepted ledger: 33",
+      "Actual resource inventory matches accepted ledger: 34",
+      "Actual resource inventory matches accepted ledger: 35",
+      "Actual resource inventory matches accepted ledger: 36",
+      "Actual resource inventory matches accepted ledger: 37",
+      "Actual resource inventory matches accepted ledger: 38",
+      "Actual resource inventory matches accepted ledger: 39",
+      "Cumulative accepted ledger equals all actual resource increments",
+      "Nonzero Float32 rounding is retained explicitly"
+    ],
+    "ledger": {
+      "deposit_decay": 147.130360584706,
+      "flux_steps": 0,
+      "max_resource_error": 0.0,
+      "max_signal_error": 0.0,
+      "recycle_accepted": 51.5035860431462,
+      "recycle_potential": 102.991252409297,
+      "recycle_rejected": 51.4876663661651,
+      "resource_error_abs": 0.0,
+      "resource_moved": 0.0,
+      "season": 0.0,
+      "signal_error_abs": 0.0,
+      "signal_moved": 0.0
+    },
+    "receipts": [
+      {
+        "actual_resource_delta": 1.28759331245692,
+        "reported_accepted_delta": 1.28758965107845,
+        "trial": 0
+      },
+      {
+        "actual_resource_delta": 1.28759331245692,
+        "reported_accepted_delta": 1.28758965107847,
+        "trial": 1
+      },
+      {
+        "actual_resource_delta": 1.28759331245692,
+        "reported_accepted_delta": 1.28758965107849,
+        "trial": 2
+      },
+      {
+        "actual_resource_delta": 1.28759331245692,
+        "reported_accepted_delta": 1.28758965107847,
+        "trial": 3
+      }
+    ],
+    "schema": "xenovection.recycling-accounting.v1"
+  },
+  "after": {
+    "checks": 203,
+    "failures": [],
+    "ledger": {
+      "deposit_decay": 147.130360584706,
+      "flux_steps": 0,
+      "max_resource_error": 0.0,
+      "max_signal_error": 0.0,
+      "recycle_accepted": 51.5037324982768,
+      "recycle_potential": 102.991252409297,
+      "recycle_rejected": 51.4876103666677,
+      "recycle_roundoff": 9.04556436656044e-05,
+      "recycle_roundoff_abs": 0.000202454633829094,
+      "resource_error_abs": 0.0,
+      "resource_moved": 0.0,
+      "season": 0.0,
+      "signal_error_abs": 0.0,
+      "signal_moved": 0.0
+    },
+    "receipts": [
+      {
+        "actual_resource_delta": 1.28759331245692,
+        "reported_accepted_delta": 1.28759331245692,
+        "trial": 0
+      },
+      {
+        "actual_resource_delta": 1.28759331245692,
+        "reported_accepted_delta": 1.28759331245692,
+        "trial": 1
+      },
+      {
+        "actual_resource_delta": 1.28759331245692,
+        "reported_accepted_delta": 1.28759331245692,
+        "trial": 2
+      },
+      {
+        "actual_resource_delta": 1.28759331245692,
+        "reported_accepted_delta": 1.28759331245692,
+        "trial": 3
+      }
+    ],
+    "schema": "xenovection.recycling-accounting.v1"
+  },
+  "life_suite": {
+    "passed": 142,
+    "failed": 0,
+    "failures": []
+  },
+  "resource_update_expression_unchanged": true,
+  "profile_digest_change": "Intentional accounting-field change; physical resource/deposit equations unchanged"
+}

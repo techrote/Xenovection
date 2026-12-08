@@ -35,6 +35,12 @@ var _build_key := ""
 var _uniform_cache: Dictionary = {}
 var _source_positions := PackedVector4Array()
 var _source_ages := PackedFloat32Array()
+var _sample_cache_time := NAN
+var _sample_cache_seed := -1
+var _sample_cache_phase := 0.0
+var _vortex_centers := PackedVector3Array()
+var _pressure_centers := PackedVector2Array()
+var sample_cache_builds := 0
 
 func _ready() -> void:
 	_ensure_resources()
@@ -53,6 +59,10 @@ func _ensure_resources() -> void:
 	membrane.custom_aabb = AABB(-LIMIT * 1.5, LIMIT * 3.0)
 	membrane_material = ShaderMaterial.new()
 	membrane_material.shader = MembraneShader
+	# Both retained meshes have the same bounds. Equal transparent sort keys can
+	# swap their blend order after hiding/showing a field. Keep the translucent
+	# pressure surface behind its fine additive filaments deterministically.
+	membrane_material.render_priority = -1
 	membrane.material_override = membrane_material
 	add_child(membrane)
 	_source_positions.resize(MAX_IMPULSES)
@@ -214,7 +224,33 @@ func _send(name: String, value: Variant) -> void:
 func _seed_phase() -> float:
 	return fposmod(float(seed_value) * 0.61803398875, TAU)
 
+func _refresh_sample_cache() -> void:
+	# Every point in a coupling sweep observes the same authored clock and seed.
+	# Keep their trigonometric geometry once, without quantizing time or changing
+	# any sample equation. Checking both public values also keeps direct callers
+	# correct when they restore a checkpoint before the next advance().
+	if _sample_cache_time == elapsed and _sample_cache_seed == seed_value:
+		return
+	_sample_cache_time = elapsed
+	_sample_cache_seed = seed_value
+	_sample_cache_phase = _seed_phase()
+	if _vortex_centers.size() != 4:
+		_vortex_centers.resize(4)
+		_pressure_centers.resize(3)
+	var separation := 2.15 + 1.05 * sin(elapsed * 0.19 + _sample_cache_phase)
+	for i in range(4):
+		var angle := float(i) * PI * 0.5 + elapsed * 0.13 + _sample_cache_phase * 0.12
+		_vortex_centers[i] = Vector3(cos(angle) * separation, sin(angle) * separation * 0.69,
+			0.65 * sin(angle * 2.0 + elapsed * 0.11))
+	for i in range(3):
+		var angle := float(i) * TAU / 3.0 + elapsed * (0.13 + float(i) * 0.025) + _sample_cache_phase
+		_pressure_centers[i] = Vector2(cos(angle) * 3.3, sin(angle) * 2.1)
+	sample_cache_builds += 1
+
 func vortex_center(index: int) -> Vector3:
+	_refresh_sample_cache()
+	if index >= 0 and index < 4:
+		return _vortex_centers[index]
 	var angle := float(index) * PI * 0.5 + elapsed * 0.13 + _seed_phase() * 0.12
 	var separation := 2.15 + 1.05 * sin(elapsed * 0.19 + _seed_phase())
 	return Vector3(cos(angle) * separation, sin(angle) * separation * 0.69,
@@ -222,13 +258,14 @@ func vortex_center(index: int) -> Vector3:
 
 func sample_field(point: Vector3) -> Vector3:
 	if not point.is_finite(): return Vector3.ZERO
+	_refresh_sample_cache()
 	var p := point.clamp(-LIMIT * 2.0, LIMIT * 2.0)
 	var result := Vector3.ZERO
 	var strength := 0.25 + float(parameters.flow) * 0.95
-	var phase := _seed_phase()
+	var phase := _sample_cache_phase
 	if kind == 0:
 		for i in range(4):
-			var q := p - vortex_center(i)
+			var q := p - _vortex_centers[i]
 			var polarity := 1.0 if i % 2 == 0 else -1.0
 			var core := 0.38 + q.length_squared() * 0.24
 			result += Vector3(-q.y, q.x, 0.18 * sin(q.z + elapsed * 0.3)) * polarity / core
@@ -258,12 +295,10 @@ func sample_field(point: Vector3) -> Vector3:
 	return result.limit_length(4.0)
 
 func _base_pressure(point: Vector3) -> float:
-	var phase := _seed_phase()
+	_refresh_sample_cache()
 	var pressure := 0.0
 	for i in range(3):
-		var a := float(i) * TAU / 3.0 + elapsed * (0.13 + float(i) * 0.025) + phase
-		var center := Vector2(cos(a) * 3.3, sin(a) * 2.1)
-		var radius := Vector2(point.x,point.y).distance_to(center)
+		var radius := Vector2(point.x,point.y).distance_to(_pressure_centers[i])
 		pressure += cos(radius * (1.15 + float(parameters.tension) * 1.8) - elapsed * 0.62 + float(i)) * exp(-radius * 0.2) * 0.43
 	return pressure * (0.35 + float(parameters.storm) * 1.4)
 
@@ -296,6 +331,7 @@ func metrics() -> Dictionary:
 		"line_count":line_count,"segments":segments,"draw_calls_estimate":1 + int(kind == 2),
 		"geometry_upload_bytes_estimate":geometry_upload_bytes,"uniform_writes":uniform_writes,
 		"advance_cpu_usec":advance_usec,"elapsed":elapsed,"transport_time":transport_time,
+		"sample_cache_builds":sample_cache_builds,"sample_cache_centers":7,
 		"disturbances":impulses.size(),"disturbances_total":disturbance_count,
 		"screen_copy":false,"depth_copy":false,"persistent_meshes":2,"materials":2,
 		"state_digest":state_digest(),"model":"bounded artistic analytic weather; not numerical fluid transport"}

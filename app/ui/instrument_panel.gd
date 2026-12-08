@@ -79,6 +79,7 @@ func _make_theme() -> Theme:
 	theme.set_stylebox("pressed", "Button", _style(Color(0.08, 0.23, 0.24, 0.98), MINT))
 	theme.set_stylebox("focus", "Button", StyleBoxEmpty.new())
 	theme.set_stylebox("panel", "PanelContainer", _style())
+	theme.set_stylebox("panel", "PopupPanel", _style(Color(0.035, 0.065, 0.10, 0.99), LINE, 10))
 	theme.set_stylebox("panel", "TabContainer", StyleBoxEmpty.new())
 	theme.set_color("font_selected_color", "TabContainer", MINT)
 	theme.set_font_size("font_size", "TabContainer", 13)
@@ -111,25 +112,31 @@ func _build_header() -> void:
 	header.offset_right = -26
 	header.offset_top = 20
 	header.offset_bottom = 68
-	header.add_theme_constant_override("separation", 18)
+	header.add_theme_constant_override("separation", 8)
 	root.add_child(header)
 	var name_box := VBoxContainer.new()
 	name_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	header.add_child(name_box)
 	title_label = _label("X E N O V E C T I O N", 23, MINT)
+	title_label.clip_text = true
 	name_box.add_child(title_label)
 	subtitle_label = _label("FILAMENTS  /  FIELDS  /  OPTICAL MATTER", 11, MUTED)
+	subtitle_label.clip_text = true
 	name_box.add_child(subtitle_label)
 	preset_picker = OptionButton.new()
 	preset_picker.set_meta("target", "composition.preset")
 	preset_picker.custom_minimum_size.x = 216
+	preset_picker.fit_to_longest_item = false
+	preset_picker.clip_text = true
 	preset_picker.item_selected.connect(func(index: int): preset_selected.emit(index))
 	preset_picker.focus_mode = Control.FOCUS_NONE
 	header.add_child(preset_picker)
+	_button(header, "Browse [B]", "scene_browser", "Search all compositions and keep favourites [B]")
 	mode_button = _button(header, "Scientific  [G]", "scientific", "Disable every decorative system while keeping the exact source selection.")
 	pause_button = _button(header, "Pause  [Space]", "pause")
 	_button(header, "↶", "reverse", "Reverse all five visual clocks [V]")
 	_button(header, "☰", "panel", "Toggle instrument controls [Tab]")
+	_button(header, "?", "help", "Controls and authoring guide [F1]")
 
 func _page(tabs: TabContainer, title: String) -> VBoxContainer:
 	var scroll := ScrollContainer.new()

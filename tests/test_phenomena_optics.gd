@@ -140,6 +140,7 @@ func _run_graphics() -> void:
 	check(DisplayServer.get_name() != "headless", "Optical graphical witness requires a real rendering driver")
 	if DisplayServer.get_name() == "headless":
 		return
+	var grid_sampling := await _grid_sampling_graphics()
 	var Field = load("res://phenomena/field_dynamics.gd")
 	var directory := ProjectSettings.globalize_path("user://optical-graphics")
 	for argument in OS.get_cmdline_user_args():
@@ -261,6 +262,7 @@ func _run_graphics() -> void:
 					visible_pixels += 1
 		check(visible_pixels > 250, "Optical film form %d produces a substantial real rendered silhouette" % form)
 	var receipt := {"driver": RenderingServer.get_current_rendering_driver_name(), "device": RenderingServer.get_video_adapter_name(),
+		"grid_sampling": grid_sampling,
 		"field_difference": differences, "changed_pixels": changed, "opaque_foreground_difference": error, "adaptive_foreground_difference": adaptive_foreground,
 		"adaptive_mean_channel_difference": mean_channel_difference, "adaptive_return_mean_channel_difference": return_error, "captures": 12,
 		"scope": "Native renderer and software-device comparison; not owner GPU performance or aesthetic acceptance"}
@@ -269,6 +271,85 @@ func _run_graphics() -> void:
 	print("PHENOMENA_OPTICS_GRAPHICAL_RESULT ", JSON.stringify(receipt))
 	world.queue_free()
 	await process_frame
+
+func _grid_sampling_graphics() -> Dictionary:
+	# Exercise the real hardware linear sampler, not a second copy of its UV
+	# formula. R is the corrected nodal lookup, G retains the old lookup as a
+	# negative control, and B transports signed pressure. The HDR half-float
+	# readback permits a sub-0.001 quantization bound independently of tonemapping.
+	var optical := Optical.new()
+	root.add_child(optical)
+	optical.configure({"film": false, "volume": false})
+	var pressure_values := PackedFloat32Array()
+	pressure_values.resize(Optical.GRID * Optical.GRID)
+	for y in range(Optical.GRID):
+		for x in range(Optical.GRID):
+			var value := 0.5 + 0.25 * sin(float(x) * 0.7) * cos(float(y) * 0.43)
+			var pressure := 0.85 * sin(float(x) * 0.53 + float(y) * 0.67)
+			optical.history[y * Optical.GRID + x] = value
+			pressure_values[y * Optical.GRID + x] = pressure
+			optical.history_image.set_pixel(x, y, Color(value, 0.0, 0.0, 1.0))
+			optical.field_image.set_pixel(x, y, Color(0.5, 0.5, pressure, 1.0))
+	optical._upload_maps()
+	var viewport := SubViewport.new()
+	viewport.size = Vector2i(61, 53)
+	viewport.disable_3d = true
+	viewport.use_hdr_2d = true
+	viewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	root.add_child(viewport)
+	var rectangle := ColorRect.new()
+	rectangle.size = Vector2(viewport.size)
+	var material := ShaderMaterial.new()
+	var shader := Shader.new()
+	shader.code = """shader_type canvas_item;
+#include "res://phenomena/nodal_grid.gdshaderinc"
+uniform sampler2D history_map : filter_linear, repeat_disable;
+uniform sampler2D field_map : filter_linear, repeat_disable;
+void fragment() {
+	vec2 domain_uv = (FRAGCOORD.xy - vec2(0.5)) / vec2(60.0, 52.0) * 1.3 - vec2(0.15);
+	vec2 uv = xeno_nodal_grid_uv(domain_uv, textureSize(history_map, 0));
+	float corrected = texture(history_map, uv).r;
+	float legacy = texture(history_map, domain_uv).r;
+	float pressure = texture(field_map, uv).b;
+	COLOR = vec4(corrected, legacy, pressure * 0.5 + 0.5, 1.0);
+}
+"""
+	material.shader = shader
+	material.set_shader_parameter("history_map", optical.history_texture)
+	material.set_shader_parameter("field_map", optical.field_texture)
+	rectangle.material = material
+	viewport.add_child(rectangle)
+	for i in range(4):
+		await process_frame
+		await RenderingServer.frame_post_draw
+	var image := viewport.get_texture().get_image()
+	var corrected_error := 0.0
+	var legacy_error := 0.0
+	var pressure_error := 0.0
+	for channel in range(2):
+		if channel == 1: optical.history = pressure_values
+		for y in range(viewport.size.y):
+			for x in range(viewport.size.x):
+				var domain_uv := Vector2(float(x) / 60.0, float(y) / 52.0) * 1.3 - Vector2.ONE * 0.15
+				var point := Vector3((domain_uv.x * 2.0 - 1.0) * Optical.EXTENT.x, (domain_uv.y * 2.0 - 1.0) * Optical.EXTENT.y, 0.0)
+				var expected: float = optical.sample_deposition(point)
+				var pixel := image.get_pixel(x, y)
+				if channel == 0:
+					corrected_error = maxf(corrected_error, absf(pixel.r - expected))
+					legacy_error = maxf(legacy_error, absf(pixel.g - expected))
+				else:
+					pressure_error = maxf(pressure_error, absf((pixel.b - 0.5) * 2.0 - expected))
+	check(image.get_format() in [Image.FORMAT_RGBH, Image.FORMAT_RGBAH], "Nodal interpolation witness reads native HDR half-float pixels")
+	check(corrected_error < 0.001, "Actual GPU nodal history samples agree with CPU interpolation inside and beyond domain boundaries")
+	check(pressure_error < 0.002, "Actual GPU signed-pressure samples agree with the same CPU nodal interpolation")
+	check(legacy_error > 0.02 and corrected_error * 20.0 < legacy_error, "Legacy cell-centered lookup remains an adverse control for the corrected nodal map")
+	var receipt := {"samples": viewport.size.x * viewport.size.y, "history_max_error": corrected_error,
+		"signed_pressure_max_error": pressure_error, "legacy_history_max_error": legacy_error,
+		"readback_format": "RGBH" if image.get_format() == Image.FORMAT_RGBH else "RGBAH",
+		"domain_range": [-0.15, 1.15], "model": "24 by 24 endpoint nodes, not cell centers"}
+	viewport.free()
+	optical.free()
+	return receipt
 
 func _picture(path: String) -> Image:
 	for i in range(4):

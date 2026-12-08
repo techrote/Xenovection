@@ -4,6 +4,7 @@ extends Node3D
 ## changes the protected solver, source specimen, or another workspace's state.
 ## Fixed numerical work: 30 Hz; fields/instances: 10 Hz; wind transport: 5 Hz.
 const World = preload("res://ecology/world.gd")
+const CachedWorld = preload("res://phenomena/cached_world.gd")
 const FiberShader = preload("res://phenomena/living_fiber.gdshader")
 const FilmShader = preload("res://phenomena/living_membrane.gdshader")
 const Bridge = preload("res://rendering/optical/material_bridge.gd")
@@ -13,6 +14,9 @@ const DT := 1.0 / 30.0
 const MAX_SEGMENTS := 4096
 const MAX_OPERATIONS := 64
 const MAX_PROPAGULES := 128
+const PUBLISH_STATE := 1
+const PUBLISH_GEOMETRY := 2
+const PUBLISH_MATERIALS := 4
 const PROPAGULE_INTERVAL := 30
 const PROPAGULE_DORMANCY := 180
 const PROPAGULE_LIFETIME := 7200
@@ -20,7 +24,8 @@ const SCHEMA := "xenovection.living-landscape.v1"
 const Profiles = preload("res://phenomena/world_profiles.gd")
 const Flux = preload("res://phenomena/conservative_flux.gd")
 
-var world = World.new()
+var world = CachedWorld.new()
+var _flux = Flux.new()
 # Only new living-world recipes use this ledger; the historical path stays unchanged.
 var world_ledger: Dictionary = {}
 var _profile: Dictionary = {}
@@ -53,6 +58,14 @@ var stem_count := 0
 var canopy_count := 0
 var _numerical_ticks := 0
 var _tier := 1
+## Session-local presentation only: material/resource/signal/deposit/scar.
+var habitat_view := 0
+## Presentation can be suspended while the hidden numerical world keeps going.
+## Ordinary visible callers retain the original 10 Hz publication cadence.
+var presentation_enabled := true
+var _pending_publication := 0
+var deferred_publications := 0
+var publication_flushes := 0
 var _extent := Vector2(14.0, 8.0)
 var _height := 1.4
 var _observation := {"growth": 0.0, "excitation": 0.0, "deposition": 0.0, "resource": 0.0}
@@ -107,6 +120,7 @@ func configure(candidate: Dictionary) -> bool:
 	next.material_style = clampi(int(next.material_style), 0, 3 if not profile_name.is_empty() else 2)
 	next.extent = [clampf(float(next.extent[0]), 6.0, 20.0), clampf(float(next.extent[1]), 4.0, 14.0)]
 	config = next
+	habitat_view = 0
 	_profile = Profiles.DATA.get(profile_name, {}).duplicate(true)
 	_extent = Vector2(float(config.extent[0]), float(config.extent[1]))
 	_height = float(config.height)
@@ -147,7 +161,8 @@ func reset(seed_value: int = -1) -> void:
 	world_ledger = {"flux_steps": 0, "resource_moved": 0.0, "signal_moved": 0.0,
 		"resource_error_abs": 0.0, "signal_error_abs": 0.0, "max_resource_error": 0.0,
 		"max_signal_error": 0.0, "deposit_decay": 0.0, "recycle_potential": 0.0,
-		"recycle_accepted": 0.0, "recycle_rejected": 0.0, "season": 0.0}
+		"recycle_accepted": 0.0, "recycle_rejected": 0.0,
+		"recycle_roundoff": 0.0, "recycle_roundoff_abs": 0.0, "season": 0.0}
 	propagules.clear()
 	propagules_created = 0
 	propagules_germinated = 0
@@ -172,8 +187,7 @@ func reset(seed_value: int = -1) -> void:
 	for operation in authored_operations:
 		_apply_operation(operation)
 	_update_observation()
-	_upload_state()
-	_upload_geometry()
+	_request_publication(PUBLISH_STATE | PUBLISH_GEOMETRY)
 	_apply_materials()
 
 
@@ -198,12 +212,15 @@ func advance(delta: float, values: Dictionary = {}, field_component = null) -> v
 		accumulator -= DT
 		steps += 1
 		if _numerical_ticks % 3 == 0:
-			_upload_state()
-			_upload_geometry()
+			_request_publication(PUBLISH_STATE | PUBLISH_GEOMETRY)
 	if accumulator >= DT:
 		dropped_steps += int(accumulator / DT)
 		accumulator = fmod(accumulator, DT)
 	if steps > 0:
+		if not presentation_enabled:
+			# A reveal between scheduled publications still presents the latest
+			# actual state, including the one or two intervening numerical ticks.
+			_pending_publication |= PUBLISH_STATE | PUBLISH_GEOMETRY
 		_apply_materials()
 
 
@@ -329,8 +346,49 @@ func set_tier(tier: int) -> void:
 	if not config.is_empty():
 		config.tier = next
 	if _strands != null and not config.is_empty():
-		_upload_geometry()
+		_request_publication(PUBLISH_GEOMETRY)
 		_apply_materials()
+
+
+func set_presentation_enabled(value: bool) -> void:
+	if presentation_enabled == value:
+		return
+	presentation_enabled = value
+	if value:
+		_flush_publication()
+
+
+func _request_publication(parts: int) -> void:
+	_pending_publication |= parts
+	if not presentation_enabled:
+		deferred_publications += 1
+		return
+	_flush_publication()
+
+
+func _flush_publication() -> void:
+	if not presentation_enabled or _pending_publication == 0 or config.is_empty():
+		return
+	var pending := _pending_publication
+	_pending_publication = 0
+	if pending & PUBLISH_STATE:
+		_upload_state()
+	if pending & PUBLISH_GEOMETRY:
+		_upload_geometry()
+	if pending & PUBLISH_MATERIALS:
+		_apply_materials()
+	publication_flushes += 1
+
+
+func set_habitat_view(index: int) -> void:
+	var next := clampi(index, 0, 4)
+	if habitat_view == next:
+		return
+	habitat_view = next
+	if _film_material != null:
+		# The existing terrain pass reads its existing RGBA simulation texture.
+		# Canopies retain their material; no numerical/geometry/texture mutation.
+		Bridge.set_uniform(_film_material, "habitat_view", habitat_view, _film_cache)
 
 
 func _transport_fields(field_component) -> void:
@@ -347,7 +405,7 @@ func _transport_fields(field_component) -> void:
 			winds[y * 8 + x] = Vector2(wind.x / _extent.x, -wind.y / _extent.y).limit_length(0.3)
 	if not _profile.is_empty():
 		var coupling := float(parameters.coupling) * float(parameters.flow) * 0.12 * N
-		var result: Dictionary = Flux.transport(world.resource, world.signal_field, deposit, winds, N, coupling, bool(config.get("habitat_feedback", false)))
+		var result: Dictionary = _flux.transport_cached(world.resource, world.signal_field, deposit, winds, N, coupling, bool(config.get("habitat_feedback", false)))
 		world_ledger.flux_steps += 1
 		for key in ["resource_moved", "signal_moved", "resource_error_abs", "signal_error_abs"]:
 			world_ledger[key] = float(world_ledger[key]) + float(result[key])
@@ -383,20 +441,41 @@ func _evolve_deposition() -> void:
 			scars[i] *= healing
 	else:
 		# Deposit is an artistic structural-memory scalar, not conserved biomass.
-		# Explicitly account for this open-system resource source and saturation.
+		# Accepted means the actual Float32 inventory increment. Saturation and
+		# signed writeback roundoff are distinct; clamping the increment to the
+		# ideal amount would silently hide positive rounding-created resource.
+		var decay_total: float = world_ledger.deposit_decay
+		var potential_total: float = world_ledger.recycle_potential
+		var accepted_total: float = world_ledger.recycle_accepted
+		var rejected_total: float = world_ledger.recycle_rejected
+		var roundoff_total: float = world_ledger.recycle_roundoff
+		var roundoff_abs: float = world_ledger.recycle_roundoff_abs
+		var recycle_yield: float = _profile.recycle
 		for i in range(N * N):
 			var old: float = deposit[i]
 			deposit[i] *= retention
 			scars[i] *= healing
 			var loss: float = maxf(0.0, old - deposit[i])
-			var potential: float = loss * float(_profile.recycle)
+			var potential: float = loss * recycle_yield
 			var before: float = world.resource[i]
 			world.resource[i] = minf(1.0, before + potential)
-			var accepted := clampf(float(world.resource[i]) - before, 0.0, potential)
-			world_ledger.deposit_decay += loss
-			world_ledger.recycle_potential += potential
-			world_ledger.recycle_accepted += accepted
-			world_ledger.recycle_rejected += potential - accepted
+			var accepted := float(world.resource[i]) - before
+			var ideal := minf(potential, 1.0 - before)
+			var roundoff := accepted - ideal
+			# Continue the original cell order from the cumulative values while
+			# avoiding thousands of Dictionary writes in a single 10 Hz sweep.
+			decay_total += loss
+			potential_total += potential
+			accepted_total += accepted
+			rejected_total += potential - ideal
+			roundoff_total += roundoff
+			roundoff_abs += absf(roundoff)
+		world_ledger.deposit_decay = decay_total
+		world_ledger.recycle_potential = potential_total
+		world_ledger.recycle_accepted = accepted_total
+		world_ledger.recycle_rejected = rejected_total
+		world_ledger.recycle_roundoff = roundoff_total
+		world_ledger.recycle_roundoff_abs = roundoff_abs
 	for o in world.organisms:
 		var amount := (0.006 + float(o.energy) * 0.025) * (0.3 + float(parameters.growth))
 		if int(o.kind) == 3:
@@ -503,8 +582,7 @@ func _apply_intervention(kind: String, p: Vector3, amount: float, record: bool) 
 	if record:
 		authored_operations.append(operation)
 	_update_observation()
-	_upload_state()
-	_upload_geometry()
+	_request_publication(PUBLISH_STATE | PUBLISH_GEOMETRY)
 	return true
 
 
@@ -634,6 +712,9 @@ func metrics() -> Dictionary:
 		"draw_passes": 3 + (1 if _canopies != null and _canopies.visible else 0),
 		"screen_copy": false, "depth_copy": false, "state_texture_bytes": N * N * 16,
 		"observation": coupling_observation(), "tier": _tier, "procedural": true,
+		"habitat_view": habitat_view,
+		"presentation_enabled": presentation_enabled, "publication_pending": _pending_publication != 0,
+		"deferred_publications": deferred_publications, "publication_flushes": publication_flushes,
 		"material_style": int(config.get("material_style", 0)), "recovery_enabled": bool(config.get("recovery", false)), "habitat_feedback": bool(config.get("habitat_feedback", false)),
 		"propagules": propagules.size(), "propagules_created": propagules_created,
 		"propagules_germinated": propagules_germinated, "propagules_lost": propagules_lost,
@@ -839,6 +920,9 @@ func _upload_state() -> void:
 
 
 func _apply_materials() -> void:
+	if not presentation_enabled:
+		_pending_publication |= PUBLISH_MATERIALS
+		return
 	var mode_index := MODES.find(str(config.mode))
 	Bridge.set_uniform(_fiber_material, "life_time", elapsed, _fiber_cache)
 	Bridge.set_uniform(_fiber_material, "mode", mode_index, _fiber_cache)
@@ -858,4 +942,5 @@ func _apply_materials() -> void:
 		Bridge.set_uniform(material, "storm", float(parameters.storm), cache)
 		Bridge.set_uniform(material, "temperature", float(parameters.temperature), cache)
 		Bridge.set_uniform(material, "tension", float(parameters.tension), cache)
+	Bridge.set_uniform(_film_material, "habitat_view", habitat_view, _film_cache)
 	_canopies.visible = mode_index != 0 and (_tier > 0 or mode_index == 2)
